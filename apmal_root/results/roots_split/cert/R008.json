@@ -1,0 +1,49 @@
+{
+ "format": "apmal-root-split-cert-1",
+ "root": "R008",
+ "syllable": "궐",
+ "value": "L",
+ "rule": "둘 차례인 쪽: 다음 국면 중 하나라도 패면 승, 모두 승이면 패(낼 수 있는 수는 ModelV3로 다시 셈)",
+ "dictionary_sha256": "1271450c11a0b20e793f4f74c3bd90039f3d2d0643fcd451ecc3ad5a9434b62b",
+ "units": [
+  {
+   "history": [
+    "궐졸",
+    "졸둔"
+   ],
+   "unit": "R008_U012",
+   "value": "L",
+   "position": "apmal_root/results/roots_split/pos/R008_U012_0.json",
+   "position_sha256": "66b60e84bc608023a619c7602ce366c7a8d83b448a05093cf796e33b1c6006f7",
+   "proof": "apmal_root/results/roots_split/proof/R008_U012.v4.gz",
+   "proof_sha256": "7ed6b8e22d5745063f09e288fe86042b76df56754f2109734ad3aff355ba05ae",
+   "input_sha256": "1474ea588b56713ed1239fdcc8efc26de2367bc560907756b7232d30e02ae8cf"
+  },
+  {
+   "history": [
+    "궐퇴",
+    "퇴척"
+   ],
+   "unit": "R008_U005",
+   "value": "L",
+   "position": "apmal_root/results/roots_split/pos/R008_U005_0.json",
+   "position_sha256": "b3d085ab785dc161043e7850b07596a896040d426ba843faea81a8545a2f2555",
+   "proof": "apmal_root/results/roots_split/proof/R008_U005.v4.gz",
+   "proof_sha256": "801dd4a52fe9b5752cb0be955d290f102b87f47b2f12c83758d7809e58e90ed3",
+   "input_sha256": "91bbb9b9eaecbb31a286658cc5bbef0136f0dad14445b44da38fec17f47dc25d"
+  },
+  {
+   "history": [
+    "궐혼",
+    "혼빙"
+   ],
+   "unit": "R008_U019",
+   "value": "L",
+   "position": "apmal_root/results/roots_split/pos/R008_U019_0.json",
+   "position_sha256": "c1032b917d8b5dbab4990bce6e931925572f91d367682fc2d46b4863d50aed69",
+   "proof": "apmal_root/results/roots_split/proof/R008_U019.v4.gz",
+   "proof_sha256": "92d2c57a14e054998e516e6cb7332e9e088dea6ab62ba3a8761ef905b91947e9",
+   "input_sha256": "b591d4068abf1d0683b42259cf23e018c7be1fd74c212ff2cb714066ad0756fa"
+  }
+ ]
+}
