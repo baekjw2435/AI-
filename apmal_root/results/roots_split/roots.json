@@ -94,18 +94,20 @@
    21600.0,
    21357.2,
    2939.0,
-   3075.2
+   3256.2
   ]
  },
  "R014": {
   "syllable": "남",
   "value": null,
-  "units_accepted": [],
+  "units_accepted": [
+   "R014_U001"
+  ],
   "units": 6,
   "batches": 4,
   "spent_seconds_by_batch": [
    903.8,
-   0.0,
+   47.9,
    0.0,
    0.0
   ]
