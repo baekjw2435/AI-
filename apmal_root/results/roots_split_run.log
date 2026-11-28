@@ -33,3 +33,4 @@
 19:11:32 R008 궐 R008_U015 혼궐/혼신결혼 둘 차례인 쪽 승 탐색 7700.6s 누적 7700.6s
 # 2026-11-28 21:17 컨테이너 재시작(21:17 무렵)으로 멈춤 → 다시 띄움 (저장된 탐색 상태 tt/와 국면별 결과로 이어서 함)
 {"roots": 67, "units": 578, "batches": 268, "hours_per_batch": 6.0, "jobs": 4, "solver": "/home/user/AI-/eoinjeong_root/shield/bin/solver_v5", "verifier": "/home/user/AI-/eoinjeong_root/shield/bin/verify_v4"}
+22:37:21 R008 궐 R008_U018 혼궐/몽혼 undecided 탐색 4765.4s 누적 21600.0s
