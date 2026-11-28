@@ -84,14 +84,16 @@
  "R009": {
   "syllable": "궤",
   "value": null,
-  "units_accepted": [],
+  "units_accepted": [
+   "R009_U002"
+  ],
   "units": 7,
   "batches": 4,
   "spent_seconds_by_batch": [
-   18281.5,
-   18100.1,
-   1084.7,
-   0.0
+   18824.5,
+   18642.9,
+   1469.0,
+   541.9
   ]
  },
  "R014": {
