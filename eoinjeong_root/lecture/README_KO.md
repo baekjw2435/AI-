@@ -21,3 +21,11 @@ node eoinjeong_root/lecture/render_intro.js OUT_DIR "1강 · 후공이 이기는
 - `intro.html`은 CSS 애니메이션만 씁니다. `render_intro.js`가 모든 애니메이션을 멈추고 프레임마다 정확한 시각으로 맞춘 뒤 한 장씩 찍어 ffmpeg(libx264)로 묶습니다.
 - `intro.html?mode=thumb&ep=…`는 애니메이션 없이 마지막 장면과 배지를 보여 줍니다(썸네일용).
 - 글꼴은 Google Fonts의 나눔명조(제목)와 Noto Sans KR(배지)입니다.
+
+## 1편 · 즈 제시 루트 (애니메이션 강의)
+
+- `lecture1/lecture1.html` — 대본 한 줄이 슬라이드 한 장(110장). 화살표·Space 다음, ← 이전, A 자동 넘김(대본 길이에 맞춤),
+  S 자막, R 다시, F 전체 화면. 1920×1080 무대라 그대로 화면 녹화하면 영상이 됩니다.
+- `lecture1/build_lecture1.py` — 대본과 수순 데이터로 `lecture1.html`을 만듭니다(`template.html`은 장면 엔진).
+- `lecture1/lines_zeu.json` — 두 판의 수순과 수마다 이기는 수·지는 수(법원주림·짝꿍을 뺀 619단어 루트,
+  그 판에서 쓴 단어까지 넣고 계산). 지는 쪽의 수는 '가장 오래 버틸 것 같은 수'로 고른 한 예시입니다.
