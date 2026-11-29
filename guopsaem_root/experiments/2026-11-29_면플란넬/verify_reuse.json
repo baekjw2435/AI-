@@ -1,0 +1,46 @@
+{
+ "accepted": true,
+ "want": "W",
+ "certificate_from": "experiments/2026-11-27_pass10/confirmed/넬.jsonl.gz",
+ "verify": {
+  "verified": true,
+  "format": "route-proof-v4",
+  "rule": "engine-standard-dueum (ㄹ:ㅑㅕㅖㅛㅠㅣ→ㅇ, ㅏㅐㅗㅚㅜㅡ→ㄴ; ㄴ:ㅕㅛㅠㅣ→ㅇ; one-way)",
+  "result_for_player_to_move": "W",
+  "initial_syllable": "면",
+  "current_vertex": "넬",
+  "history": [
+   "면플란넬"
+  ],
+  "initial_used_words": [],
+  "dictionary_words": 3683,
+  "used_words": 1,
+  "model_vertices": 486,
+  "model_groups": 2825,
+  "shared_groups": 57,
+  "checked_certificate_states": 3,
+  "checked_certificate_moves": 2,
+  "checked_static_leaves": 1,
+  "reduced_root_word_count": 2272,
+  "certificate_nodes": 3,
+  "unreached_nodes": 0,
+  "state_storage": "deflate-exact",
+  "dictionary_sha256": "841233581c332f1e0b902d92146ebcfa55d2fdf39ba08b10f7d66ada46f11163",
+  "position_sha256": "fa6dcd0ef4c81f2404fb2cd141ff8ef68c9b0374e812379e1e75979ba585ab25",
+  "proof_sha256": "dd52618886a1fb26edf7c6584e6042199b34d2d0963ed5bf57a50a0b88beedf7",
+  "input_sha256": "bcaecabac94b7921f4a7ce2063e0d6536da5a25d161ad090ec3101e7a0cbcbc5",
+  "elapsed_seconds": 0.009,
+  "exit_code": 0,
+  "verifier": "verify_v4 (C++)",
+  "acceptance": {
+   "exit_code_0": true,
+   "verified_true": true,
+   "result": true,
+   "state_storage": true,
+   "dictionary_sha256": true,
+   "position_sha256": true,
+   "input_sha256": true,
+   "proof_sha256": true
+  }
+ }
+}
