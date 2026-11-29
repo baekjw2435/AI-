@@ -1,7 +1,7 @@
 {
  "positions": {
   "면": {
-   "status": "미확정",
+   "status": "미확정 (밤샘 예산 4구간 모두 사용)",
    "segments": [
     {
      "segment": 1,
@@ -47,6 +47,21 @@
      "started": "2026-11-29 09:41:07",
      "ended": "2026-11-29 11:11:16",
      "backup": "guop3683-states-2026-11-29-s3"
+    },
+    {
+     "segment": 4,
+     "asked_seconds": 5400.0,
+     "search_seconds": 5400.001467,
+     "mid_calls": 1411657728,
+     "tt_loaded": 8000000,
+     "carried_before": 16800.0,
+     "carried_after": 22200.0,
+     "result": "unknown",
+     "state_saved_ok": true,
+     "state_sha256": "081fa3146e0639ee5e423ba04a1eec5cc32cedea4dbaf3faa274e5ceef3d43b7",
+     "started": "2026-11-29 11:14:40",
+     "ended": "2026-11-29 12:44:46",
+     "backup": "guop3683-states-2026-11-29-s4"
     }
    ]
   },
@@ -70,6 +85,21 @@
      "note": "2026-11-29 06:43 사용자 결정(면에 집중)으로 체크포인트(06:43:14) 직후 종료. 러너가 \"상태 저장 실패\"로 적은 것은 강제 종료(신호 15) 때문이며, 남은 상태(탐색 1,203.75초 포함, sha256 90bd913b…)는 외부 백업 후 다시 받아 확인함."
     }
    ]
+  }
+ },
+ "finished": "2026-11-29 12:50 UTC",
+ "summary": {
+  "면": {
+   "night_search_seconds": 21600.003789,
+   "carried_in_state": 22200.0,
+   "nodes": 5660910592,
+   "latest_backup": "guop3683-states-2026-11-29-s4",
+   "result": "unknown"
+  },
+  "팰": {
+   "carried_in_state": 1203.75,
+   "latest_backup": "guop3683-states-2026-11-29-pael",
+   "result": "stopped_by_user"
   }
  }
 }
