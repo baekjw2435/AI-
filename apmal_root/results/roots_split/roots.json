@@ -226,15 +226,16 @@
   "syllable": "몽",
   "value": null,
   "units_accepted": [
+   "R033_U001",
    "R033_U003"
   ],
   "units": 8,
   "batches": 4,
   "spent_seconds_by_batch": [
-   2351.3,
-   2351.3,
-   2352.2,
-   2241.3
+   3075.2,
+   2742.6,
+   3076.1,
+   2783.3
   ]
  },
  "R035": {
