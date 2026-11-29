@@ -1,0 +1,27 @@
+{
+ "id": "릿_87de4c6bdd48a1fa",
+ "syllable": "릿",
+ "used_route_words": [
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.010006,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "467989451aa6c93fc4def736341d75f9efad4edb43cd691c2b6bdbc23d730eac",
+ "position_sha256": "87de4c6bdd48a1fa43a7a1ff593a7e2af6a690f5943ce434b3276fd23114f9f4",
+ "input_sha256": "7b9d29c0d32eb9779c3a90ce98527064330c49b85fa016098e1fb38ef759dea1",
+ "proof_bytes": 4705
+}

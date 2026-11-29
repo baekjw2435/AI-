@@ -1,0 +1,30 @@
+{
+ "id": "밑_4b7dd190368c167c",
+ "syllable": "밑",
+ "used_route_words": [
+  "득득",
+  "득법",
+  "을종근로소득",
+  "잎밑",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000192,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "2c1774381b6a060f33f138bdf9b5e1394780c09f6328ceb3fcd77dcecd9f56da",
+ "position_sha256": "4b7dd190368c167ca92c1ae193380a4fa36f100b94a845e7a012e8f36db33cde",
+ "input_sha256": "c65c997f7498931d5a0d41060f93ba4a60c4e7a69116261029352efc2a69be85",
+ "proof_bytes": 224
+}

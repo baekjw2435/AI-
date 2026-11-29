@@ -1,0 +1,33 @@
+{
+ "id": "형_652273124f1fe40e",
+ "syllable": "형",
+ "used_route_words": [
+  "권삼득",
+  "득득",
+  "득죄",
+  "샅흰검은말율",
+  "잇샅",
+  "죄형",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.002165,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "52d0e416ef6198c12ea57b1a53ce3c806c07ea965db8815323d9379f75b6b309",
+ "position_sha256": "652273124f1fe40e582bb601b1fc1155907cbd276ea5dc7679aaae54446a906a",
+ "input_sha256": "968af9689fd9175642a8eb967f4a372983025d59396306ca04baa02d120d15e8",
+ "proof_bytes": 1642
+}

@@ -1,0 +1,31 @@
+{
+ "id": "율_3f24b20581de685f",
+ "syllable": "율",
+ "used_route_words": [
+  "득죄",
+  "뜸대뜸",
+  "뜸마을",
+  "을종근로소득",
+  "죄율",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000376,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "1e43aa56b7db533ff3d9f42eab566047aff3373fea53a52da37cd2c70f7c1d6b",
+ "position_sha256": "3f24b20581de685ff96841c6c36fa2d28f3e062f43fb5898337cf26d247a38b9",
+ "input_sha256": "519f4e416824182db417a92746baef1342ed3b6a998d12e8042e838c1a485237",
+ "proof_bytes": 362
+}

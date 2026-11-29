@@ -1,0 +1,32 @@
+{
+ "id": "률_d028d963c36cc748",
+ "syllable": "률",
+ "used_route_words": [
+  "늠률",
+  "늠름",
+  "딩동댕지난여름",
+  "샅흰검은말율",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000902,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "42ea2c72fd5140049989a740b0a0e83f2e2f8d9aa6ed7489b551e19e5f4ec688",
+ "position_sha256": "d028d963c36cc748841c8d12dd5ec5c445e3aebd94faac08be09ea8f3d9afed9",
+ "input_sha256": "401801ca1f9f31c1421b90ef849146004f6f2d52229d820629112c03e79425c3",
+ "proof_bytes": 900
+}

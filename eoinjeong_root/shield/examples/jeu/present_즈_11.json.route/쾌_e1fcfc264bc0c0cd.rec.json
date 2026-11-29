@@ -1,0 +1,31 @@
+{
+ "id": "쾌_e1fcfc264bc0c0cd",
+ "syllable": "쾌",
+ "used_route_words": [
+  "득득",
+  "득첩",
+  "을종근로소득",
+  "즈브스킨",
+  "첩첩",
+  "첩쾌"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.001853,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "a44b50da46d1de07d7091e53bbcbecf0a3bd9c9df02ddb0e2110af74c2bd06fd",
+ "position_sha256": "e1fcfc264bc0c0cdb39b22aebc2212142382b4a9901add83d2b50d6a96759554",
+ "input_sha256": "17aaef3b16113dd0187514db0239764fbc9bc0021554eb14288fcff6dd264f30",
+ "proof_bytes": 1367
+}

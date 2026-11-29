@@ -1,0 +1,29 @@
+{
+ "id": "름_fefd828ab543cff7",
+ "syllable": "름",
+ "used_route_words": [
+  "샅바씨름",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.004417,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "5c69deff2fd5d9f8c7ddd0d0a130058e0b0bfc74b704239c8bb5b80fd9aecc5f",
+ "position_sha256": "fefd828ab543cff73ad4fba01671a61da00f2541b13256d410bbd967d3036ad9",
+ "input_sha256": "b6b02a08d9254c1b5cac3fb4aeea1c1000e6056ebdd5d26512ca45cfc4390e0c",
+ "proof_bytes": 3768
+}

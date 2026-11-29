@@ -1,0 +1,30 @@
+{
+ "id": "즈_af633c87accedbd6",
+ "syllable": "즈",
+ "used_route_words": [
+  "룻스키즈",
+  "샅흰검은말율",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000213,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "1ae69bac44cb09c294b55e61a01df81da1b983718191ac47e8506dc6842adf2e",
+ "position_sha256": "af633c87accedbd6d173561178a122d34534361366b2b26bdd0f5cc33c8f5bec",
+ "input_sha256": "e21fb45295189efb226bd79ed908406f8cb22edc2189d1c003c86f4a524b5133",
+ "proof_bytes": 305
+}

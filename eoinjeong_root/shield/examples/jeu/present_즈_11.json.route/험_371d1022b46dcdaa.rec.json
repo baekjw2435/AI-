@@ -1,0 +1,33 @@
+{
+ "id": "험_371d1022b46dcdaa",
+ "syllable": "험",
+ "used_route_words": [
+  "득득",
+  "득첩",
+  "섭섭",
+  "섭험",
+  "을종근로소득",
+  "즈브스킨",
+  "첩섭",
+  "첩첩"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000147,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "86189822145b9b18c64883a72e79e57df57bf7cb12f2a7622af223d2c770da02",
+ "position_sha256": "371d1022b46dcdaaea0440b80926f088cb6c8899fa5bb7a8118a2cda04afe6d2",
+ "input_sha256": "6cc142107f5604c76f08d4a4fdccfb4e265b53e6fc71ae377c1a048e9dd5967a",
+ "proof_bytes": 141
+}

@@ -1,0 +1,29 @@
+{
+ "id": "준_d08b60d510b4b44d",
+ "syllable": "준",
+ "used_route_words": [
+  "뜸마을",
+  "을종근로소득",
+  "즈브스킨",
+  "험준"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000213,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "290b249fe4eb3586c55251dc5eb5ce8ab1b689c64756aeb11f08f2860ff24a92",
+ "position_sha256": "d08b60d510b4b44d1c877ff91f38b796f1f8603ff9aaedb7c00cd962f7944b3d",
+ "input_sha256": "f98a72ab9501762757eb19e98141ac37846d1f1ea7971f339e3c4d539555aece",
+ "proof_bytes": 202
+}

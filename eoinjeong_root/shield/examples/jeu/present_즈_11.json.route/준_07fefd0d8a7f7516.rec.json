@@ -1,0 +1,29 @@
+{
+ "id": "준_07fefd0d8a7f7516",
+ "syllable": "준",
+ "used_route_words": [
+  "득득",
+  "즈브스킨",
+  "험준",
+  "획득"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000503,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "418b2c5b6079f160cad4ebd9a3fd5f48dbada4dc8e5455bacf7e738e8b54085e",
+ "position_sha256": "07fefd0d8a7f7516558948dbdf5ca6462c4d0dad18edc84d1ac822d0ed833a7d",
+ "input_sha256": "14bfc2dfbd9eff89766d25cc05e6bcdb6ccfa27f18ea7e5c6fe724c7127dc3b5",
+ "proof_bytes": 449
+}

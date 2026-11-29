@@ -1,0 +1,27 @@
+{
+ "id": "름_1f77425c402e5468",
+ "syllable": "름",
+ "used_route_words": [
+  "즈브스킨",
+  "틀기름"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000752,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "edbce317f641104bf3ef6f135acb0951b0c5bcd2ad61deaec349ec5e82d72e54",
+ "position_sha256": "1f77425c402e54686281f509db7259ea4e3eaf3e473dd794583127bc31876590",
+ "input_sha256": "c1adeb7f85bdae373298b8202a52a758663796dfc8fa460ed1bb4674d687bf1d",
+ "proof_bytes": 1172
+}

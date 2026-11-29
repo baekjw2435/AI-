@@ -1,0 +1,31 @@
+{
+ "id": "밑_bef25b8954bc7d44",
+ "syllable": "밑",
+ "used_route_words": [
+  "득득",
+  "득죄",
+  "뜻밖의모험",
+  "죄밑",
+  "즈브스킨",
+  "험득"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.00041,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "b24002cd208b95629f5babbbebe5b8465121220649051d559fab24d9b0d2d74f",
+ "position_sha256": "bef25b8954bc7d44db6fd2a31bdc78e37c80d57f3f0c08ab2401cc0a6eebdace",
+ "input_sha256": "d3bae54fde27d524986b0a76a3301b0bdb60d07a157adfe47168adc56f9778e7",
+ "proof_bytes": 372
+}

@@ -1,0 +1,31 @@
+{
+ "id": "준_1baefac7d4f10430",
+ "syllable": "준",
+ "used_route_words": [
+  "늠름",
+  "늠준",
+  "밑틀",
+  "을자형",
+  "즈브스킨",
+  "틀기름"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.00019,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "10c6842ec1d6b78f35af3965e01319b68460acdfd8d1044dbd8590b4769195a1",
+ "position_sha256": "1baefac7d4f10430fd44d7302875039322102766f9288fe828d6cab23e69bddd",
+ "input_sha256": "0afb5fa6e7e3658853ad71a8ac6ebaa4ae0f0496807ca5adff5647f2ef832979",
+ "proof_bytes": 216
+}

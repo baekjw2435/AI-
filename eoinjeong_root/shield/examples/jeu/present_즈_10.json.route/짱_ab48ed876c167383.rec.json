@@ -1,0 +1,34 @@
+{
+ "id": "짱_ab48ed876c167383",
+ "syllable": "짱",
+ "used_route_words": [
+  "냐짱",
+  "늠름",
+  "늠준",
+  "샅바씨름",
+  "잇샅",
+  "준치저냐",
+  "즈브스킨",
+  "짱짱",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.000259,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "d7bedd79586d82fe8e701dd98ab67293d513500264a7a7a0c7448ddcfaab2efb",
+ "position_sha256": "ab48ed876c167383d6c808a4b224a2921845c208d69f603493c469de74350786",
+ "input_sha256": "179df4ef25a5139a3f0df654d8b3996669875f366191afd8b652fbb2d8dc040e",
+ "proof_bytes": 337
+}

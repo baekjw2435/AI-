@@ -1,0 +1,31 @@
+{
+ "id": "률_ec245bdeba0cf1f4",
+ "syllable": "률",
+ "used_route_words": [
+  "늠률",
+  "늠름",
+  "득득",
+  "을종근로소득",
+  "즈브스킨",
+  "틀기름"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000148,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "655a960ef75b1d0982d8a998878c8358eb6c6e8f9361b5758d3c0c31780b615a",
+ "position_sha256": "ec245bdeba0cf1f4f0b41c6752cc8d7dc8393011c880822b7e69788d1d8e5b7c",
+ "input_sha256": "d59fef9fd5275edb0eb7b898a1e698717989c4941537e19ad1b91d5141787511",
+ "proof_bytes": 124
+}

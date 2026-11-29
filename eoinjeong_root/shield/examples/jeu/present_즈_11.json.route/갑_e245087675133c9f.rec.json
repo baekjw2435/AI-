@@ -1,0 +1,31 @@
+{
+ "id": "갑_e245087675133c9f",
+ "syllable": "갑",
+ "used_route_words": [
+  "득득",
+  "득첩",
+  "을종근로소득",
+  "즈브스킨",
+  "첩첩",
+  "첩쾌"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.003404,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "4defee90515b05596b18bfd25171a5431be26fff05cf094ea5bc200f74effd99",
+ "position_sha256": "e245087675133c9fefcd50a07b6734edb494c0076dcc274a2cb9ac836aed19d8",
+ "input_sha256": "20bceb9f9750a3ff74ffbf27c8d664e335572f4ae5b69356e6ee7a7ac6243347",
+ "proof_bytes": 971
+}

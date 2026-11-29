@@ -1,0 +1,31 @@
+{
+ "id": "쇄_7e0c7e6d0344dcca",
+ "syllable": "쇄",
+ "used_route_words": [
+  "득득",
+  "득죄",
+  "뜻밖의모험",
+  "죄인의벗을수없는족쇄",
+  "즈브스킨",
+  "험득"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000516,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "e2fc2902841c75b2a86867761f524054c7503ccdcd20101d297da43b25bee39c",
+ "position_sha256": "7e0c7e6d0344dccaa61a14398ee37b7fe0233899fc438d179556b8e142343844",
+ "input_sha256": "d32be3356a857ef201a48eaf03462e031ff0a4a02cf135e0958c9343dc84fb2c",
+ "proof_bytes": 588
+}

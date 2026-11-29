@@ -1,0 +1,29 @@
+{
+ "id": "갑_caa63d021ec1b44d",
+ "syllable": "갑",
+ "used_route_words": [
+  "렌지로의피묻은장갑",
+  "즈브스킨",
+  "톡톡파워풀카가미네렌",
+  "틱톡"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.0018,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "e4439349422222be7615bfed0239348573bbc0fec3b441e8b564403af8322dad",
+ "position_sha256": "caa63d021ec1b44d14e4a241bdd878ca658a125a6024629cd4c8bf4dbf071586",
+ "input_sha256": "697b312d0ac471c6d723791fcbdd4c05c907485a23eb81ec066adc11301de06a",
+ "proof_bytes": 1278
+}

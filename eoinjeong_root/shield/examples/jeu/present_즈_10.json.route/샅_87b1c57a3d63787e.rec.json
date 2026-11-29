@@ -1,0 +1,28 @@
+{
+ "id": "샅_87b1c57a3d63787e",
+ "syllable": "샅",
+ "used_route_words": [
+  "잇샅",
+  "즈브스킨",
+  "펠릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.0046,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "dcd1806da69d5a6c44e8b42baab75175c9944b3d1663a43ebb45e37dfe6605e3",
+ "position_sha256": "87b1c57a3d63787ed37923d59f077fc80ffa7020441697d845baa150d57fc921",
+ "input_sha256": "e1f67ebc2e2471b62eb70b828640ff04b5e02023a7e3dbaf53010c9a41271cff",
+ "proof_bytes": 4647
+}

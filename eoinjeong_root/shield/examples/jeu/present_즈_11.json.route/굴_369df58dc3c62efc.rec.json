@@ -1,0 +1,31 @@
+{
+ "id": "굴_369df58dc3c62efc",
+ "syllable": "굴",
+ "used_route_words": [
+  "겁겁",
+  "겁나는얼굴",
+  "겁낼겁",
+  "득득",
+  "뜻밖의이득",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000206,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "655a960ef75b1d0982d8a998878c8358eb6c6e8f9361b5758d3c0c31780b615a",
+ "position_sha256": "369df58dc3c62efc369a1a44bb35e2865e389cbe39cda5b807d0e5914ea45644",
+ "input_sha256": "65d41b9b6b0260a3ce0c2cf2b921be4aa0a7dd9c8d374e2e322487ac74ce5c33",
+ "proof_bytes": 124
+}

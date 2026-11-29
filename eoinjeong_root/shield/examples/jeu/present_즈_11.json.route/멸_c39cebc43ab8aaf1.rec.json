@@ -1,0 +1,33 @@
+{
+ "id": "멸_c39cebc43ab8aaf1",
+ "syllable": "멸",
+ "used_route_words": [
+  "권삼득",
+  "득득",
+  "득죄",
+  "샅흰검은말율",
+  "잇샅",
+  "죄멸",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000844,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "224efcdb4429011d2a2dc5c7eb4cc1a3bf58a714de2b27ab9019fe302a26a7ff",
+ "position_sha256": "c39cebc43ab8aaf1b7b30b903042677c0479b36d6d3b295d4b0243097794b742",
+ "input_sha256": "6dd45aff7a63af7ca6529aeafd5e20bb51dfbf0a45653c05cc23f9667235ae5a",
+ "proof_bytes": 589
+}

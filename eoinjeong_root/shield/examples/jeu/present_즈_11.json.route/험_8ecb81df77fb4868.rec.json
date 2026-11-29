@@ -1,0 +1,29 @@
+{
+ "id": "험_8ecb81df77fb4868",
+ "syllable": "험",
+ "used_route_words": [
+  "뜻밖의모험",
+  "즈브스킨",
+  "험득",
+  "험할험"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000225,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "655a960ef75b1d0982d8a998878c8358eb6c6e8f9361b5758d3c0c31780b615a",
+ "position_sha256": "8ecb81df77fb48682ba80ea8cc790c2366ad9c11fd55cca087ba89797a1ae56c",
+ "input_sha256": "d927df4e889ddb7f9a6c80f21fa1fa610a2d59b1847507d6add2a9248c5796ab",
+ "proof_bytes": 124
+}

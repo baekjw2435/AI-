@@ -1,0 +1,29 @@
+{
+ "id": "형_a119771f668070ba",
+ "syllable": "형",
+ "used_route_words": [
+  "득률",
+  "율현마을",
+  "을지형",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.001469,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "9bd7a78f1cb9012f6cbbc7b4590b8f932c0711eeaaf2347ac93663acbc288ca2",
+ "position_sha256": "a119771f668070ba66840aeadc466c582f530107aba630d2da80be733b5353c4",
+ "input_sha256": "4fbcb3a537ecd915c6cea0fdd3c2953720f1361f12c3805cc42896601271105c",
+ "proof_bytes": 1002
+}

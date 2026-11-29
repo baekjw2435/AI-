@@ -1,0 +1,29 @@
+{
+ "id": "첩_fd28ff47e01543b6",
+ "syllable": "첩",
+ "used_route_words": [
+  "득득",
+  "득죄",
+  "죄첩",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000182,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "2475041634113036578341367876af7c2d4a9aef62fc5bbcc55673280e5471cd",
+ "position_sha256": "fd28ff47e01543b643132ab418bda706d985a5980f1d194d05b17e5b9d2eaa72",
+ "input_sha256": "9c97da34c17f768fa9d5c01f6a0c29d60e6c5a20c3ab9e6e537685eaf80e1033",
+ "proof_bytes": 151
+}

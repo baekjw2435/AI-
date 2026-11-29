@@ -1,0 +1,27 @@
+{
+ "id": "땀_5ef401ec5709170a",
+ "syllable": "땀",
+ "used_route_words": [
+  "밑땀",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.027474,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "75fd409e56884fac1301c0b4ef42118c616fc44e42e47a7883459bba7c58f578",
+ "position_sha256": "5ef401ec5709170a185925b99ee978569d4098f0640dc3937466a87fdd2a8c6c",
+ "input_sha256": "261c642cf2d868878f60982d5feb19598a2ff5d7a679d8dd2012f6fc4c248e21",
+ "proof_bytes": 10594
+}

@@ -1,0 +1,31 @@
+{
+ "id": "형_9c3a086b60824ef2",
+ "syllable": "형",
+ "used_route_words": [
+  "늠률",
+  "늠름",
+  "딩동댕지난여름",
+  "율현마을",
+  "을자형",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000773,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "5f285037429157e1df27de517d0267d17b6c5f21a55f56493e80762000e9ea4b",
+ "position_sha256": "9c3a086b60824ef23c672f29ed6c0551b0505c74da7ec300501eb59617da347e",
+ "input_sha256": "594416085e6fc55c6b3834fd629360f8bef6133b27f1bfd14b6733bf7f2ac0dd",
+ "proof_bytes": 873
+}

@@ -1,0 +1,33 @@
+{
+ "id": "밑_9f33b04f307dfb04",
+ "syllable": "밑",
+ "used_route_words": [
+  "권삼득",
+  "득득",
+  "득죄",
+  "샅흰검은말율",
+  "잇샅",
+  "죄밑",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000144,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "655a960ef75b1d0982d8a998878c8358eb6c6e8f9361b5758d3c0c31780b615a",
+ "position_sha256": "9f33b04f307dfb04b789e978de98d6dfbf0f0a7a410a42375996d060644b0775",
+ "input_sha256": "531c23b47d2e06879136cdc8d4e49b1d060ec5232ab1386ed199d186f59e3e65",
+ "proof_bytes": 124
+}

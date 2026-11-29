@@ -1,0 +1,34 @@
+{
+ "id": "냐_a3ed60604efb341b",
+ "syllable": "냐",
+ "used_route_words": [
+  "냐냐",
+  "냐냐냐냐냐냐냐",
+  "늠름",
+  "늠준",
+  "샅바씨름",
+  "잇샅",
+  "준치저냐",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.000279,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "35827ed2a63dd388529226686b7f5af4cd746975569c2e37e764488ed2a23c0e",
+ "position_sha256": "a3ed60604efb341b5af784a19e6213749aa6410e15fce70a407df08a342b4e93",
+ "input_sha256": "3439d01e1f946bd2c49817ac70e4ed9cd5ff848b1018ec43821575f8db774c9d",
+ "proof_bytes": 349
+}

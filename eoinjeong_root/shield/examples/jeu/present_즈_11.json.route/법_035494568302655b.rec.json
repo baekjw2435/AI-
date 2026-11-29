@@ -1,0 +1,29 @@
+{
+ "id": "법_035494568302655b",
+ "syllable": "법",
+ "used_route_words": [
+  "득첩",
+  "즈브스킨",
+  "첩음법",
+  "첩첩"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000162,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "0b5ca70c653a789393b966ead6c4e5850d52edc3b653bbc21f4c764fa9c90c4e",
+ "position_sha256": "035494568302655b956499bef889902dc86fe0ad1f35cf0b7d457becb489d55e",
+ "input_sha256": "d56487955241dca7f90a6b844c3be773d2f4044653e6dae34e648aed258a4b98",
+ "proof_bytes": 187
+}

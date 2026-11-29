@@ -1,0 +1,33 @@
+{
+ "id": "쇄_a8b7acbd337b3957",
+ "syllable": "쇄",
+ "used_route_words": [
+  "권삼득",
+  "득득",
+  "득죄",
+  "샅흰검은말율",
+  "잇샅",
+  "죄인의벗을수없는족쇄",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000947,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "cabbcad1724ac5cec9f616acc5286bebe668ef2ec08596f12ea3d99b8e67d8a2",
+ "position_sha256": "a8b7acbd337b395757881bd130e2d8291943dfb445c399d225b7c77511cdbe17",
+ "input_sha256": "6908aadef1e88b4d1b4335aa553ee4edc219b381cf9f232f1f996555209b2b85",
+ "proof_bytes": 1095
+}

@@ -1,0 +1,31 @@
+{
+ "id": "권_960f45b7879ef420",
+ "syllable": "권",
+ "used_route_words": [
+  "권삼득",
+  "샅흰검은말율",
+  "읍권",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.00146,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "74c02827caca5e61af04b9ebb1847eca236b61cd3eb133d46d0afe3a219133fa",
+ "position_sha256": "960f45b7879ef420232a97bc0b952b5406ae79aacdf8ab592c97c7cd0ec55411",
+ "input_sha256": "1121981df0a265095c6f27d564b5ed680fdce6d21ddc8d665406e0c864e44004",
+ "proof_bytes": 1138
+}

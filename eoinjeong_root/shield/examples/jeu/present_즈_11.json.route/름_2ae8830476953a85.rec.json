@@ -1,0 +1,29 @@
+{
+ "id": "름_2ae8830476953a85",
+ "syllable": "름",
+ "used_route_words": [
+  "득득",
+  "을종근로소득",
+  "즈브스킨",
+  "틀기름"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000157,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "cf44e9d61241743ba163f8b936d56e7ba5c723fc1d13c462175554e4e65b37d8",
+ "position_sha256": "2ae8830476953a85326506809be01fef7a58c499d279764dbf9950d8e6157c20",
+ "input_sha256": "f53e948d5c7c6177bd9cf88809ebbeaf813757240bbf9da47f694962ae0f40d8",
+ "proof_bytes": 208
+}

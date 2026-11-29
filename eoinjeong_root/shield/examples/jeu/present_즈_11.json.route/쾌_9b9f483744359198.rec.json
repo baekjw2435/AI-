@@ -1,0 +1,31 @@
+{
+ "id": "쾌_9b9f483744359198",
+ "syllable": "쾌",
+ "used_route_words": [
+  "득첩",
+  "뜻밖의모험",
+  "즈브스킨",
+  "첩첩",
+  "첩쾌",
+  "험득"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000142,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "655a960ef75b1d0982d8a998878c8358eb6c6e8f9361b5758d3c0c31780b615a",
+ "position_sha256": "9b9f48374435919847b207d0691543fbf187d57b6967d7d90c24c1285c125325",
+ "input_sha256": "f1ba45e96d7cb0f722e069d5427f611c25ddda51284ac4a4e8d3296ff6ba2e35",
+ "proof_bytes": 124
+}

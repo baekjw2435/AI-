@@ -1,0 +1,27 @@
+{
+ "id": "릿_a19c1b1dab430a68",
+ "syllable": "릿",
+ "used_route_words": [
+  "즈브스킨",
+  "펠릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.007319,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "fd72b4c232cc77114e4f40bab2fa6fe93270a995fa5ce4c1bbf7b88f11f7f4b0",
+ "position_sha256": "a19c1b1dab430a68682826a5264ca62db004152959460ad084a674918f0ef4af",
+ "input_sha256": "d54276cf0f1fdf6b5ccdda1ca974a42bfa4838ff22e4171bd4e93303b203871b",
+ "proof_bytes": 4656
+}

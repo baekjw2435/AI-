@@ -1,0 +1,29 @@
+{
+ "id": "즈_244440b36582125a",
+ "syllable": "즈",
+ "used_route_words": [
+  "렌즈",
+  "즈브스킨",
+  "톡톡파워풀카가미네렌",
+  "틱톡"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000715,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "709c615f76136ae585efede3e442dbaec166fe4c38b9c39e0b70682b0cec07f5",
+ "position_sha256": "244440b36582125a740ec0d59c422f6e6621aba3cbe82aa36eae0bc889b125d1",
+ "input_sha256": "70fcc1b8674972f447607ff3ae3622bc4190b576a78274cbb1d51d9c34314c4f",
+ "proof_bytes": 560
+}

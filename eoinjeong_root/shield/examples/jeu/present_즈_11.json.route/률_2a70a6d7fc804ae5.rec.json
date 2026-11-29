@@ -1,0 +1,31 @@
+{
+ "id": "률_2a70a6d7fc804ae5",
+ "syllable": "률",
+ "used_route_words": [
+  "늠률",
+  "늠름",
+  "밑틀",
+  "을자형",
+  "즈브스킨",
+  "틀기름"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000558,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "37cf4285bd25ad7070d509c6470aa1a6255385ed207837d701e931a833e1550e",
+ "position_sha256": "2a70a6d7fc804ae5783231eabdd0a37d0aa14508e8b03be427c55f3627471a59",
+ "input_sha256": "9b329c10f32b1540282a14f530f6a1205ac9b6814da5130f4740a9d0102dd098",
+ "proof_bytes": 530
+}

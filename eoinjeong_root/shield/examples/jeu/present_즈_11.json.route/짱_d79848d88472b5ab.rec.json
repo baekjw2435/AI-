@@ -1,0 +1,31 @@
+{
+ "id": "짱_d79848d88472b5ab",
+ "syllable": "짱",
+ "used_route_words": [
+  "냐짱",
+  "득득",
+  "득첩",
+  "을종근로소득",
+  "즈브스킨",
+  "첩첩"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000455,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "6ba2e3b9aba36ef27c1d98930e4578aa96462a31b3d48a914a1c056c5c0ad1be",
+ "position_sha256": "d79848d88472b5abd911926f0d1c8edb78cda1b673bbf65e1b53ab5e438a406c",
+ "input_sha256": "e6570cff3e51f81ce931bba5a6a43e995d41232c68fe6000473415e9374cf927",
+ "proof_bytes": 483
+}

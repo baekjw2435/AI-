@@ -1,0 +1,32 @@
+{
+ "id": "땀_e90723a17646c2c4",
+ "syllable": "땀",
+ "used_route_words": [
+  "늠균",
+  "늠름",
+  "밑땀",
+  "샅바씨름",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.000367,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "278c30fba34d8c37f5355cac1a991aeaea9bdef48b5e8559746aae6abf72dd13",
+ "position_sha256": "e90723a17646c2c4b28b4b91837dd6a7835978861a7a0a5f0d4aee146e6c4744",
+ "input_sha256": "0b9fa0338e2205612bf2ae61feccb42e73d7f8cd7a6e57f04788548bcf085a3d",
+ "proof_bytes": 124
+}

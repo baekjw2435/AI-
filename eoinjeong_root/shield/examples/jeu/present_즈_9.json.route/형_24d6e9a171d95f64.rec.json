@@ -1,0 +1,29 @@
+{
+ "id": "형_24d6e9a171d95f64",
+ "syllable": "형",
+ "used_route_words": [
+  "권리행사방해죄",
+  "읍권",
+  "죄형",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.006679,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "79710a75368e5e7207ae772fdbf09148d52adb70b3fefa573cf4a569455dff7e",
+ "position_sha256": "24d6e9a171d95f64e7ec834d44d21379cd27fdc5b4e828d544d4f2d0c0227a2f",
+ "input_sha256": "75b62fe6521f089615dc1fb6f8705241c1640631f177045eade5d05498302e70",
+ "proof_bytes": 2889
+}

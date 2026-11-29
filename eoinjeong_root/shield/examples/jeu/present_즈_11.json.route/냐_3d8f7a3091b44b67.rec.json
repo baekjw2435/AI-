@@ -1,0 +1,31 @@
+{
+ "id": "냐_3d8f7a3091b44b67",
+ "syllable": "냐",
+ "used_route_words": [
+  "냐냐",
+  "늠름",
+  "늠준",
+  "딩동댕지난여름",
+  "준치저냐",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000629,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "b76d17f37a76bedad02a2565bd445410315e3feb635245f43a4dab54f99d9b41",
+ "position_sha256": "3d8f7a3091b44b67770d8bd01db8294144605a739bf8f2b9fb4a17621f8cccc5",
+ "input_sha256": "35bb544a7fb2266d16c89d0ad8d49296a33c23d0216604c3154824f2242f2300",
+ "proof_bytes": 481
+}

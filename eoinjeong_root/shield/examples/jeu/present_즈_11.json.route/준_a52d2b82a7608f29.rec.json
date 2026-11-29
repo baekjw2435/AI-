@@ -1,0 +1,33 @@
+{
+ "id": "준_a52d2b82a7608f29",
+ "syllable": "준",
+ "used_route_words": [
+  "늠균",
+  "늠름",
+  "늠준",
+  "밑거름",
+  "샅바씨름",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000325,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "709101920afb808d7359078dd7fad4eb7f50d2bb118c0f449f01fcf0a4843c6a",
+ "position_sha256": "a52d2b82a7608f29a5c6f96e74f80026d2577048b9b6c5349c8761b7f058d0f4",
+ "input_sha256": "d2e3d1c7e389d19444dcf6f3c20109b6f2c88f2bbd200fa1301445cf1ec5e2a6",
+ "proof_bytes": 355
+}

@@ -1,0 +1,29 @@
+{
+ "id": "밑_43cb45496ae65cd6",
+ "syllable": "밑",
+ "used_route_words": [
+  "늠균",
+  "늠름",
+  "딩동댕지난여름",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000564,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "7eebdfb9040414db7b99b7fd64986dafb3ea17f34156b6f3dfde708b235e2ce2",
+ "position_sha256": "43cb45496ae65cd6eef2ac99e4257952ab2380ee6fb1fd62c6455f23b31db261",
+ "input_sha256": "88ea36bd918919be6ea28928d66579d2e81fe9f415715c48037be888de82c216",
+ "proof_bytes": 449
+}

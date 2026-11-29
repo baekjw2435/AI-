@@ -1,0 +1,28 @@
+{
+ "id": "톤_ffb40681459101fb",
+ "syllable": "톤",
+ "used_route_words": [
+  "즈브스킨",
+  "펠레톤",
+  "헴펠"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.002389,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "c4d66e78515f7a122561b7c4c0bcad79937cb4e7f6df8c5c3bba7307bec16adf",
+ "position_sha256": "ffb40681459101fbe3b9e13beccf284c282f3bf0b8be1655b5c585ce43b4a9dd",
+ "input_sha256": "798edef45a500f658f5ce1137c7028622dbf0e7a6b077bc6cd1e03cb63ccbcb0",
+ "proof_bytes": 1484
+}

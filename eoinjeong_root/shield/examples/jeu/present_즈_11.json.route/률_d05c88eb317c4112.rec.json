@@ -1,0 +1,29 @@
+{
+ "id": "률_d05c88eb317c4112",
+ "syllable": "률",
+ "used_route_words": [
+  "늠률",
+  "늠름",
+  "샅바씨름",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.00269,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "3994d2da818fb54b4f9cd9507fb0e212f36b396947c4b93c5f51ee8ddd7fe5be",
+ "position_sha256": "d05c88eb317c4112758f0748a5049b2180513b3b7837dab7f8adcd7b5c46bc6b",
+ "input_sha256": "1e109faa5f1e38138009f44fa7c38f3d43b1aaee89d5fd45b2d04ce882b93227",
+ "proof_bytes": 1378
+}

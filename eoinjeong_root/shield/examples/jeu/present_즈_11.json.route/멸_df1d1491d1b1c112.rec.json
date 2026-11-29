@@ -1,0 +1,31 @@
+{
+ "id": "멸_df1d1491d1b1c112",
+ "syllable": "멸",
+ "used_route_words": [
+  "득득",
+  "득첩",
+  "을종근로소득",
+  "즈브스킨",
+  "첩첩",
+  "형의소멸"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000581,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "ac47baebe0e40bdcb3fa6a45209e52be7a81946f8553022db066cf4559b8f985",
+ "position_sha256": "df1d1491d1b1c112629f027d5fecdb8cfa510a37b7c782fa643232d81fd508da",
+ "input_sha256": "9169139c06c1fb351b4ffd424551d0262d71c38d0d386b6159eced0b4618030f",
+ "proof_bytes": 496
+}

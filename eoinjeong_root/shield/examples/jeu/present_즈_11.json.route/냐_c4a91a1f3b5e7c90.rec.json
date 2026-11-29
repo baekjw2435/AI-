@@ -1,0 +1,31 @@
+{
+ "id": "냐_c4a91a1f3b5e7c90",
+ "syllable": "냐",
+ "used_route_words": [
+  "냐냐냐냐냐냐냐",
+  "늠름",
+  "늠준",
+  "샅바씨름",
+  "준치저냐",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000655,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "b76d17f37a76bedad02a2565bd445410315e3feb635245f43a4dab54f99d9b41",
+ "position_sha256": "c4a91a1f3b5e7c90f57b8df9989b95e7126ff355bf5d06792de6fb36066e8969",
+ "input_sha256": "8f0985136ce7adf784f4ee2b77ff47088c12d27cf87ef69347a3d3754c75b241",
+ "proof_bytes": 481
+}

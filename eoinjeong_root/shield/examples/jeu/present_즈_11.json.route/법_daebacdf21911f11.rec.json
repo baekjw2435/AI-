@@ -1,0 +1,30 @@
+{
+ "id": "법_daebacdf21911f11",
+ "syllable": "법",
+ "used_route_words": [
+  "득득",
+  "득법",
+  "을종근로소득",
+  "잎주기법",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.00034,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "555552e4a26a33b55d02edbb333aeb2bb5ae2692ece0a8be9adfe9d3f1198388",
+ "position_sha256": "daebacdf21911f11bce44d8fc0babaa830653813737e39dd08f39eed37cdc18a",
+ "input_sha256": "8c06915ab323d5926a14b490b465583be41d24bd4e2a65490408315654bf7e8b",
+ "proof_bytes": 331
+}

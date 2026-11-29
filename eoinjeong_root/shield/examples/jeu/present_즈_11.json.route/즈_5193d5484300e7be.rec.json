@@ -1,0 +1,29 @@
+{
+ "id": "즈_5193d5484300e7be",
+ "syllable": "즈",
+ "used_route_words": [
+  "샅흰검은말율",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000272,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "1ae69bac44cb09c294b55e61a01df81da1b983718191ac47e8506dc6842adf2e",
+ "position_sha256": "5193d5484300e7be03fb064d00c07e41cf990a34987a33498627bd6de9e54a55",
+ "input_sha256": "a75c59f22a550a6d3f316d514e255a4326caaaec5939522afa19a36f1d5503e7",
+ "proof_bytes": 305
+}

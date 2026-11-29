@@ -1,0 +1,29 @@
+{
+ "id": "름_f2b9b88b02dd8f67",
+ "syllable": "름",
+ "used_route_words": [
+  "득득",
+  "뜻밖의이득",
+  "즈브스킨",
+  "틀기름"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.001531,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "947b5ee4336ab693f2c1d83011aa5b1c3701ab9082c973e3e7b8a90d598337b6",
+ "position_sha256": "f2b9b88b02dd8f67f9fc29e7f75e515940204662497006d25bd64310972b03fd",
+ "input_sha256": "c97c4fc61e4536c2fb954d4fbb20f0460b4c794228686115145d76fa0ac0fd25",
+ "proof_bytes": 1727
+}

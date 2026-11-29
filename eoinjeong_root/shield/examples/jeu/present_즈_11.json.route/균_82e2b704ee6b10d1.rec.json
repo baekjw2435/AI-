@@ -1,0 +1,31 @@
+{
+ "id": "균_82e2b704ee6b10d1",
+ "syllable": "균",
+ "used_route_words": [
+  "늠균",
+  "늠름",
+  "득득",
+  "을종근로소득",
+  "즈브스킨",
+  "틀기름"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000273,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "487d0bcc5349a0d0becd1e316c684fd8a698d0ed999efa767defccc641ad37e5",
+ "position_sha256": "82e2b704ee6b10d15258d1a81d0a0850f429dbd0ba670df867c053a6cb50bbb8",
+ "input_sha256": "52e92f30daff352cf61be013dacb3f1f6897050e55340da7d7a79c464a3a8487",
+ "proof_bytes": 195
+}

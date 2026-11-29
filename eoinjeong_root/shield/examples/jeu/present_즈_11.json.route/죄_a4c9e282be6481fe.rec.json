@@ -1,0 +1,31 @@
+{
+ "id": "죄_a4c9e282be6481fe",
+ "syllable": "죄",
+ "used_route_words": [
+  "득득",
+  "득죄",
+  "뜻밖의모험",
+  "죄기죄",
+  "즈브스킨",
+  "험득"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000813,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "54c691f0a6133ed3afac7e63fb472af1f4b1cd73cafc281690f7c2f8035d0acf",
+ "position_sha256": "a4c9e282be6481fec983a75ebedc76238e462d37d96b79c54691e548547a301c",
+ "input_sha256": "14aba85567116d4f59c34d3faec5b044d13f8daf9936ecca2f121314d59af63d",
+ "proof_bytes": 1012
+}

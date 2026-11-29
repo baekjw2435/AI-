@@ -1,0 +1,29 @@
+{
+ "id": "험_a9afbeb6273a512c",
+ "syllable": "험",
+ "used_route_words": [
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿",
+  "험험"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.00025,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "418893cdddd8cd3027fe64d32da1ff4d0cc1d83b1bee5d7d739dc9efc0a5e600",
+ "position_sha256": "a9afbeb6273a512c42ad17d12eed4c1b3eab5558b9f8b6aafebd9e6cf59bf512",
+ "input_sha256": "6a70725695cd6732a4e57fbf4a53bff18225679eb912ab23301b8f11d930764c",
+ "proof_bytes": 422
+}

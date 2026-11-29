@@ -1,0 +1,34 @@
+{
+ "id": "쇄_813673ca5ae71bba",
+ "syllable": "쇄",
+ "used_route_words": [
+  "늠률",
+  "늠름",
+  "샅바씨름",
+  "율현마을",
+  "을지형",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿",
+  "형광인쇄"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.002958,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "58f6313a2139890cfb450e76ca8732f13974a4e078b66d51c0265a95039ed0a0",
+ "position_sha256": "813673ca5ae71bbac1b22ae29060ddad3a950a03b2ccdd8de38d728536e403b1",
+ "input_sha256": "5c885b04734d75abbb6ad44e1b2080ba2f8c6dce34a78efbdc03de456a05ce34",
+ "proof_bytes": 4339
+}

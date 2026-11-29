@@ -1,0 +1,29 @@
+{
+ "id": "밑_e4586ecbcae08933",
+ "syllable": "밑",
+ "used_route_words": [
+  "득득",
+  "득죄",
+  "죄밑",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.004548,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "40d13da64ce104c8bc6b67d85a4e50efe9eee5091184153a044eced8b685f153",
+ "position_sha256": "e4586ecbcae0893399af9af6aa5caa907afafac0e61eb92a6f4c53bc6fa230dd",
+ "input_sha256": "276a314755517db744dd8a07b62bbc4a9a45c84eb74a67a687e9f0dcee47f898",
+ "proof_bytes": 2825
+}

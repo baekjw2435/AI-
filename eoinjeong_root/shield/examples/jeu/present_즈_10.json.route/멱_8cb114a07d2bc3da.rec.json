@@ -1,0 +1,26 @@
+{
+ "id": "멱_8cb114a07d2bc3da",
+ "syllable": "멱",
+ "used_route_words": [
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.069578,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "d75c4e55b87ffcc118f0f60b3356e5f4531e8993e596420e642a6040d1d6ec06",
+ "position_sha256": "8cb114a07d2bc3da4dd3e08006eebfc49259257e66b1e14c8290803f0b3dfad2",
+ "input_sha256": "7421e7e269876c97ceb6e73a8720638dea5eee465e0c0b311328e5119845d03e",
+ "proof_bytes": 19979
+}

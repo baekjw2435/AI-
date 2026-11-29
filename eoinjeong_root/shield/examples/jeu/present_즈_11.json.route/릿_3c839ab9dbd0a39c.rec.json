@@ -1,0 +1,29 @@
+{
+ "id": "릿_3c839ab9dbd0a39c",
+ "syllable": "릿",
+ "used_route_words": [
+  "득득",
+  "을종근로소득",
+  "즈브스킨",
+  "펠릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.001746,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "0e628e8428c3b03d270eb5397f90baeeeaaed21df03f0039c232178dbf33c5c1",
+ "position_sha256": "3c839ab9dbd0a39c49a44bee7fcdc66d6486c9342abc643d319161bf7983d14a",
+ "input_sha256": "808cc124d7dfd0f1f3da78504bd9f3e2c5eb9b3fdb738ade6c27cf4851524208",
+ "proof_bytes": 2137
+}

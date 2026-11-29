@@ -1,0 +1,31 @@
+{
+ "id": "권_88c601d3b736f032",
+ "syllable": "권",
+ "used_route_words": [
+  "늠름",
+  "샅바씨름",
+  "읍권",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.001369,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "b417ac06c91844915f58ef30e00bb09b2229a80c93c3674125a28cbeb4c8f9c0",
+ "position_sha256": "88c601d3b736f032cd64a4d4c61e35dcf182d72ff598703f2941d70eab8f741c",
+ "input_sha256": "31ab41dde45d53b789b53472b44e8cb590106524fdf6349808e969a1f096b12d",
+ "proof_bytes": 1485
+}

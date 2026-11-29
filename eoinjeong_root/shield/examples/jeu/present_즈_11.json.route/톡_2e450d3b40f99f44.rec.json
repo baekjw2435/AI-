@@ -1,0 +1,29 @@
+{
+ "id": "톡_2e450d3b40f99f44",
+ "syllable": "톡",
+ "used_route_words": [
+  "뜻밖의모험",
+  "즈브스킨",
+  "틱톡",
+  "험득"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.001576,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "ca055897dc269a39301d416f465f635978db050e2e019df8826847d7ed7457f5",
+ "position_sha256": "2e450d3b40f99f448312b1d7e5f1278fd266ca8c7a6dd4d9c5ab57393c75b8ac",
+ "input_sha256": "3c8b1cb5095f84db58324b3aa04aa4b1b671490922cebef38e744fe4f7b13ec6",
+ "proof_bytes": 1871
+}

@@ -1,0 +1,31 @@
+{
+ "id": "법_955bb4de380d8dc2",
+ "syllable": "법",
+ "used_route_words": [
+  "득득",
+  "득첩",
+  "뜻밖의이득",
+  "즈브스킨",
+  "첩음법",
+  "첩첩"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000309,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "c5d28aaac6622751c7ca06370a16b2f27d5c5ca9f2e431c7852fe64822c0989a",
+ "position_sha256": "955bb4de380d8dc2ed2f5d3e3ada929a556d3be00b6017f5e9670fba84ecdc43",
+ "input_sha256": "85e46f092d298b3b6425cff50c57c428bccad1b0ec41529a35243b00244a1931",
+ "proof_bytes": 293
+}

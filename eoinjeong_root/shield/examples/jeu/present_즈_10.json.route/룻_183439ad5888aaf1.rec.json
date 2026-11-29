@@ -1,0 +1,26 @@
+{
+ "id": "룻_183439ad5888aaf1",
+ "syllable": "룻",
+ "used_route_words": [
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.00033,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "1de9fe112ba137f669f76095125151415280f9458f17ddd23d621fc6bdd1f4eb",
+ "position_sha256": "183439ad5888aaf15a6ea2a92de4405fc93fe4150a1d656bc08e3a2956dbdbaf",
+ "input_sha256": "0e7f2328a08bdf2cc20f63a9b047b5278cde8e2905fe30b457c7275e1038c9f8",
+ "proof_bytes": 430
+}

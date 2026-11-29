@@ -1,0 +1,29 @@
+{
+ "id": "죄_12654d95cdb35eed",
+ "syllable": "죄",
+ "used_route_words": [
+  "권리행사방해죄",
+  "읍권",
+  "죄상가죄",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.005168,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "88e62af455a9d8541afe040174ad3bb904cf69639f67243f9aef705bf8668468",
+ "position_sha256": "12654d95cdb35eed414db130c22e00a8f97047db1a79f284b891cd5d1a48aabf",
+ "input_sha256": "1fc931b89b4663a515574c33d2e44185a4d75b2c02fcb992ee36cf11d8f4fa67",
+ "proof_bytes": 4058
+}

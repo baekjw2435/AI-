@@ -1,0 +1,29 @@
+{
+ "id": "득_558051356a1dd8d8",
+ "syllable": "득",
+ "used_route_words": [
+  "득률",
+  "율현마을",
+  "을종근로소득",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.001994,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "8dd28349b26e7dbf7b157d16fe88d8ae79152cea7e41bef2af5ff6219b8c582b",
+ "position_sha256": "558051356a1dd8d8311df87117841a53fe9ccb4eeff160bcd5c9967ea5c736ba",
+ "input_sha256": "a32cdfc7b55926ab1751d9428656ee1180a808af4c82b2d6661aa8f38d283279",
+ "proof_bytes": 1675
+}

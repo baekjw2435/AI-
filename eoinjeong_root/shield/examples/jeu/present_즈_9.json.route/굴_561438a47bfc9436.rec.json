@@ -1,0 +1,27 @@
+{
+ "id": "굴_561438a47bfc9436",
+ "syllable": "굴",
+ "used_route_words": [
+  "샅굴",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000564,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "2f033ef4388d3f4c8285b7460bf7997768eb42f5262870bf3de12ef1dd7dfcba",
+ "position_sha256": "561438a47bfc943657638be3ffa44f3186ed17409513d066fa20df0c4b74eb6c",
+ "input_sha256": "c23ac6c19e0b8a6447730e000f5992773753ed2628e92af1bcd21406570c7202",
+ "proof_bytes": 407
+}

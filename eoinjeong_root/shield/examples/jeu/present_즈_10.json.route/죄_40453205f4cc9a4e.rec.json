@@ -1,0 +1,27 @@
+{
+ "id": "죄_40453205f4cc9a4e",
+ "syllable": "죄",
+ "used_route_words": [
+  "득죄",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.009802,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "fbaf4ab77f6b1cf9306e9db85eb675f0690980b6a2da7ac86b18dd82b4c08a17",
+ "position_sha256": "40453205f4cc9a4e1736de34abe02fedc1f44ebb820a3a8e8d6b560e6f587463",
+ "input_sha256": "b430c5df8aa0a4ba813586bffd902c03668c82bee1f93053024006ddd14d9a65",
+ "proof_bytes": 7798
+}

@@ -1,0 +1,31 @@
+{
+ "id": "밑_9102f6b680e1bb9e",
+ "syllable": "밑",
+ "used_route_words": [
+  "득득",
+  "득죄",
+  "뜸마을",
+  "을종근로소득",
+  "죄밑",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.004516,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "cf49e3800c69f9aef46f9542051a6c02458fd47c774ef87ad7456e8b7050cfe2",
+ "position_sha256": "9102f6b680e1bb9e2ed9f25c6ca55a94aebdf1a466d97a45523b0be03a65c36c",
+ "input_sha256": "d9a3ea4736ad2f9ce43dd6462c1414827b66df69c35f06cb004cbd0f5fa749ef",
+ "proof_bytes": 188
+}

@@ -1,0 +1,28 @@
+{
+ "id": "득_2057ef3dcfe4425a",
+ "syllable": "득",
+ "used_route_words": [
+  "갑자기쪽지시험",
+  "즈브스킨",
+  "험득"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.00087,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "299e1ebf432b79ee3e31b3d5f09238f9d3f9af2a02c01d9b4b97e8753d55ba70",
+ "position_sha256": "2057ef3dcfe4425a3c9b93bb546af955343090f28a581e48dab4cc0e9f6ac1de",
+ "input_sha256": "9454d0ba66c4fe84c5350285263f830e93d186e49fb11f560e6b13ef8633384c",
+ "proof_bytes": 1248
+}

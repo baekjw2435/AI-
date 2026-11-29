@@ -1,0 +1,31 @@
+{
+ "id": "첩_882e85b4e253e481",
+ "syllable": "첩",
+ "used_route_words": [
+  "득득",
+  "득죄",
+  "뜸마을",
+  "을종근로소득",
+  "죄첩",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000194,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "2475041634113036578341367876af7c2d4a9aef62fc5bbcc55673280e5471cd",
+ "position_sha256": "882e85b4e253e4815c29b8ea5789b2b806fefe753b253879cada336810062ee7",
+ "input_sha256": "6f3802c544114495582239d4a6d4f78ffe441c30a6decc8b30710c993d369552",
+ "proof_bytes": 151
+}

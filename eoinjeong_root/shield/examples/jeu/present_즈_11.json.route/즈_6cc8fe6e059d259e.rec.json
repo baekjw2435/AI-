@@ -1,0 +1,35 @@
+{
+ "id": "즈_6cc8fe6e059d259e",
+ "syllable": "즈",
+ "used_route_words": [
+  "냐짱",
+  "늠름",
+  "늠준",
+  "샅바씨름",
+  "잇샅",
+  "준치저냐",
+  "즈브스킨",
+  "짱갈래즈",
+  "짱짱",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.00028,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "252e07d07fdc00e185672a4675992ff7be10f0ae2cf4c1660cc3a12078572d50",
+ "position_sha256": "6cc8fe6e059d259e7d56c333a78934630ee09af5b8594790be704946459b609f",
+ "input_sha256": "d02f0d8772881567ecb94ee685ef5193767cb4a178656b5862b0bdca63ec7154",
+ "proof_bytes": 331
+}

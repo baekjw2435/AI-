@@ -1,0 +1,27 @@
+{
+ "id": "밑_003a7231608ad401",
+ "syllable": "밑",
+ "used_route_words": [
+  "즈브스킨",
+  "획법"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.00241,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "b422f2af8e1bcfa0aa756201afb771d710d3fbbedbb2b34555eb7f5ea5470bac",
+ "position_sha256": "003a7231608ad4011a23d09620668c8bc44516935c6a6b40a0f082c0775af4da",
+ "input_sha256": "d021e14bec63dca9ea024337280ad27ff2f4b27c6f3348b359760b1b89dcdb1e",
+ "proof_bytes": 2220
+}

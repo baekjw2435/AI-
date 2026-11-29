@@ -1,0 +1,27 @@
+{
+ "id": "죄_91d18f1ea6b9049a",
+ "syllable": "죄",
+ "used_route_words": [
+  "권리행사방해죄",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.016756,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "90e8fa68b4dc3f83d89633aea92845460d9dfff64d0f342b6e6dc2d45409e6bc",
+ "position_sha256": "91d18f1ea6b9049a52e9ed93b976082a467f8b40803446e4bb9a678863d9ac68",
+ "input_sha256": "bf5c3df9f137d371a386a49be4e2b5f90bc1c7352555f4eefaf7e3a3e149a8b4",
+ "proof_bytes": 4851
+}

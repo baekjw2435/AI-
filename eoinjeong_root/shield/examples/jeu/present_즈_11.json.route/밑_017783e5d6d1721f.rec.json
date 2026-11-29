@@ -1,0 +1,28 @@
+{
+ "id": "밑_017783e5d6d1721f",
+ "syllable": "밑",
+ "used_route_words": [
+  "잎밑",
+  "즈브스킨",
+  "획법"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.0025,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "b422f2af8e1bcfa0aa756201afb771d710d3fbbedbb2b34555eb7f5ea5470bac",
+ "position_sha256": "017783e5d6d1721fde0b6b93e713024cdb824e719150466e1bd84d3de348ac17",
+ "input_sha256": "35fd45ffdf0d58e480682b23c9e356d11704ab8debc4c827f21c5605d94dd614",
+ "proof_bytes": 2220
+}

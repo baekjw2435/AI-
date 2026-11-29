@@ -1,0 +1,30 @@
+{
+ "id": "즈_1aff803449c7649b",
+ "syllable": "즈",
+ "used_route_words": [
+  "득득",
+  "득률",
+  "룻스키즈",
+  "을종근로소득",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000216,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "c2539fd31da189a3ddade0fcaa76f60e8d2aad9de4e262daff9610b172ca1181",
+ "position_sha256": "1aff803449c7649b33fcecf22fffa22c34ce5326b37b7e752edd7b91a13ae8e0",
+ "input_sha256": "cc32bfe483c2f5b3c8598b9287982044c8b3d6970bcd7dbb06b774804c3e8f35",
+ "proof_bytes": 172
+}

@@ -1,0 +1,33 @@
+{
+ "id": "율_9e4569f180fc1ac0",
+ "syllable": "율",
+ "used_route_words": [
+  "권삼득",
+  "득득",
+  "득죄",
+  "샅흰검은말율",
+  "잇샅",
+  "죄율",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000709,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "7617c9ec079498ae506d29a594b875d7a1f375f41626163a9c779902d2a47284",
+ "position_sha256": "9e4569f180fc1ac0b83fdf2e0736e324b1cca87d5fd458200bbf9508a8f20cfe",
+ "input_sha256": "6015f30d38fe944c7728291de7b9462a79c66ab042e7f05f539f8438e8522700",
+ "proof_bytes": 924
+}

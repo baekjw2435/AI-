@@ -1,0 +1,27 @@
+{
+ "id": "밑_b8cedcb8538a72dc",
+ "syllable": "밑",
+ "used_route_words": [
+  "샅굴",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.003465,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "b422f2af8e1bcfa0aa756201afb771d710d3fbbedbb2b34555eb7f5ea5470bac",
+ "position_sha256": "b8cedcb8538a72dc4453dd1af0a5d884d82fdb5894047d65bb9275f5fa835d1f",
+ "input_sha256": "8da86f0c18df4fc5f56014748f1697851140f92f7844b6c2c16b588ec4d3b0c3",
+ "proof_bytes": 2220
+}

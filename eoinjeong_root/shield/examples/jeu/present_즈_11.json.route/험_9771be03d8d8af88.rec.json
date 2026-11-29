@@ -1,0 +1,29 @@
+{
+ "id": "험_9771be03d8d8af88",
+ "syllable": "험",
+ "used_route_words": [
+  "득득",
+  "뜻밖의이득",
+  "즈브스킨",
+  "험험"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000952,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "0f62063a740b1a2346dc6b4c7f2ce0ea83a9f85402ea033bc1f743308ca4222a",
+ "position_sha256": "9771be03d8d8af88aeee25423e4f8d3a9ab60d64f89cb55a25c2725aebaf067a",
+ "input_sha256": "532485236bc4823bf4e3fa5160969f643ed514084e24eaf4edfd4ab2cefd24c9",
+ "proof_bytes": 1029
+}

@@ -1,0 +1,29 @@
+{
+ "id": "죄_4a2a1b081a19c97a",
+ "syllable": "죄",
+ "used_route_words": [
+  "득득",
+  "득죄",
+  "죄기죄",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.032241,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "241790ab47fdcee5b91c257440a773b7ed5bca9f717a8cd2aa2e37762df6a4ce",
+ "position_sha256": "4a2a1b081a19c97aa65a1a5b4d02cd55d12f14abaf42b3c237392a69a3c8337f",
+ "input_sha256": "830f4908c861bb9b7101e794ceea81758233793b15f49095c573ff143152529b",
+ "proof_bytes": 11538
+}

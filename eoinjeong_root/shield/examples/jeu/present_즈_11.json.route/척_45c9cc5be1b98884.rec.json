@@ -1,0 +1,31 @@
+{
+ "id": "척_45c9cc5be1b98884",
+ "syllable": "척",
+ "used_route_words": [
+  "득득",
+  "득첩",
+  "을종근로소득",
+  "즈브스킨",
+  "첩첩",
+  "형단영척"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.056826,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "05f28a0ab3995049ac424e22ccc169d8ea6befba0e65ddfed01d869f30b41186",
+ "position_sha256": "45c9cc5be1b98884a103f9bc94acdfa08edba19d96d1cbe305ca3b43e255e8df",
+ "input_sha256": "41026f94885a4252a33517d721e006d09e927405cd0e99d946d6d94d8ad54363",
+ "proof_bytes": 29161
+}

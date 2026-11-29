@@ -1,0 +1,29 @@
+{
+ "id": "멸_76db559a857e913b",
+ "syllable": "멸",
+ "used_route_words": [
+  "득득",
+  "득죄",
+  "죄멸",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.001625,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "c363c1791bba9abd1e33f6c650658a0d1b67f06c274876f4c4efdc2aa2b92dac",
+ "position_sha256": "76db559a857e913b7f103895ac1f421568cf74cdaca07008900a8f92209d9368",
+ "input_sha256": "264d42eab53a8cb92eb42f6c25c431db1a0676f7b4290423fc4419267bc931f1",
+ "proof_bytes": 1336
+}

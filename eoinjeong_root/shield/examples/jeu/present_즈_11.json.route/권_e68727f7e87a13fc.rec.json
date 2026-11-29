@@ -1,0 +1,31 @@
+{
+ "id": "권_e68727f7e87a13fc",
+ "syllable": "권",
+ "used_route_words": [
+  "득득",
+  "득첩",
+  "을종근로소득",
+  "즈브스킨",
+  "첩첩",
+  "형성권"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.001245,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "e72f57f2dbe10727f6ec509d0a07c11df315ea88d93199605541dd09736b6cac",
+ "position_sha256": "e68727f7e87a13fc9155a9cf6e453e17ebc378924729c68a234a214c7fbc098c",
+ "input_sha256": "ce39921df41da798e045524e3946dbb831b9d34820296916c72a7e5e4d4f0d4d",
+ "proof_bytes": 909
+}

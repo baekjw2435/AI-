@@ -1,0 +1,26 @@
+{
+ "id": "밑_0876ab179cc36359",
+ "syllable": "밑",
+ "used_route_words": [
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.002399,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "b422f2af8e1bcfa0aa756201afb771d710d3fbbedbb2b34555eb7f5ea5470bac",
+ "position_sha256": "0876ab179cc3635995ec486cbb975790b015c0d9dbb5b9114b03065eef23e792",
+ "input_sha256": "d01e8e23be7c9395514ad97859a3f3c5f600423e7934f4fbb68dfebe5697bbd6",
+ "proof_bytes": 2220
+}

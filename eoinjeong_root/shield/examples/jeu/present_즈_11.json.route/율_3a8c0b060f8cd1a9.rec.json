@@ -1,0 +1,29 @@
+{
+ "id": "율_3a8c0b060f8cd1a9",
+ "syllable": "율",
+ "used_route_words": [
+  "득득",
+  "샅흰검은말율",
+  "을종근로소득",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000419,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "aad5fb743839b96fa10ce7d5ea805b8e2e95ee3a6ab17bb74f8895874b4293ad",
+ "position_sha256": "3a8c0b060f8cd1a9b35700d49b36573f0bfd054d817c5ca108237d1df275a4cf",
+ "input_sha256": "263a8b48fee5447e23572bd1745dd5ded8e2dfd2fd3f0ae40b72019ef6d935dc",
+ "proof_bytes": 511
+}

@@ -1,0 +1,28 @@
+{
+ "id": "준_a93d55373be97b45",
+ "syllable": "준",
+ "used_route_words": [
+  "갑자기쪽지시험",
+  "즈브스킨",
+  "험준"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000499,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "e7d0d5758129463145741f7e79e60b47512ef50c409fcf97beed468dd6096361",
+ "position_sha256": "a93d55373be97b4553f2b7c5431a75a3a4685dc152d4996f8a9f9126a3821234",
+ "input_sha256": "b9bbaa8c31bf11c8ffbdb254369509187115e4cbccf2db88ef827fa71c612a0a",
+ "proof_bytes": 407
+}

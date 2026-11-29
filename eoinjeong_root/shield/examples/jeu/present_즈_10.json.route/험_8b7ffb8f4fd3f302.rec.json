@@ -1,0 +1,27 @@
+{
+ "id": "험_8b7ffb8f4fd3f302",
+ "syllable": "험",
+ "used_route_words": [
+  "갱도시험",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.001162,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "2937e3e974300769c6309dc5aa1a33afccbe4f1c1601f39f99178ff8e557a7d3",
+ "position_sha256": "8b7ffb8f4fd3f3027905def7731b180c5305123320787cfe177e57bfab31a9d4",
+ "input_sha256": "9ed6a439a8c3edffa119a85feb579b9d8a8c99de3f04ac536fb72faa64db0444",
+ "proof_bytes": 1256
+}

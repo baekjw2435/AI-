@@ -1,0 +1,31 @@
+{
+ "id": "즈_ca7bb51e063b5871",
+ "syllable": "즈",
+ "used_route_words": [
+  "겐키드럭스토어즈",
+  "겔렌데슈프링겐",
+  "득득",
+  "득법",
+  "을종근로소득",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000212,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "c2539fd31da189a3ddade0fcaa76f60e8d2aad9de4e262daff9610b172ca1181",
+ "position_sha256": "ca7bb51e063b5871c9316b3ac5676793e74de18739180e0a1b0bb86019f9841c",
+ "input_sha256": "8bbd1dafa5382732414bff188bcaa90dfaa459e6eeb4ed9646463b81da4ee86c",
+ "proof_bytes": 172
+}

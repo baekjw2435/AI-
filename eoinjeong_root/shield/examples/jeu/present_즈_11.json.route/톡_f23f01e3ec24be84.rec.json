@@ -1,0 +1,29 @@
+{
+ "id": "톡_f23f01e3ec24be84",
+ "syllable": "톡",
+ "used_route_words": [
+  "득득",
+  "즈브스킨",
+  "틱톡",
+  "획득"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.035378,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "8a6af0bc3a051a72432df3773ddc7f02a0752dcc24dde60f926fa41f8ef74706",
+ "position_sha256": "f23f01e3ec24be84f6a20b9bf706dc14429b658a3ff1c6320c1fe80f0041afa3",
+ "input_sha256": "e3356bcb3fe79e348d57fc359875251e38733ba487137cc4d489b575e36ff1be",
+ "proof_bytes": 15549
+}

@@ -1,0 +1,29 @@
+{
+ "id": "밑_eff733a2262c7c20",
+ "syllable": "밑",
+ "used_route_words": [
+  "득득",
+  "을자형",
+  "을종근로소득",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000198,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "2c1774381b6a060f33f138bdf9b5e1394780c09f6328ceb3fcd77dcecd9f56da",
+ "position_sha256": "eff733a2262c7c205273081b209bdd3a5a71bc13493c13b6ca9731ca72f89e42",
+ "input_sha256": "b20b5b17bc0669ef2ebd97d7bfd3510066da2f6a526c1743982877a58ed6b9c7",
+ "proof_bytes": 224
+}

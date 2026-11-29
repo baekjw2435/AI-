@@ -1,0 +1,31 @@
+{
+ "id": "률_12506669e2c56781",
+ "syllable": "률",
+ "used_route_words": [
+  "득득",
+  "득률",
+  "득첩",
+  "을종근로소득",
+  "즈브스킨",
+  "첩첩"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000596,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "b2327127d288cc8082eb1198e8793946f8bfc12a10c21a911ea50e4caafd4429",
+ "position_sha256": "12506669e2c567813d312531e179e1510d3ad68fc1e920a3ec090358e056e496",
+ "input_sha256": "d49464d13b7f22734c69f892ab8c8f7ce360504bc6036e27ebd1fde4a049cb61",
+ "proof_bytes": 586
+}

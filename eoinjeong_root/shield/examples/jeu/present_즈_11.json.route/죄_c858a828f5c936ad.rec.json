@@ -1,0 +1,31 @@
+{
+ "id": "죄_c858a828f5c936ad",
+ "syllable": "죄",
+ "used_route_words": [
+  "득득",
+  "득죄",
+  "득첩",
+  "을종근로소득",
+  "즈브스킨",
+  "첩첩"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000358,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "fc3d2191d648c5ee9cc88ed7aae82b49405b15c7cacd9af06bd1c9a4f52ea3df",
+ "position_sha256": "c858a828f5c936ad2c88bafcdeff30bbb2432afac62699bed67aaf2fc4e070d5",
+ "input_sha256": "06bfd509cc4f3741e90d24680b0b57ee3ea2725dd5b5e556868b32b1f6428daa",
+ "proof_bytes": 461
+}

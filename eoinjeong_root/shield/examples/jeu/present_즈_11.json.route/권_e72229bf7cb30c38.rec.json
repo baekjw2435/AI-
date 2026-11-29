@@ -1,0 +1,31 @@
+{
+ "id": "권_e72229bf7cb30c38",
+ "syllable": "권",
+ "used_route_words": [
+  "득법",
+  "뜸마을",
+  "법원읍",
+  "을종근로소득",
+  "읍권",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.002059,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "7490c544c461e8419efe85e8ceee5d194d744f9f32ad72d1a82472616b7968d2",
+ "position_sha256": "e72229bf7cb30c38a0007b528ea6d64a8a2023ea19fcf35071ca2277864c8c58",
+ "input_sha256": "90a650786a841aee2e4018fe25f6948868c217efff85147174194b3a3828582c",
+ "proof_bytes": 1482
+}

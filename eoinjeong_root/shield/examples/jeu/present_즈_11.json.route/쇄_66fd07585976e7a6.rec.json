@@ -1,0 +1,29 @@
+{
+ "id": "쇄_66fd07585976e7a6",
+ "syllable": "쇄",
+ "used_route_words": [
+  "권리행사방해죄",
+  "읍권",
+  "죄인의벗을수없는족쇄",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.002745,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "c2b0819ab0070f6a0bdff16d55916fdd9e784d27373f9b799fd74407b29d2033",
+ "position_sha256": "66fd07585976e7a632a40ee52872f8136d3153d9595e45371a9da95a4f22e5bd",
+ "input_sha256": "927948510c01f7ed4a585f040df438e16fca3f3e48b7320d20d6654fbc802958",
+ "proof_bytes": 2910
+}

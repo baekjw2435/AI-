@@ -1,0 +1,29 @@
+{
+ "id": "득_c482034472be3f6c",
+ "syllable": "득",
+ "used_route_words": [
+  "샅흰검은말율",
+  "율현마을",
+  "을종근로소득",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.002215,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "d5e30a40ded949debda1bd3c97bfcf2e22628736c865252b56d281e5bf1fa680",
+ "position_sha256": "c482034472be3f6cb2a7654a2301bdb50bd63856569b15db7a05bbaf4c98cdc6",
+ "input_sha256": "8136ec6ff97b213bf415cbaa0ccd73d4c6b1c31a86f8bce3fdf3d7f83cd45489",
+ "proof_bytes": 1660
+}

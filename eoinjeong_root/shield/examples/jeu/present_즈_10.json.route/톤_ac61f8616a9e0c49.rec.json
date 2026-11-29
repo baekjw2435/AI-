@@ -1,0 +1,28 @@
+{
+ "id": "톤_ac61f8616a9e0c49",
+ "syllable": "톤",
+ "used_route_words": [
+  "즈브스킨",
+  "톤톤",
+  "펠레톤"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.00208,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "db3a45a16fb31ee3737b1c634a408a2674216427e6b670c4adb9874f0b487c64",
+ "position_sha256": "ac61f8616a9e0c49c572eac0a6505e8eba26852fedc8d739f482cb91597e2720",
+ "input_sha256": "ffaf1607f2382dab207a9ff23f0936d2e6ea9065ca6052ec9e242ae755cbe186",
+ "proof_bytes": 1512
+}

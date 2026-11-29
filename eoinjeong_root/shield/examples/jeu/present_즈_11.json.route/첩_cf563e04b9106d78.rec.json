@@ -1,0 +1,33 @@
+{
+ "id": "첩_cf563e04b9106d78",
+ "syllable": "첩",
+ "used_route_words": [
+  "권삼득",
+  "득득",
+  "득죄",
+  "샅흰검은말율",
+  "잇샅",
+  "죄첩",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000248,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "2475041634113036578341367876af7c2d4a9aef62fc5bbcc55673280e5471cd",
+ "position_sha256": "cf563e04b9106d78e22702d8c557bb39aefaebace37c04483daa1bd847e09db0",
+ "input_sha256": "077fb0401d4fbe12095768bacb28f5251023127b9e5d0f7de0c36286a8e065a1",
+ "proof_bytes": 151
+}

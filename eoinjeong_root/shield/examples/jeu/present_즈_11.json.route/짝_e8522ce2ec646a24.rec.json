@@ -1,0 +1,29 @@
+{
+ "id": "짝_e8522ce2ec646a24",
+ "syllable": "짝",
+ "used_route_words": [
+  "잇샅",
+  "즈브스킨",
+  "쿵짝쿵짝",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000413,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "822bc6bb0709391467d34f9ef4f8074851e23e11edfc5e262467bb362dcfca54",
+ "position_sha256": "e8522ce2ec646a24873c8f5d6b0700ad3413e5a1f4752eb090d8642e7417398f",
+ "input_sha256": "dafa35e070dee22606079b232780881829ef2eedd9a7eb0f29d2c220c828ab0a",
+ "proof_bytes": 579
+}

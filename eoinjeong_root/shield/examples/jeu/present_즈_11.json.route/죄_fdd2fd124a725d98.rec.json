@@ -1,0 +1,31 @@
+{
+ "id": "죄_fdd2fd124a725d98",
+ "syllable": "죄",
+ "used_route_words": [
+  "득죄",
+  "뜸대뜸",
+  "뜸마을",
+  "을종근로소득",
+  "죄죄",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.002765,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "eb33eefec6cf8a3d75c4768d209a1df761789dbb067fc6e457dce9af29a88a2a",
+ "position_sha256": "fdd2fd124a725d98884d03dd89c13bda46c4bfe195b78b50a573df766d739ddb",
+ "input_sha256": "6846c593af1bb4cae6871360b3d1b34d9ddd1fa67e5e667ae1f7e6d2170501e0",
+ "proof_bytes": 2926
+}

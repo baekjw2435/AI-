@@ -1,0 +1,30 @@
+{
+ "id": "짱_d48c4fe4634ed79f",
+ "syllable": "짱",
+ "used_route_words": [
+  "냐짱",
+  "샅흰검은말율",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000264,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "2a95d2a0b6f769ea1f45b23a31cb3c238c840af9e8395d556f7a819e2dacc602",
+ "position_sha256": "d48c4fe4634ed79fba17bde00c2e2e28e64c37a9a7cd6730b20c160cae350a56",
+ "input_sha256": "62847611613db940019574706f35d1bcdd07aa7c688f39ffd42f4a0deac67ce1",
+ "proof_bytes": 318
+}

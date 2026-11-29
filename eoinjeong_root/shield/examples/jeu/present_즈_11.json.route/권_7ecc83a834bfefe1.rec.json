@@ -1,0 +1,31 @@
+{
+ "id": "권_7ecc83a834bfefe1",
+ "syllable": "권",
+ "used_route_words": [
+  "득득",
+  "득법",
+  "법원읍",
+  "읍권",
+  "즈브스킨",
+  "획득"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.022729,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "869485a40f9e9720d46ab4ab56dd03c47ac6567798ac8a50939b1798bfa4debb",
+ "position_sha256": "7ecc83a834bfefe1c35d467c746df3fa910ecfd7136a388f16ffc644ca925f09",
+ "input_sha256": "ad70e57f135b813cf655799f73c92767370528bc17c053bac1b3572e854c25be",
+ "proof_bytes": 8514
+}

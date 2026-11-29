@@ -1,0 +1,33 @@
+{
+ "id": "득_a47cd89c5ef5f8ca",
+ "syllable": "득",
+ "used_route_words": [
+  "권삼득",
+  "득표율",
+  "샅흰검은말율",
+  "율현마을",
+  "을종근로소득",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.00048,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "f0c5569793dc0a95bbc6ec93298be2f34e0ee32c0936d9ca1443cbfd3dbc1b1c",
+ "position_sha256": "a47cd89c5ef5f8cae8bfbe51016640b7698d34203794d3bfc0fc7f52153c582e",
+ "input_sha256": "f1373e14e20d6b377c5198162a9f37bf10eb7e697198b1a470d60b606973ba41",
+ "proof_bytes": 688
+}

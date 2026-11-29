@@ -1,0 +1,31 @@
+{
+ "id": "읍_27b607378be5b52d",
+ "syllable": "읍",
+ "used_route_words": [
+  "득법",
+  "뜻밖의모험",
+  "법원읍",
+  "읍할읍",
+  "즈브스킨",
+  "험득"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.001075,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "1bbafc2535eecd83f5abfee4f5d281c37e420c6fc4a0c10e596f124484697f00",
+ "position_sha256": "27b607378be5b52dab6565bf311f7b974caf18242014ee5c0c2714172408d9ca",
+ "input_sha256": "1abe93de3ac394c3e9bbb77207c66a53a763798791e666013b362c98669a6e97",
+ "proof_bytes": 1318
+}

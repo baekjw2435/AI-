@@ -1,0 +1,30 @@
+{
+ "id": "준_35e1abed8bb448f4",
+ "syllable": "준",
+ "used_route_words": [
+  "샅흰검은말율",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿",
+  "험준"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000357,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "160af6d347426e8886d5f14cdc51c3a04ac2029afc2414aba2a3dbf91f05f28d",
+ "position_sha256": "35e1abed8bb448f4acaa87b14838cbd0f27e098296431d3bda73a493638e49e2",
+ "input_sha256": "49dfc81e83aa00f3e6f3bdb8d79ce66275cd1859d48179ed4218adad788385f7",
+ "proof_bytes": 333
+}

@@ -1,0 +1,27 @@
+{
+ "id": "권_995a2d44ece9b92c",
+ "syllable": "권",
+ "used_route_words": [
+  "읍권",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.023593,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "a99ded2cb778571e6deef5ecad7f48a2adf64ea7b699b7bc0dcff03a3072b997",
+ "position_sha256": "995a2d44ece9b92c30bffdc0d0df69e7e542e6b9a05584781a7676653e59f48d",
+ "input_sha256": "2e63533cb3c50682d88deead6ccf47cc9ebea31c5f1b5997b0fd7160cbfed7b3",
+ "proof_bytes": 5735
+}

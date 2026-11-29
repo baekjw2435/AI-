@@ -1,0 +1,30 @@
+{
+ "id": "궐_c8dd1d4fc9bd1001",
+ "syllable": "궐",
+ "used_route_words": [
+  "굴대두겁",
+  "샅굴",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.0053,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "9eb8b5cb8cdcecd675347fca3fc5fe8083e7a464227c9a10ba724bce71cff8db",
+ "position_sha256": "c8dd1d4fc9bd10015f3a8d3f346728e0d0367e44fa0075f9c8b7a2ade26a59bc",
+ "input_sha256": "94f1386dd6b51d0fa8927deb94d2662bc672a44f4c831ce7cbec7b25065ec3d7",
+ "proof_bytes": 1537
+}

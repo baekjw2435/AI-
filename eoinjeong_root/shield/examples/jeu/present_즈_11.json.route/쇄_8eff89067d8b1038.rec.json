@@ -1,0 +1,31 @@
+{
+ "id": "쇄_8eff89067d8b1038",
+ "syllable": "쇄",
+ "used_route_words": [
+  "득득",
+  "득첩",
+  "을종근로소득",
+  "즈브스킨",
+  "첩첩",
+  "형광인쇄"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.097752,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "e189ffe0eaac03180482bde63048027a2d3412ba96b534eecfd0aedea7556bf2",
+ "position_sha256": "8eff89067d8b1038f6a81aa6dc5342350fc2e6235d00d25a2d5f1a67d7ec36e3",
+ "input_sha256": "16ef1554b7c60c361ddc7b93d8fa6938d2bcb97de1292fb55dbc2fced3c7eb24",
+ "proof_bytes": 13797
+}

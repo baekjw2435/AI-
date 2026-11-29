@@ -1,0 +1,31 @@
+{
+ "id": "득_b19c0a8663c6eeff",
+ "syllable": "득",
+ "used_route_words": [
+  "늠률",
+  "늠름",
+  "딩동댕지난여름",
+  "율현마을",
+  "을종근로소득",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.00685,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "acfad46b2b75560b43e96a396bfd26bddd814d39e52e828453cbc8e03f2b792d",
+ "position_sha256": "b19c0a8663c6eeffbbd1a8d76047abde09d0c96b987347f07261a9393d4d1afe",
+ "input_sha256": "bca076b21e3fe72e0a072564619f18257f27976d37ae8a798d0778fb51b9d8d9",
+ "proof_bytes": 2249
+}

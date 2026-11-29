@@ -1,0 +1,28 @@
+{
+ "id": "험_c9a7512550fea135",
+ "syllable": "험",
+ "used_route_words": [
+  "갑자기쪽지시험",
+  "즈브스킨",
+  "험할험"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.001031,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "b326a00dc216d591585ef23167a56356f680ef6d07d5c48e123caa51a9591413",
+ "position_sha256": "c9a7512550fea1358316857696735551202e34468cc97978db023b3eae1d2b81",
+ "input_sha256": "ddd03d3da7f61b03be839204d35f1645f6f12f127489e91dcc27fd373b883868",
+ "proof_bytes": 1264
+}

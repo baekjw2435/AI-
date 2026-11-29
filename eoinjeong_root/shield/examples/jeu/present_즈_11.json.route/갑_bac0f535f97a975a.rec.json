@@ -1,0 +1,31 @@
+{
+ "id": "갑_bac0f535f97a975a",
+ "syllable": "갑",
+ "used_route_words": [
+  "득득",
+  "렌지로의피묻은장갑",
+  "을종근로소득",
+  "즈브스킨",
+  "톡톡파워풀카가미네렌",
+  "틱톡"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.0004,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "3c6b3e9070aa88edcc78ebeaec759140b67562a8f577e4a85e1cab60ccb2c612",
+ "position_sha256": "bac0f535f97a975a94493cae6707c1adcf29025c5c701d281dac2b26e988d533",
+ "input_sha256": "b03cf2c0b506582daa7c3816ece2cc15f815cadfa93f77958cb178c8309be52d",
+ "proof_bytes": 331
+}

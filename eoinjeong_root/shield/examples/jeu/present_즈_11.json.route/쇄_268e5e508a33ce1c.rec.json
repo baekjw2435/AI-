@@ -1,0 +1,31 @@
+{
+ "id": "쇄_268e5e508a33ce1c",
+ "syllable": "쇄",
+ "used_route_words": [
+  "득죄",
+  "뜸대뜸",
+  "뜸마을",
+  "을종근로소득",
+  "죄인의벗을수없는족쇄",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.002587,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "9b88a0f6c63090aed7161420e47dfc2db69189980ab45d80fce67c32f865838f",
+ "position_sha256": "268e5e508a33ce1cdb8b53c1284475d7590e7482445922a2925f12fc2dd3534a",
+ "input_sha256": "7ecf4ee1ede23c2f792fa2af6e1f46506f527b89ced91baa351fb038b9d78d52",
+ "proof_bytes": 2513
+}

@@ -1,0 +1,30 @@
+{
+ "id": "혀_8f88a310562cf750",
+ "syllable": "혀",
+ "used_route_words": [
+  "득득",
+  "득률",
+  "을종근로소득",
+  "잎혀",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000249,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "c821ddf3a43c0bcda053a839222a8baf8325c42b94e7d77ef19e4f6e3d49f574",
+ "position_sha256": "8f88a310562cf75032ce53b262b36274103f6b5f8169ab0d08bbd06dcf9efa4b",
+ "input_sha256": "13b5e4156048fce010b2799d3347f34c3b2cab35cd23bad9bbfdf1a8ee852c93",
+ "proof_bytes": 202
+}

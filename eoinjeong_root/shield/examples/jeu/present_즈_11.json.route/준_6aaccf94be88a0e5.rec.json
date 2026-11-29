@@ -1,0 +1,29 @@
+{
+ "id": "준_6aaccf94be88a0e5",
+ "syllable": "준",
+ "used_route_words": [
+  "득득",
+  "을종근로소득",
+  "즈브스킨",
+  "험준"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000197,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "290b249fe4eb3586c55251dc5eb5ce8ab1b689c64756aeb11f08f2860ff24a92",
+ "position_sha256": "6aaccf94be88a0e577690fab6011fba00c8b5a40d40e2ea710dc185343a408b1",
+ "input_sha256": "cf46252a3e9a09dcf9873a43bfec5ee9ce697900d549828082237c6131823a2c",
+ "proof_bytes": 202
+}

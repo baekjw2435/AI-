@@ -1,0 +1,29 @@
+{
+ "id": "쿵_53523a1ae162df10",
+ "syllable": "쿵",
+ "used_route_words": [
+  "잇샅",
+  "즈브스킨",
+  "쿵더쿵",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000506,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "a6258c292f650d0ef79e0b332284a15034493b85be7ab6a29047e6e47a62ebb3",
+ "position_sha256": "53523a1ae162df10d93be88b2ff7c3b70d7473af46f04ddfee4245287b04c946",
+ "input_sha256": "dab6db961925489d19888d32ebc460ce6ed02847cfe31b612d758522f024477d",
+ "proof_bytes": 593
+}

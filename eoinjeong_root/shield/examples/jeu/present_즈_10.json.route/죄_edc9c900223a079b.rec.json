@@ -1,0 +1,31 @@
+{
+ "id": "죄_edc9c900223a079b",
+ "syllable": "죄",
+ "used_route_words": [
+  "권리행사방해죄",
+  "샅흰검은말율",
+  "읍권",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.000717,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "1d6dcfe38c2af70d20984218651f04a43313e4d86228e4a829ba352dce9df8d4",
+ "position_sha256": "edc9c900223a079b47eed5ade3ac533db9034b46a9ba0f82450be18f8d7b741e",
+ "input_sha256": "b115bd5dabd1f7334b67abed0e247b7f5f0e1fc8a393228d9b7a4be1d20a6546",
+ "proof_bytes": 1465
+}

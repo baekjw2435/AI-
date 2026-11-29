@@ -1,0 +1,31 @@
+{
+ "id": "율_28cdc50b0cdd756d",
+ "syllable": "율",
+ "used_route_words": [
+  "득득",
+  "득첩",
+  "을종근로소득",
+  "즈브스킨",
+  "첩첩",
+  "형제율"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000581,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "b2327127d288cc8082eb1198e8793946f8bfc12a10c21a911ea50e4caafd4429",
+ "position_sha256": "28cdc50b0cdd756d4bf4614fbab216dc26a43d61f48a1c867bad63ecc7d4d4b7",
+ "input_sha256": "7a0022563b3d36f14ad0c72fadf543d0cda49d99c8c4bac5a38af916ea4bb5cc",
+ "proof_bytes": 586
+}

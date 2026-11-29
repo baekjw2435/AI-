@@ -1,0 +1,33 @@
+{
+ "id": "법_10a109ff13f0d7f8",
+ "syllable": "법",
+ "used_route_words": [
+  "득득",
+  "득첩",
+  "섭생법",
+  "섭섭",
+  "을종근로소득",
+  "즈브스킨",
+  "첩섭",
+  "첩첩"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000146,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "655a960ef75b1d0982d8a998878c8358eb6c6e8f9361b5758d3c0c31780b615a",
+ "position_sha256": "10a109ff13f0d7f80a37658da3fa8401cf90609a445d6b43c2e29f180bb4d164",
+ "input_sha256": "cb63c2dcb68b6ca1f222beafe27703a70bde39d52b81b5daef229ef98b0e9425",
+ "proof_bytes": 124
+}

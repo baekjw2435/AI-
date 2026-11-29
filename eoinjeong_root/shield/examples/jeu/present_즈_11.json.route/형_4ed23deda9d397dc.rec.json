@@ -1,0 +1,31 @@
+{
+ "id": "형_4ed23deda9d397dc",
+ "syllable": "형",
+ "used_route_words": [
+  "득률",
+  "뜻밖의모험",
+  "율현마을",
+  "을자형",
+  "즈브스킨",
+  "험득"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000142,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "655a960ef75b1d0982d8a998878c8358eb6c6e8f9361b5758d3c0c31780b615a",
+ "position_sha256": "4ed23deda9d397dc775d656d7d121c7ee0cab9200b3c468a369c7671481a49ce",
+ "input_sha256": "9c105de13aec2a0a405a5bee4f197d4a2741431f43aac06bbe4f18f018051347",
+ "proof_bytes": 124
+}

@@ -1,0 +1,27 @@
+{
+ "id": "읍_410ba092c375c068",
+ "syllable": "읍",
+ "used_route_words": [
+  "읍할읍",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.027636,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "bfe6ed235d77cad4959bde7bda240db853170d58a91260a19db7069685ac19ff",
+ "position_sha256": "410ba092c375c06892959b2193f61e0ca8086647216a0e8686a2bd33ae111980",
+ "input_sha256": "8d47bf871eaa6a81d0db88637ead801eb45f0f553714e6c0c33dc5e1efe58cf2",
+ "proof_bytes": 4285
+}

@@ -1,0 +1,30 @@
+{
+ "id": "읍_b8a052b47a1adaf9",
+ "syllable": "읍",
+ "used_route_words": [
+  "샅흰검은말율",
+  "읍읍",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.001204,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "85985245faf8fc681100e61f36239f19287fd0dfa7ceabf95ba025e7f09fe9d3",
+ "position_sha256": "b8a052b47a1adaf9e07af80b2cb893a40ea40ea86ef19e5cd782546bf7130b54",
+ "input_sha256": "b46d5e8b9973662a58ea62e26283413749836ec259b680b5a3cec9755797e6d7",
+ "proof_bytes": 1485
+}

@@ -1,0 +1,34 @@
+{
+ "id": "냐_95ab2a260f55ab42",
+ "syllable": "냐",
+ "used_route_words": [
+  "겁겁",
+  "겁나는얼굴",
+  "겁낼겁",
+  "굴대두겁",
+  "굴저냐",
+  "샅굴",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.000215,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "89712680c11894ed37dadd0c1ee171ae60c3885da5de0a74b3836d55b23b7fe0",
+ "position_sha256": "95ab2a260f55ab4207b1410b3a7c1c2a0e6fc5dcd6612f914d2b7f8d439ace95",
+ "input_sha256": "2ebca4744b73c7905d0f4139e67d9628b88488cb5a5f4206d719dcf191cdf6be",
+ "proof_bytes": 326
+}

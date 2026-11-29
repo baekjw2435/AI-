@@ -1,0 +1,28 @@
+{
+ "id": "뽕_0f6442d994809785",
+ "syllable": "뽕",
+ "used_route_words": [
+  "잎뽕",
+  "즈브스킨",
+  "획법"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.004878,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "72ba4e69ee9f49f0c0e4908e4146e9f89e89ece196cffcff9c5451414708703c",
+ "position_sha256": "0f6442d99480978550438ff9f30335ad65a25643454db585d815e674f411638c",
+ "input_sha256": "d105633eaad8270b95c48c67d8083f4c0b1daf79af40bace5112f2c11498157a",
+ "proof_bytes": 3597
+}

@@ -1,0 +1,29 @@
+{
+ "id": "율_29cb280deeef87d1",
+ "syllable": "율",
+ "used_route_words": [
+  "권리행사방해죄",
+  "읍권",
+  "죄율",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.005583,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "f2bb15ff14cf280c4b4e8603d68bfbc42e0fd713809b88afecb117062b6cd0da",
+ "position_sha256": "29cb280deeef87d1be5147e60b043f4c9613b7961b96e06189a8aedff448a0e8",
+ "input_sha256": "ee787124e242efdefa915ab25177b5b68b91edf7a98c024f903497d352e77102",
+ "proof_bytes": 1491
+}

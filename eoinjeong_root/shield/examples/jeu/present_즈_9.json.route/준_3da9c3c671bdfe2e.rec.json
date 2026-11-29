@@ -1,0 +1,27 @@
+{
+ "id": "준_3da9c3c671bdfe2e",
+ "syllable": "준",
+ "used_route_words": [
+  "즈브스킨",
+  "험준"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000531,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "e7d0d5758129463145741f7e79e60b47512ef50c409fcf97beed468dd6096361",
+ "position_sha256": "3da9c3c671bdfe2ec0711271b638e3353443d1e03957c3875a1c1e6fa5eb30c2",
+ "input_sha256": "3356d8170ba4590e6b1c71f0478644aaaa538a4bb97a497fd6cdf05b6546da22",
+ "proof_bytes": 407
+}

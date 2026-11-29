@@ -1,0 +1,29 @@
+{
+ "id": "궐_6963b9738ca768aa",
+ "syllable": "궐",
+ "used_route_words": [
+  "샅흰검은말율",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.001554,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "9eb8b5cb8cdcecd675347fca3fc5fe8083e7a464227c9a10ba724bce71cff8db",
+ "position_sha256": "6963b9738ca768aa17cc3820d59f1c4d7db95d6c1ffed8752a9a28cde9f1ea21",
+ "input_sha256": "19fedacb5f626d18148a4c3a01d6bfe2fcf2238554a0decd14d2bba3b5712f36",
+ "proof_bytes": 1537
+}

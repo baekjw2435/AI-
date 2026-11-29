@@ -1,0 +1,30 @@
+{
+ "id": "름_010a0e949de834ae",
+ "syllable": "름",
+ "used_route_words": [
+  "밑틀",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿",
+  "틀기름"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000604,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "edbce317f641104bf3ef6f135acb0951b0c5bcd2ad61deaec349ec5e82d72e54",
+ "position_sha256": "010a0e949de834ae06b401c3ae6c5359e99e0b4d2cc1ad3c498dc7d419d9a4fd",
+ "input_sha256": "ff65da752c672bcff6cde57cb61ff58849cf3ad343b426887c0739dd1c98d81a",
+ "proof_bytes": 1172
+}

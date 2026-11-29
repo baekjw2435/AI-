@@ -1,0 +1,28 @@
+{
+ "id": "름_3f76f8dd58d219eb",
+ "syllable": "름",
+ "used_route_words": [
+  "밑틀",
+  "즈브스킨",
+  "틀기름"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.001556,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "fb45511f18258e3b0ee7ced90f07b593f2e4e261ba3fda3fa5a7d087d9fc1de4",
+ "position_sha256": "3f76f8dd58d219ebc0031d109588dd6dc5cf632574e66ac4079a9bb923af705b",
+ "input_sha256": "5d846294bfc4bb8f35b0c743943a29c358c99e3a8a138b6a315e36c0bd578eaa",
+ "proof_bytes": 2190
+}

@@ -1,0 +1,34 @@
+{
+ "id": "죄_1733c3ed29bb7449",
+ "syllable": "죄",
+ "used_route_words": [
+  "늠률",
+  "늠름",
+  "득죄",
+  "샅바씨름",
+  "율현마을",
+  "을종근로소득",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.00059,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "30c81a075b38d62be0abc70c3b78a4362f3df14b4faa3c51ca4548b21bc8f73d",
+ "position_sha256": "1733c3ed29bb7449972a824adcfd2beabb5c4b2769e028ddc2020f5db9067d69",
+ "input_sha256": "232f42f1d6106cfe64a3d50a73ee5e569e704406cb88431d59011a98cb67d884",
+ "proof_bytes": 627
+}

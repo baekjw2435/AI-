@@ -1,0 +1,31 @@
+{
+ "id": "잎_0b58340f6b58ed66",
+ "syllable": "잎",
+ "used_route_words": [
+  "굴대두겁",
+  "뽕잎",
+  "샅굴",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.001129,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "88f8c6d1418c241940b90aa351a9a29d5835ed5217bb42d3d915b4a7ce3cf8b4",
+ "position_sha256": "0b58340f6b58ed6673cba8c97d0446b70c08f8faf5f35c3856092b56e01c5741",
+ "input_sha256": "ad080e687dfa8b8c83c44e203990f24e82c8dc8ba657071053dd26f7d3e2c83a",
+ "proof_bytes": 1389
+}

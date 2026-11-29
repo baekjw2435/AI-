@@ -1,0 +1,31 @@
+{
+ "id": "즈_b5dc94e8bfbab56a",
+ "syllable": "즈",
+ "used_route_words": [
+  "득득",
+  "렌즈",
+  "을종근로소득",
+  "즈브스킨",
+  "톡톡파워풀카가미네렌",
+  "틱톡"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000269,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "ee13aa1de6c42a6e95cc158a9c7608b4426d0dde42385069ab3e419f69a69693",
+ "position_sha256": "b5dc94e8bfbab56a376b157a16542fb3aaeefed213db90c8b7a2caf5be536118",
+ "input_sha256": "211883aa0da09530dd3f1511ebfa67377115b9cb5eb2376d52c039d2bc45f081",
+ "proof_bytes": 188
+}

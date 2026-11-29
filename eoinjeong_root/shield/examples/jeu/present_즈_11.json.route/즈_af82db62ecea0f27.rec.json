@@ -1,0 +1,31 @@
+{
+ "id": "즈_af82db62ecea0f27",
+ "syllable": "즈",
+ "used_route_words": [
+  "겐키드럭스토어즈",
+  "겔렌데슈프링겐",
+  "득득",
+  "득표율",
+  "을종근로소득",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000226,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "c2539fd31da189a3ddade0fcaa76f60e8d2aad9de4e262daff9610b172ca1181",
+ "position_sha256": "af82db62ecea0f271d32f41f3861eb0ab5a4dc762ea4ec022090cbdb4f24e027",
+ "input_sha256": "68a8b2c9fff032fd603ca070da091b4fb97f7bef49a3d1b69c0966a3f5ea56bd",
+ "proof_bytes": 172
+}

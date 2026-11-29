@@ -1,0 +1,28 @@
+{
+ "id": "을_30c7a6ffa5fe8982",
+ "syllable": "을",
+ "used_route_words": [
+  "샅흰검은말율",
+  "율현마을",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.002676,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "d018a232dcebbc3b543593726707a313e6553835ffeafa163be4bbbce919e847",
+ "position_sha256": "30c7a6ffa5fe89822a8081f32a692a2ca0e16a8aa7e74c2220cf400b0a45d308",
+ "input_sha256": "816c86e9633838b2a3e7c81075dcea4cd0181895ebec2c697a0c0f52b73d8f95",
+ "proof_bytes": 2474
+}

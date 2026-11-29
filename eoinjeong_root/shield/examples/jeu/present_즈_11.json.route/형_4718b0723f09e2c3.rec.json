@@ -1,0 +1,31 @@
+{
+ "id": "형_4718b0723f09e2c3",
+ "syllable": "형",
+ "used_route_words": [
+  "득득",
+  "득법",
+  "율현마을",
+  "을자형",
+  "을종근로소득",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000448,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "861998d3565101a123c0311dcb01f0a0ac8f29e68bfb91f202cc819be950ee14",
+ "position_sha256": "4718b0723f09e2c316a57123844dad2f3314cb40f919b9334e76d649d6e6254d",
+ "input_sha256": "1c680cbf5e24cf7986a90518a4638fc5f0527747e981bf0504d6d90f53011f28",
+ "proof_bytes": 508
+}

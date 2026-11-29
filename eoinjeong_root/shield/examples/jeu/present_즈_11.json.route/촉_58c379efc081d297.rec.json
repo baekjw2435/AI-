@@ -1,0 +1,31 @@
+{
+ "id": "촉_58c379efc081d297",
+ "syllable": "촉",
+ "used_route_words": [
+  "득득",
+  "득첩",
+  "을종근로소득",
+  "즈브스킨",
+  "첩첩",
+  "형촉"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000184,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "4090ab793b7849664ed4978b46f7acee8e0c657a01eaf5785cd6bf4489895099",
+ "position_sha256": "58c379efc081d2973adcf35dd7944e3e9f9fc0d7d0f2d2d552d27aee8b6b6c7a",
+ "input_sha256": "672bc0e63aaf4b0159cd2b341f4eef5aa8413a0da0fa24e84e2c056486b634df",
+ "proof_bytes": 213
+}

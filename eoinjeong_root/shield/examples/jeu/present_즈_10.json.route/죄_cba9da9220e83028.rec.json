@@ -1,0 +1,30 @@
+{
+ "id": "죄_cba9da9220e83028",
+ "syllable": "죄",
+ "used_route_words": [
+  "샅흰검은말율",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿",
+  "형성죄"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.001039,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "8153c27b545932b27007f45d3c35f03573ad70fcaf6994a66f7917853308ac63",
+ "position_sha256": "cba9da9220e830285435f376f640d88a0e16ebc8eba53e1976c4b1aeefa9bdd7",
+ "input_sha256": "9ab0809f2238bc12a4efc361c67c308b28d753bac4712e66ef5d90aa39009572",
+ "proof_bytes": 1441
+}

@@ -1,0 +1,29 @@
+{
+ "id": "형_a44e63123194b3f6",
+ "syllable": "형",
+ "used_route_words": [
+  "득득",
+  "득죄",
+  "죄형",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.010776,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "e874b2a8bb33fa56ea5214e549ea1606a606563ac455f6b04de28d1c7a7e8b1c",
+ "position_sha256": "a44e63123194b3f6677c2af83db2b0bb2b48dad9209f0d77cd5185ff0f5b9a21",
+ "input_sha256": "9f28ca18bfad1509c80a9e7766ccc6ad6f6dacda4ab64a3f3537cb379be6fa4b",
+ "proof_bytes": 4237
+}

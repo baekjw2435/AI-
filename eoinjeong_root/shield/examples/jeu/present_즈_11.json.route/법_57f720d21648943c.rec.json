@@ -1,0 +1,28 @@
+{
+ "id": "법_57f720d21648943c",
+ "syllable": "법",
+ "used_route_words": [
+  "샅흰검은말율",
+  "잎주기법",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.002234,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "b78cb7d78cb8e80465bfc4f70c48e9ed97a78770f33439cd99a29f90388a9058",
+ "position_sha256": "57f720d21648943ca8de8cbb3d0c1c803cacd919fc06f8175a313a5c2c1b55e6",
+ "input_sha256": "d01f55b9873fbcd6c53461a4178ad523f22c9382833107340d474ca776c621ff",
+ "proof_bytes": 1290
+}

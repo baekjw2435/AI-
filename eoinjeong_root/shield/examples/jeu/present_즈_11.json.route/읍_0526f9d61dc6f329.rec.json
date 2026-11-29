@@ -1,0 +1,31 @@
+{
+ "id": "읍_0526f9d61dc6f329",
+ "syllable": "읍",
+ "used_route_words": [
+  "늠름",
+  "샅바씨름",
+  "읍할읍",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.001534,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "63936362e28f629c5b36e2e82e5465af0125baed37c638abf37c9bd595e91c76",
+ "position_sha256": "0526f9d61dc6f3299af1eb2a09c866d959ef3cb6514161318fdf402ad1ce015a",
+ "input_sha256": "b80c4fe0afef192d8949d3713a23c84470c2a65c31aa13c3fec6c4eb25c34678",
+ "proof_bytes": 1499
+}

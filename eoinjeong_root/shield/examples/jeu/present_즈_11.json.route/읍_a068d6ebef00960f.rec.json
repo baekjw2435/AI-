@@ -1,0 +1,31 @@
+{
+ "id": "읍_a068d6ebef00960f",
+ "syllable": "읍",
+ "used_route_words": [
+  "득득",
+  "득법",
+  "뜻밖의이득",
+  "법원읍",
+  "읍읍",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.018221,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "624b6ff3863723089178baad0abe7a81e6c05be338d328febd1a91f7052f9399",
+ "position_sha256": "a068d6ebef00960fe0781f6879fc14750c8f692b6d16fb2ebdbd35dc85224d7c",
+ "input_sha256": "0b1b1df37c81243351c40d908f99fa1fbc8bcd23f65a7e193fb2db9e550090bb",
+ "proof_bytes": 8754
+}

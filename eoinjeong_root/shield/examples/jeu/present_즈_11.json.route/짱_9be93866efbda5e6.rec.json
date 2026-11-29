@@ -1,0 +1,28 @@
+{
+ "id": "짱_9be93866efbda5e6",
+ "syllable": "짱",
+ "used_route_words": [
+  "냐짱",
+  "즈브스킨",
+  "획죄"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.00035,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "29e8d09f7b2cf48310344cc75aa8c3a3ff44c0a2e21570e1702e5fef23edf9c5",
+ "position_sha256": "9be93866efbda5e65f561eb709d942003229c2e401d270cc0485203b967c3eb0",
+ "input_sha256": "237b5f5a769dca9ffc2fd468a1af58d0c45da59714c1fd8d5e14fdef1b0896e9",
+ "proof_bytes": 437
+}

@@ -1,0 +1,29 @@
+{
+ "id": "굴_06f6fe585b3148b7",
+ "syllable": "굴",
+ "used_route_words": [
+  "득득",
+  "샅굴",
+  "을종근로소득",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000228,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "aca8e97494203f84e4df53130d48371cc48bc340cc7eae015380abb8500e1f17",
+ "position_sha256": "06f6fe585b3148b74884585e39edcc44420f59dced08db1afcc96f0915584fb2",
+ "input_sha256": "597e1cb7fa268d299b1cb2bb5635ed931d066764c2f9384e9e06d32d209cd977",
+ "proof_bytes": 201
+}

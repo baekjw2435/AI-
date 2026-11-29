@@ -1,0 +1,29 @@
+{
+ "id": "율_b99f7b3328e6fb2c",
+ "syllable": "율",
+ "used_route_words": [
+  "샅흰검은말율",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.004747,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "3f33550d81baad0d34f444b6f79a6f93530b6865fc4fa2fd2c619defb9e4a36a",
+ "position_sha256": "b99f7b3328e6fb2c206d06fd027ca71417ed983c327b0b67b06b4b7c22fbbe5e",
+ "input_sha256": "19c4aa21edaeec70cec204361150abdd7856765ef87d38d75ff6ae4cdfec9e89",
+ "proof_bytes": 893
+}

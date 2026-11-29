@@ -1,0 +1,28 @@
+{
+ "id": "밑_25c79cb8f1d869a5",
+ "syllable": "밑",
+ "used_route_words": [
+  "딩가딩",
+  "딩딩",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.00643,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "b422f2af8e1bcfa0aa756201afb771d710d3fbbedbb2b34555eb7f5ea5470bac",
+ "position_sha256": "25c79cb8f1d869a5afbbf5c50eb94c4e0a66147b3fad5f376e80a17a86f17160",
+ "input_sha256": "ed84f39182d2c3e8bf71f7930b14d5a4d852c497f5f1fb81f9a75ea14a4d77f1",
+ "proof_bytes": 2220
+}

@@ -1,0 +1,29 @@
+{
+ "id": "득_2eaabf5e06408b79",
+ "syllable": "득",
+ "used_route_words": [
+  "뜸마을",
+  "을종근로소득",
+  "즈브스킨",
+  "험득"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000244,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "ff4e32624d20a4d0cf49c0b338d0e92e5a530e37f0ee1cfc7c8a7ea8685a6c58",
+ "position_sha256": "2eaabf5e06408b79286c9f2983498a4b9aa855227cd0ed03ff8c50120d739a78",
+ "input_sha256": "ea0e92e7d82fc79e5b36e0fc6ad3c54c684daa6364238602c10a305b381d08e4",
+ "proof_bytes": 324
+}

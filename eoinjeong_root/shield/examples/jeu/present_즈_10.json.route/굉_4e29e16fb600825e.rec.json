@@ -1,0 +1,28 @@
+{
+ "id": "굉_4e29e16fb600825e",
+ "syllable": "굉",
+ "used_route_words": [
+  "굉굉",
+  "읍권",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.005298,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "23c2967f526ddda64d2804e704c59c6e788a26a64d621bd9b90f7a05f5c75e66",
+ "position_sha256": "4e29e16fb600825ea9c19ed8b80fcc348292fbd7fa1767decbb86a45c4febdc4",
+ "input_sha256": "764f698c590a612f7ff533f15ecdbcf379566720e9a3de7916e6f19252068dac",
+ "proof_bytes": 1220
+}

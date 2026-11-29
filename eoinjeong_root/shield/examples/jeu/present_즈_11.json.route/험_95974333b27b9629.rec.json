@@ -1,0 +1,29 @@
+{
+ "id": "험_95974333b27b9629",
+ "syllable": "험",
+ "used_route_words": [
+  "뜸마을",
+  "뜸통뜸",
+  "즈브스킨",
+  "험험"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000975,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "b326a00dc216d591585ef23167a56356f680ef6d07d5c48e123caa51a9591413",
+ "position_sha256": "95974333b27b9629fa3ccc3794ab7682671186293afce7c703772b660a386e98",
+ "input_sha256": "d6696cd90f9dbf6e36bb7e1b21fcaa6dc131d9fc5339a235b02e54f214416b77",
+ "proof_bytes": 1264
+}

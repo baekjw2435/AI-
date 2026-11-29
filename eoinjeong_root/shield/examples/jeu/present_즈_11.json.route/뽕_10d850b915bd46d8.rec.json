@@ -1,0 +1,30 @@
+{
+ "id": "뽕_10d850b915bd46d8",
+ "syllable": "뽕",
+ "used_route_words": [
+  "득득",
+  "득법",
+  "을종근로소득",
+  "잎뽕",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.00054,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "236a5787ad5fc51634daf2af2ef8bba5cc2c3c54ab5188af35f4fe23a9d9bfb1",
+ "position_sha256": "10d850b915bd46d84d3d95c4305df0c51254969d265cefb8c19486ba2954a074",
+ "input_sha256": "c76430d108dcb7280b5ae8f79ceb09388cc7900acc3823c1c13f19f854fcd550",
+ "proof_bytes": 493
+}

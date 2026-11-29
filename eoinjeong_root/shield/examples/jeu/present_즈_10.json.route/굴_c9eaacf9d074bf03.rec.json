@@ -1,0 +1,33 @@
+{
+ "id": "굴_c9eaacf9d074bf03",
+ "syllable": "굴",
+ "used_route_words": [
+  "겁나는얼굴",
+  "늠름",
+  "늠준",
+  "샅바씨름",
+  "잇샅",
+  "준치저냐",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000141,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "655a960ef75b1d0982d8a998878c8358eb6c6e8f9361b5758d3c0c31780b615a",
+ "position_sha256": "c9eaacf9d074bf03da56fdc134e847d85217ddf7eb0ef70a4b4a12aa52a24099",
+ "input_sha256": "e546531a386b142458a6d4e6d9907557ef6485a57835fdfa623b336915774bc7",
+ "proof_bytes": 124
+}

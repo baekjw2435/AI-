@@ -1,0 +1,33 @@
+{
+ "id": "죄_c923dab9d1c5e082",
+ "syllable": "죄",
+ "used_route_words": [
+  "권삼득",
+  "득득",
+  "득죄",
+  "샅흰검은말율",
+  "잇샅",
+  "죄상가죄",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.001276,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "a52f20c77fc4dd3531ca44d09c5248e6fd876923cc87d636e161696248b6aa02",
+ "position_sha256": "c923dab9d1c5e08265e834d047fbf190e6c7ea3c07ae85db2f40d4a6992957bf",
+ "input_sha256": "1b4b3b287979ee891100dee8a2b5c8abe2accef29f661aa5fe935369c1c5a657",
+ "proof_bytes": 1644
+}

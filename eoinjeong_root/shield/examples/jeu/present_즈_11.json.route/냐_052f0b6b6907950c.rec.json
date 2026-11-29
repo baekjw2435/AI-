@@ -1,0 +1,31 @@
+{
+ "id": "냐_052f0b6b6907950c",
+ "syllable": "냐",
+ "used_route_words": [
+  "냐냐냐냐냐냐냐",
+  "득득",
+  "득첩",
+  "을종근로소득",
+  "즈브스킨",
+  "첩첩"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.00052,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "9c1130a04e08ca47925edcaf73c907d2172b5c25c4ebe96b0023e1aeadcc42f0",
+ "position_sha256": "052f0b6b6907950ce62cd0afe3526ce740a18d5cfce1ea69d1af09c9a6416189",
+ "input_sha256": "bd6a281aa8d92417476c6902624c4e2e158f61cf59e72b040e2a8046d60bee41",
+ "proof_bytes": 496
+}

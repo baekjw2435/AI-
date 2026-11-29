@@ -1,0 +1,28 @@
+{
+ "id": "즈_08e5fed7e95edbad",
+ "syllable": "즈",
+ "used_route_words": [
+  "룻스키즈",
+  "샅흰검은말율",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000316,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "053ce0e72d6750a105e09b6544b5f2395a64086c526690700fac92eec229e5e4",
+ "position_sha256": "08e5fed7e95edbad9f5b4a4af2827f1281daa8b4ab00c96a10b2e7510ca709d3",
+ "input_sha256": "5e53af6c3afbf30d68bac2099e5150a19afafc611cca2f2b7aa21e1e2d2443d2",
+ "proof_bytes": 428
+}

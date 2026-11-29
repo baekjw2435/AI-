@@ -1,0 +1,31 @@
+{
+ "id": "형_9e990de331e838ad",
+ "syllable": "형",
+ "used_route_words": [
+  "득득",
+  "득률",
+  "뜻밖의이득",
+  "율현마을",
+  "을지형",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000425,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "861998d3565101a123c0311dcb01f0a0ac8f29e68bfb91f202cc819be950ee14",
+ "position_sha256": "9e990de331e838ad46081a97e762f0a6e0cab09a4325e46bab755d050057a2e5",
+ "input_sha256": "ba54ad975dddb03d2f1a41d3ca885473a88f854b69aa43e0912e6d4e0fcf86a2",
+ "proof_bytes": 508
+}

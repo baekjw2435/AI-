@@ -1,0 +1,29 @@
+{
+ "id": "형_a4298d9f39d684f9",
+ "syllable": "형",
+ "used_route_words": [
+  "넨장맞을",
+  "뜻밖",
+  "을지형",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.004641,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "ccc6402e909d9039940d3c6bf542918234543cc152f858402ccea0224e6287a4",
+ "position_sha256": "a4298d9f39d684f9a449644b41cdc2f30137cfe3a31d18efab46451d108d7855",
+ "input_sha256": "db468228bb348b391ab3c02d08ca5547c12137d5f439955f134e5903ef24d0d3",
+ "proof_bytes": 2871
+}

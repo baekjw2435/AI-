@@ -1,0 +1,31 @@
+{
+ "id": "멸_fa7f937714feee0e",
+ "syllable": "멸",
+ "used_route_words": [
+  "득죄",
+  "뜸대뜸",
+  "뜸마을",
+  "을종근로소득",
+  "죄멸",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000222,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "7df761a5a819f91ce45edf161675a9ecf91333f5c65803697c2fa43c16406a89",
+ "position_sha256": "fa7f937714feee0e026044538bf075f1d2a34887551e92fd7f6b7c0f7a2b7ae5",
+ "input_sha256": "f115efc543032fb3b9ffe4b6cec383db8c75a4da2e62610237d47d9d35d16919",
+ "proof_bytes": 203
+}

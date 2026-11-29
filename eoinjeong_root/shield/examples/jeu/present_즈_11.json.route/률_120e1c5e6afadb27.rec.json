@@ -1,0 +1,31 @@
+{
+ "id": "률_120e1c5e6afadb27",
+ "syllable": "률",
+ "used_route_words": [
+  "늠률",
+  "늠름",
+  "딩가딩",
+  "딩동댕지난여름",
+  "딩딩",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.005653,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "5d7279eb36f6b8b193e9695e36b4249b1883035453a2f9ae5bfc85eaf66ee60d",
+ "position_sha256": "120e1c5e6afadb27c7f0717cd51c30efd6bfed5631762946df983f825b37cfdc",
+ "input_sha256": "2ef350847364a8f8fe191ff4d3fe9fb817eab273a5a770e933015a996331956a",
+ "proof_bytes": 3257
+}

@@ -1,0 +1,29 @@
+{
+ "id": "톡_f72bf67fd3370482",
+ "syllable": "톡",
+ "used_route_words": [
+  "득득",
+  "을종근로소득",
+  "즈브스킨",
+  "틱톡"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.007722,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "a706c6d43526d42a86dcfd48a135bbaee142ab3e2507ae002a2183c92624e555",
+ "position_sha256": "f72bf67fd33704827fadfaddf777f540ccb58e7873c58917c30fb2b362db39fc",
+ "input_sha256": "593299745e700a8171e10427f8e8e3b0d6bfddf4eee76294736c27e3e56864f5",
+ "proof_bytes": 6214
+}

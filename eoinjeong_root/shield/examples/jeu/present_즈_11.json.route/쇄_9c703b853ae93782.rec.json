@@ -1,0 +1,29 @@
+{
+ "id": "쇄_9c703b853ae93782",
+ "syllable": "쇄",
+ "used_route_words": [
+  "득득",
+  "득죄",
+  "죄인의벗을수없는족쇄",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.013898,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "a094fe1ed600c57c16241d956dd66eb8629bc1272f4886461459fab479b44a13",
+ "position_sha256": "9c703b853ae93782072697820d6495d148aa458a1190d8f1fb324f5fac30de94",
+ "input_sha256": "62f2729dd41b66b85ede1562a591c844428bc91f4c53bd86eacc169af6d04d36",
+ "proof_bytes": 6788
+}

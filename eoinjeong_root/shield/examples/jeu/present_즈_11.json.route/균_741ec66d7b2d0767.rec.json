@@ -1,0 +1,30 @@
+{
+ "id": "균_741ec66d7b2d0767",
+ "syllable": "균",
+ "used_route_words": [
+  "늠균",
+  "늠름",
+  "밑틀",
+  "즈브스킨",
+  "틀기름"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.001222,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "8aea48022ac196dda058b6c355f956c5e9bf71eae769e4aa3d151379e03a26b5",
+ "position_sha256": "741ec66d7b2d0767d679b77d6aa8cf616efc432b2939a903c2d8740284f8124d",
+ "input_sha256": "00ad422d24f6f06504db6ea668bbd4e6f3f86392b78c2776d7505edb680eb212",
+ "proof_bytes": 1899
+}

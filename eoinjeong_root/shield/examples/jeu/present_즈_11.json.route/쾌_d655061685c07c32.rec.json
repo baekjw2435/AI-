@@ -1,0 +1,33 @@
+{
+ "id": "쾌_d655061685c07c32",
+ "syllable": "쾌",
+ "used_route_words": [
+  "권삼득",
+  "득첩",
+  "샅흰검은말율",
+  "잇샅",
+  "즈브스킨",
+  "첩첩",
+  "첩쾌",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000322,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "cb5b5dbb25f19ce27e95cae46eb2bb76bf2e4018637ca22ed5f65bf86891bf61",
+ "position_sha256": "d655061685c07c3248a2e17a8066029e933bdca281c3c94040b6de37cf53640e",
+ "input_sha256": "9e56f9d085ecc3c9aea120afe394fdf34e65fda38b94a6c709617c9b3869b10c",
+ "proof_bytes": 172
+}

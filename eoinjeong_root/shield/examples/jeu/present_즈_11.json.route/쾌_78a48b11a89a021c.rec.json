@@ -1,0 +1,31 @@
+{
+ "id": "쾌_78a48b11a89a021c",
+ "syllable": "쾌",
+ "used_route_words": [
+  "득득",
+  "득첩",
+  "뜻밖의이득",
+  "즈브스킨",
+  "첩첩",
+  "첩쾌"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000255,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "15d1c25a0f668763e7dcd4c7e0f0c9b5a3b3240426fe7f592b33242ce37a02f2",
+ "position_sha256": "78a48b11a89a021c54c9da27d16247640e130a7d35ad2f2b566a52143f00287a",
+ "input_sha256": "71ec44d7824b4df6f3c0d177ba0f80e4ac92e39e6e46d7b23b2c06b5e58bc0ad",
+ "proof_bytes": 280
+}

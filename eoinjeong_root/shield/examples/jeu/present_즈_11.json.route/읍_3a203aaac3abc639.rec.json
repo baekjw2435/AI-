@@ -1,0 +1,29 @@
+{
+ "id": "읍_3a203aaac3abc639",
+ "syllable": "읍",
+ "used_route_words": [
+  "득득",
+  "을종근로소득",
+  "읍읍",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.00134,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "45e678d31be696a3f05ae467b5ded296ac04c4e81d3708a0999a183e8a1b3d7b",
+ "position_sha256": "3a203aaac3abc6390e53ee8a70e8493b0e40d22bfd18320b53eae974913cc1d3",
+ "input_sha256": "5ac4bc673cc4a8e276bb845ad78799684cfc392c35954f4b4b6bf4ed007beb60",
+ "proof_bytes": 1324
+}

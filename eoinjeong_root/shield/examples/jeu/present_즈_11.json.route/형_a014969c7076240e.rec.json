@@ -1,0 +1,33 @@
+{
+ "id": "형_a014969c7076240e",
+ "syllable": "형",
+ "used_route_words": [
+  "권삼득",
+  "득표율",
+  "샅흰검은말율",
+  "율현마을",
+  "을자형",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000413,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "bb83ab4e68526a7c238544f11e37811d0b82b516cd9026845965666db73331f5",
+ "position_sha256": "a014969c7076240ea3289b2f6393051e9552dd3bae4fd41cf5c3a3e5d89378bc",
+ "input_sha256": "172b62a49de4acefd4faf83af9aa91bef72df276f7bbfa8c611cc9980a06008e",
+ "proof_bytes": 353
+}

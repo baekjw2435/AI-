@@ -1,0 +1,29 @@
+{
+ "id": "틱_e2b054c14c69a134",
+ "syllable": "틱",
+ "used_route_words": [
+  "잇샅",
+  "즈브스킨",
+  "쿵짝스틱",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000155,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "655a960ef75b1d0982d8a998878c8358eb6c6e8f9361b5758d3c0c31780b615a",
+ "position_sha256": "e2b054c14c69a1342d6886bc6fe0abd5feb85c60935466a27f1075c5c4b188fc",
+ "input_sha256": "17fbf1eef30e56d0f0a8533e64bee1368cfbd262b88c5d24e4c4d1f493ed8112",
+ "proof_bytes": 124
+}

@@ -1,0 +1,29 @@
+{
+ "id": "릿_fa9695bbdf484890",
+ "syllable": "릿",
+ "used_route_words": [
+  "렌즈터릿",
+  "즈브스킨",
+  "톡톡파워풀카가미네렌",
+  "틱톡"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.007146,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "a6d8ec47fc2aed91f8aa7f5f3eda2227c1bad9189817e6d44a8d5207f20348ca",
+ "position_sha256": "fa9695bbdf484890f9ab5c74ebf057aee0785db239013c6026c0b887ce1abba3",
+ "input_sha256": "c65abd8261aacf102d097842b55d9cbdcfd148496e3a82220533201bd37ce3f4",
+ "proof_bytes": 4957
+}

@@ -1,0 +1,29 @@
+{
+ "id": "름_1ccd8744d3704a8d",
+ "syllable": "름",
+ "used_route_words": [
+  "렌즈구름",
+  "즈브스킨",
+  "톡톡파워풀카가미네렌",
+  "틱톡"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.018614,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "dcd7a65a6a101709c8f851cdbffeb96c9d688f6801451e6377cc7cbc74d4d676",
+ "position_sha256": "1ccd8744d3704a8da0f8a831e23872dd987b6d7c6bc512645f44fb940fa3941b",
+ "input_sha256": "0facbdbe8ec28a731d4ed25ab5d992d8b4250d3375f06b8c4c273c35f593716a",
+ "proof_bytes": 9418
+}

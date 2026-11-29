@@ -1,0 +1,28 @@
+{
+ "id": "법_8170d3c6935a5cb0",
+ "syllable": "법",
+ "used_route_words": [
+  "잎따기법",
+  "즈브스킨",
+  "획법"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.003192,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "509a85d63f58707d4090900936e16ac007d0e70c205f9c0e39ae35bfc51ee0a5",
+ "position_sha256": "8170d3c6935a5cb0dc15f409dea57df6b8adc8743b0641ae03782a061ccde7fe",
+ "input_sha256": "bdb19482adbbd120eff9b99f7bfb97ca547211b530775a2dfee6d1ffd3da67d5",
+ "proof_bytes": 1263
+}

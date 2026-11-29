@@ -1,0 +1,28 @@
+{
+ "id": "뽕_a1aaf121d2594201",
+ "syllable": "뽕",
+ "used_route_words": [
+  "샅흰검은말율",
+  "잎뽕",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.004399,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "cb470ce7bdabf3f389bc96c6d98dfe7e802a6b8405f3ba345eb6bc65bac1023e",
+ "position_sha256": "a1aaf121d25942016f692f1fdc97133fc41505e467c77cb5f3e135f6b06ce6d5",
+ "input_sha256": "2084236ee5811f9a5765c732596a6854ee18c13025a9a58d6f6b000bcaf1e619",
+ "proof_bytes": 3655
+}

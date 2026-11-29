@@ -1,0 +1,33 @@
+{
+ "id": "법_b6b9294a7e7e13d8",
+ "syllable": "법",
+ "used_route_words": [
+  "권삼득",
+  "득첩",
+  "샅흰검은말율",
+  "잇샅",
+  "즈브스킨",
+  "첩음법",
+  "첩첩",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000144,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "0b5ca70c653a789393b966ead6c4e5850d52edc3b653bbc21f4c764fa9c90c4e",
+ "position_sha256": "b6b9294a7e7e13d8d1a7821744a7fa8226fc1d318eaba916ce0900bb14dc91f1",
+ "input_sha256": "0b295838fea6477f616327ab6012863020f71c6d927bfdfd75e4387f94eb2a1c",
+ "proof_bytes": 187
+}

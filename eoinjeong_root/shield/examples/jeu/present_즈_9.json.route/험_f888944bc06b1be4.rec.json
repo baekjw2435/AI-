@@ -1,0 +1,27 @@
+{
+ "id": "험_f888944bc06b1be4",
+ "syllable": "험",
+ "used_route_words": [
+  "즈브스킨",
+  "험할험"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000903,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "b326a00dc216d591585ef23167a56356f680ef6d07d5c48e123caa51a9591413",
+ "position_sha256": "f888944bc06b1be49f58921765a2224851c1622ae3eaca9d3a03e5d0efb6c1d5",
+ "input_sha256": "7ef395b9dd2110b68942381153808094c7053935351fb72d6986a578ebab86dd",
+ "proof_bytes": 1264
+}

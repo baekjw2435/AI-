@@ -1,0 +1,29 @@
+{
+ "id": "밑_6b4c8bca9ac9f0b5",
+ "syllable": "밑",
+ "used_route_words": [
+  "샅굴",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000149,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "655a960ef75b1d0982d8a998878c8358eb6c6e8f9361b5758d3c0c31780b615a",
+ "position_sha256": "6b4c8bca9ac9f0b5682a14f245b423efea6375d6ac7a6d256495fdb05fa8bf0b",
+ "input_sha256": "f6f9296871e53601ee65879bebf3c92a23b327682635eef6e9cdbbd5464ef288",
+ "proof_bytes": 124
+}

@@ -1,0 +1,27 @@
+{
+ "id": "름_643d313632522216",
+ "syllable": "름",
+ "used_route_words": [
+  "샅바씨름",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.053226,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "5d9778a673df365ffca0ecc2216eaaa77b119fa99664994891369506c635df80",
+ "position_sha256": "643d3136325222169b9fea29528591f997a0839bca431e2746250c91894633c9",
+ "input_sha256": "63786e643125c86296d04556c86de18a50f590cab8068d10dcaacce15a9afb39",
+ "proof_bytes": 9124
+}

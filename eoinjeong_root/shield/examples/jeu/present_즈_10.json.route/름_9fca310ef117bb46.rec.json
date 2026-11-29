@@ -1,0 +1,31 @@
+{
+ "id": "름_9fca310ef117bb46",
+ "syllable": "름",
+ "used_route_words": [
+  "굴대두겁",
+  "늠름",
+  "샅굴",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.00785,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "9e5d3edbd647cca19a181952e327459b0e630678f96bef61eb0bba4b12cd40e0",
+ "position_sha256": "9fca310ef117bb46088413ef84a9dcfeec649e60c678126e50832b85a63d5ee3",
+ "input_sha256": "8e3ccb47b49ab86cd0a41d562898a17681232943bbc5fe77617a91896b9c2145",
+ "proof_bytes": 3761
+}

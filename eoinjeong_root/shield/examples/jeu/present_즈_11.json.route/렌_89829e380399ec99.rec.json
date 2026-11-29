@@ -1,0 +1,31 @@
+{
+ "id": "렌_89829e380399ec99",
+ "syllable": "렌",
+ "used_route_words": [
+  "득득",
+  "득첩",
+  "을종근로소득",
+  "즈브스킨",
+  "첩첩",
+  "형태로만들어선물하고싶은마음카가미네렌"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.010062,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "b4bb48bf75933cc2606c6687c2137219ee98160b9967b8a8d1446c7ff50def12",
+ "position_sha256": "89829e380399ec99cc89722f041bdf6be2f239e943a03ae47c8ae29b2cce04fe",
+ "input_sha256": "cc50542c22078a2caed79833d8eff932940999a36e3abed722cd2f486eb0ec5d",
+ "proof_bytes": 6687
+}

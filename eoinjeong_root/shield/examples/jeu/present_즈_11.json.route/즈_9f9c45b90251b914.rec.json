@@ -1,0 +1,28 @@
+{
+ "id": "즈_9f9c45b90251b914",
+ "syllable": "즈",
+ "used_route_words": [
+  "룻스키즈",
+  "즈브스킨",
+  "획법"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000314,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "40d0872ffbc9c57561bda0efa747c3a3bfb7f14800332ddf402ec0507bbc6007",
+ "position_sha256": "9f9c45b90251b9144d3a3bd2eaf0c610242394a5feac79e20136b63684231365",
+ "input_sha256": "96e8811bfaac96598a73823cfcc639250f1d95e5bba7183cfa6e115ad200a9d9",
+ "proof_bytes": 423
+}

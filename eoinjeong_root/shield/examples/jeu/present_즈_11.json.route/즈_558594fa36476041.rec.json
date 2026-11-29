@@ -1,0 +1,29 @@
+{
+ "id": "즈_558594fa36476041",
+ "syllable": "즈",
+ "used_route_words": [
+  "겐키드럭스토어즈",
+  "겔렌데슈프링겐",
+  "샅흰검은말율",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000356,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "053ce0e72d6750a105e09b6544b5f2395a64086c526690700fac92eec229e5e4",
+ "position_sha256": "558594fa36476041cfb0935b33a98c2eb7e7dcc2fb39cbd1982a3cfb82f705c3",
+ "input_sha256": "8890a4d3214b4c0271ab4598a8d79c5402ebf29463bd289e1a9356b0da8eebb4",
+ "proof_bytes": 428
+}

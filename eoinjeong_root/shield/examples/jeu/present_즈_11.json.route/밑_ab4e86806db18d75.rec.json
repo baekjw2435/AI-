@@ -1,0 +1,28 @@
+{
+ "id": "밑_ab4e86806db18d75",
+ "syllable": "밑",
+ "used_route_words": [
+  "뜸마을",
+  "뜸통뜸",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.002424,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "b422f2af8e1bcfa0aa756201afb771d710d3fbbedbb2b34555eb7f5ea5470bac",
+ "position_sha256": "ab4e86806db18d7528232fc5705a564734347b43d0061b4c48db4b6b60ab2f52",
+ "input_sha256": "2673e0462b9a7fe583086f7d984d2cd062573de9e10cb288a58d444395cd7171",
+ "proof_bytes": 2220
+}

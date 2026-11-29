@@ -1,0 +1,31 @@
+{
+ "id": "섭_5152d0d982ecd17b",
+ "syllable": "섭",
+ "used_route_words": [
+  "득첩",
+  "뜻밖의모험",
+  "즈브스킨",
+  "첩섭",
+  "첩첩",
+  "험득"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000146,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "655a960ef75b1d0982d8a998878c8358eb6c6e8f9361b5758d3c0c31780b615a",
+ "position_sha256": "5152d0d982ecd17ba477fdc6199062a28eee1f77a060061d39b2b8557ac893b2",
+ "input_sha256": "18d14595eaea16a39467882219ddefb298aeddd664d91ac462e38d14406c17eb",
+ "proof_bytes": 124
+}

@@ -1,0 +1,27 @@
+{
+ "id": "톡_49d361dd90600053",
+ "syllable": "톡",
+ "used_route_words": [
+  "즈브스킨",
+  "틱톡"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.026272,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "8c480bba032ad9d7f520bfd7188e394b6fc134e3ebe228edc06ad189675349b2",
+ "position_sha256": "49d361dd90600053a68f34090db191309d714c145bdb2511c2703f979899b2e3",
+ "input_sha256": "4a97dc4127f8f7e319e0e33df9e92bd372f55728161b796d1c3024725166f9fa",
+ "proof_bytes": 16055
+}

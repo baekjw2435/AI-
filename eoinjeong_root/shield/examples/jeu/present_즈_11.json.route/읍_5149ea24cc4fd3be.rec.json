@@ -1,0 +1,31 @@
+{
+ "id": "읍_5149ea24cc4fd3be",
+ "syllable": "읍",
+ "used_route_words": [
+  "득법",
+  "뜸마을",
+  "법원읍",
+  "을종근로소득",
+  "읍읍",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.002067,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "5d26696e25768b70bfe543128bda7693fdfc77116f675af765d43719b549ac36",
+ "position_sha256": "5149ea24cc4fd3be35db716311fbd7b02ea55cef15931b229828bdbb64716e40",
+ "input_sha256": "a83d157524d3e5b365b2afc54eaadd5b75726d228817db8f9c89c94eedf2ac39",
+ "proof_bytes": 1497
+}

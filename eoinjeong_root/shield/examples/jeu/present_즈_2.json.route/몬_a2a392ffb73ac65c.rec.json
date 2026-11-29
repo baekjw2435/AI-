@@ -1,0 +1,26 @@
+{
+ "id": "몬_a2a392ffb73ac65c",
+ "syllable": "몬",
+ "used_route_words": [
+  "즈보우몬"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.001353,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "6cc4e237a0d57f84762142e9c477d83544e44f252bb5f39eaa6dcd53172897cf",
+ "position_sha256": "a2a392ffb73ac65c1d85ed0e96025d5eff7d4123cf82a04487ebc90a20128eff",
+ "input_sha256": "b5dac15daf8adf2cf43c074dc70f2639b9e42e258d837a884e4ee3311f64fd8c",
+ "proof_bytes": 772
+}

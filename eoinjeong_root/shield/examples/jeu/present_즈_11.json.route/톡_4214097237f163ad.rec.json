@@ -1,0 +1,29 @@
+{
+ "id": "톡_4214097237f163ad",
+ "syllable": "톡",
+ "used_route_words": [
+  "뜸마을",
+  "을종근로소득",
+  "즈브스킨",
+  "틱톡"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.006399,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "c16bdacfd1643e8948c26fae739e72d90472c29ffa51df8b448db8b4ca820ad7",
+ "position_sha256": "4214097237f163adee1ed9aaa3582de48d1c9fa7100909b393475e13452b40da",
+ "input_sha256": "b878f3003bd68df35f04346b4cb06801fa8e87a3729df91279aeb9d83ac94e00",
+ "proof_bytes": 5457
+}

@@ -1,0 +1,31 @@
+{
+ "id": "즐_06d9005e0291566e",
+ "syllable": "즐",
+ "used_route_words": [
+  "굴대두겁",
+  "샅굴",
+  "쇄소건즐",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.002353,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "8b968a58bd683b5b2829e1ab3218f5f49c193a602deac4c55b47870bc44b65b0",
+ "position_sha256": "06d9005e0291566ef134d7ba68097f6e7a39e65cbee42a219e0b1f7fa59ae5a0",
+ "input_sha256": "37b84f0be3dd35e237d765a5153f1c429e5c58ac0e33915b67cde751ae2c69be",
+ "proof_bytes": 2694
+}

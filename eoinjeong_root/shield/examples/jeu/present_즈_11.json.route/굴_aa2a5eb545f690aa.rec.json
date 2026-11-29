@@ -1,0 +1,30 @@
+{
+ "id": "굴_aa2a5eb545f690aa",
+ "syllable": "굴",
+ "used_route_words": [
+  "샅굴",
+  "샅흰검은말율",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000327,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "ca121f374a89e6bcb0010656353f264e03e6581a5c8baaa347017511343f86e1",
+ "position_sha256": "aa2a5eb545f690aafd7307fde62b0be2037cdc8bea562fbdcb6bb20516cf32d3",
+ "input_sha256": "0295e898f0799c998191d406315f7a24a38b0bf3550151a674d0cc347068fa8d",
+ "proof_bytes": 333
+}

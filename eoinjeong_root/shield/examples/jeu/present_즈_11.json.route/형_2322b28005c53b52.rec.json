@@ -1,0 +1,33 @@
+{
+ "id": "형_2322b28005c53b52",
+ "syllable": "형",
+ "used_route_words": [
+  "늠률",
+  "늠름",
+  "샅바씨름",
+  "율현마을",
+  "을자형",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000282,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "b6a0dd9d2e616a870891c3c5181e9bac01235e17c2f54eb91020bc66e799264c",
+ "position_sha256": "2322b28005c53b526f566a7f46fa64576219c257effa523a67d7a20ff673a92c",
+ "input_sha256": "f474a5fa2c819942b6c0e62187616dd1b0f05f859c73cbeae0abc939459c9ac5",
+ "proof_bytes": 363
+}

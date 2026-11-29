@@ -1,0 +1,31 @@
+{
+ "id": "형_8444ea4f61e26f6e",
+ "syllable": "형",
+ "used_route_words": [
+  "득득",
+  "득첩",
+  "을종근로소득",
+  "즈브스킨",
+  "첩첩",
+  "형형"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.012876,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "c5fb2d696db2c381265b9711be0b2e893d314b99108abb790614c3e89322d803",
+ "position_sha256": "8444ea4f61e26f6e4092d7113964f3b5b87242e540c9c92e8d952778574f1be4",
+ "input_sha256": "def89c7d6b166e34fcdf3041dcdc798968e5e2c47cfd0bc756e3abe0ff5c9da5",
+ "proof_bytes": 6942
+}

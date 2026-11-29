@@ -1,0 +1,29 @@
+{
+ "id": "득_3141c68e361f89cf",
+ "syllable": "득",
+ "used_route_words": [
+  "뜸마을",
+  "뜸통뜸",
+  "즈브스킨",
+  "험득"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.001888,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "299e1ebf432b79ee3e31b3d5f09238f9d3f9af2a02c01d9b4b97e8753d55ba70",
+ "position_sha256": "3141c68e361f89cf8cff07bbf4a780b1b134f848cb79d5c3fd2241dd7d1f623c",
+ "input_sha256": "6043f6d0c989ddcf4d2321f9961f2dc90f4b16a568835629afa79eefab61a8a9",
+ "proof_bytes": 1248
+}

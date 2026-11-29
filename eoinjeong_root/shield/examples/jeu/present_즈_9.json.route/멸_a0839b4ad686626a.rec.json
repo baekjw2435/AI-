@@ -1,0 +1,29 @@
+{
+ "id": "멸_a0839b4ad686626a",
+ "syllable": "멸",
+ "used_route_words": [
+  "권리행사방해죄",
+  "읍권",
+  "죄멸",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000143,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "655a960ef75b1d0982d8a998878c8358eb6c6e8f9361b5758d3c0c31780b615a",
+ "position_sha256": "a0839b4ad686626a9cf6722b2d7e2d9825f1a99bd8c773277bd3b2fcde4595fa",
+ "input_sha256": "6d716dba27f2af8f3a09de601f5466f3d9773f93102316c2a600e57da2dfc42f",
+ "proof_bytes": 124
+}

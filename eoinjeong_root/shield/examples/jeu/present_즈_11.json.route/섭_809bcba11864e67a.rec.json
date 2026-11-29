@@ -1,0 +1,31 @@
+{
+ "id": "섭_809bcba11864e67a",
+ "syllable": "섭",
+ "used_route_words": [
+  "득첩",
+  "뜸마을",
+  "을종근로소득",
+  "즈브스킨",
+  "첩섭",
+  "첩첩"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000207,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "e9eca380b50b17dc4321eb8c3388bbb620d453965fbc41c24dd6784bed12a036",
+ "position_sha256": "809bcba11864e67a7968a2f1fdcbd57f881dd5b7659a714effb5dc71ae53eeb3",
+ "input_sha256": "9c416baf6a45b82282c614151f4ead4f86bba693e080ed11e14e37669a042df9",
+ "proof_bytes": 152
+}

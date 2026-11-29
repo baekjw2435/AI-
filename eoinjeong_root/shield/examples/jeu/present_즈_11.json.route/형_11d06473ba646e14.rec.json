@@ -1,0 +1,31 @@
+{
+ "id": "형_11d06473ba646e14",
+ "syllable": "형",
+ "used_route_words": [
+  "늠률",
+  "늠름",
+  "샅바씨름",
+  "율현마을",
+  "을지형",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000368,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "af72b8c636dfa136f7463d5a0cbb68a668e4e3bc2930b39dddcfb84eec40c60b",
+ "position_sha256": "11d06473ba646e149dfe9a65eb17d5356d6dcc9294a6b45cab12bbabc8361c6a",
+ "input_sha256": "16da905edc0d052e8c6bc0299bd0781fa1725bd8d8fc3794bb18dded9a7c946e",
+ "proof_bytes": 479
+}

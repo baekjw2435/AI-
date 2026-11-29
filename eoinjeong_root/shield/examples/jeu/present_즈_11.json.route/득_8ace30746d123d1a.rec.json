@@ -1,0 +1,29 @@
+{
+ "id": "득_8ace30746d123d1a",
+ "syllable": "득",
+ "used_route_words": [
+  "넨장맞을",
+  "뜻밖",
+  "을종근로소득",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.003901,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "550004511c494994b7797852091779934e95fc550f28a976df8d00b8e5779acc",
+ "position_sha256": "8ace30746d123d1a679b8ac0e165fa382777673c7cf1d3602be833fd084c0e61",
+ "input_sha256": "277fe0f4c8ce130a9dd95cbae165e6e92db694c8fc84b183ffb8b2d0b90d95ce",
+ "proof_bytes": 2883
+}

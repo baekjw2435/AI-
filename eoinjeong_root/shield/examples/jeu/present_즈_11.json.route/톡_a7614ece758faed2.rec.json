@@ -1,0 +1,29 @@
+{
+ "id": "톡_a7614ece758faed2",
+ "syllable": "톡",
+ "used_route_words": [
+  "득득",
+  "뜻밖의이득",
+  "즈브스킨",
+  "틱톡"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.024584,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "8a6af0bc3a051a72432df3773ddc7f02a0752dcc24dde60f926fa41f8ef74706",
+ "position_sha256": "a7614ece758faed2500959c8b74a5e0a48836e6251e4a4d2e2a410664f715537",
+ "input_sha256": "59812ce211b01e2a0d960e7d6f629b72786fb1492785437c8ad87572c1d826a9",
+ "proof_bytes": 15549
+}

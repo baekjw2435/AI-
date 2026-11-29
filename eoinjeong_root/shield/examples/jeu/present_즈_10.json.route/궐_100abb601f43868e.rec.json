@@ -1,0 +1,32 @@
+{
+ "id": "궐_100abb601f43868e",
+ "syllable": "궐",
+ "used_route_words": [
+  "늠률",
+  "늠름",
+  "샅바씨름",
+  "율현마을",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.00079,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "a26b8e1517fd40685932468c901b0fbb505088734ada5389cb9734d141d5c823",
+ "position_sha256": "100abb601f43868e196f5e23e1a266cfdf756164bf8cff2b2ea3be5a531a57fa",
+ "input_sha256": "e9b0810d4e1641093d921defa70f3d20fad0019545c6cb3c8ea73cd0c8734555",
+ "proof_bytes": 674
+}

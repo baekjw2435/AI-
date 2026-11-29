@@ -1,0 +1,33 @@
+{
+ "id": "을_b362e091b57951e1",
+ "syllable": "을",
+ "used_route_words": [
+  "득득",
+  "득첩",
+  "섭도마을",
+  "섭섭",
+  "을종근로소득",
+  "즈브스킨",
+  "첩섭",
+  "첩첩"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000628,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "652587d11465b38d9dbd75876024e6cda69a191d9335d8ab11f350504ad8b659",
+ "position_sha256": "b362e091b57951e1162de724c5f950ccf90ed428fe102eeac2562b275f6575b1",
+ "input_sha256": "b93e6052fb8dc68b77af813b88efd727d1615e6f596e0bca7a0de37521ffec49",
+ "proof_bytes": 1322
+}

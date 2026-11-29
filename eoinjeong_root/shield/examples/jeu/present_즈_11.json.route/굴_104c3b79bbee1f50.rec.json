@@ -1,0 +1,31 @@
+{
+ "id": "굴_104c3b79bbee1f50",
+ "syllable": "굴",
+ "used_route_words": [
+  "겁겁",
+  "겁나는얼굴",
+  "겁낼겁",
+  "뜸마을",
+  "을종근로소득",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000145,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "655a960ef75b1d0982d8a998878c8358eb6c6e8f9361b5758d3c0c31780b615a",
+ "position_sha256": "104c3b79bbee1f5095ee5a23dc4361fca912d025871b7fc3396b7209c673d0d9",
+ "input_sha256": "3cfa8b26cab47cf18426d3646fb803c1037da9210b6a2eaed68b2dd6bf342529",
+ "proof_bytes": 124
+}

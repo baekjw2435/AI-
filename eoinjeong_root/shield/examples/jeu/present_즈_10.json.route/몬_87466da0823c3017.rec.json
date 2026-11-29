@@ -1,0 +1,32 @@
+{
+ "id": "몬_87466da0823c3017",
+ "syllable": "몬",
+ "used_route_words": [
+  "냐냐",
+  "냐냐냐냐냐냐냐",
+  "냐짱",
+  "즈보우몬",
+  "즈브스킨",
+  "짱갈래즈",
+  "짱짱"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.000306,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "3b34c70870b9203fa7e470462af4dcc7084672f250f8ca2c7bc41cd21260316c",
+ "position_sha256": "87466da0823c30179ebe1dd66b0af05d133fbc2a424088c510cc082a7ab5e90b",
+ "input_sha256": "db60441af6a6be1aedb3e0bda6fbde41e9c1c1b8d63710ecf4b950284086e48d",
+ "proof_bytes": 416
+}

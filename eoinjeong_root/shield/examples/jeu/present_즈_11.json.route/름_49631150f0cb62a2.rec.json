@@ -1,0 +1,29 @@
+{
+ "id": "름_49631150f0cb62a2",
+ "syllable": "름",
+ "used_route_words": [
+  "밑틀",
+  "샅굴",
+  "즈브스킨",
+  "틀기름"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.001584,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "fb45511f18258e3b0ee7ced90f07b593f2e4e261ba3fda3fa5a7d087d9fc1de4",
+ "position_sha256": "49631150f0cb62a2edf37090b48ba175d4baf93982de948155144776dd748359",
+ "input_sha256": "042828f6be22eedf91026d25df9be3171c90ff4a6fd257d43013b1cfc8e83c3a",
+ "proof_bytes": 2190
+}

@@ -1,0 +1,31 @@
+{
+ "id": "율_f9c364a3edc26519",
+ "syllable": "율",
+ "used_route_words": [
+  "득득",
+  "득죄",
+  "뜻밖의모험",
+  "죄율",
+  "즈브스킨",
+  "험득"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000274,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "28673d70150ce55ccaae8caec51e60ea1afb5a2a81da1d81c22b074cccc34911",
+ "position_sha256": "f9c364a3edc26519000187e646848b2c71ed7ceae458934cb3055c96a58df8cd",
+ "input_sha256": "b1069dfbb5f3838411ed8c1520a8a39d52a0efade062f163749be42a4162df4b",
+ "proof_bytes": 340
+}

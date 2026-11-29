@@ -1,0 +1,29 @@
+{
+ "id": "톤_0f70050bfdb8dc2f",
+ "syllable": "톤",
+ "used_route_words": [
+  "득득",
+  "을종근로소득",
+  "즈브스킨",
+  "펠레톤"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000406,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "0f393e8c8b89f5c51ff51db2c335b2775bad4aef8f4eb13683f6f6499937788e",
+ "position_sha256": "0f70050bfdb8dc2fe7ff7a059a6f32d9e7577fc7a99c2a4cbce24c56a280e98f",
+ "input_sha256": "f8aed60c38c108a73c5ed63ccec095e526d9ddb37598455e1fecae20a44430bd",
+ "proof_bytes": 378
+}

@@ -1,0 +1,29 @@
+{
+ "id": "멱_4fafdeff3eeeb63d",
+ "syllable": "멱",
+ "used_route_words": [
+  "샅흰검은말율",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.005704,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "71dd788c9e745ba543ba8dce451aed1bac4214ab39edc4a31a61fc7890a3931b",
+ "position_sha256": "4fafdeff3eeeb63df9ff6554293ec0955ea4fe4bb7ff66e236a54eb53473b6ec",
+ "input_sha256": "25094cc592c445ae2f215e61a369778bad30a3db2fa4705bd52d234f0b23603e",
+ "proof_bytes": 6577
+}

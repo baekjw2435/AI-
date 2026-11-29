@@ -1,0 +1,31 @@
+{
+ "id": "섭_12b3947b2fd6369b",
+ "syllable": "섭",
+ "used_route_words": [
+  "득득",
+  "득첩",
+  "을종근로소득",
+  "즈브스킨",
+  "첩섭",
+  "첩첩"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000707,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "7f711826190bf8a90b7719a1ff8aea2e0bcaf77b3c2a4815b677d6c15627990e",
+ "position_sha256": "12b3947b2fd6369b79f8f6d0799f1ff266df31b9aaaa2a1becc7992f12679c96",
+ "input_sha256": "ffb00cb3c49525cdd355cbe12b2f3a4c63774016ac50f36a6096de6199cbf376",
+ "proof_bytes": 1352
+}

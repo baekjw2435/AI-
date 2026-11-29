@@ -1,0 +1,29 @@
+{
+ "id": "밑_cf5e366d791aee9a",
+ "syllable": "밑",
+ "used_route_words": [
+  "늠균",
+  "늠름",
+  "샅바씨름",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.001446,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "96226c5a1faab0e711da83e89106ab34d59155b8a8cb285c272f1ccb7288b669",
+ "position_sha256": "cf5e366d791aee9a76a09aa64ce95284943701037755fd6e4e6104b23b020323",
+ "input_sha256": "c1cbc8e6b577f21d3fdf800f3aefe410676c879b1dc4282f2b58e0a996b4cb62",
+ "proof_bytes": 1008
+}

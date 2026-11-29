@@ -1,0 +1,29 @@
+{
+ "id": "율_edf13073986486f4",
+ "syllable": "율",
+ "used_route_words": [
+  "득득",
+  "득죄",
+  "죄율",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.00737,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "dc7c6639dd5f0f75083d10fa6af3f7e6e57700cfa5585c14180ecc4551b2d9f1",
+ "position_sha256": "edf13073986486f4ce8665974918fb7f60bb8176933a71ed91b8d70812d815e5",
+ "input_sha256": "8895bc5d9273479700d5a07662ad3d88840ddf0bfc02e1b034c7470208b77e3f",
+ "proof_bytes": 4159
+}

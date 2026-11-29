@@ -1,0 +1,29 @@
+{
+ "id": "곽_670a2c21ef811560",
+ "syllable": "곽",
+ "used_route_words": [
+  "읍권",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.001041,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "dbaf9fe55c55da920c44f1607c98cc387e3d275398f7139e893e3170cf55f508",
+ "position_sha256": "670a2c21ef8115608d3b6cb4b7b0a6af6519e0fa885eff07d9b13d805ffed019",
+ "input_sha256": "29f9f73c137c082e91ba7b826f3904ab45e506d50f50bb17396dddf89109ee42",
+ "proof_bytes": 1991
+}

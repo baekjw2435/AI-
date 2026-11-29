@@ -1,0 +1,33 @@
+{
+ "id": "득_a92b25b180a8fd19",
+ "syllable": "득",
+ "used_route_words": [
+  "늠률",
+  "늠름",
+  "샅바씨름",
+  "율현마을",
+  "을종근로소득",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000964,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "1e084090039e63ee46e55b5edc87f7dc1002b76aa9268b1550916b79dc00023a",
+ "position_sha256": "a92b25b180a8fd19c053993f90d6f2cccf354dfc866c1dfffe284e27d9c55ac8",
+ "input_sha256": "e3264b9c662a9db3ef82484ae5c38f7af6ba304a55e3c2005c40a92570013630",
+ "proof_bytes": 633
+}

@@ -1,0 +1,31 @@
+{
+ "id": "형_f543da016e85d057",
+ "syllable": "형",
+ "used_route_words": [
+  "득득",
+  "득표율",
+  "율현마을",
+  "을자형",
+  "즈브스킨",
+  "획득"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.00057,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "861998d3565101a123c0311dcb01f0a0ac8f29e68bfb91f202cc819be950ee14",
+ "position_sha256": "f543da016e85d05742d9afad82a7039e17dfae2cde12647a2dacd14eea195176",
+ "input_sha256": "4f0c572c1dd1e10024ba452586f5845700aa61143d57cb7a10ecdcd9d6e7aa41",
+ "proof_bytes": 508
+}

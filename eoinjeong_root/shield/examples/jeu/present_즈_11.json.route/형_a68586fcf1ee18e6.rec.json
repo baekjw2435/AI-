@@ -1,0 +1,29 @@
+{
+ "id": "형_a68586fcf1ee18e6",
+ "syllable": "형",
+ "used_route_words": [
+  "샅흰검은말율",
+  "율현마을",
+  "을자형",
+  "즈브스킨"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.002144,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "64185d6f8916dda9bfb58b15734f1e4b5fe93be990802ac1d8174349a8deab02",
+ "position_sha256": "a68586fcf1ee18e6f9cdff1684621b6362fcc35a647105ee9b22a2c8803886f7",
+ "input_sha256": "80028a484af22281ed07f801195c9c9a3f3346068ef0501368f485fb5b846f6d",
+ "proof_bytes": 983
+}

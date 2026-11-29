@@ -1,0 +1,31 @@
+{
+ "id": "형_d661c3d73fde9e11",
+ "syllable": "형",
+ "used_route_words": [
+  "샅흰검은말율",
+  "율현마을",
+  "을자형",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000738,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "bb83ab4e68526a7c238544f11e37811d0b82b516cd9026845965666db73331f5",
+ "position_sha256": "d661c3d73fde9e117871cd365697eff84a24702016acf1cb3621bd1603f8ba4f",
+ "input_sha256": "1618364c2d4f7e7f3df6b98f2dbed53bfd24f4ea9f212e1a1d31ed446e753fff",
+ "proof_bytes": 353
+}

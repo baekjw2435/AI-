@@ -1,0 +1,33 @@
+{
+ "id": "섭_36cd2dae3027ad50",
+ "syllable": "섭",
+ "used_route_words": [
+  "권삼득",
+  "득첩",
+  "샅흰검은말율",
+  "잇샅",
+  "즈브스킨",
+  "첩섭",
+  "첩첩",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000242,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "e9eca380b50b17dc4321eb8c3388bbb620d453965fbc41c24dd6784bed12a036",
+ "position_sha256": "36cd2dae3027ad508df6baf31d9bf403e16c513f0cd5c8d8f2374eaf2135f8a2",
+ "input_sha256": "556a29b36a0596eeff5c8a19d3ec82f8a767cfa0c7700bf36a42530181272913",
+ "proof_bytes": 152
+}

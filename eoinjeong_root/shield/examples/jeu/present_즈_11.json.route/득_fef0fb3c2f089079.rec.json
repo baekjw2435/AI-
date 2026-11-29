@@ -1,0 +1,31 @@
+{
+ "id": "득_fef0fb3c2f089079",
+ "syllable": "득",
+ "used_route_words": [
+  "권삼득",
+  "샅흰검은말율",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿",
+  "험득"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000236,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "af699c9c5ab4dbc40800c77af47cd255d5fafd3bac38ba89841aed4760a53104",
+ "position_sha256": "fef0fb3c2f089079377cbf9727eb1c51439372aef5d34ce19b679b54285b15cb",
+ "input_sha256": "d97f44ba87cce76e537a71fec21dab46ff8582b8955e37a9d2575872d55bee5a",
+ "proof_bytes": 409
+}

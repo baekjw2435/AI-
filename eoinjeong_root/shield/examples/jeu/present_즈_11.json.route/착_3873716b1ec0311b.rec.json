@@ -1,0 +1,31 @@
+{
+ "id": "착_3873716b1ec0311b",
+ "syllable": "착",
+ "used_route_words": [
+  "득득",
+  "득첩",
+  "을종근로소득",
+  "즈브스킨",
+  "첩첩",
+  "형착"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.073891,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "aa8372ae33e062f998889f9c9c8418a76d56d7c23e0433fc5d9b38cc0c7209ca",
+ "position_sha256": "3873716b1ec0311bd96b4fc9bbe946cc5ef741b83ab426f8f4abb6ce4e3caaac",
+ "input_sha256": "d6cf72bb3e4a26ea1a489f82688ac752f349d7edb1ed460d4b35bf3d6e4c58c1",
+ "proof_bytes": 26097
+}

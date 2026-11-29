@@ -1,0 +1,31 @@
+{
+ "id": "률_d035c2e078c536b3",
+ "syllable": "률",
+ "used_route_words": [
+  "늠률",
+  "늠름",
+  "샅바씨름",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.009287,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "42ea2c72fd5140049989a740b0a0e83f2e2f8d9aa6ed7489b551e19e5f4ec688",
+ "position_sha256": "d035c2e078c536b307530a1605be9702ed2604e8d96d68b3ee27c7ee338686b7",
+ "input_sha256": "7224cd577528806868c3b2b4f94b05474c8a3f0f75da33ac64370a075810c8b3",
+ "proof_bytes": 900
+}

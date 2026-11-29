@@ -1,0 +1,31 @@
+{
+ "id": "곽_b80fd932cdc30a40",
+ "syllable": "곽",
+ "used_route_words": [
+  "늠률",
+  "늠름",
+  "샅바씨름",
+  "잇샅",
+  "즈브스킨",
+  "킨더초콜릿"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.003345,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "3bc32601c506fc282e7f456fea94c912bd98571c1e8890c6d474c6a53a413ffa",
+ "position_sha256": "b80fd932cdc30a4031ec96e8adf8decb3ae3103d6fccd7e105c8903fb7652c3e",
+ "input_sha256": "d69e501671fb7fde7b2f4eabacc41c86e45f2274ed78d2f825237dfe62199887",
+ "proof_bytes": 2406
+}
