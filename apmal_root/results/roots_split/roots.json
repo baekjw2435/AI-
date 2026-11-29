@@ -434,20 +434,22 @@
   "units": 12,
   "batches": 4,
   "spent_seconds_by_batch": [
-   542.0,
+   1808.7,
    101.3,
-   181.0,
-   0.0
+   1628.3,
+   1265.6
   ]
  },
  "R056": {
   "syllable": "융",
   "value": null,
-  "units_accepted": [],
+  "units_accepted": [
+   "R056_U000"
+  ],
   "units": 8,
   "batches": 4,
   "spent_seconds_by_batch": [
-   0.0,
+   1191.0,
    0.0,
    0.0,
    0.0
