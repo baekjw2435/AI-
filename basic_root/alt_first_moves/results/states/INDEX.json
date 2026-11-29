@@ -2676,6 +2676,26 @@
    },
    "position_sha256": "837681c66fba2f08a0abdabc4c22682250a00d822d21277e8b54d5958811f3d5",
    "input_sha256": "81ba9065e749db8a40af3ef01f22b67f3629662198633a230b4a8d7922c34551"
+  },
+  {
+   "release_tag": "guop3683-states-2026-11-29-s5",
+   "asset": "0531cbd3ca48ed3c9e71a71cf15adf064ef0c59865482a57f6feb2d63f6ad70b.tt.gz",
+   "url": "https://github.com/baekjw2435/AI-/releases/download/guop3683-states-2026-11-29-s5/0531cbd3ca48ed3c9e71a71cf15adf064ef0c59865482a57f6feb2d63f6ad70b.tt.gz",
+   "gz_sha256": "0531cbd3ca48ed3c9e71a71cf15adf064ef0c59865482a57f6feb2d63f6ad70b",
+   "gz_bytes": 196878579,
+   "state_sha256": "17accec721d71f3ca7c605621466a81aa14ac75b36721602e83f7b75998b3a7c",
+   "state_bytes": 256000096,
+   "carried_search_seconds": 27600.0,
+   "work_path": "guop3683_A1/면/state.tt",
+   "note": "2026-11-29 구간 5 끝난 기본 면 상태(탐색 27,600초 포함, 미확정)",
+   "staged": "2026-11-29 19:44:20",
+   "uploaded_verified": "2026-11-29 19:46:32",
+   "position": {
+    "initial_syllable": "면",
+    "history": []
+   },
+   "position_sha256": "837681c66fba2f08a0abdabc4c22682250a00d822d21277e8b54d5958811f3d5",
+   "input_sha256": "81ba9065e749db8a40af3ef01f22b67f3629662198633a230b4a8d7922c34551"
   }
  ]
 }
