@@ -1,0 +1,14 @@
+{
+ "release_tag": "guop3683-states-2026-11-29-pael",
+ "files": {
+  "a9179ac8cd4e314536a776c7a50afa600706b3ce17fcf73066f576ab7b82a42e.tt.gz": {
+   "sha256": "a9179ac8cd4e314536a776c7a50afa600706b3ce17fcf73066f576ab7b82a42e",
+   "bytes": 48721726,
+   "state_sha256": "90bd913ba2191a8225e0d626ac51265233a5c7e093c77a22efbac10b2dd79d06",
+   "work_path": "guop3683_A1/팰/state.tt",
+   "carried_search_seconds": 1203.75
+  }
+ },
+ "file_count": 1,
+ "total_bytes": 48721726
+}
