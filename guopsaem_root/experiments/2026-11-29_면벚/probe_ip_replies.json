@@ -1,0 +1,108 @@
+{
+ "state": "/home/user/AI-/.work/guop3683_myeonbeot/p_ip/state.tt",
+ "state_records": 8000000,
+ "root_key": [
+  "3bd7d1efe901586d",
+  "2b0aa9a57aa462b2"
+ ],
+ "note": "search records from the saved table only; not verdicts (verify_v4 decides)",
+ "counts": {
+  "win_for_opponent": 0,
+  "loss_for_opponent": 0,
+  "undecided": 7,
+  "not_in_table": 0
+ },
+ "children": [
+  {
+   "child": "c_0",
+   "group": 1674,
+   "word": "잎숟가락",
+   "key": [
+    "82694a50c2f28611",
+    "54b9bbd52d375640"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 3104225,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_1",
+   "group": 1675,
+   "word": "잎덧거름",
+   "key": [
+    "7ba4cc0484b704f0",
+    "098ef0e5c2d63863"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 33043394,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_2",
+   "group": 1676,
+   "word": "잎점무늬",
+   "key": [
+    "13ea1033aa91127f",
+    "a21c18d8285387d2"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 3383578,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_3",
+   "group": 1677,
+   "word": "잎밑",
+   "key": [
+    "f737c2ab9cd22309",
+    "bfef99cc3aa150e0"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 10181859,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_4",
+   "group": 1679,
+   "word": "잎삭",
+   "key": [
+    "73da36c72db85f34",
+    "da950d31a904219e"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 13655229,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_5",
+   "group": 1680,
+   "word": "잎자욱",
+   "key": [
+    "983e8b864ec05ecb",
+    "0d918414b703881c"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 23213234,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_6",
+   "group": 1681,
+   "word": "잎혀",
+   "key": [
+    "e15fd9077e328dbe",
+    "9bfc8eb78f728228"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 56689390,
+   "stored": "undecided"
+  }
+ ]
+}
