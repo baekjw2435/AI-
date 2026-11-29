@@ -100,10 +100,10 @@ def retrograde(g, fixed=None):
 def static_values(g, fixed=None):
     """보호막 0의 판정을 ModelV3(verify_v3.py)와 같은 정리로 계산한다.
     꼭짓점 = 받은 음절이 낼 수 있는 첫 음절의 집합, 묶음 = (낼 수 있는 꼭짓점들, 끝 꼭짓점) 별 단어 수.
-    1) 한 꼭짓점에서만 낼 수 있는 왕복 쌍 u→v, v→u는 적은 쪽만큼 서로 지움  2) 한 꼭짓점의 제자리 단어는 2로 나눈 나머지
-    3) 최소 고정점: 지는 후속이 있으면 승, 모든 후속이 승이면 제자리 단어가 남았을 때 승·없으면 패
-       (여러 꼭짓점에서 낼 수 있는 제자리 단어가 있으면 미정).
-    수(깊이): 승 = 1 + 가장 빠른 패 후속, 패 = 1 + 가장 늦은 승 후속, 제자리 단어로 이기면 2 + 가장 늦은 승 후속.
+    1) 한 꼭짓점에서만 낼 수 있는 돌림단어 쌍 u→v, v→u는 적은 쪽만큼 서로 지움  2) 한 꼭짓점의 회문은 2로 나눈 나머지
+    3) 최소 고정점: 지는 후속이 있으면 승, 모든 후속이 승이면 회문이 남았을 때 승·없으면 패
+       (여러 꼭짓점에서 낼 수 있는 회문이 있으면 미정).
+    수(깊이): 승 = 1 + 가장 빠른 패 후속, 패 = 1 + 가장 늦은 승 후속, 회문으로 이기면 2 + 가장 늦은 승 후속.
     fixed = {받은 음절: 'W'|'L'}: 그 음절의 꼭짓점을 그 값으로 고정(루트 결과).
     반환: (값 {받은 음절: ('W'|'L', 수 또는 None)}, 꼭짓점 정보)."""
     import heapq
@@ -125,7 +125,7 @@ def static_values(g, fixed=None):
         if not srcs:
             continue
         cnt[(srcs, vid[key(w[-1])])] += 1
-    # 1) 왕복 쌍  2) 제자리
+    # 1) 돌림단어 쌍  2) 회문
     for (srcs, t), c in list(cnt.items()):
         if len(srcs) == 1 and srcs[0] < t:
             r = ((t,), srcs[0])
@@ -233,19 +233,19 @@ class StaticModel:
         self.recv_v = {x: self.vid[key(x)] for x in self.recv}
 
     def sensitive(self, w):
-        """이 단어를 빼면 판정이 바뀔 수 있나: 제자리 묶음, 왕복 쌍 묶음, 12개 이하 묶음."""
+        """이 단어를 빼면 판정이 바뀔 수 있나: 회문 묶음, 돌림단어 쌍 묶음, 12개 이하 묶음."""
         grp = self.word_group.get(w)
         return grp is not None and (grp in self.loop or grp in self.paired or self.count[grp] <= 12)
 
     def effective(self, removed):
-        """판정을 바꿀 수 있는 것만 남긴다: 제자리·왕복 쌍 묶음의 단어, 그리고 다 써서 0이 된 묶음의 단어."""
+        """판정을 바꿀 수 있는 것만 남긴다: 회문·돌림단어 쌍 묶음의 단어, 그리고 다 써서 0이 된 묶음의 단어."""
         by = collections.Counter(self.word_group[w] for w in removed if w in self.word_group)
         return frozenset(w for w in removed if w in self.word_group and (
             self.word_group[w] in self.loop or self.word_group[w] in self.paired
             or by[self.word_group[w]] >= self.count[self.word_group[w]]))
 
     def _vertex_struct(self, v, rc):
-        """꼭짓점 v의 (후속 집합, 단독 제자리 홀짝, 공유 제자리 있음) — rc: 묶음 → 정리된 개수."""
+        """꼭짓점 v의 (후속 집합, 단독 회문 홀짝, 공유 회문 있음) — rc: 묶음 → 정리된 개수."""
         succ, loop1, shloop = set(), 0, False
         for grp in self.groups_by_src[v]:
             c = rc(grp)

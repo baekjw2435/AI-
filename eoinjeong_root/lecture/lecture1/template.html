@@ -361,16 +361,16 @@ R.move = s => {
   }
   const tagsX = sx + (s.dueum ? 230 : 0);
   (s.tags || []).forEach((tg, i) => {
-    const cls = tg === '모두 지는 수' ? 'tagl' : tg === '유일한 이기는 수' ? 'tagw' : tg === '제자리 단어' ? 'tagg' : 'tag';
+    const cls = tg === '모두 지는 수' ? 'tagl' : tg === '유일한 이기는 수' ? 'tagw' : (tg === '회문' || tg === '돌림단어' || tg === '두음으로 같은 음절') ? 'tagg' : 'tag';
     const p = E('div', 'pill ' + cls, esc(tg)); place(p, tagsX + i * 260, cy + size / 2 + 22); A(p, POP, { delay: 1000 + i * 150, duration: 600 });
   });
   const tEnd = 650 + n * 60 + 250;
   const lastX = sx + (n - 1) * (size + gap) + size / 2;
-  const loop = s.tags && s.tags.includes('제자리 단어');
+  const loop = s.tags && (s.tags.includes('회문') || s.tags.includes('두음으로 같은 음절'));
   if (loop) {
     curve(`M${lastX},${cy - size / 2 - 10} C${lastX},${120} 330,${100} 330,${250}`, C.gold, 7, tEnd, 700, 'ahg');
     at(tEnd + 650, () => { burst(330, 300, [C.gold, C.goldHi], 60, 8); });
-    stamp('같은 음절로!', 'g', 1330, 200, tEnd + 700);
+    stamp(s.tags.includes('회문') ? '회문!' : '같은 음절로!', 'g', 1330, 200, tEnd + 700);
     stamp(s.yv === 'L' ? '상대가 받으면 패' : '상대가 받으면 승', s.yv, 1330, 320, tEnd + 1000);
   } else {
     line(sx + total + 18, cy, 1470, cy, s.yv === 'L' ? C.win : C.lose, 6, tEnd, 300, s.yv === 'L' ? 'ahw' : 'ahl');
@@ -561,11 +561,15 @@ R.loopback = s => {
   const w1 = E('div', 'chip l', esc(s.w1)); w1.style.fontSize = '38px'; place(w1, 850, 150); A(w1, POP, { delay: 500 });
   curve(`M1190,510 C1020,670 900,670 730,510`, C.recv, 8, 900, 700, 'ah');
   const w2 = E('div', 'chip w', esc(s.w2)); w2.style.fontSize = '38px'; place(w2, 880, 640); A(w2, POP, { delay: 1100 });
-  stamp('다시 몬으로', 'g', 360, 180, 1500);
-  const box = E('div', 'row'); place(box, 1480, 610); box.style.flexDirection = 'column'; box.style.alignItems = 'flex-start';
-  const t = E('div', 'label', '그래서 강제', box); t.style.position = 'static'; t.style.fontSize = '34px';
-  s.forced.forEach((f, i) => { const c = chip(f + ' → 법', 'g', box); c.style.fontSize = '32px'; });
-  A(box, RIGHT, { delay: 1800 });
+  stamp(s.name ? s.name + ' · A → B → A' : '다시 몬으로', 'g', 300, 160, 1500);
+  if (s.forced && s.forced.length) {
+    const box = E('div', 'row'); place(box, 1480, 610); box.style.flexDirection = 'column'; box.style.alignItems = 'flex-start';
+    const t = E('div', 'label', '그래서 강제', box); t.style.position = 'static'; t.style.fontSize = '34px';
+    s.forced.forEach((f, i) => { const c = chip(f + ' → 법', 'g', box); c.style.fontSize = '32px'; });
+    A(box, RIGHT, { delay: 1800 });
+  } else {
+    const t = label('2턴 만에 같은 음절로', 1420, 640, 38, C.gold, 1800);
+  }
   at(1300, () => burst(620, 420, [C.gold, C.recv], 50, 8));
 };
 
@@ -587,9 +591,9 @@ R.loopword = s => {
   disc(s.syl, 760, 470, 300, 'n', '', 100);
   curve(`M880,340 C1120,80 1400,300 1160,470 C1060,540 960,520 910,500`, C.gold, 10, 500, 1100, 'ahg');
   const c = E('div', 'chip g', esc(s.word)); c.style.fontSize = '56px'; c.style.padding = '12px 36px'; place(c, 1250, 170); A(c, POP, { delay: 700 });
-  const lab = h1('제자리 단어', 0, 140, 72, 'grad', 200); centerText(lab, 760);
-  const t = label('같은 음절로 시작하고 같은 음절로 끝남', 1100, 560, 36, C.ink, 1400);
-  const t2 = label('→ 상대가 같은 음절을 다시 받음', 1100, 620, 36, C.gold, 1700);
+  const lab = h1('회문', 0, 140, 90, 'grad', 200); centerText(lab, 760);
+  const t = label('첫 글자와 마지막 글자가 같은 단어', 1100, 560, 36, C.ink, 1400);
+  const t2 = label('A → A · 1턴 만에 같은 음절로', 1100, 620, 36, C.gold, 1700);
   if (!RM) { const dot = E('div', 'abs'); dot.style.cssText = 'width:26px;height:26px;border-radius:50%;background:#e6c46a;box-shadow:0 0 20px #e6c46a;z-index:20'; dot.style.offsetPath = `path('M880,340 C1120,80 1400,300 1160,470 C1060,540 960,520 910,500')`; dot.style.left = '-13px'; dot.style.top = '-13px';
     dot.animate([{ offsetDistance: '0%' }, { offsetDistance: '100%' }], { duration: 1800, delay: 1600, iterations: Infinity, easing: 'ease-in-out' }); }
 };
@@ -690,7 +694,7 @@ R.network = s => {
   const b = chip('2부 · 즈브스킨', '', lg); b.style.borderColor = C.pres; b.style.color = C.pres; A(lg, FADE, { delay: 600 });
 };
 
-const LESSONS = ['이기는 음절과 지는 음절', '제자리 단어', '쓴 단어가 쌓이면 바뀐다', '루트 단어가 바닥나면 패배'];
+const LESSONS = ['이기는 음절과 지는 음절', '회문과 돌림단어', '쓴 단어가 쌓이면 바뀐다', '루트 단어가 바닥나면 패배'];
 R.lessons = s => {
   LESSONS.forEach((t, i) => {
     const x = 150 + (i % 2) * 830, y = 170 + Math.floor(i / 2) * 290;
@@ -707,8 +711,12 @@ R.lesson = s => {
     disc('승', 560, yy + 130, 150, 'W', '', 500); line(650, yy + 130, 880, yy + 130, C.win, 8, 800, 400, 'ahw'); disc('패', 970, yy + 130, 150, 'L', '', 1000);
     disc('패', 1290, yy + 130, 150, 'L', '', 1200); line(1380, yy + 130, 1580, yy + 130, C.lose, 8, 1400, 400, 'ahl'); disc('승', 1670, yy + 130, 150, 'W', '', 1600);
   } else if (s.k === 2) {
-    const row = E('div', 'row'); place(row, 420, yy + 60); row.style.width = '1300px'; row.style.gap = '20px';
-    s.words.forEach((w, i) => { const c = chip(w, 'g', row); c.style.fontSize = '46px'; c.style.padding = '12px 30px'; A(c, POP, { delay: 500 + i * 160 }); });
+    label('회문 · A → A', 420, yy - 10, 36, C.gold, 400);
+    const row = E('div', 'row'); place(row, 420, yy + 40); row.style.width = '1300px'; row.style.gap = '18px';
+    s.words.forEach((w, i) => { const c = chip(w, 'g', row); c.style.fontSize = '40px'; c.style.padding = '10px 26px'; A(c, POP, { delay: 500 + i * 140 }); });
+    label('돌림단어 · A → B → A', 420, yy + 150, 36, C.recv, 1300);
+    const row2 = E('div', 'row'); place(row2, 420, yy + 200); row2.style.width = '1300px'; row2.style.gap = '18px';
+    (s.pairs || []).forEach((p, i) => { const c = chip(p[0] + ' ↔ ' + p[1], '', row2); c.style.fontSize = '40px'; c.style.padding = '10px 26px'; c.style.borderColor = C.recv; A(c, POP, { delay: 1500 + i * 200 }); });
   } else if (s.k === 3) {
     s.syls.forEach((y, i) => {
       const e = disc(y, 520 + i * 270, yy + 140, 170, 'W', '', 500 + i * 200);

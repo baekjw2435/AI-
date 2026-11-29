@@ -29,7 +29,7 @@ static int *sm_off, *sm_n;          /* 음절마다 끝 음절 칸 [sm_off, sm_o
 static int *me_y, *me_off, *me_n;   /* 끝 음절 칸: 끝 음절, 단어 목록 */
 static int *mwords;
 static int *gt, *gcount, *grc0, *grev, *gs_off, *gs_n, *gsrcs;
-static u8 *gflag;                   /* 1 제자리, 2 왕복 쌍, 4 출발 하나 */
+static u8 *gflag;                   /* 1 회문, 2 돌림단어 쌍, 4 출발 하나 */
 static signed char *val0;           /* 1 W, 0 L, -1 미정 */
 static u8 *loop0, *shl0;
 static int *lcnt0, *s0_off, *s0_n, *p0_off, *p0_n, *gb_off, *gb_n, *vpool;
@@ -208,7 +208,7 @@ static int succ_has(int p, int v) {
 static int *npHead, *npNext, *npV, npTop, npCap; static u32 *npE;
 
 static int delta(const Set *removed_sensitive) {
-  /* effective: 제자리·왕복 쌍 묶음의 단어, 그리고 다 써서 0이 된 묶음의 단어 */
+  /* effective: 회문·돌림단어 쌍 묶음의 단어, 그리고 다 써서 0이 된 묶음의 단어 */
   int eff[MAXU], ne = 0, i, j;
   int bg[MAXU], bk[MAXU], nb = 0;
   for (i = 0; i < removed_sensitive->n; i++) {
@@ -227,7 +227,7 @@ static int delta(const Set *removed_sensitive) {
   int *slot = map_slot(&delta_map, key, ne + 1, 1);
   if (*slot >= 0) return *slot;
   ep++;
-  /* 묶음별 남은 수(mc)와 왕복 쌍 정리(rc) */
+  /* 묶음별 남은 수(mc)와 돌림단어 쌍 정리(rc) */
   nb = 0;
   for (i = 0; i < ne; i++) {
     int g = wgrp[eff[i]];
