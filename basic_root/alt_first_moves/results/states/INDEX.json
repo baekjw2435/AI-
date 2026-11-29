@@ -2636,6 +2636,26 @@
    },
    "position_sha256": "837681c66fba2f08a0abdabc4c22682250a00d822d21277e8b54d5958811f3d5",
    "input_sha256": "81ba9065e749db8a40af3ef01f22b67f3629662198633a230b4a8d7922c34551"
+  },
+  {
+   "release_tag": "guop3683-states-2026-11-29-s3",
+   "asset": "c606b7a40924e1577be38227730255b6f13e0eb5a2fbbb99127bd47954ddacca.tt.gz",
+   "url": "https://github.com/baekjw2435/AI-/releases/download/guop3683-states-2026-11-29-s3/c606b7a40924e1577be38227730255b6f13e0eb5a2fbbb99127bd47954ddacca.tt.gz",
+   "gz_sha256": "c606b7a40924e1577be38227730255b6f13e0eb5a2fbbb99127bd47954ddacca",
+   "gz_bytes": 195683085,
+   "state_sha256": "2194468a81bfabbf54144c14bc080554dc245fc0000086015027b026103506b4",
+   "state_bytes": 256000096,
+   "carried_search_seconds": 16800.0,
+   "work_path": "guop3683_A1/면/state.tt",
+   "note": "2026-11-29 밤샘 구간 3 끝난 기본 면 상태(탐색 16,800초 포함, 미확정)",
+   "staged": "2026-11-29 11:11:51",
+   "uploaded_verified": "2026-11-29 11:14:10",
+   "position": {
+    "initial_syllable": "면",
+    "history": []
+   },
+   "position_sha256": "837681c66fba2f08a0abdabc4c22682250a00d822d21277e8b54d5958811f3d5",
+   "input_sha256": "81ba9065e749db8a40af3ef01f22b67f3629662198633a230b4a8d7922c34551"
   }
  ]
 }

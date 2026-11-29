@@ -32,6 +32,21 @@
      "started": "2026-11-29 08:07:38",
      "ended": "2026-11-29 09:37:43",
      "backup": "guop3683-states-2026-11-29-s2"
+    },
+    {
+     "segment": 3,
+     "asked_seconds": 5400.0,
+     "search_seconds": 5400.000117,
+     "mid_calls": 1417760768,
+     "tt_loaded": 8000000,
+     "carried_before": 11400.0,
+     "carried_after": 16800.0,
+     "result": "unknown",
+     "state_saved_ok": true,
+     "state_sha256": "2194468a81bfabbf54144c14bc080554dc245fc0000086015027b026103506b4",
+     "started": "2026-11-29 09:41:07",
+     "ended": "2026-11-29 11:11:16",
+     "backup": "guop3683-states-2026-11-29-s3"
     }
    ]
   },
