@@ -62,6 +62,21 @@
      "started": "2026-11-29 11:14:40",
      "ended": "2026-11-29 12:44:46",
      "backup": "guop3683-states-2026-11-29-s4"
+    },
+    {
+     "segment": 5,
+     "asked_seconds": 5400.0,
+     "search_seconds": 5400.001588,
+     "mid_calls": 1650457600,
+     "tt_loaded": 8000000,
+     "carried_before": 22200.0,
+     "carried_after": 27600.0,
+     "result": "unknown",
+     "state_saved_ok": true,
+     "state_sha256": "17accec721d71f3ca7c605621466a81aa14ac75b36721602e83f7b75998b3a7c",
+     "started": "2026-11-29 18:13:20",
+     "ended": "2026-11-29 19:43:24",
+     "backup": "guop3683-states-2026-11-29-s5"
     }
    ]
   },
@@ -90,11 +105,11 @@
  "finished": "2026-11-29 12:50 UTC",
  "summary": {
   "면": {
-   "night_search_seconds": 21600.003789,
-   "carried_in_state": 22200.0,
-   "nodes": 5660910592,
-   "latest_backup": "guop3683-states-2026-11-29-s4",
-   "result": "unknown"
+   "carried_in_state": 27600.0,
+   "nodes": 7311368192,
+   "latest_backup": "guop3683-states-2026-11-29-s5",
+   "result": "unknown",
+   "search_seconds_all_segments": 27000.005377
   },
   "팰": {
    "carried_in_state": 1203.75,
