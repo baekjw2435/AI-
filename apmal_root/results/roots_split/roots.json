@@ -454,7 +454,7 @@
    21600.0,
    21600.0,
    21600.0,
-   9228.5
+   11580.7
   ]
  },
  "R057": {
@@ -475,18 +475,20 @@
   "spent_seconds_by_batch": [
    7408.5,
    244.0,
-   1808.6,
-   1583.5
+   4341.8,
+   3934.7
   ]
  },
  "R058": {
   "syllable": "졸",
-  "value": null,
-  "units_accepted": [],
+  "value": "W",
+  "units_accepted": [
+   "R058_U000"
+  ],
   "units": 4,
   "batches": 4,
   "spent_seconds_by_batch": [
-   361.0,
+   2660.9,
    0.0,
    0.0,
    0.0

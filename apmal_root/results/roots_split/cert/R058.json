@@ -1,0 +1,22 @@
+{
+ "format": "apmal-root-split-cert-1",
+ "root": "R058",
+ "syllable": "졸",
+ "value": "W",
+ "rule": "둘 차례인 쪽: 다음 국면 중 하나라도 패면 승, 모두 승이면 패(낼 수 있는 수는 ModelV3로 다시 셈)",
+ "dictionary_sha256": "1271450c11a0b20e793f4f74c3bd90039f3d2d0643fcd451ecc3ad5a9434b62b",
+ "units": [
+  {
+   "history": [
+    "졸둔"
+   ],
+   "unit": "R058_U000",
+   "value": "L",
+   "position": "apmal_root/results/roots_split/pos/R058_U000_0.json",
+   "position_sha256": "a9fba9aac43fb916328c9713d378a6c4e57b1f3e484d634006f5c4418c1c2e4f",
+   "proof": "apmal_root/results/roots_split/proof/R058_U000.v4.gz",
+   "proof_sha256": "13d488fc30ae7d284959e82244904628d09ac551f6179b421cea0005e97245dd",
+   "input_sha256": "5b1d01bebfbad861509ad24af5caf35a6c3968e6580e49983609a256c8edbdf8"
+  }
+ ]
+}
