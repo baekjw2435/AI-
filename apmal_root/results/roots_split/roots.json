@@ -92,7 +92,7 @@
   "batches": 4,
   "spent_seconds_by_batch": [
    21600.0,
-   21357.2,
+   21600.0,
    2939.0,
    3256.2
   ]
@@ -106,7 +106,7 @@
   "units": 6,
   "batches": 4,
   "spent_seconds_by_batch": [
-   903.8,
+   1084.8,
    47.9,
    0.0,
    0.0
