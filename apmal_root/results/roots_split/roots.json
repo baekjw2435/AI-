@@ -235,9 +235,9 @@
   "units": 8,
   "batches": 4,
   "spent_seconds_by_batch": [
-   14674.5,
+   17207.6,
    4319.4,
-   15201.2,
+   17734.3,
    3525.4
   ]
  },
@@ -258,14 +258,16 @@
   "syllable": "빙",
   "value": null,
   "units_accepted": [
-   "R036_U000"
+   "R036_U000",
+   "R036_U002",
+   "R036_U003"
   ],
   "units": 4,
   "batches": 4,
   "spent_seconds_by_batch": [
    10466.4,
-   10313.5,
-   0.0,
+   12666.0,
+   2293.9,
    0.0
   ]
  },
