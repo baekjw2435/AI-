@@ -1,0 +1,140 @@
+{
+ "format": "apmal-root-split-cert-1",
+ "root": "R030",
+ "syllable": "룽",
+ "value": "L",
+ "rule": "둘 차례인 쪽: 다음 국면 중 하나라도 패면 승, 모두 승이면 패(낼 수 있는 수는 ModelV3로 다시 셈)",
+ "dictionary_sha256": "1271450c11a0b20e793f4f74c3bd90039f3d2d0643fcd451ecc3ad5a9434b62b",
+ "units": [
+  {
+   "history": [
+    "룽덜룽얼",
+    "얼웅"
+   ],
+   "unit": "R030_U002",
+   "value": "L",
+   "position": "apmal_root/results/roots_split/pos/R030_U002_0.json",
+   "position_sha256": "a4df06ddb223ef45d5bf718f17614c5b477e75de67738b60b4c7b72455d90950",
+   "proof": "apmal_root/results/roots_split/proof/R030_U002.v4.gz",
+   "proof_sha256": "8f215cb8146b2638dcc8b880cc480fec704317ecec28190dcfd2cb0cae738176",
+   "input_sha256": "bdb74c1f5c85860078f7e99ca064d172cd42d7e6e8c7380cf46b31bf1e0abafb"
+  },
+  {
+   "history": [
+    "룽루덜룽루얼",
+    "얼웅"
+   ],
+   "unit": "R030_U002",
+   "value": "L",
+   "position": "apmal_root/results/roots_split/pos/R030_U002_2.json",
+   "position_sha256": "c5ae4e5f5dae680e71ebc56d818011d2555562fda8c2df540b8fd72eae270990",
+   "proof": "apmal_root/results/roots_split/proof/R030_U002.v4.gz",
+   "proof_sha256": "8f215cb8146b2638dcc8b880cc480fec704317ecec28190dcfd2cb0cae738176",
+   "input_sha256": "bdb74c1f5c85860078f7e99ca064d172cd42d7e6e8c7380cf46b31bf1e0abafb"
+  },
+  {
+   "history": [
+    "룽루얼룽루얼",
+    "얼웅"
+   ],
+   "unit": "R030_U002",
+   "value": "L",
+   "position": "apmal_root/results/roots_split/pos/R030_U002_4.json",
+   "position_sha256": "e0cc4751671efc829dbe888f41ed0494304894df7ba4905f0cd38a477e6490d7",
+   "proof": "apmal_root/results/roots_split/proof/R030_U002.v4.gz",
+   "proof_sha256": "8f215cb8146b2638dcc8b880cc480fec704317ecec28190dcfd2cb0cae738176",
+   "input_sha256": "bdb74c1f5c85860078f7e99ca064d172cd42d7e6e8c7380cf46b31bf1e0abafb"
+  },
+  {
+   "history": [
+    "룽얼",
+    "얼웅"
+   ],
+   "unit": "R030_U002",
+   "value": "L",
+   "position": "apmal_root/results/roots_split/pos/R030_U002_6.json",
+   "position_sha256": "949f11c7d1991340ef4b1002c9e092743044a5ef2311ba26d388165965557b0c",
+   "proof": "apmal_root/results/roots_split/proof/R030_U002.v4.gz",
+   "proof_sha256": "8f215cb8146b2638dcc8b880cc480fec704317ecec28190dcfd2cb0cae738176",
+   "input_sha256": "bdb74c1f5c85860078f7e99ca064d172cd42d7e6e8c7380cf46b31bf1e0abafb"
+  },
+  {
+   "history": [
+    "룽얼룽얼",
+    "얼웅"
+   ],
+   "unit": "R030_U002",
+   "value": "L",
+   "position": "apmal_root/results/roots_split/pos/R030_U002_8.json",
+   "position_sha256": "70b41705c11874099cf6bde6b84e8f89f3b42bde2eaf10c67b0d77080acc7f8f",
+   "proof": "apmal_root/results/roots_split/proof/R030_U002.v4.gz",
+   "proof_sha256": "8f215cb8146b2638dcc8b880cc480fec704317ecec28190dcfd2cb0cae738176",
+   "input_sha256": "bdb74c1f5c85860078f7e99ca064d172cd42d7e6e8c7380cf46b31bf1e0abafb"
+  },
+  {
+   "history": [
+    "룽프스츠르헤",
+    "헤헤"
+   ],
+   "unit": "R030_U006",
+   "value": "L",
+   "position": "apmal_root/results/roots_split/pos/R030_U006_0.json",
+   "position_sha256": "01a0e922586a2847d8cd8151d11e6d1c9f7f77201ebf2e071fa6bddc4fa4cf6d",
+   "proof": "apmal_root/results/roots_split/proof/R030_U006.v4.gz",
+   "proof_sha256": "3c9893b496671181ed863b9700aa0c03de31ebf1748149af67734ff4f183bb14",
+   "input_sha256": "68f48aa7ecca65319f9cfb22140bd782be89fb7307ef323e6a81a5699ce7a138"
+  },
+  {
+   "history": [
+    "룽헤룽헤",
+    "헤헤"
+   ],
+   "unit": "R030_U006",
+   "value": "L",
+   "position": "apmal_root/results/roots_split/pos/R030_U006_1.json",
+   "position_sha256": "4197cd3c888057fc64800a7cd567b764553e2fff174b3d5552a9256858c45ad8",
+   "proof": "apmal_root/results/roots_split/proof/R030_U006.v4.gz",
+   "proof_sha256": "3c9893b496671181ed863b9700aa0c03de31ebf1748149af67734ff4f183bb14",
+   "input_sha256": "68f48aa7ecca65319f9cfb22140bd782be89fb7307ef323e6a81a5699ce7a138"
+  },
+  {
+   "history": [
+    "룽희",
+    "희곽"
+   ],
+   "unit": "R030_U008",
+   "value": "L",
+   "position": "apmal_root/results/roots_split/pos/R030_U008_0.json",
+   "position_sha256": "81d8440761636375bca0d94e338b75b00ce96e368a346eae0b24e101a22d1dcf",
+   "proof": "apmal_root/results/roots_split/proof/R030_U008.v4.gz",
+   "proof_sha256": "dc992ae132bc44ceb72ce1dcd1f8d4e828598fc86cb11ca7b5b7f2747fd465f2",
+   "input_sha256": "3809a7c07cd952159651defe93191d02abfddcd5dde51e62f74c544d58c60733"
+  },
+  {
+   "history": [
+    "룽희룽희",
+    "희곽"
+   ],
+   "unit": "R030_U008",
+   "value": "L",
+   "position": "apmal_root/results/roots_split/pos/R030_U008_1.json",
+   "position_sha256": "aa6cfa6819c1604ed1827b985a971913758cf1e9d44b1dc17e377f475cc17577",
+   "proof": "apmal_root/results/roots_split/proof/R030_U008.v4.gz",
+   "proof_sha256": "dc992ae132bc44ceb72ce1dcd1f8d4e828598fc86cb11ca7b5b7f2747fd465f2",
+   "input_sha256": "3809a7c07cd952159651defe93191d02abfddcd5dde51e62f74c544d58c60733"
+  },
+  {
+   "history": [
+    "룽히룽희",
+    "희곽"
+   ],
+   "unit": "R030_U008",
+   "value": "L",
+   "position": "apmal_root/results/roots_split/pos/R030_U008_2.json",
+   "position_sha256": "61742dbe5a04018a746fe60b5bf9691a9941b27fbdbf6896ffb2486b22c267ff",
+   "proof": "apmal_root/results/roots_split/proof/R030_U008.v4.gz",
+   "proof_sha256": "dc992ae132bc44ceb72ce1dcd1f8d4e828598fc86cb11ca7b5b7f2747fd465f2",
+   "input_sha256": "3809a7c07cd952159651defe93191d02abfddcd5dde51e62f74c544d58c60733"
+  }
+ ]
+}
