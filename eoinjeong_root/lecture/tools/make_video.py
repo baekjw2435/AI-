@@ -7,6 +7,7 @@
 - 슬라이드 i는 앞 줄 말소리가 끝난 뒤 쉼의 가운데에서 바뀝니다. 말이 애니메이션보다 먼저 끝나면
   애니메이션이 끝날 때까지(+0.4초) 그 슬라이드에 머물고, 그만큼 음성 뒤에 무음을 넣습니다.
 - --seconds N: 앞 N초만 만들어 보는 시험용.
+- --opening 오프닝.mp4: 맨 앞에 오프닝을 붙입니다(add_opening.py). 자막도 그만큼 뒤로 밉니다.
 """
 import argparse, json, math, os, subprocess, sys, wave
 import numpy as np
@@ -79,6 +80,7 @@ def main():
     ap.add_argument('--workers', type=int, default=3); ap.add_argument('--fps', type=int, default=30)
     ap.add_argument('--seconds', type=float, default=None); ap.add_argument('--crf', type=int, default=18)
     ap.add_argument('--name', default='lecture')
+    ap.add_argument('--opening', default=None)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     tl = json.load(open(a.timeline, encoding='utf-8'))
@@ -121,7 +123,14 @@ def main():
                     '-c:a', 'aac', '-b:a', '192k', '-t', f'{total:.3f}', '-movflags', '+faststart', final], check=True)
     for s in segs:
         os.remove(s)
-    print(json.dumps({'mp4': final, 'srt': os.path.join(a.out, a.name + '.srt'), 'seconds': total}, ensure_ascii=False))
+    srt = os.path.join(a.out, a.name + '.srt')
+    if a.opening:
+        sys.path.insert(0, HERE)
+        from add_opening import add_opening
+        bare, bare_srt = os.path.join(a.out, a.name + '_오프닝없음.mp4'), os.path.join(a.out, a.name + '_오프닝없음.srt')
+        os.replace(final, bare); os.replace(srt, bare_srt)
+        total += add_opening(a.opening, bare, final, srt=bare_srt, srt_out=srt)
+    print(json.dumps({'mp4': final, 'srt': srt, 'seconds': total}, ensure_ascii=False))
 
 
 if __name__ == '__main__':

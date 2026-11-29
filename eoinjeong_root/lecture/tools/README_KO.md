@@ -15,6 +15,8 @@ python3 eoinjeong_root/lecture/tools/make_video.py 강의.html timeline.json 출
    - 슬라이드는 앞 줄 말이 끝난 뒤 쉼의 가운데에서 넘어갑니다.
    - 말이 애니메이션보다 먼저 끝나면 애니메이션이 끝날 때까지(+0.4초) 기다리고, 그만큼 무음을 넣습니다.
    - `--seconds 30` 으로 앞부분만 시험해 볼 수 있습니다. `--workers` 는 동시에 그리는 브라우저 수(기본 3).
+   - `--opening eoinjeong_root/lecture/out/spqr_opening_white_1080p60.mp4` 를 주면 맨 앞에 오프닝(6초)을 붙이고
+     0.5초 동안 첫 화면으로 겹쳐 넘어갑니다. 자막도 그만큼 뒤로 밉니다. 이미 만든 영상에는 `add_opening.py` 로 따로 붙일 수 있습니다.
 3. `render_slides.js` : 위에서 부르는 렌더러. 페이지 안의 시간(setTimeout·requestAnimationFrame·performance.now·Date)과
    난수를 가상으로 바꿔, 모든 애니메이션을 프레임 시각에 정확히 맞춰 그립니다. 그래서 끊기거나 밀리는 프레임이 없고,
    여러 조각으로 나눠 그려 이어 붙여도 결과가 같습니다.
