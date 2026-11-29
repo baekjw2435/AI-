@@ -1,7 +1,7 @@
 {
  "positions": {
   "면": {
-   "status": "미확정 (밤샘 예산 4구간 모두 사용)",
+   "status": "미확정",
    "segments": [
     {
      "segment": 1,
@@ -101,5 +101,12 @@
    "latest_backup": "guop3683-states-2026-11-29-pael",
    "result": "stopped_by_user"
   }
- }
+ },
+ "extensions": [
+  {
+   "date": "2026-11-29",
+   "by": "사용자·아스트라",
+   "what": "기본 면만 -s4에서 이어 5,400초 한 구간 더(구간 5, 누적 한도 27,600초)"
+  }
+ ]
 }

@@ -1,0 +1,30 @@
+{
+ "state": "/home/user/AI-/.work/guop3683_A1/probe/control/갬/state.tt",
+ "state_records": 2,
+ "root_key": [
+  "469247286bd29e8a",
+  "c8a96f923a1b6838"
+ ],
+ "note": "search records from the saved table only; not verdicts (verify_v4 decides)",
+ "counts": {
+  "win_for_opponent": 0,
+  "loss_for_opponent": 1,
+  "undecided": 0,
+  "not_in_table": 0
+ },
+ "children": [
+  {
+   "child": "c_0",
+   "group": 28,
+   "word": "갬비슨",
+   "key": [
+    "ff0b3bb63ced75cc",
+    "ab5104237790140e"
+   ],
+   "child_run_result": "loss",
+   "child_run_mid_calls": 1,
+   "work": 1,
+   "stored": "loss_for_opponent"
+  }
+ ]
+}
