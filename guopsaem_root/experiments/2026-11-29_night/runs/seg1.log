@@ -1,0 +1,2 @@
+{"syl": "면", "segment": 1, "result": "unknown", "seconds": 5400.001168, "carried_after": 6000.0, "saved_ok": true, "status": "미확정"}
+{"syl": "팰", "segment": 1, "result": "error", "seconds": null, "carried_after": 1203.75, "saved_ok": false, "status": "상태 저장 실패"}

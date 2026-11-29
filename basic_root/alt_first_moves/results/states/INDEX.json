@@ -2576,6 +2576,46 @@
    },
    "position_sha256": "416992f2dbe3b90043bf347614261216b6687353b99b361d3758463af359cdf6",
    "input_sha256": "9d5208a015b500559cf4234ce59c2e63deda62dcb604cc88b8f5ec6ca2063ee0"
+  },
+  {
+   "release_tag": "guop3683-states-2026-11-29-pael",
+   "asset": "a9179ac8cd4e314536a776c7a50afa600706b3ce17fcf73066f576ab7b82a42e.tt.gz",
+   "url": "https://github.com/baekjw2435/AI-/releases/download/guop3683-states-2026-11-29-pael/a9179ac8cd4e314536a776c7a50afa600706b3ce17fcf73066f576ab7b82a42e.tt.gz",
+   "gz_sha256": "a9179ac8cd4e314536a776c7a50afa600706b3ce17fcf73066f576ab7b82a42e",
+   "gz_bytes": 48721726,
+   "state_sha256": "90bd913ba2191a8225e0d626ac51265233a5c7e093c77a22efbac10b2dd79d06",
+   "state_bytes": 64000096,
+   "carried_search_seconds": 1203.75,
+   "work_path": "guop3683_A1/팰/state.tt",
+   "note": "2026-11-29 밤샘 구간 1 중 사용자 결정(면에 집중)으로 멈춘 기본 팰 상태(탐색 1,203.75초 포함)",
+   "staged": "2026-11-29 06:43:39",
+   "uploaded_verified": "2026-11-29 06:46:04",
+   "position": {
+    "initial_syllable": "팰",
+    "history": []
+   },
+   "position_sha256": "416992f2dbe3b90043bf347614261216b6687353b99b361d3758463af359cdf6",
+   "input_sha256": "9d5208a015b500559cf4234ce59c2e63deda62dcb604cc88b8f5ec6ca2063ee0"
+  },
+  {
+   "release_tag": "guop3683-states-2026-11-29-s1",
+   "asset": "5cc3b64795ce9b4883cc5abb00f771c92e6490f14ae3eba7e994640fa229bdb0.tt.gz",
+   "url": "https://github.com/baekjw2435/AI-/releases/download/guop3683-states-2026-11-29-s1/5cc3b64795ce9b4883cc5abb00f771c92e6490f14ae3eba7e994640fa229bdb0.tt.gz",
+   "gz_sha256": "5cc3b64795ce9b4883cc5abb00f771c92e6490f14ae3eba7e994640fa229bdb0",
+   "gz_bytes": 193084223,
+   "state_sha256": "ab61a0a68acf8d34d3c97d1d789de740bf5a78993ce5686de89f213d907fb0d9",
+   "state_bytes": 256000096,
+   "carried_search_seconds": 6000.0,
+   "work_path": "guop3683_A1/면/state.tt",
+   "note": "2026-11-29 밤샘 구간 1 끝난 기본 면 상태(탐색 6,000초 포함, 미확정)",
+   "staged": "2026-11-29 08:04:16",
+   "uploaded_verified": "2026-11-29 08:06:56",
+   "position": {
+    "initial_syllable": "면",
+    "history": []
+   },
+   "position_sha256": "837681c66fba2f08a0abdabc4c22682250a00d822d21277e8b54d5958811f3d5",
+   "input_sha256": "81ba9065e749db8a40af3ef01f22b67f3629662198633a230b4a8d7922c34551"
   }
  ]
 }
