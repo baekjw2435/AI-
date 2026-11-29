@@ -453,21 +453,23 @@
   "spent_seconds_by_batch": [
    21600.0,
    21600.0,
-   21171.0,
-   6875.9
+   21533.0,
+   7056.9
   ]
  },
  "R057": {
   "syllable": "익",
   "value": null,
   "units_accepted": [
-   "R057_U000"
+   "R057_U000",
+   "R057_U001",
+   "R057_U005"
   ],
   "units": 10,
   "batches": 4,
   "spent_seconds_by_batch": [
-   5611.6,
-   0.0,
+   5973.5,
+   220.9,
    0.0,
    0.0
   ]
