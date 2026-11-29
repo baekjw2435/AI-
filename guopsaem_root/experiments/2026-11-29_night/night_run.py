@@ -26,7 +26,9 @@ import solve_common as sc  # noqa: E402
 
 WORK = Path('/home/user/AI-/.work/guop3683_A1')
 LEDGER = G / 'experiments' / '2026-11-29_night' / 'ledger.json'
-BASE, SEG, NSEG = 600.0, 5400.0, 4
+# NSEG was 4 for the night of 2026-11-29; segment 5 (basic 면 only) was added afterwards by the user and Astra
+# (one more 5,400 s, cumulative 27,600 s). Never raised automatically.
+BASE, SEG, NSEG = 600.0, 5400.0, 5
 SOLVER = '/home/user/AI-/.work/measure/solver_v5'
 GIB = 2 ** 30
 

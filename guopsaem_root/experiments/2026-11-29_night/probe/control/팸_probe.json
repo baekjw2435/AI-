@@ -1,0 +1,30 @@
+{
+ "state": "/home/user/AI-/.work/guop3683_A1/probe/control/팸/state.tt",
+ "state_records": 21,
+ "root_key": [
+  "1b6e33fe1dc33c0c",
+  "2cb1c1f6276e6f1a"
+ ],
+ "note": "search records from the saved table only; not verdicts (verify_v4 decides)",
+ "counts": {
+  "win_for_opponent": 1,
+  "loss_for_opponent": 0,
+  "undecided": 0,
+  "not_in_table": 0
+ },
+ "children": [
+  {
+   "child": "c_0",
+   "group": 2289,
+   "word": "팸프릿",
+   "key": [
+    "5cc08f30df6e0a31",
+    "3f184c12628c1449"
+   ],
+   "child_run_result": "win",
+   "child_run_mid_calls": 20,
+   "work": 20,
+   "stored": "win_for_opponent"
+  }
+ ]
+}
