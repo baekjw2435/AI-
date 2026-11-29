@@ -196,7 +196,7 @@ function label(text, x, y, size, color, delay, from) {
 function h1(text, x, y, size, cls, delay, from) {
   const e = E('div', 'h1 ' + (cls || ''), esc(text)); place(e, x, y); e.style.fontSize = size + 'px'; A(e, from || UP, { delay: delay || 0, duration: 800 }); return e;
 }
-function centerText(e, cx) { e.style.left = (cx) + 'px'; e.style.transform = 'translateX(-50%)'; return e; }
+function centerText(e, cx) { e.style.left = (cx) + 'px'; e.style.translate = '-50% 0'; return e; }
 function stamp(text, v, x, y, delay) {
   const e = E('div', 'stamp ' + vcls(v), esc(text)); place(e, x, y);
   A(e, [{ opacity: 0, transform: 'rotate(-8deg) scale(2.4)' }, { opacity: 1, transform: 'rotate(-8deg) scale(.92)', offset: .7 }, { opacity: 1, transform: 'rotate(-8deg) scale(1)' }], { delay: delay || 0, duration: 520 });
