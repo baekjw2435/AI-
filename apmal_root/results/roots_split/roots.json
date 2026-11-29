@@ -226,6 +226,7 @@
   "syllable": "몽",
   "value": null,
   "units_accepted": [
+   "R033_U000",
    "R033_U001",
    "R033_U003",
    "R033_U005",
@@ -234,9 +235,9 @@
   "units": 8,
   "batches": 4,
   "spent_seconds_by_batch": [
-   4884.8,
+   14674.5,
    4319.4,
-   4885.6,
+   15201.2,
    3525.4
   ]
  },
@@ -256,12 +257,14 @@
  "R036": {
   "syllable": "빙",
   "value": null,
-  "units_accepted": [],
+  "units_accepted": [
+   "R036_U000"
+  ],
   "units": 4,
   "batches": 4,
   "spent_seconds_by_batch": [
-   903.8,
-   0.0,
+   10466.4,
+   10313.5,
    0.0,
    0.0
   ]
