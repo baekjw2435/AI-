@@ -1,0 +1,70 @@
+{
+ "format": "apmal-root-split-cert-1",
+ "root": "R036",
+ "syllable": "빙",
+ "value": "L",
+ "rule": "둘 차례인 쪽: 다음 국면 중 하나라도 패면 승, 모두 승이면 패(낼 수 있는 수는 ModelV3로 다시 셈)",
+ "dictionary_sha256": "1271450c11a0b20e793f4f74c3bd90039f3d2d0643fcd451ecc3ad5a9434b62b",
+ "units": [
+  {
+   "history": [
+    "빙견"
+   ],
+   "unit": "R036_U000",
+   "value": "W",
+   "position": "apmal_root/results/roots_split/pos/R036_U000_0.json",
+   "position_sha256": "c647dcb0f281c75723d52f555566165908a23d8b872a4ead2895990ef5e8b8c3",
+   "proof": "apmal_root/results/roots_split/proof/R036_U000.v4.gz",
+   "proof_sha256": "96973d703bab9552edb3698cc717893143a6a1f8274b8b2a0a164b1505a916c0",
+   "input_sha256": "660b0b666933bdeebb5f2dafe12925cef8c158e9189c59044818efe20f288534"
+  },
+  {
+   "history": [
+    "빙빙"
+   ],
+   "unit": "R036_U001",
+   "value": "W",
+   "position": "apmal_root/results/roots_split/pos/R036_U001_0.json",
+   "position_sha256": "940ed408a02bd5785180c5b8751bce7b4208e00e8a9ca8f8090a2911ce2e57b0",
+   "proof": "apmal_root/results/roots_split/proof/R036_U001.v4.gz",
+   "proof_sha256": "518ac46796f4594b4a9140355e79fec9afbaf8c863a9c7df3abf1db3d74bfc63",
+   "input_sha256": "37198ea5a617d428729bbe0d75640d0850e2200699a8e13b700f0edd70e0533d"
+  },
+  {
+   "history": [
+    "빙춘"
+   ],
+   "unit": "R036_U002",
+   "value": "W",
+   "position": "apmal_root/results/roots_split/pos/R036_U002_0.json",
+   "position_sha256": "6853ee0b7d42761590fa0c1bb5902a2c9ca90f3abe94c993d7b5b418c328dae0",
+   "proof": "apmal_root/results/roots_split/proof/R036_U002.v4.gz",
+   "proof_sha256": "4443ea0aff9634d13f41efdfb1e2a3e0ef9a221c919e64f24c8d9f0dfcaf9e15",
+   "input_sha256": "1a18f8efe078c5b9a8241c1f513ac534ca181c18a840074f5f706ce7f4a56755"
+  },
+  {
+   "history": [
+    "빙폐"
+   ],
+   "unit": "R036_U003",
+   "value": "W",
+   "position": "apmal_root/results/roots_split/pos/R036_U003_0.json",
+   "position_sha256": "533a0d6401f64c2fcd7417dec52607742e69ecbf61b49b49019079efe89257ea",
+   "proof": "apmal_root/results/roots_split/proof/R036_U003.v4.gz",
+   "proof_sha256": "725953f0e81cfa81f251da3c11d98517028119b759ca8d117deefdd79c15af14",
+   "input_sha256": "c658035e1567eddc03aa203168f9fbe19436c6131370a95ecce86f1947ca9e3f"
+  },
+  {
+   "history": [
+    "빙하빙"
+   ],
+   "unit": "R036_U001",
+   "value": "W",
+   "position": "apmal_root/results/roots_split/pos/R036_U001_1.json",
+   "position_sha256": "e89ecf978a75ab2f08015f2d8b0ec2378502d54ef8e344272d9a04af63b0d985",
+   "proof": "apmal_root/results/roots_split/proof/R036_U001.v4.gz",
+   "proof_sha256": "518ac46796f4594b4a9140355e79fec9afbaf8c863a9c7df3abf1db3d74bfc63",
+   "input_sha256": "37198ea5a617d428729bbe0d75640d0850e2200699a8e13b700f0edd70e0533d"
+  }
+ ]
+}
