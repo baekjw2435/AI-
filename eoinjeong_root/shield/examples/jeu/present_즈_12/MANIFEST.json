@@ -1,0 +1,24 @@
+{
+ "question": "보호막 12에서 ~즈 제시",
+ "result": "제시한 쪽 패",
+ "verified": true,
+ "nodes": 367457,
+ "leaves": {
+  "패: 공격 목록/회문으로 증명": 154039,
+  "루트(쓴 루트 단어 있음): solver_v5 증명서 verify_v4 수락": 2690,
+  "순환 음절: 직접 탐색으로 같음": 87
+ },
+ "certificate_json_sha256": "94c9bdbcb2b9927f2b89defba82493982201198182642b82caf3a64b94fa6ab1",
+ "certificate_json_gz_sha256": "57fd3b04246ec8b5ca110557ce1c8b942e981d86b33ddb79a017dd0673af5cc3",
+ "route_tgz_sha256": "074ef51be39fb8127eb074a28e9406b3b38f8f3015eb89ab798c383759e8b96e",
+ "parts": {
+  "present_즈_12.json.gz.part00": {
+   "bytes": 11307491,
+   "sha256": "57fd3b04246ec8b5ca110557ce1c8b942e981d86b33ddb79a017dd0673af5cc3"
+  },
+  "route.tgz.part00": {
+   "bytes": 9829763,
+   "sha256": "074ef51be39fb8127eb074a28e9406b3b38f8f3015eb89ab798c383759e8b96e"
+  }
+ }
+}
