@@ -1,0 +1,45 @@
+{
+ "positions": {
+  "면": {
+   "status": "미확정",
+   "segments": [
+    {
+     "segment": 1,
+     "asked_seconds": 5400.0,
+     "search_seconds": 5400.001168,
+     "mid_calls": 1422285824,
+     "tt_loaded": 8000000,
+     "carried_before": 600.0,
+     "carried_after": 6000.0,
+     "result": "unknown",
+     "state_saved_ok": true,
+     "state_sha256": "ab61a0a68acf8d34d3c97d1d789de740bf5a78993ce5686de89f213d907fb0d9",
+     "started": "2026-11-29 06:33:14",
+     "ended": "2026-11-29 08:03:20",
+     "backup": "guop3683-states-2026-11-29-s1"
+    }
+   ]
+  },
+  "팰": {
+   "status": "사용자 결정으로 중단",
+   "segments": [
+    {
+     "segment": 1,
+     "asked_seconds": 5400.0,
+     "search_seconds": null,
+     "mid_calls": null,
+     "tt_loaded": null,
+     "carried_before": 600.0,
+     "carried_after": 1203.75,
+     "result": "stopped_by_user",
+     "state_saved_ok": true,
+     "state_sha256": "90bd913ba2191a8225e0d626ac51265233a5c7e093c77a22efbac10b2dd79d06",
+     "started": "2026-11-29 06:33:08",
+     "ended": "2026-11-29 06:43:16",
+     "backup": "guop3683-states-2026-11-29-pael",
+     "note": "2026-11-29 06:43 사용자 결정(면에 집중)으로 체크포인트(06:43:14) 직후 종료. 러너가 \"상태 저장 실패\"로 적은 것은 강제 종료(신호 15) 때문이며, 남은 상태(탐색 1,203.75초 포함, sha256 90bd913b…)는 외부 백업 후 다시 받아 확인함."
+    }
+   ]
+  }
+ }
+}

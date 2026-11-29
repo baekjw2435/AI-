@@ -1,0 +1,39 @@
+{
+ "segment": 1,
+ "syllable": "팰",
+ "started": "2026-11-29 06:33:08",
+ "ended": "2026-11-29 06:43:16",
+ "wall_seconds": 607.9,
+ "cmd": [
+  "/home/user/AI-/.work/guop3683_A1/팰/in.txt",
+  "--seconds",
+  "5400.0",
+  "--tt-mb",
+  "2048",
+  "--threads",
+  "1",
+  "--tt-load",
+  "/home/user/AI-/.work/guop3683_A1/팰/state.tt",
+  "--tt-save",
+  "/home/user/AI-/.work/guop3683_A1/팰/state.tt",
+  "--checkpoint-seconds",
+  "120.0",
+  "--tt-save-max",
+  "2000000"
+ ],
+ "carried_before": 600.0,
+ "asked_seconds": 5400.0,
+ "carried_after": 1203.75,
+ "state_sha256_before": "d87d60cda97ea495c801a2a268048798fd964c0348f9910ce5579ea57c7ae01d",
+ "state_sha256_after": "90bd913ba2191a8225e0d626ac51265233a5c7e093c77a22efbac10b2dd79d06",
+ "solver": {
+  "result": "error",
+  "returncode": -15,
+  "tail": ""
+ },
+ "stderr_tail": "",
+ "state_saved_ok": false,
+ "status": "사용자 결정으로 중단",
+ "state_saved_ok_note": "2026-11-29 06:43 사용자 결정(면에 집중)으로 체크포인트(06:43:14) 직후 종료. 러너가 \"상태 저장 실패\"로 적은 것은 강제 종료(신호 15) 때문이며, 남은 상태(탐색 1,203.75초 포함, sha256 90bd913b…)는 외부 백업 후 다시 받아 확인함.",
+ "backup": "guop3683-states-2026-11-29-pael"
+}
