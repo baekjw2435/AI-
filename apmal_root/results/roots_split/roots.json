@@ -407,27 +407,35 @@
  },
  "R050": {
   "syllable": "얼",
-  "value": null,
-  "units_accepted": [],
+  "value": "W",
+  "units_accepted": [
+   "R050_U000",
+   "R050_U002",
+   "R050_U003"
+  ],
   "units": 5,
   "batches": 4,
   "spent_seconds_by_batch": [
-   361.0,
-   361.1,
-   361.1,
-   0.0
+   4290.6,
+   5220.1,
+   4552.2,
+   3785.4
   ]
  },
  "R052": {
   "syllable": "왜",
   "value": null,
-  "units_accepted": [],
+  "units_accepted": [
+   "R052_U001",
+   "R052_U002",
+   "R052_U005"
+  ],
   "units": 12,
   "batches": 4,
   "spent_seconds_by_batch": [
-   0.0,
-   0.0,
-   0.0,
+   361.1,
+   47.2,
+   181.0,
    0.0
   ]
  },

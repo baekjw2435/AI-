@@ -1,0 +1,22 @@
+{
+ "format": "apmal-root-split-cert-1",
+ "root": "R050",
+ "syllable": "얼",
+ "value": "W",
+ "rule": "둘 차례인 쪽: 다음 국면 중 하나라도 패면 승, 모두 승이면 패(낼 수 있는 수는 ModelV3로 다시 셈)",
+ "dictionary_sha256": "1271450c11a0b20e793f4f74c3bd90039f3d2d0643fcd451ecc3ad5a9434b62b",
+ "units": [
+  {
+   "history": [
+    "얼웅"
+   ],
+   "unit": "R050_U000",
+   "value": "L",
+   "position": "apmal_root/results/roots_split/pos/R050_U000_0.json",
+   "position_sha256": "8796d6b7acb7016f279a19ed9b2d359bd01d58d21478187cecb89b439eee5e65",
+   "proof": "apmal_root/results/roots_split/proof/R050_U000.v4.gz",
+   "proof_sha256": "fe3c57b5db7151eaf0e1f801ae60da50f8898d64b2854d347ad47b14243aadee",
+   "input_sha256": "f72975bee68deae9e4a8bfb6ba7a690efb79f0cd76af34ec537a46dd9ade49cb"
+  }
+ ]
+}
