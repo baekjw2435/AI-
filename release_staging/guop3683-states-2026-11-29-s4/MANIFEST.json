@@ -1,0 +1,31 @@
+{
+ "release_tag": "guop3683-states-2026-11-29-s4",
+ "files": {
+  "833781dfca70e18b85564bc249b40c7dcacc40cf915b29186f1dbbf278167801.tt.gz": {
+   "sha256": "833781dfca70e18b85564bc249b40c7dcacc40cf915b29186f1dbbf278167801",
+   "bytes": 196446834,
+   "state_sha256": "081fa3146e0639ee5e423ba04a1eec5cc32cedea4dbaf3faa274e5ceef3d43b7",
+   "work_path": "guop3683_A1/면/state.tt",
+   "carried_search_seconds": 22200.0,
+   "parts": [
+    {
+     "name": "833781dfca70e18b85564bc249b40c7dcacc40cf915b29186f1dbbf278167801.tt.gz.part01",
+     "sha256": "cf92c67b72b428afe57148269a6dbde24bc4045a0ca09b71909be9ea8470d494",
+     "bytes": 90000000
+    },
+    {
+     "name": "833781dfca70e18b85564bc249b40c7dcacc40cf915b29186f1dbbf278167801.tt.gz.part02",
+     "sha256": "ab8a766eeb8f127fe23e6ab9fb32416cf17b7e3e94b4d80a0598cf397f3378e8",
+     "bytes": 90000000
+    },
+    {
+     "name": "833781dfca70e18b85564bc249b40c7dcacc40cf915b29186f1dbbf278167801.tt.gz.part03",
+     "sha256": "8537dc91bb649905bd037016580ec1c97126c9c34d695f4b1b3e1bd96281d3b3",
+     "bytes": 16446834
+    }
+   ]
+  }
+ },
+ "file_count": 1,
+ "total_bytes": 196446834
+}
