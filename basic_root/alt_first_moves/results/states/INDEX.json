@@ -2576,6 +2576,26 @@
    },
    "position_sha256": "416992f2dbe3b90043bf347614261216b6687353b99b361d3758463af359cdf6",
    "input_sha256": "9d5208a015b500559cf4234ce59c2e63deda62dcb604cc88b8f5ec6ca2063ee0"
+  },
+  {
+   "release_tag": "guop3683-states-2026-11-29-pael",
+   "asset": "a9179ac8cd4e314536a776c7a50afa600706b3ce17fcf73066f576ab7b82a42e.tt.gz",
+   "url": "https://github.com/baekjw2435/AI-/releases/download/guop3683-states-2026-11-29-pael/a9179ac8cd4e314536a776c7a50afa600706b3ce17fcf73066f576ab7b82a42e.tt.gz",
+   "gz_sha256": "a9179ac8cd4e314536a776c7a50afa600706b3ce17fcf73066f576ab7b82a42e",
+   "gz_bytes": 48721726,
+   "state_sha256": "90bd913ba2191a8225e0d626ac51265233a5c7e093c77a22efbac10b2dd79d06",
+   "state_bytes": 64000096,
+   "carried_search_seconds": 1203.75,
+   "work_path": "guop3683_A1/팰/state.tt",
+   "note": "2026-11-29 밤샘 구간 1 중 사용자 결정(면에 집중)으로 멈춘 기본 팰 상태(탐색 1,203.75초 포함)",
+   "staged": "2026-11-29 06:43:39",
+   "uploaded_verified": false,
+   "position": {
+    "initial_syllable": "팰",
+    "history": []
+   },
+   "position_sha256": "416992f2dbe3b90043bf347614261216b6687353b99b361d3758463af359cdf6",
+   "input_sha256": "9d5208a015b500559cf4234ce59c2e63deda62dcb604cc88b8f5ec6ca2063ee0"
   }
  ]
 }
