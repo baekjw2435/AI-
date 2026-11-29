@@ -1,0 +1,36 @@
+{
+ "format": "apmal-root-split-cert-1",
+ "root": "R043",
+ "syllable": "싸",
+ "value": "L",
+ "rule": "둘 차례인 쪽: 다음 국면 중 하나라도 패면 승, 모두 승이면 패(낼 수 있는 수는 ModelV3로 다시 셈)",
+ "dictionary_sha256": "1271450c11a0b20e793f4f74c3bd90039f3d2d0643fcd451ecc3ad5a9434b62b",
+ "units": [
+  {
+   "history": [
+    "싸얼",
+    "얼웅"
+   ],
+   "unit": "R043_U002",
+   "value": "L",
+   "position": "apmal_root/results/roots_split/pos/R043_U002_0.json",
+   "position_sha256": "2538412200fd2364bb69f88db34e18d17f27d759476cb71086430f87fdd8303e",
+   "proof": "apmal_root/results/roots_split/proof/R043_U002.v4.gz",
+   "proof_sha256": "f6ae950147ef71e9b721b60c3182776a852a13cbc25476a83812f41092977f9b",
+   "input_sha256": "199e2cc62ea6fbb30608f754877a4208bfe1b057cca395958f891c99148fc9e1"
+  },
+  {
+   "history": [
+    "싸절싸얼",
+    "얼웅"
+   ],
+   "unit": "R043_U002",
+   "value": "L",
+   "position": "apmal_root/results/roots_split/pos/R043_U002_2.json",
+   "position_sha256": "0300f45ed22ccbcc531af3d7e417e4f77d55b89a06f1b99df749f7ff69e80f7c",
+   "proof": "apmal_root/results/roots_split/proof/R043_U002.v4.gz",
+   "proof_sha256": "f6ae950147ef71e9b721b60c3182776a852a13cbc25476a83812f41092977f9b",
+   "input_sha256": "199e2cc62ea6fbb30608f754877a4208bfe1b057cca395958f891c99148fc9e1"
+  }
+ ]
+}

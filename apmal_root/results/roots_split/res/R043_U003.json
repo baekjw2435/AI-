@@ -1,0 +1,43 @@
+{
+ "uid": "R043_U003",
+ "root": "R043",
+ "positions": [
+  [
+   "싸얼",
+   "얼쭝"
+  ],
+  [
+   "싸얼",
+   "얼쭝얼쭝"
+  ],
+  [
+   "싸절싸얼",
+   "얼쭝"
+  ],
+  [
+   "싸절싸얼",
+   "얼쭝얼쭝"
+  ]
+ ],
+ "limit_seconds": 21600.0,
+ "tt_mb": 3072,
+ "carried_seconds_before": 0.0,
+ "run_seconds": 4207.190080165863,
+ "spent_seconds": 4207.19,
+ "solver": {
+  "result": "error",
+  "returncode": -15,
+  "tail": "",
+  "state_loaded": false,
+  "state_kept": true
+ },
+ "solver_binary_sha256": "9a7cacbdb95501d04d140d2d36b4d3c9ea29f898ababe45eba14be6c8c864714",
+ "verifier_binary_sha256": "292670d48e0b30d2e2581181e7e7adec58984678f38374fdd9003e687fc813d1",
+ "dictionary_sha256": "1271450c11a0b20e793f4f74c3bd90039f3d2d0643fcd451ecc3ad5a9434b62b",
+ "input_sha256": "866377a9d0169694b14be0706dd67ace5ce91fbd4d063d9e4f26fb1587dc1956",
+ "accepted": false,
+ "value": null,
+ "status": "stopped",
+ "wall_solve_seconds": 4207.19,
+ "state_kept": true
+}

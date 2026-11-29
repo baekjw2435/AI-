@@ -326,15 +326,18 @@
  },
  "R043": {
   "syllable": "싸",
-  "value": null,
-  "units_accepted": [],
+  "value": "L",
+  "units_accepted": [
+   "R043_U001",
+   "R043_U002"
+  ],
   "units": 5,
   "batches": 4,
   "spent_seconds_by_batch": [
-   4161.1,
-   903.8,
-   361.0,
-   0.0
+   8482.2,
+   4786.1,
+   3523.4,
+   4207.2
   ]
  },
  "R044": {
@@ -409,9 +412,9 @@
   "units": 5,
   "batches": 4,
   "spent_seconds_by_batch": [
-   0.0,
-   0.0,
-   0.0,
+   361.0,
+   361.1,
+   361.1,
    0.0
   ]
  },
