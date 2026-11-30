@@ -1,0 +1,43 @@
+{
+ "state": "/home/user/AI-/.work/guop3683_myeonbeot/q/state.tt",
+ "state_records": 8000000,
+ "root_key": [
+  "13ea1033aa91127f",
+  "a21c18d8285387d2"
+ ],
+ "note": "search records from the saved table only; not verdicts (verify_v4 decides)",
+ "counts": {
+  "win_for_opponent": 0,
+  "loss_for_opponent": 0,
+  "undecided": 2,
+  "not_in_table": 0
+ },
+ "children": [
+  {
+   "child": "c_0",
+   "group": 546,
+   "word": "늬굽",
+   "key": [
+    "16962f8eda731a37",
+    "946da78b0c79630e"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 3643134,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_1",
+   "group": 547,
+   "word": "늬치럼",
+   "key": [
+    "cb36c7f3c15c3e73",
+    "54b65ceae355bb56"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 211132671,
+   "stored": "undecided"
+  }
+ ]
+}
