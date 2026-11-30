@@ -1,0 +1,95 @@
+{
+ "state": "/home/user/AI-/.work/guop3683_myeonbeot/r_gup/state.tt",
+ "state_records": 8000000,
+ "root_key": [
+  "16962f8eda731a37",
+  "946da78b0c79630e"
+ ],
+ "note": "search records from the saved table only; not verdicts (verify_v4 decides)",
+ "counts": {
+  "win_for_opponent": 0,
+  "loss_for_opponent": 0,
+  "undecided": 6,
+  "not_in_table": 0
+ },
+ "children": [
+  {
+   "child": "c_0",
+   "group": 199,
+   "word": "굽굽",
+   "key": [
+    "f0bbb6d528f4ffaf",
+    "f240887714e49a90"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 23087853,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_1",
+   "group": 200,
+   "word": "굽은균",
+   "key": [
+    "d8dd7c32fe722e56",
+    "8370f2dec7d4df26"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 15225080,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_2",
+   "group": 201,
+   "word": "굽이흐름",
+   "key": [
+    "2e984093a0413e8c",
+    "ab242eaec5881ec5"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 18586286,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_3",
+   "group": 202,
+   "word": "굽벅",
+   "key": [
+    "38d8aee2cef8368f",
+    "3063c26c49e42ce8"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 1386660,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_4",
+   "group": 203,
+   "word": "굽벽",
+   "key": [
+    "fc971a6aefefc3d4",
+    "da774f1179956e75"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 15981288,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_5",
+   "group": 204,
+   "word": "굽싹굽싹",
+   "key": [
+    "26f33899d4003195",
+    "06657f0e78abe5fe"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 1600991,
+   "stored": "undecided"
+  }
+ ]
+}
