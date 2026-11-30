@@ -2719,6 +2719,30 @@
    },
    "position_sha256": "f796f2357aba59fc8e86799c56925eaec2ea24410eac7ab4a52149ada67be706",
    "input_sha256": "c3072b1f471433affe2c4d72aa8ed65f6c3e2148a9dc15194ac2d4cede62fbb5"
+  },
+  {
+   "release_tag": "guop3683-states-2026-11-30-nui",
+   "asset": "e6d6a4e6ec86cd8f1106182bae7011651cc58274713b10741605e00675120332.tt.gz",
+   "url": "https://github.com/baekjw2435/AI-/releases/download/guop3683-states-2026-11-30-nui/e6d6a4e6ec86cd8f1106182bae7011651cc58274713b10741605e00675120332.tt.gz",
+   "gz_sha256": "e6d6a4e6ec86cd8f1106182bae7011651cc58274713b10741605e00675120332",
+   "gz_bytes": 183475891,
+   "state_sha256": "e37d2725017d7c7f64a39ca95fa8f056df6b95a21b51bf16bfb8146a49af2a6f",
+   "state_bytes": 256000096,
+   "carried_search_seconds": 600.0,
+   "work_path": "guop3683_myeonbeot/q/state.tt",
+   "note": "2026-11-30 기본 면 → 면벚 → 벚꽃잎 → 잎점무늬 뒤 늬 자리(상대 차례) 상태(탐색 600초 포함, 미확정)",
+   "staged": "2026-11-30 02:10:44",
+   "uploaded_verified": "2026-11-30 02:13:00",
+   "position": {
+    "initial_syllable": "면",
+    "history": [
+     "면벚",
+     "벚꽃잎",
+     "잎점무늬"
+    ]
+   },
+   "position_sha256": "cbffabff95f8700210c0a2963cfd92f39908db7e4d6261a04dffd528e986bfe1",
+   "input_sha256": "ac661b4ee4f0a22de03247c19daef70be506208eb6313d7a00b55cfebd0d766b"
   }
  ]
 }
