@@ -549,19 +549,21 @@
   "spent_seconds_by_batch": [
    21600.0,
    5375.6,
-   12303.4,
-   10494.4
+   15198.9,
+   13390.1
   ]
  },
  "R065": {
   "syllable": "첨",
   "value": null,
-  "units_accepted": [],
+  "units_accepted": [
+   "R065_U001"
+  ],
   "units": 5,
   "batches": 4,
   "spent_seconds_by_batch": [
-   4704.1,
-   0.0,
+   7599.6,
+   2689.3,
    0.0,
    0.0
   ]
