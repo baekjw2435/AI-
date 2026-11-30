@@ -152,7 +152,8 @@ async function frames(html, schedFile, f0, f1, outMp4) {
   await browser.close();
 }
 
-(async () => {
+module.exports = { VIRTUAL_TIME, RENDER_CSS, openPage };
+if (require.main === module) (async () => {
   const [mode, ...a] = process.argv.slice(2);
   if (mode === 'settle') await settle(a[0], a[1]);
   else if (mode === 'frames') await frames(a[0], a[1], +a[2], +a[3], a[4]);

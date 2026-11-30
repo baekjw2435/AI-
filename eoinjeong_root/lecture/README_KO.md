@@ -34,3 +34,14 @@ node eoinjeong_root/lecture/render_intro.js OUT_DIR "1강 · 후공이 이기는
   `tts_timeline.json`(줄마다 음성 시작·끝). 영상은 `tools/`로 만듭니다:
   `python3 tools/make_video.py lecture1/lecture1.html lecture1/tts_timeline.json OUT --name lecture1_zeu`
   (자세한 건 [tools/README_KO.md](tools/README_KO.md)).
+
+## 2강 · 죄 보호막전 (애니메이션 강의)
+
+- `lecture2/lecture2.html` — 대본 한 줄이 슬라이드 한 장(82장). 조작은 1강과 같습니다.
+- `lecture2/build_lecture2.py` — `script_KO.txt`(대본)를 그대로 읽어 장면과 짝짓습니다(대본이 바뀌면 다시 실행).
+  엔진은 1강 `template.html`, 2강 장면은 `scenes2.js`(보호막 방패, 수마다 보호막이 붙은 수순 흐름,
+  이을 단어 수와 보호막 0~12 눈금, 낼 수 있는 수 전부, 12칸 승패표).
+- `lecture2/extract_joe.py` → `data_joe.json` — 화면에 쓰는 단어 목록을 ~죄 보호막 증명서(`shield/examples/joe`)와 전체 사전에서 뽑습니다.
+- `lecture2/script_tts_KO.txt` — TTS에 붙여 넣는 판(【 】와 제목 줄 표시 없음). 음성이 오면:
+  `python3 tools/tts_align.py lecture2/script_KO.txt 음성.mp3 lecture2/tts_timeline.json` →
+  `python3 tools/make_video.py lecture2/lecture2.html lecture2/tts_timeline.json OUT --name lecture2_joe --opening out/spqr_opening_white_1080p60.mp4`
