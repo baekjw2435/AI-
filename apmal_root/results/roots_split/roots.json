@@ -563,20 +563,22 @@
   "units": 5,
   "batches": 4,
   "spent_seconds_by_batch": [
-   14115.5,
+   17011.2,
    2689.3,
-   6514.8,
-   0.0
+   9410.4,
+   2894.9
   ]
  },
  "R066": {
   "syllable": "첩",
   "value": null,
-  "units_accepted": [],
+  "units_accepted": [
+   "R066_U000"
+  ],
   "units": 13,
   "batches": 4,
   "spent_seconds_by_batch": [
-   0.0,
+   2667.8,
    0.0,
    0.0,
    0.0
