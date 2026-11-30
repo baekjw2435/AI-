@@ -1,0 +1,22 @@
+{
+ "format": "apmal-root-split-cert-1",
+ "root": "R064",
+ "syllable": "참",
+ "value": "W",
+ "rule": "둘 차례인 쪽: 다음 국면 중 하나라도 패면 승, 모두 승이면 패(낼 수 있는 수는 ModelV3로 다시 셈)",
+ "dictionary_sha256": "1271450c11a0b20e793f4f74c3bd90039f3d2d0643fcd451ecc3ad5a9434b62b",
+ "units": [
+  {
+   "history": [
+    "참궐"
+   ],
+   "unit": "R064_U002",
+   "value": "L",
+   "position": "apmal_root/results/roots_split/pos/R064_U002_0.json",
+   "position_sha256": "da9da2e8787cda1a5a109323804acfc7b3e7e17c04c81b41d5c79b86d1574e1d",
+   "proof": "apmal_root/results/roots_split/proof/R064_U002.v4.gz",
+   "proof_sha256": "7a596614d0b08dec505932c2c8770b0ef85b464e7cb1841e180a0b35a217d2a9",
+   "input_sha256": "42531fd78537024692a7401ff8face04c71dbb834ad192f16976b31270b32abb"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "uid": "R064_U007",
+ "root": "R064",
+ "positions": [
+  [
+   "참훼"
+  ]
+ ],
+ "limit_seconds": 21599.999,
+ "tt_mb": 3072,
+ "carried_seconds_before": 0.0,
+ "run_seconds": 20027.897665977478,
+ "spent_seconds": 20027.898,
+ "solver": {
+  "result": "error",
+  "returncode": -15,
+  "tail": "",
+  "state_loaded": false,
+  "state_kept": true
+ },
+ "solver_binary_sha256": "9a7cacbdb95501d04d140d2d36b4d3c9ea29f898ababe45eba14be6c8c864714",
+ "verifier_binary_sha256": "292670d48e0b30d2e2581181e7e7adec58984678f38374fdd9003e687fc813d1",
+ "dictionary_sha256": "1271450c11a0b20e793f4f74c3bd90039f3d2d0643fcd451ecc3ad5a9434b62b",
+ "input_sha256": "abe117a19ebae79ff027a6e5e898793418b90fb86e47b2c36db3bfe7ff2f25f0",
+ "accepted": false,
+ "value": null,
+ "status": "stopped",
+ "wall_solve_seconds": 20027.898,
+ "state_kept": true
+}
