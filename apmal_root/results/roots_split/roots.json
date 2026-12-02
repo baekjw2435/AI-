@@ -587,9 +587,9 @@
   "batches": 4,
   "spent_seconds_by_batch": [
    19385.0,
-   20102.6,
+   21600.0,
    10586.4,
-   7228.9
+   8494.0
   ]
  },
  "R068": {
@@ -610,12 +610,14 @@
  "R069": {
   "syllable": "친",
   "value": null,
-  "units_accepted": [],
+  "units_accepted": [
+   "R069_U002"
+  ],
   "units": 10,
   "batches": 4,
   "spent_seconds_by_batch": [
-   0.0,
-   0.0,
+   1264.2,
+   1264.5,
    0.0,
    0.0
   ]
