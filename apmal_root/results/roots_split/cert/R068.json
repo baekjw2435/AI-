@@ -1,0 +1,22 @@
+{
+ "format": "apmal-root-split-cert-1",
+ "root": "R068",
+ "syllable": "춘",
+ "value": "W",
+ "rule": "둘 차례인 쪽: 다음 국면 중 하나라도 패면 승, 모두 승이면 패(낼 수 있는 수는 ModelV3로 다시 셈)",
+ "dictionary_sha256": "1271450c11a0b20e793f4f74c3bd90039f3d2d0643fcd451ecc3ad5a9434b62b",
+ "units": [
+  {
+   "history": [
+    "춘징룽"
+   ],
+   "unit": "R068_U000",
+   "value": "L",
+   "position": "apmal_root/results/roots_split/pos/R068_U000_0.json",
+   "position_sha256": "dc80a992b3dc723909c0145751812b3e03d3f6539b113336a5dbc720e39ee83b",
+   "proof": "apmal_root/results/roots_split/proof/R068_U000.v4.gz",
+   "proof_sha256": "f32721a5b6d19b85ac4725dfa9ee681559a21f14f0ab059396e67ab25fde193e",
+   "input_sha256": "ea6e93d0e59529e479059dbb79d6183ee882a3c5a9a4646956a45da117be4a09"
+  }
+ ]
+}

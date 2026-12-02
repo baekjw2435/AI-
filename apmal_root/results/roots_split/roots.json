@@ -587,20 +587,22 @@
   "batches": 4,
   "spent_seconds_by_batch": [
    19385.0,
-   18656.7,
+   20102.6,
    10586.4,
-   5781.9
+   7228.9
   ]
  },
  "R068": {
   "syllable": "춘",
-  "value": null,
-  "units_accepted": [],
+  "value": "W",
+  "units_accepted": [
+   "R068_U000"
+  ],
   "units": 10,
   "batches": 4,
   "spent_seconds_by_batch": [
-   4518.4,
-   0.0,
+   5615.0,
+   1387.9,
    0.0,
    0.0
   ]
