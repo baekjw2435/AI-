@@ -1,0 +1,39 @@
+{
+ "what": "exact bounded return-or-win check on the canonical game (return_check.py); search records, not verdicts",
+ "first": {
+  "meaning": "after the first word of basic 면, can the player who played it force the opponent to move at 면 (or a static win) within k more plies",
+  "k_checked": [
+   2,
+   4,
+   6,
+   8
+  ],
+  "true_for": []
+ },
+ "loop": {
+  "meaning": "after the first word of basic 면, can the opponent (to move) force the first player to move at 면 again (or a static win) within k plies",
+  "first_true_at_k": {
+   "넬": 3,
+   "착": 3,
+   "객": 5,
+   "억": 5,
+   "쟁": 5,
+   "험": 5,
+   "긍": 7,
+   "혜": 7,
+   "늠": 9,
+   "벚": 11,
+   "첩": 11
+  },
+  "false_up_to_k11": [
+   "겅",
+   "벳",
+   "칭",
+   "흉"
+  ]
+ },
+ "notes": [
+  "긍·혜 at first 8 needed a longer time cap (then False); 흉 needed 65 s at loop 9 and 421 s at loop 11 (both False); 첩 116 s at loop 11 (True)",
+  "trees: tree_면접착_3.txt, tree_면회객_5.txt, tree_면벚_11.txt"
+ ]
+}
