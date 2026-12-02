@@ -684,14 +684,16 @@
  "R075": {
   "syllable": "쾌",
   "value": null,
-  "units_accepted": [],
+  "units_accepted": [
+   "R075_U001"
+  ],
   "units": 4,
   "batches": 4,
   "spent_seconds_by_batch": [
-   0.0,
-   0.0,
-   0.0,
-   0.0
+   722.3,
+   719.7,
+   722.8,
+   723.2
   ]
  },
  "R078": {
