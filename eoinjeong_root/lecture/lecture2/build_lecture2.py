@@ -97,7 +97,7 @@ SPECS = [
             'lines': [{'sh': 5, 't': '받은 쪽 죄칩'}, {'sh': 4, 't': '제시한 쪽 칩샷'}, {'sh': 3, 't': '받은 쪽 샷클락바이얼레이션', 'ok': True}]},
       right={'sh': 7, 'title': '보호막 7', 'v': 'W', 'res': '죄칩 막힘 → 제시한 쪽 승',
              'lines': [{'sh': 6, 't': '받은 쪽 죄칩'}, {'sh': 5, 't': '제시한 쪽 칩샷'}, {'sh': 4, 't': '받은 쪽 샷클락바이얼레이션', 'ok': False}]}),
-    T('fan', syl='죄', sh=6, who='recv', head='받은 쪽이 낼 수 있는 96가지', words=joe6, max=32, pick='죄칩', tone='l', stamp='모두 지는 수'),
+    T('fan', syl='죄', sh=6, who='recv', head='받은 쪽이 낼 수 있는 96가지', words=joe6, total=96, max=32, pick='죄칩', tone='l', stamp='모두 지는 수'),
     T('cell', n=7, r='W', why='죄칩이 칩샷에 막힘', filled=cells(7)),
     'chapter',
     T('seq', title='보호막 8에서 ~죄 제시', items=[m('○○죄', 'pres', 8), d('죄', cap='받은 쪽 · 보호막 7')]),
@@ -147,8 +147,10 @@ SPECS = [
     T('cell', n=12, r='L', why='받은 쪽의 죄칩', filled=cells(12)),
     'chapter',
     T('table', title='~죄 제시 · 보호막별 결과', cells=cells()),
-    T('table', title='죄칩이 통하는 보호막', cells=cells(), keys=True, hl=[3, 4, 5, 6, 12], dimOthers=True),
-    T('table', title='죄의밑바닥이 통하는 보호막', cells=cells(), keys=True, hl=[8, 10], dimOthers=True),
+    T('table', title='죄칩이 통하는 보호막', cells=cells(), keys=True, hl=[3, 4, 5, 6, 12], dimOthers=True,
+      notes=['3~6 · 칩샷이 샷클락바이얼레이션에 막힘', '12 · 칩샷을 낼 수 없음(샷 9개 < 10)']),
+    T('table', title='죄의밑바닥이 통하는 보호막', cells=cells(), keys=True, hl=[8, 10], dimOthers=True,
+      notes=['8 · 닥터두리틀이 틀톱에 막힘', '10 · 닥터두리틀이 틀려도괜찮아어때에 막힘']),
     T('table', title='제시한 쪽이 이기는 보호막', cells=cells(), hl=[1, 2, 7, 9, 11], dimOthers=True),
     T('limits', rows=[['샷', 9], ['션', 3], ['꾼', 1], ['슨', 1], ['튠', 0]]),
     T('next2'),
@@ -172,6 +174,8 @@ rep = [
     ('<title>즈 제시 루트</title>', '<title>죄 보호막전</title>'),
     ('표준사전 어인정 루트 · 1편 즈 제시 루트', '표준사전 어인정 루트 · 2강 죄 보호막전'),
     ("const c = E('div', 'chip g', '~즈');", "const c = E('div', 'chip g', esc(s.chip || '~즈'));"),
+    ("c.style.fontSize = '56px'; c.style.padding = '12px 34px'; place(c, 860, 360);", "c.style.fontSize = '56px'; c.style.padding = '12px 34px'; place(c, 860, 318);"),
+    ("{ opacity: 1, transform: 'translateX(140px) scale(1)' }], { duration: 1600", "{ opacity: 1, transform: 'translateX(70px) scale(1)' }], { duration: 1600"),
     ("  disc('즈', 960, 760, 150, 'n', '', 1000);", "  disc(s.syl || '즈', 960, 760, 150, 'n', '', 1000);"),
     ('    </defs>\n    <g id="svgmain"></g>',
      '    <linearGradient id="gsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e3a3"/><stop offset=".5" stop-color="#d4a640"/><stop offset="1" stop-color="#9c6f19"/></linearGradient>'
@@ -244,6 +248,7 @@ CSS = r'''
 .card.zone { border-color: var(--gold); background: #fffaf0; }
 .card.gatebox { border-color: var(--gold); }
 .tile.ghost { border-style: dashed; color: #9aa3b2; }
+#sub { z-index: 60; background: rgba(255,255,255,.97); }
 .comet { position: absolute; border-radius: 50%; background: radial-gradient(circle, #fff 0 25%, var(--gold-hi) 45%, rgba(230,196,106,0) 72%); box-shadow: 0 0 22px 8px rgba(230,196,106,.75); z-index: 25; pointer-events: none; }
 @media (prefers-reduced-motion: reduce)'''
 out = tpl

@@ -2,6 +2,7 @@
 const SHP = 'M50 3 L94 17 V57 C94 88 74 106 50 115 C26 106 6 88 6 57 V17 Z';
 const LOCK = '<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="4" y="10" width="16" height="11" rx="2.5" fill="currentColor"/></svg>';
 const OKI = '<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ro = syl => { const c = syl.charCodeAt(syl.length - 1) - 0xAC00; const j = c >= 0 && c < 11172 ? c % 28 : 0; return syl + (j && j !== 8 ? '으로' : '로'); };
 const whoName = w => w === 'pres' ? '제시한 쪽' : '받은 쪽';
 const whoCol = w => w === 'pres' ? C.pres : C.recv;
 
@@ -143,7 +144,7 @@ R.limit = s => {
   line(ex + 24, 230, 1040, 230, C.gold, 7, 100 + n * 60 + 200, 400, 'ahg');
   disc(s.end, 1130, 230, 150, 'n', '', 100 + n * 60 + 450);
   const big = h1(`${s.k}개`, 1240, 168, 110, 'grad', 100 + n * 60 + 700);
-  const lab = label(`${s.end}로 시작하는 단어`, 1246, 300, 30, C.muted, 100 + n * 60 + 800);
+  const lab = label(`${ro(s.end)} 시작하는 단어`, 1246, 300, 30, C.muted, 100 + n * 60 + 800);
   // 보호막 0~12 눈금
   const y = 520, x1 = 300, step = 118, t0 = 1100 + n * 60;
   const tl = label('보호막', 120, y - 30, 34, C.ink, t0);
@@ -208,7 +209,11 @@ function tableCells(s, y, size, delay, parent) {
 R.table = s => {
   if (s.title) { const t = h1(s.title, 0, 140, 60, '', 0); centerText(t, 960); }
   const cells = tableCells(s, 360, 104, 200);
-  const lg = E('div', 'row'); place(lg, 0, 620); centerText(lg, 960); lg.style.gap = '20px';
+  if (s.notes) {
+    const nr = E('div', 'row'); place(nr, 0, 568); centerText(nr, 960); nr.style.gap = '16px'; nr.style.flexWrap = 'nowrap';
+    s.notes.forEach((t, i) => { const c = E('span', 'chip ' + (s.noteCls || 'g'), esc(t), nr); c.style.fontSize = '28px'; A(c, POP, { delay: 1500 + i * 250 }); });
+  }
+  const lg = E('div', 'row'); place(lg, 0, s.notes ? 650 : 620); centerText(lg, 960); lg.style.gap = '20px';
   chip('초록 = 제시한 쪽 승', 'w', lg); chip('빨강 = 제시한 쪽 패', 'l', lg); A(lg, FADE, { delay: 1800 });
   if (s.hl && s.hl.length) at(1700, () => s.hl.forEach(n => burst(cells[n - 1].x, 360, [C.gold, C.goldHi], 30, 7)));
 };
@@ -250,17 +255,18 @@ R.fan = s => {
     const c = E('span', 'chip mc ' + cls, `<b>${esc(w)}</b>`, grid); c.style.fontSize = '26px';
     A(c, POP, { delay: 450 + i * 22, duration: 380 });
   });
-  const more = s.words.length - words.length;
+  const more = (s.total || s.words.length) - words.length;
   if (more > 0) { const m = E('span', 'chip mc', `외 ${more}가지`, grid); m.style.fontSize = '26px'; A(m, FADE, { delay: 500 + words.length * 22 }); }
   const tEnd = 500 + words.length * 22;
-  for (let i = 0; i < 9; i++) curve(`M${cx + 120},${cy} C${cx + 220},${cy} ${X - 120},${240 + i * 55} ${X - 18},${240 + i * 55}`, '#c9ced8', 3, 300 + i * 40, 500);
+  const gh = grid.offsetHeight, nl = Math.max(3, Math.min(9, Math.round(gh / 50)));
+  for (let i = 0; i < nl; i++) { const yy = 236 + (gh - 28) * i / (nl - 1); curve(`M${cx + 120},${cy} C${cx + 220},${cy} ${X - 120},${yy} ${X - 18},${yy}`, '#c9ced8', 3, 300 + i * 40, 500); }
   if (s.zone) {
     const zx = 1380;
     const z = E('div', 'card zone'); place(z, zx, 190, 440, 440); A(z, RIGHT, { delay: tEnd + 100 });
     shield(0, zx + 220, 330, 150, tEnd + 300);
     const a = label('보호막 0', 0, 440, 46, C.ink, tEnd + 500); centerText(a, zx + 220); a.style.fontFamily = 'var(--display)';
     const b = label('한방 단어도 낼 수 있음', 0, 510, 30, C.gold, tEnd + 700); centerText(b, zx + 220);
-    for (let i = 0; i < 5; i++) curve(`M${X + W + 10},${250 + i * 80} C${zx - 60},${250 + i * 80} ${zx - 90},410 ${zx - 10},410`, C.gold, 4, tEnd + 200 + i * 80, 500, 'ahg');
+    for (let i = 0; i < 5; i++) { const yy = 236 + (gh - 28) * i / 4; curve(`M${X + W + 10},${yy} C${zx - 60},${yy} ${zx - 90},410 ${zx - 10},410`, C.gold, 4, tEnd + 200 + i * 80, 500, 'ahg'); }
   }
   if (s.stamp) { stamp(s.stamp, 'l', 1380, 650, tEnd + 300); at(tEnd + 300, () => burst(1560, 690, [C.lose, '#ffb3b9', C.gold], 70, 9)); }
 };
@@ -280,6 +286,7 @@ R.countdown = s => {
   for (let i = 0; i <= 12; i++) {
     at(900 + i * 300, () => {
       const n = 12 - i; num.textContent = n; cells[i].classList.remove('dim'); cells[i].classList.add('on');
+      if (n === 0) { const pth = big.querySelector('path'); pth.setAttribute('fill', 'url(#gshx)'); pth.setAttribute('stroke', '#8d95a3'); big.classList.add('x'); }
       if (i < 12) { const d = E('div', 'pdot', '', cells[i]); d.style.background = i % 2 ? C.recv : C.pres; }
       A(big, [{ transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 260 });
     });
@@ -300,7 +307,7 @@ R.gichado = s => {
   const t = tiles('차', 1320, 380, 120, 1400, true, false);
   const q = E('div', 'tile ghost', '…'); place(q, 1448, 320, 120, 120); q.style.fontSize = '60px'; A(q, FADE, { delay: 1600 });
   const l = label('차로 시작하는 단어', 1320, 470, 32, C.muted, 1700);
-  const m = label('한 수 = 보호막 1', 0, 600, 46, C.gold, 1900); centerText(m, 960); m.style.fontFamily = 'var(--display)';
+  const m = label('한 수마다 보호막 1씩', 0, 600, 46, C.gold, 1900); centerText(m, 960); m.style.fontFamily = 'var(--display)';
 };
 
 /* 규칙: 이을 단어 수 ≥ 지금 보호막 */
@@ -326,7 +333,7 @@ R.nomove = s => {
   const cx = 480, cy = 400;
   disc(s.syl, cx, cy, 240, 'L', '', 100);
   shield(s.sh, cx + 116, cy - 126, 90, 300);
-  const t = label(`${s.syl}으로 시작하는 단어`, 860, 200, 32, C.muted, 400);
+  const t = label(`${ro(s.syl)} 시작하는 단어`, 860, 200, 32, C.muted, 400);
   s.words.forEach(([w, why], i) => {
     const c = E('div', 'chip mc lockchip', `<b>${esc(w)}${LOCK}</b><i>${esc(why)}</i>`); c.style.fontSize = '60px'; c.style.padding = '14px 30px'; place(c, 860, 270 + i * 170); A(c, RIGHT, { delay: 600 + i * 200 });
   });
@@ -420,6 +427,6 @@ R.limits = s => {
 R.next2 = s => {
   const t = h1('다음 강', 0, 160, 110, 'grad', 0); centerText(t, 960);
   disc('?', 960, 470, 260, 'n', '', 300);
-  [[-1], [1]].forEach(([k], i) => curve(`M${960 + k * 140},470 C${960 + k * 350},300 ${960 + k * 520},640 ${960 + k * 760},470`, C.gold, 6, 600 + i * 300, 900, 'ahg', null));
+  [[-1], [1]].forEach(([k], i) => { const p = curve(`M${960 + k * 140},470 C${960 + k * 350},300 ${960 + k * 520},640 ${960 + k * 760},470`, C.gold, 6, 600 + i * 300, 900, null, null); at(600 + i * 300 + 900, () => p.setAttribute('marker-end', 'url(#ahg)')); });
   const sb = label('1강에서 지나가지 않은 음절', 0, 680, 54, C.ink, 1200); centerText(sb, 960);
 };
