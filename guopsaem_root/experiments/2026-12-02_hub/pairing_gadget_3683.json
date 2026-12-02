@@ -1,0 +1,272 @@
+[
+ {
+  "position": {
+   "initial_syllable": "면",
+   "history": []
+  },
+  "pairing_canonical": "{\"seconds\": 0.668, \"model_pairs\": 19828, \"model_vertices\": 249, \"live_groups\": 1733, \"status\": \"none\"}",
+  "pairing_canonical_s": 1.12,
+  "pairing_raw": "{\"seconds\": 1.398, \"model_pairs\": 46001, \"model_vertices\": 366, \"live_groups\": 2825, \"status\": \"none\"}",
+  "pairing_raw_s": 1.89,
+  "gadget": {
+   "status": "none"
+  },
+  "gadget_raw_type": "dict",
+  "gadget_s": 1.6
+ },
+ {
+  "position": {
+   "initial_syllable": "면",
+   "history": [
+    "면회객"
+   ]
+  },
+  "pairing_canonical": "{\"seconds\": 0.631, \"model_pairs\": 19760, \"model_vertices\": 249, \"live_groups\": 1732, \"status\": \"none\"}",
+  "pairing_canonical_s": 1.14,
+  "pairing_raw": "{\"seconds\": 1.344, \"model_pairs\": 45908, \"model_vertices\": 366, \"live_groups\": 2824, \"status\": \"none\"}",
+  "pairing_raw_s": 1.85,
+  "gadget": {
+   "status": "none"
+  },
+  "gadget_raw_type": "dict",
+  "gadget_s": 1.65
+ },
+ {
+  "position": {
+   "initial_syllable": "면",
+   "history": [
+    "면겅"
+   ]
+  },
+  "pairing_canonical": "{\"seconds\": 0.533, \"model_pairs\": 19768, \"model_vertices\": 249, \"live_groups\": 1732, \"status\": \"none\"}",
+  "pairing_canonical_s": 1.0,
+  "pairing_raw": "{\"seconds\": 1.373, \"model_pairs\": 45920, \"model_vertices\": 366, \"live_groups\": 2824, \"status\": \"none\"}",
+  "pairing_raw_s": 1.89,
+  "gadget": {
+   "status": "none"
+  },
+  "gadget_raw_type": "dict",
+  "gadget_s": 1.93
+ },
+ {
+  "position": {
+   "initial_syllable": "면",
+   "history": [
+    "면긍"
+   ]
+  },
+  "pairing_canonical": "{\"seconds\": 0.577, \"model_pairs\": 19768, \"model_vertices\": 249, \"live_groups\": 1732, \"status\": \"none\"}",
+  "pairing_canonical_s": 1.1,
+  "pairing_raw": "{\"seconds\": 1.294, \"model_pairs\": 45919, \"model_vertices\": 366, \"live_groups\": 2824, \"status\": \"none\"}",
+  "pairing_raw_s": 1.85,
+  "gadget": {
+   "status": "none"
+  },
+  "gadget_raw_type": "dict",
+  "gadget_s": 1.67
+ },
+ {
+  "position": {
+   "initial_syllable": "면",
+   "history": [
+    "면플란넬"
+   ]
+  },
+  "pairing_canonical": "{\"seconds\": 0.656, \"model_pairs\": 19828, \"model_vertices\": 249, \"live_groups\": 1733, \"status\": \"none\"}",
+  "pairing_canonical_s": 1.19,
+  "pairing_raw": "{\"seconds\": 1.624, \"model_pairs\": 46001, \"model_vertices\": 366, \"live_groups\": 2825, \"status\": \"none\"}",
+  "pairing_raw_s": 2.15,
+  "gadget": {
+   "status": "none"
+  },
+  "gadget_raw_type": "dict",
+  "gadget_s": 1.97
+ },
+ {
+  "position": {
+   "initial_syllable": "면",
+   "history": [
+    "면사포구름"
+   ]
+  },
+  "pairing_canonical": "{\"seconds\": 0.606, \"model_pairs\": 19768, \"model_vertices\": 249, \"live_groups\": 1732, \"status\": \"none\"}",
+  "pairing_canonical_s": 1.17,
+  "pairing_raw": "{\"seconds\": 1.316, \"model_pairs\": 45919, \"model_vertices\": 366, \"live_groups\": 2824, \"status\": \"none\"}",
+  "pairing_raw_s": 1.79,
+  "gadget": {
+   "status": "none"
+  },
+  "gadget_raw_type": "dict",
+  "gadget_s": 1.72
+ },
+ {
+  "position": {
+   "initial_syllable": "면",
+   "history": [
+    "면벚"
+   ]
+  },
+  "pairing_canonical": "{\"seconds\": 0.847, \"model_pairs\": 19771, \"model_vertices\": 249, \"live_groups\": 1732, \"status\": \"none\"}",
+  "pairing_canonical_s": 1.31,
+  "pairing_raw": "{\"seconds\": 2.369, \"model_pairs\": 45923, \"model_vertices\": 366, \"live_groups\": 2824, \"status\": \"none\"}",
+  "pairing_raw_s": 2.88,
+  "gadget": {
+   "status": "none"
+  },
+  "gadget_raw_type": "dict",
+  "gadget_s": 3.77
+ },
+ {
+  "position": {
+   "initial_syllable": "면",
+   "history": [
+    "면벨벳"
+   ]
+  },
+  "pairing_canonical": "{\"seconds\": 0.777, \"model_pairs\": 19768, \"model_vertices\": 249, \"live_groups\": 1732, \"status\": \"none\"}",
+  "pairing_canonical_s": 1.2,
+  "pairing_raw": "{\"seconds\": 2.084, \"model_pairs\": 45920, \"model_vertices\": 366, \"live_groups\": 2824, \"status\": \"none\"}",
+  "pairing_raw_s": 2.6,
+  "gadget": {
+   "status": "none"
+  },
+  "gadget_raw_type": "dict",
+  "gadget_s": 2.99
+ },
+ {
+  "position": {
+   "initial_syllable": "면",
+   "history": [
+    "면억"
+   ]
+  },
+  "pairing_canonical": "{\"seconds\": 0.627, \"model_pairs\": 19758, \"model_vertices\": 249, \"live_groups\": 1732, \"status\": \"none\"}",
+  "pairing_canonical_s": 1.1,
+  "pairing_raw": "{\"seconds\": 1.477, \"model_pairs\": 45910, \"model_vertices\": 366, \"live_groups\": 2824, \"status\": \"none\"}",
+  "pairing_raw_s": 2.05,
+  "gadget": {
+   "status": "none"
+  },
+  "gadget_raw_type": "dict",
+  "gadget_s": 1.77
+ },
+ {
+  "position": {
+   "initial_syllable": "면",
+   "history": [
+    "면인정쟁"
+   ]
+  },
+  "pairing_canonical": "{\"seconds\": 0.734, \"model_pairs\": 19828, \"model_vertices\": 249, \"live_groups\": 1733, \"status\": \"none\"}",
+  "pairing_canonical_s": 1.26,
+  "pairing_raw": "{\"seconds\": 1.406, \"model_pairs\": 46001, \"model_vertices\": 366, \"live_groups\": 2825, \"status\": \"none\"}",
+  "pairing_raw_s": 1.89,
+  "gadget": {
+   "status": "none"
+  },
+  "gadget_raw_type": "dict",
+  "gadget_s": 1.71
+ },
+ {
+  "position": {
+   "initial_syllable": "면",
+   "history": [
+    "면접착"
+   ]
+  },
+  "pairing_canonical": "{\"seconds\": 0.574, \"model_pairs\": 19761, \"model_vertices\": 249, \"live_groups\": 1732, \"status\": \"none\"}",
+  "pairing_canonical_s": 1.02,
+  "pairing_raw": "{\"seconds\": 1.346, \"model_pairs\": 46001, \"model_vertices\": 366, \"live_groups\": 2825, \"status\": \"none\"}",
+  "pairing_raw_s": 1.86,
+  "gadget": {
+   "status": "none"
+  },
+  "gadget_raw_type": "dict",
+  "gadget_s": 1.59
+ },
+ {
+  "position": {
+   "initial_syllable": "면",
+   "history": [
+    "면역첩"
+   ]
+  },
+  "pairing_canonical": "{\"seconds\": 0.528, \"model_pairs\": 19767, \"model_vertices\": 249, \"live_groups\": 1732, \"status\": \"none\"}",
+  "pairing_canonical_s": 1.04,
+  "pairing_raw": "{\"seconds\": 1.38, \"model_pairs\": 45916, \"model_vertices\": 366, \"live_groups\": 2824, \"status\": \"none\"}",
+  "pairing_raw_s": 1.9,
+  "gadget": {
+   "status": "none"
+  },
+  "gadget_raw_type": "dict",
+  "gadget_s": 2.28
+ },
+ {
+  "position": {
+   "initial_syllable": "면",
+   "history": [
+    "면대칭"
+   ]
+  },
+  "pairing_canonical": "{\"seconds\": 0.559, \"model_pairs\": 19765, \"model_vertices\": 249, \"live_groups\": 1732, \"status\": \"none\"}",
+  "pairing_canonical_s": 1.06,
+  "pairing_raw": "{\"seconds\": 1.381, \"model_pairs\": 45917, \"model_vertices\": 366, \"live_groups\": 2824, \"status\": \"none\"}",
+  "pairing_raw_s": 1.92,
+  "gadget": {
+   "status": "none"
+  },
+  "gadget_raw_type": "dict",
+  "gadget_s": 1.55
+ },
+ {
+  "position": {
+   "initial_syllable": "면",
+   "history": [
+    "면접시험"
+   ]
+  },
+  "pairing_canonical": "{\"seconds\": 0.638, \"model_pairs\": 19761, \"model_vertices\": 249, \"live_groups\": 1732, \"status\": \"none\"}",
+  "pairing_canonical_s": 1.11,
+  "pairing_raw": "{\"seconds\": 1.483, \"model_pairs\": 45912, \"model_vertices\": 366, \"live_groups\": 2824, \"status\": \"none\"}",
+  "pairing_raw_s": 2.04,
+  "gadget": {
+   "status": "none"
+  },
+  "gadget_raw_type": "dict",
+  "gadget_s": 1.7
+ },
+ {
+  "position": {
+   "initial_syllable": "면",
+   "history": [
+    "면혜"
+   ]
+  },
+  "pairing_canonical": "{\"seconds\": 0.864, \"model_pairs\": 19766, \"model_vertices\": 249, \"live_groups\": 1732, \"status\": \"none\"}",
+  "pairing_canonical_s": 1.35,
+  "pairing_raw": "{\"seconds\": 2.269, \"model_pairs\": 45913, \"model_vertices\": 366, \"live_groups\": 2824, \"status\": \"none\"}",
+  "pairing_raw_s": 2.8,
+  "gadget": {
+   "status": "none"
+  },
+  "gadget_raw_type": "dict",
+  "gadget_s": 2.51
+ },
+ {
+  "position": {
+   "initial_syllable": "면",
+   "history": [
+    "면흉"
+   ]
+  },
+  "pairing_canonical": "{\"seconds\": 0.576, \"model_pairs\": 19754, \"model_vertices\": 249, \"live_groups\": 1732, \"status\": \"none\"}",
+  "pairing_canonical_s": 1.04,
+  "pairing_raw": "{\"seconds\": 1.118, \"model_pairs\": 45905, \"model_vertices\": 366, \"live_groups\": 2824, \"status\": \"none\"}",
+  "pairing_raw_s": 1.56,
+  "gadget": {
+   "status": "none"
+  },
+  "gadget_raw_type": "dict",
+  "gadget_s": 2.37
+ }
+]

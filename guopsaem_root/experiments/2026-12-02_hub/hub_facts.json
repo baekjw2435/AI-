@@ -1,0 +1,593 @@
+{
+ "out_groups": 37,
+ "out_words": 49,
+ "in_groups": 77,
+ "in_words": 188,
+ "out": [
+  {
+   "words": [
+    "면회객"
+   ],
+   "to": "객",
+   "count": 1,
+   "after_pairing": 1,
+   "core": 1
+  },
+  {
+   "words": [
+    "면겅"
+   ],
+   "to": "겅",
+   "count": 1,
+   "after_pairing": 1,
+   "core": 1
+  },
+  {
+   "words": [
+    "면견",
+    "면유차견"
+   ],
+   "to": "견",
+   "count": 2,
+   "after_pairing": 0,
+   "core": 0
+  },
+  {
+   "words": [
+    "면겸"
+   ],
+   "to": "겸",
+   "count": 1,
+   "after_pairing": 0,
+   "core": 0
+  },
+  {
+   "words": [
+    "면규"
+   ],
+   "to": "규",
+   "count": 1,
+   "after_pairing": 0,
+   "core": 0
+  },
+  {
+   "words": [
+    "면급"
+   ],
+   "to": "급",
+   "count": 1,
+   "after_pairing": 0,
+   "core": 0
+  },
+  {
+   "words": [
+    "면긍"
+   ],
+   "to": "긍",
+   "count": 1,
+   "after_pairing": 1,
+   "core": 1
+  },
+  {
+   "words": [
+    "면플란넬",
+    "면후란넬"
+   ],
+   "to": "넬",
+   "count": 2,
+   "after_pairing": 2,
+   "core": 2
+  },
+  {
+   "words": [
+    "면사포구름"
+   ],
+   "to": "늠",
+   "count": 1,
+   "after_pairing": 1,
+   "core": 1
+  },
+  {
+   "words": [
+    "면부득"
+   ],
+   "to": "득",
+   "count": 1,
+   "after_pairing": 0,
+   "core": 0
+  },
+  {
+   "words": [
+    "면역량"
+   ],
+   "to": "량",
+   "count": 1,
+   "after_pairing": 0,
+   "core": 0
+  },
+  {
+   "words": [
+    "면려"
+   ],
+   "to": "려",
+   "count": 1,
+   "after_pairing": 0,
+   "core": 0
+  },
+  {
+   "words": [
+    "면면",
+    "면천면"
+   ],
+   "to": "면",
+   "count": 2,
+   "after_pairing": 0,
+   "core": 0
+  },
+  {
+   "words": [
+    "면벚"
+   ],
+   "to": "벚",
+   "count": 1,
+   "after_pairing": 1,
+   "core": 1
+  },
+  {
+   "words": [
+    "면벨벳"
+   ],
+   "to": "벳",
+   "count": 1,
+   "after_pairing": 1,
+   "core": 1
+  },
+  {
+   "words": [
+    "면벽"
+   ],
+   "to": "벽",
+   "count": 1,
+   "after_pairing": 0,
+   "core": 0
+  },
+  {
+   "words": [
+    "면붕"
+   ],
+   "to": "붕",
+   "count": 1,
+   "after_pairing": 0,
+   "core": 0
+  },
+  {
+   "words": [
+    "면앙"
+   ],
+   "to": "앙",
+   "count": 1,
+   "after_pairing": 0,
+   "core": 0
+  },
+  {
+   "words": [
+    "면억"
+   ],
+   "to": "억",
+   "count": 1,
+   "after_pairing": 1,
+   "core": 1
+  },
+  {
+   "words": [
+    "면융"
+   ],
+   "to": "융",
+   "count": 1,
+   "after_pairing": 0,
+   "core": 0
+  },
+  {
+   "words": [
+    "면인정쟁",
+    "면쟁",
+    "면절정쟁"
+   ],
+   "to": "쟁",
+   "count": 3,
+   "after_pairing": 2,
+   "core": 2
+  },
+  {
+   "words": [
+    "면접"
+   ],
+   "to": "접",
+   "count": 1,
+   "after_pairing": 0,
+   "core": 0
+  },
+  {
+   "words": [
+    "면접착",
+    "면착"
+   ],
+   "to": "착",
+   "count": 2,
+   "after_pairing": 1,
+   "core": 1
+  },
+  {
+   "words": [
+    "면실립방살창",
+    "면창",
+    "면화창"
+   ],
+   "to": "창",
+   "count": 3,
+   "after_pairing": 0,
+   "core": 0
+  },
+  {
+   "words": [
+    "면척"
+   ],
+   "to": "척",
+   "count": 1,
+   "after_pairing": 0,
+   "core": 0
+  },
+  {
+   "words": [
+    "면역첩"
+   ],
+   "to": "첩",
+   "count": 1,
+   "after_pairing": 1,
+   "core": 1
+  },
+  {
+   "words": [
+    "면청"
+   ],
+   "to": "청",
+   "count": 1,
+   "after_pairing": 0,
+   "core": 0
+  },
+  {
+   "words": [
+    "면대칭"
+   ],
+   "to": "칭",
+   "count": 1,
+   "after_pairing": 1,
+   "core": 1
+  },
+  {
+   "words": [
+    "면탁"
+   ],
+   "to": "탁",
+   "count": 1,
+   "after_pairing": 0,
+   "core": 0
+  },
+  {
+   "words": [
+    "면유폐",
+    "면폐"
+   ],
+   "to": "폐",
+   "count": 2,
+   "after_pairing": 0,
+   "core": 0
+  },
+  {
+   "words": [
+    "면역학",
+    "면학"
+   ],
+   "to": "학",
+   "count": 2,
+   "after_pairing": 0,
+   "core": 0
+  },
+  {
+   "words": [
+    "면행"
+   ],
+   "to": "행",
+   "count": 1,
+   "after_pairing": 0,
+   "core": 0
+  },
+  {
+   "words": [
+    "면접시험"
+   ],
+   "to": "험",
+   "count": 1,
+   "after_pairing": 1,
+   "core": 1
+  },
+  {
+   "words": [
+    "면형"
+   ],
+   "to": "형",
+   "count": 1,
+   "after_pairing": 0,
+   "core": 0
+  },
+  {
+   "words": [
+    "면혜"
+   ],
+   "to": "혜",
+   "count": 1,
+   "after_pairing": 1,
+   "core": 1
+  },
+  {
+   "words": [
+    "면려회",
+    "면민회",
+    "면회"
+   ],
+   "to": "회",
+   "count": 3,
+   "after_pairing": 0,
+   "core": 0
+  },
+  {
+   "words": [
+    "면흉"
+   ],
+   "to": "흉",
+   "count": 1,
+   "after_pairing": 1,
+   "core": 1
+  }
+ ],
+ "core_first_moves": [
+  {
+   "words": [
+    "면회객"
+   ],
+   "to": "객",
+   "b_options": 16,
+   "three_ply_return_for_every_b_option": false,
+   "b_options_without_return": [
+    "객",
+    "꾼",
+    "론",
+    "첩"
+   ],
+   "four_ply_return_moves_when_opponent_at_면": []
+  },
+  {
+   "words": [
+    "면겅"
+   ],
+   "to": "겅",
+   "b_options": 4,
+   "three_ply_return_for_every_b_option": false,
+   "b_options_without_return": [
+    "겅",
+    "뚱",
+    "짐"
+   ],
+   "four_ply_return_moves_when_opponent_at_면": []
+  },
+  {
+   "words": [
+    "면긍"
+   ],
+   "to": "긍",
+   "b_options": 5,
+   "three_ply_return_for_every_b_option": false,
+   "b_options_without_return": [
+    "긍",
+    "련",
+    "휼"
+   ],
+   "four_ply_return_moves_when_opponent_at_면": [
+    [
+     "긍휼"
+    ]
+   ]
+  },
+  {
+   "words": [
+    "면플란넬",
+    "면후란넬"
+   ],
+   "to": "넬",
+   "b_options": 1,
+   "three_ply_return_for_every_b_option": false,
+   "b_options_without_return": [
+    "슨"
+   ],
+   "four_ply_return_moves_when_opponent_at_면": [
+    [
+     "넬슨"
+    ]
+   ]
+  },
+  {
+   "words": [
+    "면사포구름"
+   ],
+   "to": "늠",
+   "b_options": 5,
+   "three_ply_return_for_every_b_option": false,
+   "b_options_without_return": [
+    "균",
+    "늠"
+   ],
+   "four_ply_return_moves_when_opponent_at_면": []
+  },
+  {
+   "words": [
+    "면벚"
+   ],
+   "to": "벚",
+   "b_options": 1,
+   "three_ply_return_for_every_b_option": false,
+   "b_options_without_return": [
+    "잎"
+   ],
+   "four_ply_return_moves_when_opponent_at_면": []
+  },
+  {
+   "words": [
+    "면벨벳"
+   ],
+   "to": "벳",
+   "b_options": 4,
+   "three_ply_return_for_every_b_option": false,
+   "b_options_without_return": [
+    "꽂",
+    "짚"
+   ],
+   "four_ply_return_moves_when_opponent_at_면": []
+  },
+  {
+   "words": [
+    "면억"
+   ],
+   "to": "억",
+   "b_options": 14,
+   "three_ply_return_for_every_b_option": false,
+   "b_options_without_return": [
+    "꾼",
+    "듯",
+    "쇄",
+    "억",
+    "잎",
+    "짐",
+    "혹"
+   ],
+   "four_ply_return_moves_when_opponent_at_면": []
+  },
+  {
+   "words": [
+    "면인정쟁",
+    "면쟁",
+    "면절정쟁"
+   ],
+   "to": "쟁",
+   "b_options": 11,
+   "three_ply_return_for_every_b_option": false,
+   "b_options_without_return": [
+    "꾼",
+    "론",
+    "볕",
+    "빨",
+    "뽕",
+    "첩",
+    "틀"
+   ],
+   "four_ply_return_moves_when_opponent_at_면": []
+  },
+  {
+   "words": [
+    "면접착",
+    "면착"
+   ],
+   "to": "착",
+   "b_options": 16,
+   "three_ply_return_for_every_b_option": false,
+   "b_options_without_return": [
+    "샷",
+    "즙",
+    "핵"
+   ],
+   "four_ply_return_moves_when_opponent_at_면": [
+    [
+     "착즙"
+    ]
+   ]
+  },
+  {
+   "words": [
+    "면역첩"
+   ],
+   "to": "첩",
+   "b_options": 8,
+   "three_ply_return_for_every_b_option": false,
+   "b_options_without_return": [
+    "꽂",
+    "섭",
+    "첩"
+   ],
+   "four_ply_return_moves_when_opponent_at_면": []
+  },
+  {
+   "words": [
+    "면대칭"
+   ],
+   "to": "칭",
+   "b_options": 7,
+   "three_ply_return_for_every_b_option": false,
+   "b_options_without_return": [
+    "겅",
+    "굉",
+    "칭"
+   ],
+   "four_ply_return_moves_when_opponent_at_면": []
+  },
+  {
+   "words": [
+    "면접시험"
+   ],
+   "to": "험",
+   "b_options": 12,
+   "three_ply_return_for_every_b_option": false,
+   "b_options_without_return": [
+    "객",
+    "꾼",
+    "럼",
+    "령",
+    "벅",
+    "뿍",
+    "험"
+   ],
+   "four_ply_return_moves_when_opponent_at_면": []
+  },
+  {
+   "words": [
+    "면혜"
+   ],
+   "to": "혜",
+   "b_options": 11,
+   "three_ply_return_for_every_b_option": false,
+   "b_options_without_return": [
+    "녀",
+    "휼"
+   ],
+   "four_ply_return_moves_when_opponent_at_면": [
+    [
+     "혜휼"
+    ]
+   ]
+  },
+  {
+   "words": [
+    "면흉"
+   ],
+   "to": "흉",
+   "b_options": 19,
+   "three_ply_return_for_every_b_option": false,
+   "b_options_without_return": [
+    "곽",
+    "억",
+    "칙",
+    "험",
+    "흉"
+   ],
+   "four_ply_return_moves_when_opponent_at_면": []
+  }
+ ]
+}
