@@ -121,3 +121,6 @@
 12:52:26 R065 첨 R065_U002 왜첨 undecided 탐색 21600.0s 누적 21600.0s
 03:19:36 [메모] 컨테이너 재시작(11-30 12:56쯤 멈춤, 12-02 03:19 확인) — run_roots_split.sh 다시 시작, tt 체크포인트에서 이어 감
 {"roots": 67, "units": 578, "batches": 268, "hours_per_batch": 6.0, "jobs": 4, "solver": "/home/user/AI-/eoinjeong_root/shield/bin/solver_v5", "verifier": "/home/user/AI-/eoinjeong_root/shield/bin/verify_v4"}
+03:40:17 R066 첩 R066_U002 능첩 둘 차례인 쪽 승 탐색 1062.0s 누적 1242.0s
+11:02:22 [메모] 컨테이너 재시작(12-02 03:44쯤 멈춤, 11:02 확인) — run_roots_split.sh 다시 시작, tt 체크포인트에서 이어 감
+{"roots": 67, "units": 578, "batches": 268, "hours_per_batch": 6.0, "jobs": 4, "solver": "/home/user/AI-/eoinjeong_root/shield/bin/solver_v5", "verifier": "/home/user/AI-/eoinjeong_root/shield/bin/verify_v4"}
