@@ -667,15 +667,18 @@
  },
  "R074": {
   "syllable": "콜",
-  "value": null,
-  "units_accepted": [],
+  "value": "W",
+  "units_accepted": [
+   "R074_U001",
+   "R074_U002"
+  ],
   "units": 6,
   "batches": 4,
   "spent_seconds_by_batch": [
-   5424.2,
-   1265.0,
-   0.0,
-   0.0
+   8936.4,
+   4301.3,
+   2446.7,
+   3380.2
   ]
  },
  "R075": {

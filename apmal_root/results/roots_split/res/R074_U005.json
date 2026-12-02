@@ -1,0 +1,37 @@
+{
+ "uid": "R074_U005",
+ "root": "R074",
+ "positions": [
+  [
+   "콜콜",
+   "콜오이싸",
+   "싸얼"
+  ],
+  [
+   "콜콜",
+   "콜오이싸",
+   "싸절싸얼"
+  ]
+ ],
+ "limit_seconds": 18005.519,
+ "tt_mb": 3072,
+ "carried_seconds_before": 0.0,
+ "run_seconds": 706.8382172584534,
+ "spent_seconds": 706.838,
+ "solver": {
+  "result": "error",
+  "returncode": -15,
+  "tail": "",
+  "state_loaded": false,
+  "state_kept": true
+ },
+ "solver_binary_sha256": "9a7cacbdb95501d04d140d2d36b4d3c9ea29f898ababe45eba14be6c8c864714",
+ "verifier_binary_sha256": "292670d48e0b30d2e2581181e7e7adec58984678f38374fdd9003e687fc813d1",
+ "dictionary_sha256": "1271450c11a0b20e793f4f74c3bd90039f3d2d0643fcd451ecc3ad5a9434b62b",
+ "input_sha256": "4ffa3e1efb6f474bae75a9e99b7dde9938a769d21322cdcd4b0de9a2c119642b",
+ "accepted": false,
+ "value": null,
+ "status": "stopped",
+ "wall_solve_seconds": 706.838,
+ "state_kept": true
+}

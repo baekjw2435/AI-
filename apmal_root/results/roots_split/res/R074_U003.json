@@ -1,0 +1,47 @@
+{
+ "uid": "R074_U003",
+ "root": "R074",
+ "positions": [
+  [
+   "콜오이싸",
+   "싸얼",
+   "얼쭝"
+  ],
+  [
+   "콜오이싸",
+   "싸얼",
+   "얼쭝얼쭝"
+  ],
+  [
+   "콜오이싸",
+   "싸절싸얼",
+   "얼쭝"
+  ],
+  [
+   "콜오이싸",
+   "싸절싸얼",
+   "얼쭝얼쭝"
+  ]
+ ],
+ "limit_seconds": 21600.0,
+ "tt_mb": 3072,
+ "carried_seconds_before": 0.0,
+ "run_seconds": 3380.1663072109222,
+ "spent_seconds": 3380.166,
+ "solver": {
+  "result": "error",
+  "returncode": -15,
+  "tail": "",
+  "state_loaded": false,
+  "state_kept": true
+ },
+ "solver_binary_sha256": "9a7cacbdb95501d04d140d2d36b4d3c9ea29f898ababe45eba14be6c8c864714",
+ "verifier_binary_sha256": "292670d48e0b30d2e2581181e7e7adec58984678f38374fdd9003e687fc813d1",
+ "dictionary_sha256": "1271450c11a0b20e793f4f74c3bd90039f3d2d0643fcd451ecc3ad5a9434b62b",
+ "input_sha256": "411fba131b98355d5549ec1fefbaa733e9d699dc1cf7cd9bd9d5629d8c11fa09",
+ "accepted": false,
+ "value": null,
+ "status": "stopped",
+ "wall_solve_seconds": 3380.166,
+ "state_kept": true
+}
