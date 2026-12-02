@@ -1,0 +1,22 @@
+{
+ "format": "apmal-root-split-cert-1",
+ "root": "R075",
+ "syllable": "쾌",
+ "value": "W",
+ "rule": "둘 차례인 쪽: 다음 국면 중 하나라도 패면 승, 모두 승이면 패(낼 수 있는 수는 ModelV3로 다시 셈)",
+ "dictionary_sha256": "1271450c11a0b20e793f4f74c3bd90039f3d2d0643fcd451ecc3ad5a9434b62b",
+ "units": [
+  {
+   "history": [
+    "쾌쾌"
+   ],
+   "unit": "R075_U000",
+   "value": "L",
+   "position": "apmal_root/results/roots_split/pos/R075_U000_0.json",
+   "position_sha256": "b72379c5f591c5d7840ce8e724900f7091c26f415c9f6a031bc619977dced950",
+   "proof": "apmal_root/results/roots_split/proof/R075_U000.v4.gz",
+   "proof_sha256": "a4a15f01b3edede70233737728aac80a4bb576f40749c915240ab1474dcbe342",
+   "input_sha256": "347aa44f6f73910d3d6ba642be177acbdd5315e468d871b5979b810cc74d1418"
+  }
+ ]
+}
