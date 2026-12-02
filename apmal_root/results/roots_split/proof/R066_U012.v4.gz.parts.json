@@ -1,0 +1,18 @@
+{
+ "format": "apmal-big-file-parts-1",
+ "file": "R066_U012.v4.gz",
+ "bytes": 100654770,
+ "sha256": "c502fdce9bfdb2a839894ac83b9536770b7c6dd98b4c8cf435716776d12c5183",
+ "parts": [
+  {
+   "name": "R066_U012.v4.gz.part00",
+   "bytes": 94371840,
+   "sha256": "5665b7afed5ca9ad1af744169f347110dd324e5ff5c43e66ab979062ae72d116"
+  },
+  {
+   "name": "R066_U012.v4.gz.part01",
+   "bytes": 6282930,
+   "sha256": "e6f921fd893b2eab25f0fcfb742db3f65caee70dcda5034e7c2a1f6654f8a1e1"
+  }
+ ]
+}
