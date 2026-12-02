@@ -755,14 +755,16 @@
  "R083": {
   "syllable": "퇴",
   "value": null,
-  "units_accepted": [],
+  "units_accepted": [
+   "R083_U002"
+  ],
   "units": 11,
   "batches": 4,
   "spent_seconds_by_batch": [
-   2711.2,
-   2168.5,
-   0.0,
-   0.0
+   3615.2,
+   3072.3,
+   800.5,
+   903.1
   ]
  },
  "R086": {
