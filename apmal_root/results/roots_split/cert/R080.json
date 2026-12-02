@@ -1,0 +1,22 @@
+{
+ "format": "apmal-root-split-cert-1",
+ "root": "R080",
+ "syllable": "택",
+ "value": "W",
+ "rule": "둘 차례인 쪽: 다음 국면 중 하나라도 패면 승, 모두 승이면 패(낼 수 있는 수는 ModelV3로 다시 셈)",
+ "dictionary_sha256": "1271450c11a0b20e793f4f74c3bd90039f3d2d0643fcd451ecc3ad5a9434b62b",
+ "units": [
+  {
+   "history": [
+    "택혜"
+   ],
+   "unit": "R080_U000",
+   "value": "L",
+   "position": "apmal_root/results/roots_split/pos/R080_U000_0.json",
+   "position_sha256": "0cc5e003f9b0d591ac1fac6155b724805852cdbdb7c415575fe0d8e95c3781b9",
+   "proof": "apmal_root/results/roots_split/proof/R080_U000.v4.gz",
+   "proof_sha256": "15a9391d277ce71753bb7638c5ef24e4de5b34f1032ccb8151f3184be11912fd",
+   "input_sha256": "8e96080790f97cd147982c4cf59881d913434697675fbd64abbc378f15a1dd09"
+  }
+ ]
+}

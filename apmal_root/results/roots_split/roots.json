@@ -690,10 +690,10 @@
   "units": 4,
   "batches": 4,
   "spent_seconds_by_batch": [
-   722.3,
+   2892.1,
    719.7,
-   722.8,
-   723.2
+   2893.6,
+   2893.6
   ]
  },
  "R078": {
@@ -711,12 +711,14 @@
  },
  "R080": {
   "syllable": "택",
-  "value": null,
-  "units_accepted": [],
+  "value": "W",
+  "units_accepted": [
+   "R080_U000"
+  ],
   "units": 4,
   "batches": 4,
   "spent_seconds_by_batch": [
-   0.0,
+   1999.4,
    0.0,
    0.0,
    0.0
