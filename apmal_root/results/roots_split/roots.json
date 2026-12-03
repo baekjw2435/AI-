@@ -804,9 +804,9 @@
   "units": 12,
   "batches": 4,
   "spent_seconds_by_batch": [
-   8145.2,
-   7783.7,
-   5429.6,
+   17553.6,
+   17193.3,
+   14836.8,
    4637.8
   ]
  },
@@ -826,11 +826,13 @@
  "R094": {
   "syllable": "향",
   "value": null,
-  "units_accepted": [],
+  "units_accepted": [
+   "R094_U000"
+  ],
   "units": 15,
   "batches": 4,
   "spent_seconds_by_batch": [
-   0.0,
+   8724.4,
    0.0,
    0.0,
    0.0
