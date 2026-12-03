@@ -172,3 +172,4 @@
 {"roots": 67, "units": 578, "batches": 268, "hours_per_batch": 6.0, "jobs": 4, "solver": "/home/user/AI-/eoinjeong_root/shield/bin/solver_v5", "verifier": "/home/user/AI-/eoinjeong_root/shield/bin/verify_v4"}
 11:40:01 R094 향 R094_U000 춘추시향 둘 차례인 쪽 승 탐색 2209.2s 누적 8724.4s
 12:46:52 R091 핍 R091_U000 혐핍/혼혐 undecided 탐색 6756.4s 누적 21600.0s
+12:52:54 R091 핍 R091_U001 궤핍/궤궤 undecided 탐색 7117.9s 누적 21600.0s
