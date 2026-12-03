@@ -11,6 +11,7 @@
 - `out/thumbnail_0강_OT_1280x720.jpg`(유튜브용, 68KB), 같은 그림의 `.png`, 큰 판 `out/thumbnail_0강_OT_1920x1080.png`.
 - 오프닝의 마지막 장면 아래에 강 번호 배지("0강 · OT")를 넣은 것입니다.
 - 1강: `out/thumbnail_1강_즈제시루트_1280x720.jpg`(유튜브용), 같은 그림의 `.png`, 큰 판 `_1920x1080.png`. 배지 "1강 · 즈 제시 루트".
+- 2강: `out/thumbnail_2강_죄보호막전_*`. 3강: `out/thumbnail_3강_템턴보호막전_*`(배지 "3강 · 템과 턴 보호막전").
 
 ## 다시 만들기
 
@@ -45,3 +46,16 @@ node eoinjeong_root/lecture/render_intro.js OUT_DIR "1강 · 후공이 이기는
 - `lecture2/script_tts_KO.txt` — TTS에 붙여 넣는 판(【 】와 제목 줄 표시 없음). 음성이 오면:
   `python3 tools/tts_align.py lecture2/script_KO.txt 음성.mp3 lecture2/tts_timeline.json` →
   `python3 tools/make_video.py lecture2/lecture2.html lecture2/tts_timeline.json OUT --name lecture2_joe --opening out/spqr_opening_white_1080p60.mp4`
+- 2강부터는 엔진 조립(1강 `template.html` + 보호막 장면 + 강의별 장면)을 `tools/engine2.py`가 맡습니다.
+
+## 3강 · 템과 턴 보호막전 (애니메이션 강의)
+
+- `lecture3/lecture3.html` — 90장. 템을 먼저(1~4장), 턴을 뒤에(5~7장) 보고 정리합니다.
+- `lecture3/build_lecture3.py` — 대본과 장면을 짝짓고, 화면에 나오는 모든 수순을 만들 때 검사합니다
+  (사전에 있는 단어인지, 끝 음절과 다음 첫 음절이 두음까지 이어지는지, 보호막 k에서 낸 단어의 끝 음절로 이을 단어가 k개 이상인지,
+  막힌 수는 k개 미만인지, 보호막이 한 수마다 1씩 주는지, 원 아래 "누가 · 보호막 몇"이 맞는지). 하나라도 틀리면 HTML을 만들지 않습니다.
+- 장면: 2강 `scenes2.js` + `lecture3/scenes3.js`(딘의 세 종류 단어, 같은 처지 두 줄 비교, 템 결과를 한 칸 옮겨 턴키시스템 보기,
+  칸마다 받은 쪽 무기 표시가 붙은 승패표).
+- `lecture3/extract_l3.py` → `data_l3.json` — ~템·~턴 보호막 증명서(`shield/examples/tem`, `teon`)에서 지는 자리의 모든 수와 받아치는 수.
+- 음성: `lecture3/voice_KO.mp3`, `lecture3/tts_timeline.json`(90줄, 독립 검증 4명 모두 어긋남 없음).
+  `python3 tools/make_video.py lecture3/lecture3.html lecture3/tts_timeline.json OUT --name lecture3_temteon --opening out/spqr_opening_white_1080p60.mp4`
