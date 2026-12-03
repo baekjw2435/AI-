@@ -1,0 +1,26 @@
+{
+ "id": "름_8bd391f8124819e5",
+ "syllable": "름",
+ "used_route_words": [
+  "딩동댕지난여름"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.046826,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "afa6b88dc0f183304e9bd2dad37b4e7e695f6120cacf8061dd0faf83c4d9d334",
+ "position_sha256": "8bd391f8124819e50c707c8d2e85469630906bc26e45095764b924791a979137",
+ "input_sha256": "29196459fda5b7a552a5856cbef5ab4eabd31175e6e3ea74ae826d7e35d3dd24",
+ "proof_bytes": 9425
+}

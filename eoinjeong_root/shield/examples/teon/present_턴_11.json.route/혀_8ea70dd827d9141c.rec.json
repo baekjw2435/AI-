@@ -1,0 +1,29 @@
+{
+ "id": "혀_8ea70dd827d9141c",
+ "syllable": "혀",
+ "used_route_words": [
+  "늠률",
+  "늠름",
+  "딩동댕지난여름",
+  "잎혀"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000534,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "5c057adf067bb66acceba8f33e9e849db0be96025dff3a539f00c7cbf0e26758",
+ "position_sha256": "8ea70dd827d9141c0407c8d16023a724ed4bdfea01c50106296e8c49e8170bae",
+ "input_sha256": "421759021bff504ecd7d494d10df45b64ac1806067e711701a0b6fee34bdb2b0",
+ "proof_bytes": 402
+}

@@ -1,0 +1,30 @@
+{
+ "id": "짱_1da23726f7dbc85f",
+ "syllable": "짱",
+ "used_route_words": [
+  "냐냐",
+  "냐냐냐냐냐냐냐",
+  "냐짱",
+  "숭어저냐",
+  "짱짱"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "loss",
+ "solver_seconds": 0.005049,
+ "accepted": true,
+ "result": "L",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "bb0642e293823814ca0d8bf5ded601c7a2b591463d559b9bbe8c6d4dd68b871c",
+ "position_sha256": "1da23726f7dbc85f1184737afd7eeb641f1fde0d7473d0d49bc2490cd599ce12",
+ "input_sha256": "81fb6695d7a556e394d4f49d949c7e660b7cb91b2af593bbc2b67bb6b48c89b3",
+ "proof_bytes": 786
+}

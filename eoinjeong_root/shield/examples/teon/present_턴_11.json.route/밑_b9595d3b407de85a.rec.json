@@ -1,0 +1,29 @@
+{
+ "id": "밑_b9595d3b407de85a",
+ "syllable": "밑",
+ "used_route_words": [
+  "늠률",
+  "늠름",
+  "딩동댕지난여름",
+  "잎밑"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.003006,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "4a23821413ca9313ab537a1898c370d8aba943ffd2c452d872a7b3896c6da8bc",
+ "position_sha256": "b9595d3b407de85a93282e85edc463cd68c5f2eec0d7719c2acff99cd1c04f6a",
+ "input_sha256": "230628815e75250e786460feb24f54a577c16df4e40bb7d14c850ffdcec3b1c0",
+ "proof_bytes": 2461
+}

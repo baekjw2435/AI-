@@ -1,0 +1,28 @@
+{
+ "id": "읍_05df84aa4be293fd",
+ "syllable": "읍",
+ "used_route_words": [
+  "뭐든시작이어려운법",
+  "법원읍",
+  "읍읍"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.024529,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "2d41bd67da226e3a2725dcd5c346d785fe635fb900e81fd77a126a8178a248c4",
+ "position_sha256": "05df84aa4be293fd06d0bddea639606f5574c59d34f14cb5c47644b0a759529e",
+ "input_sha256": "16c09b79472523fd1a22f2f7f41e3e9e36e6c9134676a155047e558e4a0179ae",
+ "proof_bytes": 4911
+}

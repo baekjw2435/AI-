@@ -1,0 +1,27 @@
+{
+ "id": "름_2e9993c73153812f",
+ "syllable": "름",
+ "used_route_words": [
+  "샅바씨름",
+  "잇샅"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.01609,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "5c69deff2fd5d9f8c7ddd0d0a130058e0b0bfc74b704239c8bb5b80fd9aecc5f",
+ "position_sha256": "2e9993c73153812f390bfb5a9c39e94ea2b8dd623ed5b4b5825611c5c11f11fb",
+ "input_sha256": "24d19567a2b64a904d4bee110e4a4d7a7a8bf56b1275dd064dc2c5956b855459",
+ "proof_bytes": 3768
+}

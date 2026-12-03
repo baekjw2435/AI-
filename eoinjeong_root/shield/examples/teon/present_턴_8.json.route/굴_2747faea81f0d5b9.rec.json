@@ -1,0 +1,27 @@
+{
+ "id": "굴_2747faea81f0d5b9",
+ "syllable": "굴",
+ "used_route_words": [
+  "샅굴",
+  "잇샅"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000271,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "ca121f374a89e6bcb0010656353f264e03e6581a5c8baaa347017511343f86e1",
+ "position_sha256": "2747faea81f0d5b964c5bfd28c6449022e0017e1d9700c502aeb71433ff5333f",
+ "input_sha256": "789f3d487e97fb4a264d269e66459b144eaa2024b480b421178bc9a61f7d6cca",
+ "proof_bytes": 333
+}

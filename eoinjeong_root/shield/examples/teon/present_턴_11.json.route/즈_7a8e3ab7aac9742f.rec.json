@@ -1,0 +1,30 @@
+{
+ "id": "즈_7a8e3ab7aac9742f",
+ "syllable": "즈",
+ "used_route_words": [
+  "겐키드럭스토어즈",
+  "겔렌데슈프링겐",
+  "늠률",
+  "늠름",
+  "딩동댕지난여름"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000339,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "0fb4d8b8946b629a8ef9f326ec93c47684119e482b15dbac376494388a82e553",
+ "position_sha256": "7a8e3ab7aac9742f3bfd574c34004882a9aacb2a5242bd3eedadf46909899980",
+ "input_sha256": "1093699754faff8694d4a42adf835f7759485a82e47a932f3e65d2ee7cd081fb",
+ "proof_bytes": 376
+}

@@ -1,0 +1,29 @@
+{
+ "id": "법_307c55e5f481dc1e",
+ "syllable": "법",
+ "used_route_words": [
+  "늠률",
+  "늠름",
+  "딩동댕지난여름",
+  "잎주기법"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000727,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "1f1f4bfb6e0cf693815ed805ea0329bfa73ea949b4b406360f0061bbc3a2af2b",
+ "position_sha256": "307c55e5f481dc1ead0686184a3ae23f41293fff5a89d1ae4154c35e793e1636",
+ "input_sha256": "750ce410c8a7b403b2b1ac623040be8ad656d7c2b412a045bc9593b77a023885",
+ "proof_bytes": 844
+}

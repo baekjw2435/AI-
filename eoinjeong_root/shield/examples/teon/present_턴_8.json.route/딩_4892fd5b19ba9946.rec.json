@@ -1,0 +1,26 @@
+{
+ "id": "딩_4892fd5b19ba9946",
+ "syllable": "딩",
+ "used_route_words": [
+  "딩가딩"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.037769,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "b732720de76c232096533a55aa84e7de53273ff5a7881b04cc80d070d331b92e",
+ "position_sha256": "4892fd5b19ba994610a052e4cc70bdbe5e6e8591f744bf97c68f8fa2863059e4",
+ "input_sha256": "7c1bc2bf81e85969e2989e1c3f1b4e0948e83cd5d79199b8e65a4fa4a8e4d08c",
+ "proof_bytes": 9260
+}

@@ -1,0 +1,31 @@
+{
+ "id": "굴_2f7f9e5953eb91b4",
+ "syllable": "굴",
+ "used_route_words": [
+  "겁겁",
+  "겁나는얼굴",
+  "겁낼겁",
+  "냐냐",
+  "냐냐냐냐냐냐냐",
+  "숭어저냐"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.00013,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "655a960ef75b1d0982d8a998878c8358eb6c6e8f9361b5758d3c0c31780b615a",
+ "position_sha256": "2f7f9e5953eb91b433c6d7c695c0ea8353d3d8bee39a2c3a17b181339e4b3f5a",
+ "input_sha256": "0118e36831a8ffb4b556caa85aab112a26aaffcb47ec2779ddcc9f90c56dbfb8",
+ "proof_bytes": 124
+}

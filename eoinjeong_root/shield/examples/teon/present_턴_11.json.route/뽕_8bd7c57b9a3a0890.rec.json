@@ -1,0 +1,29 @@
+{
+ "id": "뽕_8bd7c57b9a3a0890",
+ "syllable": "뽕",
+ "used_route_words": [
+  "늠률",
+  "늠름",
+  "딩동댕지난여름",
+  "잎뽕"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.003562,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "ce2fef1288064da3f481022b9ea815a42069061bd7788e11372ff83ee73ea2eb",
+ "position_sha256": "8bd7c57b9a3a08907078768d06464959f04c64070d1d3029f7800ad946d99758",
+ "input_sha256": "5d6d729efd53dfb5b5f7cdd7794082dea1d14c3d70f07335c86c0f3b514bd83c",
+ "proof_bytes": 3494
+}

@@ -1,0 +1,28 @@
+{
+ "id": "권_e7e7c92bce51a63e",
+ "syllable": "권",
+ "used_route_words": [
+  "뭐든시작이어려운법",
+  "법원읍",
+  "읍권"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.026006,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "1e9fa5875db75cc782d66bbb82ea4f9a7c0247022763df36e3d2a40e0caadcbb",
+ "position_sha256": "e7e7c92bce51a63e9b5fb55494f0360fbc637d4acdb2dfce5e0ec208634c69c6",
+ "input_sha256": "87f3948538fc60cbd3bb248d04a0f435f42093a96a7a048b86a04a7dc181ea07",
+ "proof_bytes": 4863
+}

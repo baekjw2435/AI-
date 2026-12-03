@@ -1,0 +1,27 @@
+{
+ "id": "율_904f7c86fe667bc0",
+ "syllable": "율",
+ "used_route_words": [
+  "샅흰검은말율",
+  "잇샅"
+ ],
+ "limit_seconds": 60,
+ "solver_result": "win",
+ "solver_seconds": 0.000614,
+ "accepted": true,
+ "result": "W",
+ "acceptance": {
+  "exit_code_0": true,
+  "verified_true": true,
+  "result": true,
+  "state_storage": true,
+  "dictionary_sha256": true,
+  "position_sha256": true,
+  "input_sha256": true,
+  "proof_sha256": true
+ },
+ "proof_sha256": "3f33550d81baad0d34f444b6f79a6f93530b6865fc4fa2fd2c619defb9e4a36a",
+ "position_sha256": "904f7c86fe667bc055532d6df3e88518b74b38717b4d7fdf4a4361fa0dd6714a",
+ "input_sha256": "f003fdbaecbccf2284374ebb0b5a9fd9be2afb0fcbbf69fdffb5b0dbfb2c199a",
+ "proof_bytes": 893
+}
