@@ -1,0 +1,26 @@
+{
+ "question": "보호막 12에서 ~턴 제시",
+ "result": "제시한 쪽 패",
+ "verified": true,
+ "nodes": 1147019,
+ "leaves": {
+  "승: 공격 목록/회문으로 증명": 440607,
+  "루트(쓴 루트 단어 있음): solver_v5 증명서 verify_v4 수락": 12969,
+  "루트 확정 결과와 같음": 480,
+  "순환 음절: 직접 탐색으로 같음": 231,
+  "패: 공격 목록/회문으로 증명": 212208
+ },
+ "certificate_json_sha256": "92b4e2e5fe80518d0cc5846e5dc98e784db84b59e21f9c650fb2ec5632871f15",
+ "certificate_json_gz_sha256": "2c03b90dae1a85010ca5ca96bf567abc7a9a69fb021d5296f2aabf431666b1b9",
+ "route_tgz_sha256": "4a03d188851b301a88f0dfbb936296fc2523f35a769d9ad74061d5d1a62e1774",
+ "parts": {
+  "present_턴_12.json.gz.part00": {
+   "bytes": 33570795,
+   "sha256": "2c03b90dae1a85010ca5ca96bf567abc7a9a69fb021d5296f2aabf431666b1b9"
+  },
+  "route.tgz.part00": {
+   "bytes": 13065571,
+   "sha256": "4a03d188851b301a88f0dfbb936296fc2523f35a769d9ad74061d5d1a62e1774"
+  }
+ }
+}
