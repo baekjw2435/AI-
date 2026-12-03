@@ -845,13 +845,14 @@
   "syllable": "헌",
   "value": null,
   "units_accepted": [
+   "R095_U001",
    "R095_U003"
   ],
   "units": 5,
   "batches": 4,
   "spent_seconds_by_batch": [
    0.0,
-   0.0,
+   42.0,
    0.0,
    0.0
   ]
@@ -859,7 +860,9 @@
  "R098": {
   "syllable": "혁",
   "value": null,
-  "units_accepted": [],
+  "units_accepted": [
+   "R098_U001"
+  ],
   "units": 4,
   "batches": 4,
   "spent_seconds_by_batch": [
