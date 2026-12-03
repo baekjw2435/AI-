@@ -159,3 +159,5 @@
 23:15:28 R083 퇴 R083_U002 겸퇴 둘 차례인 쪽 승 탐색 800.5s 누적 800.5s
 23:54:52 [메모] 컨테이너 재시작(23:16~23:54 사이)으로 계산이 멈춰 다시 시작함. 저장된 중간 기록(tt)에서 이어감.
 {"roots": 67, "units": 578, "batches": 268, "hours_per_batch": 6.0, "jobs": 4, "solver": "/home/user/AI-/eoinjeong_root/shield/bin/solver_v5", "verifier": "/home/user/AI-/eoinjeong_root/shield/bin/verify_v4"}
+00:17:54 [메모] 컨테이너 재시작(00:16~00:17 사이)으로 계산이 멈춰 다시 시작함. 저장된 중간 기록(tt)에서 이어감.
+{"roots": 67, "units": 578, "batches": 268, "hours_per_batch": 6.0, "jobs": 4, "solver": "/home/user/AI-/eoinjeong_root/shield/bin/solver_v5", "verifier": "/home/user/AI-/eoinjeong_root/shield/bin/verify_v4"}
