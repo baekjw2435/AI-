@@ -825,25 +825,28 @@
  },
  "R094": {
   "syllable": "향",
-  "value": null,
+  "value": "W",
   "units_accepted": [
    "R094_U000",
+   "R094_U001",
    "R094_U003",
    "R094_U004"
   ],
   "units": 15,
   "batches": 4,
   "spent_seconds_by_batch": [
-   15027.3,
-   2710.9,
-   2350.2,
-   0.0
+   15622.8,
+   2828.1,
+   2848.7,
+   492.7
   ]
  },
  "R095": {
   "syllable": "헌",
   "value": null,
-  "units_accepted": [],
+  "units_accepted": [
+   "R095_U003"
+  ],
   "units": 5,
   "batches": 4,
   "spent_seconds_by_batch": [

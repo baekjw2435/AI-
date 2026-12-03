@@ -1,0 +1,1 @@
+/home/user/AI-/eoinjeong_root/shield/bin/solver_v5 apmal_root/results/roots_split/in/R094_U008.txt --seconds 8199.024 --tt-mb 3072 --threads 1 --proof apmal_root/results/roots_split/proof/R094_U008.v4.gz --proof-format v4 --tt-save apmal_root/results/roots_split/tt/R094_U008.tt --checkpoint-seconds 180.0 --tt-save-max 4000000

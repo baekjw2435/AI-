@@ -1,0 +1,22 @@
+{
+ "format": "apmal-root-split-cert-1",
+ "root": "R094",
+ "syllable": "향",
+ "value": "W",
+ "rule": "둘 차례인 쪽: 다음 국면 중 하나라도 패면 승, 모두 승이면 패(낼 수 있는 수는 ModelV3로 다시 셈)",
+ "dictionary_sha256": "1271450c11a0b20e793f4f74c3bd90039f3d2d0643fcd451ecc3ad5a9434b62b",
+ "units": [
+  {
+   "history": [
+    "향곽"
+   ],
+   "unit": "R094_U001",
+   "value": "L",
+   "position": "apmal_root/results/roots_split/pos/R094_U001_0.json",
+   "position_sha256": "6252bf47c976f5f218432b2840e74b64891b44eb0d9145cf4ee252f538ab3793",
+   "proof": "apmal_root/results/roots_split/proof/R094_U001.v4.gz",
+   "proof_sha256": "7f73a480e655d684abfe3086c907a721b4d9df80a878f13f8bfbe6c01706ec0f",
+   "input_sha256": "37926596654bd2f80baa2fb37b8d1cd30b3cfcce144327e5a37c23052606dbab"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "uid": "R094_U002",
+ "root": "R094",
+ "positions": [
+  [
+   "향궐"
+  ]
+ ],
+ "limit_seconds": 21600.0,
+ "tt_mb": 3072,
+ "carried_seconds_before": 0.0,
+ "run_seconds": 2848.6764652729034,
+ "spent_seconds": 2848.676,
+ "solver": {
+  "result": "error",
+  "returncode": -15,
+  "tail": "",
+  "state_loaded": false,
+  "state_kept": true
+ },
+ "solver_binary_sha256": "9a7cacbdb95501d04d140d2d36b4d3c9ea29f898ababe45eba14be6c8c864714",
+ "verifier_binary_sha256": "292670d48e0b30d2e2581181e7e7adec58984678f38374fdd9003e687fc813d1",
+ "dictionary_sha256": "1271450c11a0b20e793f4f74c3bd90039f3d2d0643fcd451ecc3ad5a9434b62b",
+ "input_sha256": "66ba2d96f5ab243c87b79f638e499bd36cc3de009f67ee84bef60efdb68bb59c",
+ "accepted": false,
+ "value": null,
+ "status": "stopped",
+ "wall_solve_seconds": 2848.676,
+ "state_kept": true
+}
