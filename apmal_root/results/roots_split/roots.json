@@ -851,9 +851,9 @@
   "units": 5,
   "batches": 4,
   "spent_seconds_by_batch": [
-   541.6,
+   903.1,
    42.0,
-   360.8,
+   903.2,
    0.0
   ]
  },
@@ -861,16 +861,17 @@
   "syllable": "혁",
   "value": null,
   "units_accepted": [
+   "R098_U000",
    "R098_U001",
    "R098_U002"
   ],
   "units": 4,
   "batches": 4,
   "spent_seconds_by_batch": [
-   361.0,
+   934.7,
    0.0,
    432.6,
-   0.0
+   360.8
   ]
  },
  "R099": {
