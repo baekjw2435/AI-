@@ -168,3 +168,5 @@
 05:38:26 R091 핍 R091_U003 궤핍/능원천봉도감의궤 둘 차례인 쪽 승 탐색 1613.3s 누적 1613.3s
 06:09:55 R091 핍 R091_U007 궤핍/휼궤 둘 차례인 쪽 승 탐색 1617.6s 누적 1617.6s
 06:37:34 R091 핍 R091_U011 능핍/혜능 둘 차례인 쪽 패 탐색 1407.0s 누적 1407.0s
+10:54:02 [메모] 컨테이너 재시작(08:27~10:53 사이)으로 계산이 멈춰 다시 시작함. 저장된 중간 기록(tt)에서 이어감.
+{"roots": 67, "units": 578, "batches": 268, "hours_per_batch": 6.0, "jobs": 4, "solver": "/home/user/AI-/eoinjeong_root/shield/bin/solver_v5", "verifier": "/home/user/AI-/eoinjeong_root/shield/bin/verify_v4"}
