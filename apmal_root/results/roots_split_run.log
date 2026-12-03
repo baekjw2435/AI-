@@ -163,3 +163,4 @@
 {"roots": 67, "units": 578, "batches": 268, "hours_per_batch": 6.0, "jobs": 4, "solver": "/home/user/AI-/eoinjeong_root/shield/bin/solver_v5", "verifier": "/home/user/AI-/eoinjeong_root/shield/bin/verify_v4"}
 04:20:32 R083 퇴 R083_U000 퇴퇴 undecided 탐색 14550.0s 누적 21600.0s
 04:26:34 R083 퇴 R083_U001 견퇴 undecided 탐색 14911.8s 누적 21600.0s
+05:05:45 R083 퇴 R083_U003 둔퇴 undecided 탐색 17263.0s 누적 21600.0s
