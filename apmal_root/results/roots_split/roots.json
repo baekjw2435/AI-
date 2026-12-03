@@ -882,19 +882,21 @@
   "batches": 4,
   "spent_seconds_by_batch": [
    21600.0,
-   903.6,
-   903.4,
-   360.8
+   4881.9,
+   4880.3,
+   4338.4
   ]
  },
  "R101": {
   "syllable": "혼",
   "value": null,
-  "units_accepted": [],
+  "units_accepted": [
+   "R101_U000"
+  ],
   "units": 14,
   "batches": 4,
   "spent_seconds_by_batch": [
-   0.0,
+   3659.5,
    0.0,
    0.0,
    0.0
