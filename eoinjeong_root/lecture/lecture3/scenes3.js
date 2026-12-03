@@ -19,6 +19,15 @@
   };
 }
 
+/* 낼 수 있는 수 전부: 아래에 설명 줄(foot, 문자열 또는 배열) */
+{
+  const base = R.all;
+  R.all = s => {
+    base(s);
+    [].concat(s.foot || []).forEach((t, i) => { const f = label(t, 600, 690 + i * 42, 28, i ? C.muted : C.gold, 1400 + i * 200); });
+  };
+}
+
 R.title3 = s => {
   const ep = pill(s.ep, 'tagg', 0, 200, 100); centerText(ep, 960); ep.style.fontSize = '40px'; ep.style.padding = '10px 36px';
   const t = h1(s.big, 0, 310, 170, 'grad', 350); centerText(t, 960);
@@ -47,8 +56,8 @@ R.thesis = s => {
   disc('템', 560, 380, 260, 'n', '', 100);
   const d = disc('턴', 1360, 380, 260, 'n', '', 500);
   const half = E('div', 'halfmask', '', d); A(half, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { delay: 1500, duration: 900 });
-  curve('M720,380 C860,250 1060,250 1200,380', C.gold, 7, 800, 700, 'ahg');
-  const k = E('span', 'chip keychip', '<b>턴키시스템</b>'); k.style.fontSize = '36px'; k.style.padding = '8px 26px'; place(k, 0, 214); centerText(k, 960); A(k, POP, { delay: 1000 });
+  curve('M720,380 C860,250 1060,250 1200,380', C.gold, 6, 800, 700, 'ahg', '14 12');
+  const k = label('턴키시스템이 템을 넘기므로', 0, 196, 32, C.gold, 1000); centerText(k, 960);
   const a = h1('템을 알면', 0, 600, 64, '', 1300); centerText(a, 560);
   const b = h1('턴의 절반', 0, 600, 64, 'grad', 1700); centerText(b, 1360);
   at(1900, () => burst(1360, 380, [C.gold, C.goldHi], 70, 9));
@@ -85,34 +94,35 @@ R.groups = s => {
   const t = h1('딘의 세 종류 단어', 0, 112, 54, '', 0); centerText(t, 960);
   const cols = [
     { k: '첫째', words: ['딘헨더슨'], end: '슨', a: '슨으로 이을 단어 1개', b: '보호막 1 이하에서만' },
-    { k: '둘째', words: ['딘딘', '딘딘은딘딘'], end: '딘', a: '딘을 그대로 넘김', b: '보호막만 1 줄어듦', loop: true },
-    { k: '셋째', words: ['딘쿤츠'], end: '츠', a: '츠를 넘김', b: '츠에도 넘기는 단어', extra: '츠기쿠니미치카츠' },
+    { k: '둘째', words: ['딘딘', '딘딘은딘딘'], end: '딘', a: '회문 · 딘을 그대로 넘김', b: '보호막만 1 줄어듦', loop: true, tag: '회문 두 개' },
+    { k: '셋째', words: ['딘쿤츠'], end: '츠', a: '츠를 넘김', b: '츠에도 회문 하나', extra: '츠기쿠니미치카츠' },
   ];
   const on = s.all ? 3 : s.on;
   cols.forEach((c, i) => {
     if (i + 1 > on) return;
     const x = 140 + i * 560, cur = !s.all && i + 1 === on, d0 = cur ? 300 : 0;
-    const cd = E('div', 'card gcol' + (cur || s.all ? ' on' : '')); place(cd, x, 196, 520, 530);
+    const cd = E('div', 'card gcol' + (cur || s.all ? ' on' : '')); place(cd, x, 196, 520, 506);
     if (cur) A(cd, UP, { delay: 100 });
     const p = E('div', 'pill tagg', esc(c.k), cd); p.style.position = 'relative';
     const wr = E('div', 'gwords', '', cd);
-    c.words.forEach((w, j) => { const e = E('span', 'chip keychip', `<b>${esc(w)}</b>`, wr); e.style.fontSize = '40px'; e.style.padding = '6px 24px'; if (cur) A(e, POP, { delay: d0 + 200 + j * 250 }); });
+    c.words.forEach((w, j) => { const e = E('span', 'chip g', `<b>${esc(w)}</b>`, wr); e.style.fontSize = '40px'; e.style.padding = '6px 24px'; if (cur) A(e, POP, { delay: d0 + 200 + j * 250 }); });
+    if (c.tag) { const t = E('div', 'mtag', esc(c.tag), cd); if (cur) A(t, POP, { delay: d0 + 500 }); }
     const ar = E('div', 'arr', c.loop ? '↻' : '↓', cd); if (cur) A(ar, FADE, { delay: d0 + 600 });
     const dd = sdisc({ d: c.end }, cd, 110); if (cur) A(dd, POP, { delay: d0 + 750 });
     const a = E('div', 'gtext', esc(c.a), cd); if (cur) A(a, UP, { delay: d0 + 950 });
     const b = E('div', 'gtext sub', esc(c.b), cd); if (cur) A(b, UP, { delay: d0 + 1100 });
-    if (c.extra) { const e = E('span', 'chip g', esc(c.extra), cd); e.style.fontSize = '30px'; if (cur) A(e, POP, { delay: d0 + 1300 }); }
+    if (c.extra) { const e = E('span', 'chip g', `${esc(c.extra)} <span class="mtag">회문</span>`, cd); e.style.fontSize = '30px'; if (cur) A(e, POP, { delay: d0 + 1300 }); }
     if (!cur && !s.all) cd.style.opacity = .5;
     if (cur) at(d0 + 300, () => burst(x + 260, 330, [C.recv, C.gold, '#9db5ff'], 50, 8));
   });
-  if (s.foot) { const f = E('div', 'chip g', esc(s.foot)); f.style.fontSize = '30px'; place(f, 0, 776); centerText(f, 960); A(f, POP, { delay: 900 }); }
+  if (s.foot) { const f = E('div', 'chip g', esc(s.foot)); f.style.fontSize = '30px'; place(f, 0, 772); centerText(f, 960); A(f, POP, { delay: 900 }); }
 };
 
 /* 누가 몇 번 보호막에서 딘을 받느냐 */
 R.question = s => {
   person(380, 380, C.pres, 100); person(1540, 380, C.recv, 200);
   disc('딘', 960, 380, 280, 'n', '', 400);
-  shield('?', 1110, 230, 110, 800);
+  shield('?', 960, 214, 96, 800);
   curve('M500,330 C640,240 760,260 820,320', C.pres, 6, 900, 600, 'ahg', '10 12');
   curve('M1420,330 C1280,240 1160,260 1100,320', C.recv, 6, 1100, 600, 'ahg', '10 12');
   const a = h1('누가, 몇 번 보호막에서', 0, 600, 64, '', 1300); centerText(a, 960);
@@ -173,14 +183,15 @@ R.shift = s => {
   const lt2 = label('제시한 쪽 승패', 120, yT + 16, 26, C.muted, 150);
   const lb = label('~턴 제시', 120, yB - 30, 36, C.ink, 300);
   const lb2 = label('턴키시스템이 통하나', 120, yB + 16, 26, C.recv, 350);
+  const pl = E('div', 'pill tagg', '한 칸 = 보호막 +1'); place(pl, 120, 430); pl.style.fontSize = '26px'; A(pl, POP, { delay: 1800 });
   const hlT = s.hl ? [5, 8, 9, 10, 11] : [], hlB = hlT.map(n => n + 1);
   for (let n = 1; n <= 12; n++) {
     const r = s.tem[n];
     const a = shield(n, X(n), yT, 76, 200 + n * 60, r === 'W' ? '' : 'r');
     const p = E('div', 'pill ' + (r === 'W' ? 'tagw' : 'tagl'), r === 'W' ? '승' : '패'); p.style.fontSize = '24px'; p.style.padding = '4px 14px'; place(p, 0, yT + 52); centerText(p, X(n)); A(p, POP, { delay: 500 + n * 60 });
-    const ok = n >= 2 && s.tem[n - 1] === 'W';
+    const ok = n >= 2 && s.tem[n - 1] === 'W'; // 턴 1: 템을 보호막 0에서 받아 한방으로 이김 → 막힘
     const b = shield(n, X(n), yB, 76, 1000 + n * 60, 'x');
-    const q = E('div', 'pill ' + (ok ? 'recv' : 'tag'), n === 1 ? '—' : ok ? '통함' : '막힘'); q.style.fontSize = '24px'; q.style.padding = '4px 14px'; if (!ok) q.style.background = '#aeb6c3';
+    const q = E('div', 'pill ' + (ok ? 'recv' : 'tag'), ok ? '통함' : '막힘'); q.style.fontSize = '24px'; q.style.padding = '4px 14px'; if (!ok) q.style.background = '#aeb6c3';
     place(q, 0, yB + 52); centerText(q, X(n)); A(q, POP, { delay: 2400 + n * 90 });
     if (s.hl) {
       if (!hlT.includes(n)) { a.style.opacity = .3; p.style.opacity = .3; } else a.classList.add('hl');
