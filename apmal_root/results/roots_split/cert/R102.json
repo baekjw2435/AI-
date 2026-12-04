@@ -1,0 +1,22 @@
+{
+ "format": "apmal-root-split-cert-1",
+ "root": "R102",
+ "syllable": "확",
+ "value": "W",
+ "rule": "둘 차례인 쪽: 다음 국면 중 하나라도 패면 승, 모두 승이면 패(낼 수 있는 수는 ModelV3로 다시 셈)",
+ "dictionary_sha256": "1271450c11a0b20e793f4f74c3bd90039f3d2d0643fcd451ecc3ad5a9434b62b",
+ "units": [
+  {
+   "history": [
+    "확확"
+   ],
+   "unit": "R102_U000",
+   "value": "L",
+   "position": "apmal_root/results/roots_split/pos/R102_U000_0.json",
+   "position_sha256": "e8b7e6729893cfe03d35c429561d352c008102ef30ba72a585332f52f726507c",
+   "proof": "apmal_root/results/roots_split/proof/R102_U000.v4.gz",
+   "proof_sha256": "c59b003a3a543654f636927e44e8ddb0542dced4dc6eb0cd896d56f89860950c",
+   "input_sha256": "7d06ed5e6079fd0977247061eb9b5f0f7081e0f7d8cfb1e2832ec9fd44a4f7ec"
+  }
+ ]
+}
