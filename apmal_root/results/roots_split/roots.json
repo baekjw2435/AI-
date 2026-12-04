@@ -897,9 +897,9 @@
   "batches": 4,
   "spent_seconds_by_batch": [
    21600.0,
-   4698.2,
-   4698.4,
-   4156.5
+   5421.1,
+   5421.3,
+   4879.5
   ]
  },
  "R102": {
@@ -921,12 +921,14 @@
   "syllable": "훤",
   "value": null,
   "units_accepted": [
-   "R105_U000"
+   "R105_U000",
+   "R105_U004",
+   "R105_U008"
   ],
   "units": 28,
   "batches": 4,
   "spent_seconds_by_batch": [
-   93.3,
+   603.3,
    0.0,
    0.0,
    0.0
