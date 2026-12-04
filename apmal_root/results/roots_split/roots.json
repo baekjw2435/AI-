@@ -920,11 +920,13 @@
  "R105": {
   "syllable": "훤",
   "value": null,
-  "units_accepted": [],
+  "units_accepted": [
+   "R105_U000"
+  ],
   "units": 28,
   "batches": 4,
   "spent_seconds_by_batch": [
-   0.0,
+   93.3,
    0.0,
    0.0,
    0.0
