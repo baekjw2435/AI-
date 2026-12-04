@@ -51,6 +51,7 @@ ROOT_RES = HERE / 'results' / 'roots' / 'res'
 PLAN = HERE / 'plans' / 'roots.jsonl'
 MAIN_SYL = HERE / 'source' / '루트단어_음절1.txt'
 MAX_DEPTH = 6
+PASS_LIMIT = 1200.0        # 앞 단계(30분 계산)의 마지막 실행 한도. 534단어: 2차 1200초. 316단어(main316): 1800초
 
 
 def sha(p):
@@ -71,8 +72,8 @@ def undecided_roots():
         r = json.loads((ROOT_RES / f"{it['id']}.json").read_text(encoding='utf-8'))
         if r.get('accepted'):
             continue
-        if r.get('limit_seconds') != 1200.0:
-            raise SystemExit(f"{it['id']}: 2차(1200초)를 아직 안 돌았음")
+        if r.get('limit_seconds') != PASS_LIMIT:
+            raise SystemExit(f"{it['id']}: 앞 단계({PASS_LIMIT:g}초)를 아직 안 돌았음")
         out.append((it['id'], it['initial_syllable'], r['solver'].get('best_group')))
     return out
 
@@ -357,7 +358,22 @@ def main():
     ap.add_argument('--tt-mb', type=int, default=3072)
     ap.add_argument('--jobs', type=int, default=4)
     ap.add_argument('--wait-for')
+    # 기본값은 534단어 나눠 풀기(results/roots_split) 그대로. 316단어(main316)는 아래를 바꿔서 부른다.
+    ap.add_argument('--dict', help='ModelV3 사전 (기본 apmal_root/words_534.txt)')
+    ap.add_argument('--nwords', type=int, help='사전 단어 수 (기본 534)')
+    ap.add_argument('--root-res', help='30분 계산 결과 폴더 res/ (기본 apmal_root/results/roots/res)')
+    ap.add_argument('--plan', help='루트 국면 목록 jsonl (기본 apmal_root/plans/roots.jsonl)')
+    ap.add_argument('--pass-limit', type=float, help='30분 계산의 마지막 실행 한도 초 (기본 1200)')
     a = ap.parse_args()
+    global DICT, NWORDS, ROOT_RES, PLAN, PASS_LIMIT
+    if a.dict:
+        DICT, NWORDS = Path(a.dict).resolve(), a.nwords
+    if a.root_res:
+        ROOT_RES = Path(a.root_res).resolve()
+    if a.plan:
+        PLAN = Path(a.plan).resolve()
+    if a.pass_limit:
+        PASS_LIMIT = a.pass_limit
     if a.wait_for:
         while not Path(a.wait_for).exists():
             time.sleep(30)

@@ -12,9 +12,16 @@
   "tt_mb": 3072,
   "parallel_jobs": 4,
   "tt_save_max": 4000000,
-  "after": "30분 안에 안 끝나면 미확정으로 두고 사용자에게 묻는다(4코어로 나눠 묶음마다 6시간은 사용자가 이어서 하라고 할 때)"
+  "after": "30분 안에 안 끝나면 split으로 이어 감(사용자 승인 2026-12-04 \"하던대로 안되면 6시간 한도로 해봐\")"
  },
  "order": "534단어 때 30분 안에 확정된 28개 → 미확정이던 21개 → 나눠 풀어서 확정된 15개 (plans/roots_main64_order.jsonl)",
  "results": "apmal_root/results/main316_roots/ (534단어 결과 apmal_root/results/roots, roots_split 와 따로)",
- "acceptance": "verify_v4 수락 조건 8개(guopsaem_root/tools/solve_common.verify): 종료 코드 0, verified true, 기대 결과, state_storage deflate-exact, 사전·자리·입력·증명서 sha256 일치"
+ "acceptance": "verify_v4 수락 조건 8개(guopsaem_root/tools/solve_common.verify): 종료 코드 0, verified true, 기대 결과, state_storage deflate-exact, 사전·자리·입력·증명서 sha256 일치",
+ "split": {
+  "user_ok": "2026-12-04 사용자: \"하던대로 안되면 6시간 한도로 해봐\"",
+  "tool": "apmal_root/tools/split_roots.py (--dict main316/words_316.txt --nwords 316 --root-res results/main316_roots/res --plan main316/plans/roots_main64.jsonl --pass-limit 1800)",
+  "run": "apmal_root/main316/tools/run_main316_split.sh → apmal_root/results/main316_split/, 기록 results/main316_split_run.log",
+  "how": "534단어 나눠 풀기(results/run_config.json roots_split)와 같음: 받은 쪽의 첫 수별로 나눔(4개보다 적으면 상대 수까지), 4묶음, 묶음마다 탐색 합계 6시간, 4개 동시, 표 3072MB. 루트가 정해지면 나머지는 멈춤.",
+  "after": "그래도 미확정이면 미확정으로 두고 사용자에게 묻는다"
+ }
 }
