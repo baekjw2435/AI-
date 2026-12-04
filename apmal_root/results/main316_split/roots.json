@@ -1,0 +1,277 @@
+{
+ "R002": {
+  "syllable": "견",
+  "value": null,
+  "units_accepted": [
+   "R002_U001"
+  ],
+  "units": 16,
+  "batches": 4,
+  "spent_seconds_by_batch": [
+   180.0,
+   157.0,
+   180.0,
+   180.0
+  ]
+ },
+ "R009": {
+  "syllable": "궤",
+  "value": null,
+  "units_accepted": [],
+  "units": 4,
+  "batches": 4,
+  "spent_seconds_by_batch": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "R033": {
+  "syllable": "몽",
+  "value": null,
+  "units_accepted": [],
+  "units": 7,
+  "batches": 4,
+  "spent_seconds_by_batch": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "R052": {
+  "syllable": "왜",
+  "value": null,
+  "units_accepted": [],
+  "units": 8,
+  "batches": 4,
+  "spent_seconds_by_batch": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "R056": {
+  "syllable": "융",
+  "value": null,
+  "units_accepted": [],
+  "units": 7,
+  "batches": 4,
+  "spent_seconds_by_batch": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "R057": {
+  "syllable": "익",
+  "value": null,
+  "units_accepted": [],
+  "units": 9,
+  "batches": 4,
+  "spent_seconds_by_batch": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "R065": {
+  "syllable": "첨",
+  "value": null,
+  "units_accepted": [],
+  "units": 5,
+  "batches": 4,
+  "spent_seconds_by_batch": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "R066": {
+  "syllable": "첩",
+  "value": null,
+  "units_accepted": [],
+  "units": 12,
+  "batches": 4,
+  "spent_seconds_by_batch": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "R069": {
+  "syllable": "친",
+  "value": null,
+  "units_accepted": [],
+  "units": 8,
+  "batches": 4,
+  "spent_seconds_by_batch": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "R083": {
+  "syllable": "퇴",
+  "value": null,
+  "units_accepted": [],
+  "units": 7,
+  "batches": 4,
+  "spent_seconds_by_batch": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "R091": {
+  "syllable": "핍",
+  "value": null,
+  "units_accepted": [],
+  "units": 5,
+  "batches": 4,
+  "spent_seconds_by_batch": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "R095": {
+  "syllable": "헌",
+  "value": null,
+  "units_accepted": [],
+  "units": 5,
+  "batches": 4,
+  "spent_seconds_by_batch": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "R098": {
+  "syllable": "혁",
+  "value": null,
+  "units_accepted": [],
+  "units": 4,
+  "batches": 4,
+  "spent_seconds_by_batch": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "R099": {
+  "syllable": "혐",
+  "value": null,
+  "units_accepted": [],
+  "units": 11,
+  "batches": 4,
+  "spent_seconds_by_batch": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "R101": {
+  "syllable": "혼",
+  "value": null,
+  "units_accepted": [],
+  "units": 11,
+  "batches": 4,
+  "spent_seconds_by_batch": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "R105": {
+  "syllable": "훤",
+  "value": null,
+  "units_accepted": [],
+  "units": 24,
+  "batches": 4,
+  "spent_seconds_by_batch": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "R106": {
+  "syllable": "휘",
+  "value": null,
+  "units_accepted": [],
+  "units": 12,
+  "batches": 4,
+  "spent_seconds_by_batch": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "R109": {
+  "syllable": "흔",
+  "value": null,
+  "units_accepted": [],
+  "units": 4,
+  "batches": 4,
+  "spent_seconds_by_batch": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "R110": {
+  "syllable": "흡",
+  "value": null,
+  "units_accepted": [],
+  "units": 5,
+  "batches": 4,
+  "spent_seconds_by_batch": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "R111": {
+  "syllable": "흥",
+  "value": null,
+  "units_accepted": [],
+  "units": 4,
+  "batches": 4,
+  "spent_seconds_by_batch": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "R112": {
+  "syllable": "희",
+  "value": null,
+  "units_accepted": [],
+  "units": 11,
+  "batches": 4,
+  "spent_seconds_by_batch": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+}
