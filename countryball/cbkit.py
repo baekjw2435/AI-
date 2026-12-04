@@ -101,6 +101,7 @@ class Ball:
                                   # about 2 leaves only a thin white band
     closed: float = 0.0           # >0 draws closed ^ ^ arcs at this scale instead
     look_y: float = 0.0           # eyes moved up by this fraction of the ball's height
+    worry: float = 0.0            # 0 round eyes, 1 worried "puppy" eyes (lids slope up inwards)
     shadow: tuple = (0, 0, 0, 0.16)   # ground shadow colour (r, g, b, alpha)
     shadow_soft: bool = False     # soft-edged shadow (e.g. on snow) instead of a flat one
 
@@ -131,7 +132,8 @@ def _body_path(ctx, cx, bottom, w, h, n_top=2.18, n_bottom=2.35, steps=240):
 
 
 def _eyes(ball, w, h, top):
-    """Visible eyes as (centre x, centre y, width, height), far eye first."""
+    """Visible eyes as (centre x, centre y, width, height, side), far eye first.
+    side is -1 for the ball's left-hand eye (as we look at it) and +1 for the other."""
     eyes = []
     for side in (-1, 1):
         ang = math.radians(ball.yaw + side * EYE_SPREAD)
@@ -142,7 +144,7 @@ def _eyes(ball, w, h, top):
         ey = top + (EYE_Y - ball.look_y) * h
         ew = EYE_W * w * cos_a ** 0.7
         eh = EYE_H * ball.width * ball.sy     # eyes keep their height when the body widens
-        eyes.append((cos_a, ex, ey, ew, eh))
+        eyes.append((cos_a, ex, ey, ew, eh, side))
     eyes.sort()                                   # most turned-away eye drawn first
     return [e[1:] for e in eyes]
 
@@ -182,11 +184,15 @@ def draw_ball(ctx, ball):
     ctx.clip()
     ctx.set_line_join(cairo.LINE_JOIN_ROUND)
     ctx.set_line_cap(cairo.LINE_CAP_ROUND)
-    for ex, ey, ew, eh in _eyes(ball, w, h, top):
+    for ex, ey, ew, eh, side in _eyes(ball, w, h, top):
         if ball.closed > 0:
             _closed_eye(ctx, ex, ey, ew, eh, ball.closed, line * ARC_LINE)
         elif ball.eye_open > 0.03:
-            if _eye_path(ctx, ex, ey, ew / 2, eh / 2 * ball.eye_open, ball.smile):
+            if ball.worry > 0:
+                shaped = _worried_eye_path(ctx, ex, ey, ew / 2, eh / 2 * ball.eye_open, -side, ball.worry)
+            else:
+                shaped = _eye_path(ctx, ex, ey, ew / 2, eh / 2 * ball.eye_open, ball.smile)
+            if shaped:
                 ctx.set_source_rgb(1, 1, 1)
                 ctx.fill_preserve()
                 ctx.set_source_rgb(0, 0, 0)
@@ -252,6 +258,51 @@ def _eye_path(ctx, ex, ey, rx, ry, smile):
     phi = math.asin(max(-1.0, min(1.0, (corner_y - cy) / cry)))   # same corner on the cheek
     _ellipse_arc(ctx, ex, ey, rx, ry, math.pi - tc, 2 * math.pi + tc)
     _ellipse_arc(ctx, ex, cy, crx, cry, phi, -math.pi - phi, negative=True)
+    ctx.close_path()
+    return True
+
+
+# Worried eyes (the Carthage ball in the user's example still): each eye keeps its
+# round bottom, but its top is a lid that rises from a low outer corner, sagging a
+# little, to a sharp peak above the inner side. Given for an eye whose inner side
+# is +x, in eye half-widths/half-heights (y down), as four cubic segments:
+# inner side -> bottom -> outer corner -> lid -> peak -> inner side.
+_WORRY_SEGS = [
+    ((1.00, -0.10), (1.00, 0.45), (0.55, 0.90), (-0.05, 0.90)),
+    ((-0.05, 0.90), (-0.62, 0.90), (-1.08, 0.30), (-1.10, -0.36)),
+    ((-1.10, -0.36), (-0.55, -0.56), (0.02, -0.86), (0.42, -1.25)),
+    ((0.42, -1.25), (0.74, -1.00), (1.03, -0.58), (1.00, -0.10)),
+]
+_WORRY_ANGLES = [0, 90, 200, 290, 360]           # where each anchor sits on the round eye
+
+
+def _circle_segs():
+    segs = []
+    for a0, a1 in zip(_WORRY_ANGLES, _WORRY_ANGLES[1:]):
+        a0, a1 = math.radians(a0), math.radians(a1)
+        k = 4 / 3 * math.tan((a1 - a0) / 4)
+        p0 = (math.cos(a0), math.sin(a0))
+        p3 = (math.cos(a1), math.sin(a1))
+        segs.append((p0, (p0[0] - k * p0[1], p0[1] + k * p0[0]),
+                     (p3[0] + k * p3[1], p3[1] - k * p3[0]), p3))
+    return segs
+
+
+_ROUND_SEGS = _circle_segs()
+
+
+def _worried_eye_path(ctx, ex, ey, rx, ry, inner, worry):
+    """Path for a worried eye; inner = +1 when the face centre is to the right of the eye."""
+    if ry < 0.5:
+        return False
+    def pt(a, b):
+        u, v = lerp(a[0], b[0], worry), lerp(a[1], b[1], worry)
+        return ex + inner * u * rx, ey + v * ry
+    for i, (rs, ws) in enumerate(zip(_ROUND_SEGS, _WORRY_SEGS)):
+        p0, c1, c2, p3 = (pt(a, b) for a, b in zip(rs, ws))
+        if i == 0:
+            ctx.move_to(*p0)
+        ctx.curve_to(*c1, *c2, *p3)
     ctx.close_path()
     return True
 

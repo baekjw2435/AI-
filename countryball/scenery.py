@@ -70,11 +70,13 @@ def blur_surface(surf, radius):
 # ---------------------------------------------------------------- sprites
 # Every sprite's anchor is its bottom centre: (width / 2, height).
 
-def spruce_sprite(seed, w=600, h=1300):
-    """Spruce weighed down with snow: drooping tiers, needle fringe, snow on each tier."""
+def spruce_sprite(seed, w=600, h=1300, scale=1.0):
+    """Spruce weighed down with snow: drooping tiers, needle fringe, snow on each tier.
+    scale renders the same tree at a higher resolution, for trees close to the camera."""
     rnd = random.Random(seed)
-    s = surface(w, h)
+    s = surface(round(w * scale), round(h * scale))
     ctx = cairo.Context(s)
+    ctx.scale(scale, scale)
     ctx.set_line_cap(cairo.LINE_CAP_ROUND)
     cx = w / 2
     top, base = 34, h - 70
@@ -325,17 +327,17 @@ def bush_sprite(seed, w=520, h=280):
         ctx.arc(0, 0, r, 0, 2 * math.pi)
         g = cairo.RadialGradient(-r * 0.3, -r * 0.45, r * 0.1, 0, 0, r)   # lit from above
         g.add_color_stop_rgb(0, *PAL['snow'])
-        g.add_color_stop_rgb(0.6, *PAL['snow_mid'])
-        g.add_color_stop_rgb(1, *PAL['snow_shade'])
+        g.add_color_stop_rgb(0.75, *PAL['snow'])
+        g.add_color_stop_rgb(1, *mix(PAL['snow'], PAL['snow_mid'], 0.8))
         ctx.set_source(g)
         ctx.fill()
         ctx.restore()
     # lump bottoms soften into the ground snow (ATOP: only where something is drawn,
     # so no rectangle edge shows on ground of another colour)
     ctx.set_operator(cairo.OPERATOR_ATOP)
-    g = cairo.LinearGradient(0, h * 0.78, 0, h)
-    g.add_color_stop_rgba(0, *PAL['snow_mid'], 0)
-    g.add_color_stop_rgba(1, *PAL['snow_mid'], 0.85)
+    g = cairo.LinearGradient(0, h * 0.62, 0, h)
+    g.add_color_stop_rgba(0, *PAL['snow'], 0)
+    g.add_color_stop_rgba(1, *PAL['snow'], 0.9)
     ctx.set_source(g)
     ctx.paint()
     return s
