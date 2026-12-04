@@ -326,18 +326,19 @@ def bush_sprite(seed, w=520, h=280):
         ctx.scale(1, 0.62)
         ctx.arc(0, 0, r, 0, 2 * math.pi)
         g = cairo.RadialGradient(-r * 0.3, -r * 0.45, r * 0.1, 0, 0, r)   # lit from above
-        g.add_color_stop_rgb(0, *PAL['snow'])
-        g.add_color_stop_rgb(0.75, *PAL['snow'])
-        g.add_color_stop_rgb(1, *mix(PAL['snow'], PAL['snow_mid'], 0.8))
+        g.add_color_stop_rgb(0, *mix(PAL['snow'], (1, 1, 1), 0.3))
+        g.add_color_stop_rgb(0.8, *PAL['snow'])
+        g.add_color_stop_rgb(1, *PAL['snow'])       # no dark rim: lumps merge into one drift
         ctx.set_source(g)
         ctx.fill()
         ctx.restore()
     # lump bottoms soften into the ground snow (ATOP: only where something is drawn,
     # so no rectangle edge shows on ground of another colour)
     ctx.set_operator(cairo.OPERATOR_ATOP)
-    g = cairo.LinearGradient(0, h * 0.62, 0, h)
-    g.add_color_stop_rgba(0, *PAL['snow'], 0)
-    g.add_color_stop_rgba(1, *PAL['snow'], 0.9)
+    g = cairo.LinearGradient(0, h * 0.45, 0, h)    # shade the drift's lower half, then
+    g.add_color_stop_rgba(0, *PAL['snow_mid'], 0)    # let its foot melt into the ground snow
+    g.add_color_stop_rgba(0.75, *PAL['snow_mid'], 0.5)
+    g.add_color_stop_rgba(1, *PAL['snow'], 0.85)
     ctx.set_source(g)
     ctx.paint()
     return s

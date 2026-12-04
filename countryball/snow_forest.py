@@ -56,8 +56,10 @@ FP_SPEED = WALK_SPEED_BALL_WIDTHS * FP_BALL_W   # their walking pace, metres per
 FP_BOB = 0.045                         # eye drops this much at each squash of the walk
 FP_PITCH_BOB = 0.004                   # and the view nods a little with it
 FOG_DIST = 14.0                        # blizzard: visibility falls off fast
-FP_LEAD, FP_GAP, FP_MARCHERS = 3.6, 2.0, 9    # first ball ahead, spacing, how many
-FP_LINE_X, FP_CAM_X = 0.55, -0.6       # the line keeps to the right of the path, we to the left
+FP_LEAD, FP_GAP, FP_MARCHERS = 3.6, 2.6, 16   # first ball ahead, spacing, how many
+FP_LINE_X, FP_CAM_X = 0.85, -1.05      # the line keeps to the right of the path, we to the left
+FP_LINE_FOG = 24.0                     # the line fades out more slowly than the trees, so it reads long
+FP_LOOK_BACK = (2.4, 1.5)              # the ball in front looks back at us: start, hold (s)
 FP_NEAR = 6.0                          # closer than this is drawn over the blowing-snow sheets
 
 
@@ -66,7 +68,7 @@ def path_x(z):
 
 
 def path_half(z):
-    return 1.1 + 0.12 * math.sin(z * 1.7) + 0.08 * math.sin(z * 3.1 + 1.0)
+    return 1.45 + 0.12 * math.sin(z * 1.7) + 0.08 * math.sin(z * 3.1 + 1.0)
 
 
 def fog_at(z):
@@ -117,7 +119,7 @@ def build_fp_world():
     for _ in range(60):
         z = rnd.uniform(0, z_end)
         side = rnd.choice((-1, 1))
-        bushes.append((path_x(z) + side * (path_half(z) + rnd.uniform(0.3, 3.0)), z,
+        bushes.append((path_x(z) + side * (path_half(z) + rnd.uniform(0.7, 3.0)), z,
                        rnd.uniform(0.8, 1.6), rnd.randrange(2), rnd.random() < 0.5))
     for _ in range(140):
         z = rnd.uniform(0, z_end)
@@ -129,7 +131,7 @@ def build_fp_world():
         bumps.append((path_x(z) + rnd.uniform(-12, 12), z, rnd.uniform(0.4, 1.6),
                       rnd.uniform(0.08, 0.2)))
     # the line of balls ahead: distance in front of the camera, sideways wander, step phase, size
-    marchers = [(FP_LEAD + FP_GAP * k + rnd.uniform(-0.15, 0.15), rnd.uniform(-0.12, 0.12),
+    marchers = [(FP_LEAD + FP_GAP * k + rnd.uniform(-0.2, 0.2), rnd.uniform(-0.3, 0.3) if k else 0.0,
                  rnd.uniform(0, WALK_PERIOD), FP_BALL_W * rnd.uniform(0.94, 1.05))
                 for k in range(FP_MARCHERS)]
     return trees, bushes, tufts, bumps, marchers
@@ -137,13 +139,15 @@ def build_fp_world():
 
 # ============================================================ shot 2: side view
 
-GROUND_Y = 838
+GROUND_Y = 905                              # low in frame, so the far line shows above it
 BALL_W = 160
 MARCH_V = WALK_SPEED_BALL_WIDTHS * BALL_W   # px/s, everyone keeps the same pace
 MARCH_GAP = 1.5 * BALL_W                    # centre to centre, give or take 10 %
 TRACK = 0.82                                # camera speed as a share of the marchers'
-STOP_AT, STOP_DUR = 7.2, 1.8                # then it eases to a halt and the line marches on
-GLANCE_AT = 3.6                             # side-shot time one ball looks round at us
+STOP_AT, STOP_DUR = 5.4, 1.8                # then it eases to a halt and the line marches on
+GLANCE_HOLD = 2.0                           # how long the glancing ball looks at us
+FG_TRUNKS = (110, 1820)                     # blurred foreground trunks: screen x once the camera stops
+FAR_ROW, FAR_SCALE = 'row_c', 0.42          # the head of the line, seen again far off between the trees
 
 
 def side_cam(ts):
@@ -172,12 +176,46 @@ def build_marchers():
         out.append(dict(x0=x, phase=rnd.uniform(0, WALK_PERIOD), size=rnd.uniform(0.93, 1.06),
                         blinks=blinks, look=rnd.uniform(-0.035, 0.02)))
         x -= MARCH_GAP * rnd.uniform(0.9, 1.1)
-    # the one that glances at the camera: the ball nearest the centre when the glance starts;
-    # it blinks once while it looks at us and not otherwise during the glance
-    centre = side_cam(GLANCE_AT) + W * 0.5 - MARCH_V * GLANCE_AT
-    m = min(out, key=lambda m: abs(m['x0'] - centre))
-    m['glance'] = True
-    m['blinks'] = [b for b in m['blinks'] if not GLANCE_AT - 0.3 < b < GLANCE_AT + 2.0] + [GLANCE_AT + 0.85]
+    # the one that glances at the camera: the start time and ball that keep it nearest the
+    # middle of the frame and well clear of the foreground trunks for the whole glance
+    best = None
+    for k in range(24):
+        t0 = 1.8 + 0.1 * k
+        for m in out:
+            xs = [m['x0'] + MARCH_V * t - side_cam(t) for t in
+                  (t0 + d * 0.1 for d in range(int((GLANCE_HOLD + 0.8) * 10)))]
+            ts = [t0 + d * 0.1 for d in range(len(xs))]
+            clear = min(abs(x - trunk_screen_x(sx, t)) for x, t in zip(xs, ts) for sx in FG_TRUNKS)
+            edge = min(min(x, W - x) for x in xs)
+            if clear < 300 or edge < 350:
+                continue
+            score = abs(xs[len(xs) // 2] - W / 2) - 0.2 * clear
+            if best is None or score < best[0]:
+                best = (score, t0, m)
+    _, t0, m = best
+    m['glance'] = t0
+    # it blinks once while it looks at us, late in the look, and not otherwise
+    m['blinks'] = [b for b in m['blinks'] if not t0 - 0.3 < b < t0 + GLANCE_HOLD + 0.6] + [t0 + 1.3]
+    return out
+
+
+def trunk_screen_x(sx_end, ts):
+    """Where a foreground trunk is on screen at side-shot time ts."""
+    return sx_end + (CAM_END - side_cam(ts)) * FG_P
+
+
+def build_far_line():
+    """Small balls of the same line far off, walking the same way along the far row's crest."""
+    rnd = random.Random(47)
+    p = dict((r[0], r[1]) for r in ROWS)[FAR_ROW]
+    gap = MARCH_GAP * FAR_SCALE
+    lo = -200 - p * (MARCH_V * T_SIDE)
+    hi = W + p * CAM_END + 400
+    out, x = [], hi
+    while x > lo:
+        if rnd.random() < 0.9:                      # the odd gap where someone lags behind
+            out.append(dict(x0=x, phase=rnd.uniform(0, WALK_PERIOD), size=rnd.uniform(0.92, 1.06)))
+        x -= gap * rnd.uniform(0.85, 1.2)
     return out
 
 
@@ -226,11 +264,15 @@ def build_far_ridge(width):
     return s
 
 
+ROW_CREST = {}                         # each forest row's ground line, in that row's layer x
+
+
 def build_row(width, name, base, amp, n, hr, fog, mist, birch_share, sprites, seed):
     s = surface(width, H)
     ctx = cairo.Context(s)
     rnd = random.Random(seed)
     y = ridge_line(rnd, width, base, amp)
+    ROW_CREST[name] = y
     items = []
     for _ in range(n):
         x = rnd.uniform(-40, width + 40)
@@ -383,10 +425,12 @@ def build_ground(width):
             ctx.set_source_rgba(*mix(PAL['twig'], (0.45, 0.40, 0.33), rnd.random()), 0.9)
             ctx.set_line_width(rnd.uniform(1.2, 2.4) * k)
             ctx.stroke()
-    # stones capped with snow
+    # stones capped with snow, off the trail
     for _ in range(10):
         x = rnd.uniform(0, width)
-        yy = rnd.uniform(880, H - BAR + 10)
+        yy = rnd.uniform(850, H - BAR + 10)
+        if abs(yy - GROUND_Y) < 40:
+            continue
         r = rnd.uniform(14, 34) * (0.6 + (yy - 800) / 300)
         ctx.save()
         ctx.translate(x, yy)
@@ -406,7 +450,7 @@ def build_foreground(width):
     ctx = cairo.Context(s)
     rnd = random.Random(9)
     dark = mix(PAL['needle_dark'], PAL['sky_top'], 0.3)
-    for sx_end in (110, 1820):                      # trunk positions on screen at the end of the pan
+    for sx_end in FG_TRUNKS:                        # trunk positions on screen at the end of the pan
         x = sx_end + CAM_END * FG_P + 150
         w = rnd.uniform(90, 130)
         ctx.move_to(x - w / 2, -20)
@@ -437,7 +481,7 @@ def build_foreground(width):
 
 # ============================================================ blizzard particles
 
-def swirl(x, y, t, amp, scales):
+def swirl(x, y, t, amp, scales, small=0.3):
     """Eddies: a swirling offset added to each flake's straight fall. It is the curl of a
     drifting stream function and its slope stays well below 1, so neighbouring flakes curl
     together without piling up. scales = x and y size of the big eddies, then the small ones."""
@@ -446,8 +490,8 @@ def swirl(x, y, t, amp, scales):
     b1 = y / ly1 - 2.1 * t
     a2 = x / lx2 - 2.6 * t + 1.3
     b2 = y / ly2 + 2.9 * t + 0.4
-    dx = amp * (np.sin(a1) * np.cos(b1) + 0.3 * np.sin(a2) * np.cos(b2))
-    dy = -amp * ((ly1 / lx1) * np.cos(a1) * np.sin(b1) + 0.3 * (ly2 / lx2) * np.cos(a2) * np.sin(b2))
+    dx = amp * (np.sin(a1) * np.cos(b1) + small * np.sin(a2) * np.cos(b2))
+    dy = -amp * ((ly1 / lx1) * np.cos(a1) * np.sin(b1) + small * (ly2 / lx2) * np.cos(a2) * np.sin(b2))
     return dx, dy
 
 
@@ -496,7 +540,7 @@ def build_particles():
                                                  (200, 7.0, 15.0, 1.30, 1.60, 0.78)):
         x0, x1, y0, y1 = -250, W + 250, BAR - 120, H - BAR + 120
         q0 = np.stack([rng.uniform(x0, x1, count), rng.uniform(y0, y1, count)], 1)
-        pace = rng.uniform(0.85, 1.15, count)
+        pace = rng.uniform(0.6, 1.4, count)          # uneven speeds break up the columns
         phl = rng.uniform(0, 6.3, count)
         nf = round(T_SIDE * FPS) + 1
         arr = np.zeros((nf, count, 2), np.float32)
@@ -505,14 +549,14 @@ def build_particles():
             ts = f / FPS
             bx = _wrap(q0[:, 0] + wind_off * pace - cam_off, x0, x1)
             by = _wrap(q0[:, 1] + fall_off * pace, y0, y1)
-            dx, dy = swirl(bx - 300 * depth * ts, by, T_FP + ts, 75 * gust(T_FP + ts) * depth,
-                           (420, 300, 170, 140))
+            dx, dy = swirl(bx - 300 * depth * ts, by, T_FP + ts, 95 * gust(T_FP + ts) * depth,
+                           (260, 200, 110, 85), small=0.2)
             arr[f] = np.stack([bx + dx, by + dy], 1)
             for sub in range(3):
                 tt = ts + sub / (3 * FPS)
                 g = gust(T_FP + tt)
                 cam_v = (side_cam(tt + 0.01) - side_cam(tt - 0.01)) / 0.02
-                wind_off += depth * 560 * g * wind_turn(T_FP + tt) / (3 * FPS)
+                wind_off += depth * 560 * g * max(wind_turn(T_FP + tt), 0.9) / (3 * FPS)
                 fall_off += depth * (920 + 160 * g) / (3 * FPS)
                 cam_off += par * cam_v / (3 * FPS)
         layers.append((arr, rng.uniform(r_lo, r_hi, count), alpha, depth, par, phl))
@@ -700,11 +744,11 @@ def draw_fp(ctx, t, n):
         pr = cam.project(x, 0, z)
         if pr and pr[2] > 0.5:
             objs.append((pr[2], 'tuft', pr, h, seed, 0, False))
-    for lead, lat, phase, bw in marchers:           # the line ahead walks at our pace
+    for k, (lead, lat, phase, bw) in enumerate(marchers):   # the line ahead walks at our pace
         z = cam.z + lead
         pr = cam.project(path_x(z) + FP_LINE_X + lat, 0, z)
         if pr:
-            objs.append((pr[2], 'ball', pr, bw, phase, 0, False))
+            objs.append((pr[2], 'ball', pr, bw, phase, k, False))
     objs.sort(key=lambda o: -o[0])
     sp = ASSETS['sprites']
     veiled = False
@@ -713,8 +757,9 @@ def draw_fp(ctx, t, n):
             draw_veils(ctx, n, strength=1.0)
             veiled = True
         fog = fog_at(zc)
-        if fog > 0.985:
+        if fog > 0.985 and kind != 'ball':
             continue
+        near = smoothstep((zc - 0.5) / 0.7)        # things right beside us fade rather than pop
         hpx = FOCAL * size / zc
         if kind == 'tree':
             spr = sp['birch'][k] if a == 'birch' else sp['spruce_hi'][k]
@@ -727,18 +772,24 @@ def draw_fp(ctx, t, n):
             _fp_mound(ctx, sx, sy + mw * 0.05, mw, mw * 0.35, fog)
         elif kind == 'ball':                        # seen from behind: no face
             wpx = FOCAL * size / zc
-            b = Ball(x=sx, ground=sy, width=wpx, yaw=180, shadow=(0.20, 0.27, 0.40, 0.40),
+            b = Ball(x=sx, ground=sy, width=wpx, yaw=180, worry=1.0, shadow=(0.20, 0.27, 0.40, 0.40),
                      shadow_soft=True)
             b.sx, b.sy = walk_squash(t + a)
+            if k == 0:                              # the one in front looks back over its shoulder
+                g0, hold = FP_LOOK_BACK
+                lk = smoothstep((t - g0) / 0.35) * (1 - smoothstep((t - g0 - hold) / 0.4))
+                b.yaw = lerp(180, 320, lk)
+                if 0 <= t - (g0 + 0.9) < 0.2:
+                    b.eye_open = 1 - math.sin(math.pi * (t - g0 - 0.9) / 0.2)
             fogged(ctx, lambda: draw_ball(ctx, b), (sx - wpx, sy - wpx * 1.3, 2 * wpx, wpx * 1.45),
-                   PAL['fog'], fog * 0.75)              # the subject: keep it a touch clearer
+                   PAL['fog'], 1 - math.exp(-zc / FP_LINE_FOG))
         elif kind == 'bush':
             spr = sp['bush'][k]
             wpx = FOCAL * size / zc
             if sx + wpx < 0 or sx - wpx > W:
                 continue
             draw_sprite(ctx, spr, sx, sy + wpx * 0.02, wpx * spr.get_height() / spr.get_width(),
-                        flip=flip, fog=PAL['fog'], fog_amount=fog)
+                        flip=flip, fog=PAL['fog'], fog_amount=fog, alpha=near)
         else:
             if sx < -50 or sx > W + 50:
                 continue
@@ -752,7 +803,7 @@ def draw_fp(ctx, t, n):
                 ctx.move_to(bx, sy)
                 ctx.curve_to(bx + ang * ln * 0.3, sy - ln * 0.5, bx + ang * ln, sy - ln * 0.8,
                              bx + ang * ln * 1.2, sy - ln)
-                ctx.set_source_rgba(*col, 0.9)
+                ctx.set_source_rgba(*col, 0.9 * near)
                 ctx.set_line_width(max(0.8, hpx * 0.035))
                 ctx.stroke()
 
@@ -782,16 +833,18 @@ def fogged(ctx, draw, box, colour, amount):
 def _fp_mound(ctx, x, y, rx, ry, fog):
     """Snow heaped round a trunk: a soft dome, lit on top, blue where it meets the ground."""
     ry = max(ry, 0.5)
-    ctx.save()
+    ctx.save()                                       # dome on top, flattened underside
     ctx.translate(x, y)
     ctx.scale(rx, ry)
     ctx.arc(0, 0, 1, math.pi, 2 * math.pi)
+    ctx.scale(1, 0.25)
+    ctx.arc(0, 0, 1, 0, math.pi)
     ctx.restore()
     ctx.close_path()
-    g = cairo.LinearGradient(0, y - ry, 0, y)
-    g.add_color_stop_rgb(0, *mix(PAL['snow'], PAL['fog'], fog))
-    g.add_color_stop_rgb(0.6, *mix(PAL['snow_mid'], PAL['fog'], fog))
-    g.add_color_stop_rgb(1, *mix(PAL['snow_shade'], PAL['fog'], fog))
+    g = cairo.LinearGradient(0, y - ry, 0, y + 0.25 * ry)   # fades into the ground: no hard base
+    g.add_color_stop_rgba(0, *mix(PAL['snow'], PAL['fog'], fog), 1)
+    g.add_color_stop_rgba(0.55, *mix(PAL['snow_mid'], PAL['fog'], fog), 1)
+    g.add_color_stop_rgba(1, *mix(PAL['snow_mid'], PAL['fog'], fog), 0)
     ctx.set_source(g)
     ctx.fill()
 
@@ -857,6 +910,8 @@ def draw_side(ctx, ts, n):
     for name, p in [('ridge', RIDGE_P)] + [(r[0], r[1]) for r in ROWS]:
         ctx.set_source_surface(ASSETS[name], -cam * p - 150, 0)
         ctx.paint()
+        if name == FAR_ROW:
+            draw_far_line(ctx, ts)
         if name == 'row_c':                         # snow blowing between the far and near trees
             draw_side_flakes(ctx, ts, n, layers=(0,))
     ctx.set_source_surface(ASSETS['ground'], -cam * GROUND_P - 150, 0)
@@ -866,13 +921,44 @@ def draw_side(ctx, ts, n):
         draw_ball(ctx, b)
 
     draw_side_flakes(ctx, ts, n, layers=(1,))
-    draw_veils(ctx, n, strength=0.8)
+    draw_veils(ctx, n, strength=1.05)
+    # at the end the line marches on into thicker storm on the right
+    k = smoothstep((ts - (STOP_AT + 1.0)) / 3.0)
+    if k > 0:
+        g = cairo.LinearGradient(W * 0.35, 0, W, 0)
+        g.add_color_stop_rgba(0, *(c / 255 for c in WHITE), 0)
+        g.add_color_stop_rgba(1, *(c / 255 for c in WHITE), 0.62 * k)
+        ctx.set_source(g)
+        ctx.paint()
     ctx.set_source_surface(ASSETS['fg'], -cam * FG_P - 150, 0)
     ctx.paint()
     draw_side_flakes(ctx, ts, n, layers=(2,))
 
 
 MARCHERS = build_marchers()
+FAR_LINE = build_far_line()
+
+
+def draw_far_line(ctx, ts):
+    """The head of the line, small and fogged, on the far row's crest (same parallax as that row)."""
+    p = dict((r[0], r[1]) for r in ROWS)[FAR_ROW]
+    fog = dict((r[0], r[6]) for r in ROWS)[FAR_ROW] - 0.04
+    crest = ROW_CREST[FAR_ROW]
+    cam = side_cam(ts)
+    w0 = BALL_W * FAR_SCALE
+    balls = []
+    for m in FAR_LINE:
+        lx = m['x0'] + p * MARCH_V * ts                # position in the row's own layer
+        x = lx - cam * p - 150
+        if x < -w0 or x > W + w0:
+            continue
+        b = Ball(x=x, ground=crest(lx) + 3, width=w0 * m['size'], yaw=SIDE_YAW, worry=1.0,
+                 shadow=(0.30, 0.36, 0.46, 0.35), shadow_soft=True)
+        b.sx, b.sy = walk_squash(ts + m['phase'])
+        balls.append(b)
+    if balls:
+        fogged(ctx, lambda: [draw_ball(ctx, b) for b in balls], (0, BAR, W, H - 2 * BAR),
+               PAL['fog'], fog)
 
 
 def side_marchers(ts):
@@ -890,11 +976,11 @@ def side_marchers(ts):
         for tb in m['blinks']:
             if 0 <= ts - tb < 0.2:
                 b.eye_open = 1 - math.sin(math.pi * (ts - tb) / 0.2)
-        if m.get('glance'):                         # looks round at us for a moment, still walking
-            g = ts - GLANCE_AT
-            k = smoothstep(g / 0.3) * (1 - smoothstep((g - 1.4) / 0.35))
-            b.yaw = lerp(SIDE_YAW, 12, k)
-            b.look_y = lerp(m['look'], 0.02, k)
+        if m.get('glance') is not None:             # looks round at us for a while, still walking
+            g = ts - m['glance']
+            k = smoothstep(g / 0.3) * (1 - smoothstep((g - GLANCE_HOLD) / 0.35))
+            b.yaw = lerp(SIDE_YAW, 10, k)
+            b.look_y = lerp(m['look'], 0.03, k)
         out.append(b)
     return out
 
@@ -930,9 +1016,9 @@ def render_frame(n):
         white = 1 - smoothstep(ts / 1.1)
         fade_black = smoothstep((ts - (T_SIDE - 1.0)) / 1.0)
     if white > 0:                                   # a gust of blowing snow hides the cut
-        ctx.set_source_rgba(*(c / 255 for c in WHITE), 0.95 * white)
+        ctx.set_source_rgba(*(c / 255 for c in WHITE), min(1.0, 1.08 * white))
         ctx.paint()
-        draw_veils(ctx, n, strength=1.0, boost=0.6 * white)
+        draw_veils(ctx, n, strength=white, boost=0.6 * white)
     ASSETS['film'].apply(surf, n, fade_black=fade_black)
     surf.flush()
     return bytes(surf.get_data()), n
