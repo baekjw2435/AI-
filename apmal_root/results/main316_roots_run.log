@@ -12,3 +12,5 @@
 10:10:20 14/64 R054 둘 차례인 쪽 패 탐색 1280.734188s
 10:10:20 15/64 R055 둘 차례인 쪽 승 탐색 30.943253s
 10:10:20 19/64 R079 둘 차례인 쪽 승 탐색 20.857047s
+10:13:06 [메모] 사용자 요청("21개 미확정 먼저 하는거 어때")으로 순서를 바꿈: 미확정이던 21개 먼저 → 확인용 나머지. 계산 중이던 특·필·할·혜(확인용)는 멈추고 저장 상태를 지워 나중에 처음부터 30분.
+{"plan": "apmal_root/main316/plans/roots_main64_order.jsonl", "positions": 64, "pending": 42, "limit_seconds": 1800.0, "tt_mb": 3072, "jobs": 4, "solver": "/home/user/AI-/eoinjeong_root/shield/bin/solver_v5", "verifier": "/home/user/AI-/eoinjeong_root/shield/bin/verify_v4"}
