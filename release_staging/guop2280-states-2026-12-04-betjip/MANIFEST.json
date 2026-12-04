@@ -1,0 +1,26 @@
+{
+ "release_tag": "guop2280-states-2026-12-04-betjip",
+ "files": {
+  "ffa0b19c894aae72e0c8abb0d7aba4c5d1776a5932ce6735b9b3e69425cf2e83.tt.gz": {
+   "sha256": "ffa0b19c894aae72e0c8abb0d7aba4c5d1776a5932ce6735b9b3e69425cf2e83",
+   "bytes": 179708537,
+   "state_sha256": "83c6018cb076e0804a0e6c83faadff020edad8d6d136bbf4bc47a6b5917f126f",
+   "work_path": "guop2280/벳짚/state.tt",
+   "carried_search_seconds": 300.0,
+   "parts": [
+    {
+     "name": "ffa0b19c894aae72e0c8abb0d7aba4c5d1776a5932ce6735b9b3e69425cf2e83.tt.gz.part01",
+     "sha256": "9b2cf58e6eaa85badef81c1190fbb7457607bf834bd745f2d0be916f6778e86f",
+     "bytes": 90000000
+    },
+    {
+     "name": "ffa0b19c894aae72e0c8abb0d7aba4c5d1776a5932ce6735b9b3e69425cf2e83.tt.gz.part02",
+     "sha256": "4bb5eec944e3fe8decc085419934d449278936162e2e18213fbc3a23a592da33",
+     "bytes": 89708537
+    }
+   ]
+  }
+ },
+ "file_count": 1,
+ "total_bytes": 179708537
+}
