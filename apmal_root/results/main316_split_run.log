@@ -1,2 +1,4 @@
 {"roots": 21, "units": 179, "batches": 84, "hours_per_batch": 6.0, "jobs": 4, "solver": "/home/user/AI-/eoinjeong_root/shield/bin/solver_v5", "verifier": "/home/user/AI-/eoinjeong_root/shield/bin/verify_v4"}
 15:20:40 R002 견 R002_U001 규견 둘 차례인 쪽 승 탐색 157.0s 누적 157.0s
+15:31:11 R002 견 R002_U005 억견 둘 차례인 쪽 승 탐색 570.1s 누적 570.1s
+15:31:19 R002 견 R002_U009 즉견 둘 차례인 쪽 승 탐색 3.6s 누적 3.6s

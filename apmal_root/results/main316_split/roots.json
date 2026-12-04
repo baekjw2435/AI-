@@ -3,15 +3,17 @@
   "syllable": "견",
   "value": null,
   "units_accepted": [
-   "R002_U001"
+   "R002_U001",
+   "R002_U005",
+   "R002_U009"
   ],
   "units": 16,
   "batches": 4,
   "spent_seconds_by_batch": [
-   180.0,
-   157.0,
-   180.0,
-   180.0
+   722.4,
+   730.7,
+   723.0,
+   722.8
   ]
  },
  "R009": {
