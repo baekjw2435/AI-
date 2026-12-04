@@ -897,19 +897,21 @@
   "batches": 4,
   "spent_seconds_by_batch": [
    21600.0,
-   1264.6,
-   1264.7,
-   722.2
+   4698.2,
+   4698.4,
+   4156.5
   ]
  },
  "R102": {
   "syllable": "확",
-  "value": null,
-  "units_accepted": [],
+  "value": "W",
+  "units_accepted": [
+   "R102_U000"
+  ],
   "units": 5,
   "batches": 4,
   "spent_seconds_by_batch": [
-   0.0,
+   2974.6,
    0.0,
    0.0,
    0.0
