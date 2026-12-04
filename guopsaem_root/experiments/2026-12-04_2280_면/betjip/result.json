@@ -1,0 +1,70 @@
+{
+ "position": {
+  "initial_syllable": "면",
+  "history": [
+   "면벨벳",
+   "벳짚"
+  ]
+ },
+ "dictionary": "words_2280.txt",
+ "search_limit_seconds": 300.0,
+ "tt_mb": 4096,
+ "keep": 8000000,
+ "solver_wall_seconds": 313.203,
+ "solver": {
+  "result": "unknown",
+  "reason": "time_limit",
+  "mid_calls": 89978880,
+  "child_gens": 344246906,
+  "tt_entries": 54747543,
+  "tt_capacity": 134217728,
+  "tt_mb": 4096,
+  "tt_stores": 89978880,
+  "tt_replacements": 1393697,
+  "seconds": 300.000239,
+  "pn": 27709,
+  "dn": 10948,
+  "best_group": 1140,
+  "threads": 1,
+  "eps": 0.25,
+  "init": 1,
+  "wpn": 0,
+  "proof_nodes": 0,
+  "emit_resolves": 0,
+  "emit_resolve_mid": 0,
+  "emit_crosschecks": 0,
+  "emit_seconds": 0.0,
+  "selfchecks": 0,
+  "proof_error": "",
+  "tt_loaded": 0,
+  "tt_load_seconds": 0.0,
+  "tt_saves": 2,
+  "tt_saved": 8000000,
+  "tt_save_seconds": 4.300377,
+  "tt_save_error": "",
+  "tt_load_open_capped": 0,
+  "tt_load_proven_in_cache": 0,
+  "tt_load_proven_kept": 0,
+  "carried_seconds": 0.0,
+  "total_search_seconds": 300.000239,
+  "proven_load_cap": 33554432,
+  "proven": {
+   "proven_loaded": 99639,
+   "proven_inserted": 99639,
+   "proven_tt_used_after_load": 99639,
+   "proven_load_seconds": 0.378212,
+   "proven_saved": 2522800,
+   "proven_skipped_small": 0,
+   "proven_skipped_loaded": 99639,
+   "proven_save_seconds": 0.820465,
+   "proven_save_error": ""
+  },
+  "proven_merge": {
+   "read": 2622439,
+   "distinct": 2622439,
+   "written": 2622439
+  },
+  "state_loaded": false,
+  "state_kept": true
+ }
+}

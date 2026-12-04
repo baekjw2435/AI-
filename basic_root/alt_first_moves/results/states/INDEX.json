@@ -2788,6 +2788,29 @@
    },
    "position_sha256": "837681c66fba2f08a0abdabc4c22682250a00d822d21277e8b54d5958811f3d5",
    "input_sha256": "3829b339921bb072ef9c4feddf6b79c4dd60c257f2780d346c9177f512edc056"
+  },
+  {
+   "release_tag": "guop2280-states-2026-12-04-betjip",
+   "asset": "ffa0b19c894aae72e0c8abb0d7aba4c5d1776a5932ce6735b9b3e69425cf2e83.tt.gz",
+   "url": "https://github.com/baekjw2435/AI-/releases/download/guop2280-states-2026-12-04-betjip/ffa0b19c894aae72e0c8abb0d7aba4c5d1776a5932ce6735b9b3e69425cf2e83.tt.gz",
+   "gz_sha256": "ffa0b19c894aae72e0c8abb0d7aba4c5d1776a5932ce6735b9b3e69425cf2e83",
+   "gz_bytes": 179708537,
+   "state_sha256": "83c6018cb076e0804a0e6c83faadff020edad8d6d136bbf4bc47a6b5917f126f",
+   "state_bytes": 256000096,
+   "carried_search_seconds": 300.0,
+   "work_path": "guop2280/벳짚/state.tt",
+   "note": "2026-12-04 새 2,280단어 사전, 면 → 면벨벳 → 벳짚 뒤 짚 자리(처음 면을 받은 쪽 차례) 상태(탐색 300초 포함, 미확정)",
+   "staged": "2026-12-04 12:43:18",
+   "uploaded_verified": "2026-12-04 12:44:54",
+   "position": {
+    "initial_syllable": "면",
+    "history": [
+     "면벨벳",
+     "벳짚"
+    ]
+   },
+   "position_sha256": "8c48a12c4fc960e8e7a4c731bab799d2b6b6b3e08f1d592ed988cda2f8bb443c",
+   "input_sha256": "418a33ee0cc033a4deae59feb1b5fb1521866a8d38f14428d20c76917f8ffe03"
   }
  ]
 }
