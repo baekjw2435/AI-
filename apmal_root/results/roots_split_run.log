@@ -197,3 +197,4 @@
 {"roots": 67, "units": 578, "batches": 268, "hours_per_batch": 6.0, "jobs": 4, "solver": "/home/user/AI-/eoinjeong_root/shield/bin/solver_v5", "verifier": "/home/user/AI-/eoinjeong_root/shield/bin/verify_v4"}
 01:41:16 R099 혐 R099_U001 혼혐/친족결혼 undecided 탐색 6772.0s 누적 21600.0s
 01:41:19 R099 혐 R099_U002 혼혐/남혼 undecided 탐색 6775.3s 누적 21600.0s
+01:50:22 R099 혐 R099_U003 혼혐/몽혼 undecided 탐색 7318.1s 누적 21600.0s
