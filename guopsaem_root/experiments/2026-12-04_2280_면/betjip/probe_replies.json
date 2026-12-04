@@ -1,0 +1,43 @@
+{
+ "state": "/home/user/AI-/.work/guop2280/벳짚/state.tt",
+ "state_records": 8000000,
+ "root_key": [
+  "40717adbfce4e6f6",
+  "83485fad4e337c97"
+ ],
+ "note": "search records from the saved table only; not verdicts (verify_v4 decides)",
+ "counts": {
+  "win_for_opponent": 0,
+  "loss_for_opponent": 0,
+  "undecided": 2,
+  "not_in_table": 0
+ },
+ "children": [
+  {
+   "child": "c_0",
+   "group": 1140,
+   "word": "짚뽈",
+   "key": [
+    "ba26748f44dd0050",
+    "183389eca12c1dda"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 74774174,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_1",
+   "group": 1141,
+   "word": "짚홰",
+   "key": [
+    "31d8bdcc3c78a117",
+    "786f4998a24ea946"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 15204704,
+   "stored": "undecided"
+  }
+ ]
+}
