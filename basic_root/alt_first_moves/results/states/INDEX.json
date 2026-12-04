@@ -2768,6 +2768,26 @@
    },
    "position_sha256": "8c4f68f65622c120f701963981a8fd2323ebca34a8928ddd2ac45def9dca1c3a",
    "input_sha256": "be892a3082e94f3019fae8209d66aefe14e93b10b7eaa5534371543ec98c16ee"
+  },
+  {
+   "release_tag": "guop2280-states-2026-12-04a",
+   "asset": "1405aba7ad00ac9273f556e9eada053de37d55a67d85e691a55efb1bd4849cb1.tt.gz",
+   "url": "https://github.com/baekjw2435/AI-/releases/download/guop2280-states-2026-12-04a/1405aba7ad00ac9273f556e9eada053de37d55a67d85e691a55efb1bd4849cb1.tt.gz",
+   "gz_sha256": "1405aba7ad00ac9273f556e9eada053de37d55a67d85e691a55efb1bd4849cb1",
+   "gz_bytes": 184377209,
+   "state_sha256": "8798b3149dd12c40a4ee8e5a0399b88261adc93ed2f853a8c8a511a67bef8546",
+   "state_bytes": 256000096,
+   "carried_search_seconds": 600.0,
+   "work_path": "guop2280/면/state.tt",
+   "note": "2026-12-04 새 2,280단어 사전의 기본 면 상태(탐색 600초 포함, 미확정)",
+   "staged": "2026-12-04 09:32:01",
+   "uploaded_verified": "2026-12-04 09:33:32",
+   "position": {
+    "initial_syllable": "면",
+    "history": []
+   },
+   "position_sha256": "837681c66fba2f08a0abdabc4c22682250a00d822d21277e8b54d5958811f3d5",
+   "input_sha256": "3829b339921bb072ef9c4feddf6b79c4dd60c257f2780d346c9177f512edc056"
   }
  ]
 }

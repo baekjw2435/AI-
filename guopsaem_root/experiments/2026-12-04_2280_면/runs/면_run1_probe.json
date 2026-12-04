@@ -1,0 +1,211 @@
+{
+ "state": "/home/user/AI-/.work/guop2280/면/state.tt",
+ "state_records": 8000000,
+ "root_key": [
+  "d8723fd56f490c97",
+  "ae33e7092a4ab678"
+ ],
+ "note": "search records from the saved table only; not verdicts (verify_v4 decides)",
+ "counts": {
+  "win_for_opponent": 0,
+  "loss_for_opponent": 0,
+  "undecided": 14,
+  "not_in_table": 1
+ },
+ "children": [
+  {
+   "child": "c_0",
+   "group": 556,
+   "word": "면회객",
+   "key": [
+    "3c3bf2756aa9e774",
+    "61128864faca45e2"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 2461524,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_1",
+   "group": 557,
+   "word": "면겅",
+   "key": [
+    "f52d87824df11edb",
+    "59569c7363683edd"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 18073261,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_2",
+   "group": 558,
+   "word": "면긍",
+   "key": [
+    "6f57852aa84bd2c6",
+    "040e88e27ab7a54e"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 12458016,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_3",
+   "group": 559,
+   "word": "면플란넬",
+   "key": [
+    "deb9a60a4327cde7",
+    "f1201e54e82dc902"
+   ],
+   "child_run_result": "win",
+   "child_run_mid_calls": 2,
+   "stored": "not_in_table"
+  },
+  {
+   "child": "c_4",
+   "group": 560,
+   "word": "면사포구름",
+   "key": [
+    "441a342ae97671c3",
+    "54098829d35cdaa2"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 15945692,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_5",
+   "group": 561,
+   "word": "면벚",
+   "key": [
+    "43131b78ed8561e7",
+    "6af358db88520934"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 66772534,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_6",
+   "group": 562,
+   "word": "면벨벳",
+   "key": [
+    "7d32d60840e2dfdb",
+    "d84ed23300b3487f"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 9472319,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_7",
+   "group": 563,
+   "word": "면억",
+   "key": [
+    "5e65e183e1730f91",
+    "647bf8facc47e69d"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 1630408,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_8",
+   "group": 564,
+   "word": "면쟁",
+   "key": [
+    "18d3dacd2f561ae0",
+    "ae7840fe4bb0b62c"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 1261856,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_9",
+   "group": 565,
+   "word": "면착",
+   "key": [
+    "d11befd0021ba249",
+    "9a569daf28a995ec"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 192536,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_10",
+   "group": 566,
+   "word": "면역첩",
+   "key": [
+    "e39dfda764184629",
+    "9e73b941d3d25761"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 21848690,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_11",
+   "group": 567,
+   "word": "면대칭",
+   "key": [
+    "128ece34342e9bec",
+    "54857425d3f2b82f"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 24670543,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_12",
+   "group": 568,
+   "word": "면접시험",
+   "key": [
+    "b9931ef7633b326e",
+    "4a7da21808b643b9"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 559585,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_13",
+   "group": 569,
+   "word": "면혜",
+   "key": [
+    "9b749df1a72bda84",
+    "521eb0faaa7230eb"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 10861167,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_14",
+   "group": 570,
+   "word": "면흉",
+   "key": [
+    "92fa5d3e2d998b9b",
+    "c8722e968f5640cc"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 9760888,
+   "stored": "undecided"
+  }
+ ]
+}
