@@ -100,6 +100,9 @@ class Ball:
     smile: float = 0.0            # cheeks push the eyes up: 0 none, 1 happy squint,
                                   # about 2 leaves only a thin white band
     closed: float = 0.0           # >0 draws closed ^ ^ arcs at this scale instead
+    look_y: float = 0.0           # eyes moved up by this fraction of the ball's height
+    shadow: tuple = (0, 0, 0, 0.16)   # ground shadow colour (r, g, b, alpha)
+    shadow_soft: bool = False     # soft-edged shadow (e.g. on snow) instead of a flat one
 
 
 OUTLINE = 0.022        # body outline width / ball width
@@ -136,7 +139,7 @@ def _eyes(ball, w, h, top):
         if cos_a <= 0.02:
             continue
         ex = ball.x + EYE_RADIUS * w * math.sin(ang)
-        ey = top + EYE_Y * h
+        ey = top + (EYE_Y - ball.look_y) * h
         ew = EYE_W * w * cos_a ** 0.7
         eh = EYE_H * ball.width * ball.sy     # eyes keep their height when the body widens
         eyes.append((cos_a, ex, ey, ew, eh))
@@ -156,10 +159,18 @@ def draw_ball(ctx, ball):
     ctx.save()
     ctx.translate(ball.x, bottom + 0.012 * ball.width)
     ctx.scale(0.47 * w, 0.06 * ball.width)
-    ctx.arc(0, 0, 1, 0, 2 * math.pi)
-    ctx.restore()
-    ctx.set_source_rgba(0, 0, 0, 0.16)
+    ctx.arc(0, 0, 1.25 if ball.shadow_soft else 1, 0, 2 * math.pi)
+    if ball.shadow_soft:
+        r, g, b, a = ball.shadow
+        grad = cairo.RadialGradient(0, 0, 0, 0, 0, 1.25)
+        grad.add_color_stop_rgba(0, r, g, b, a)
+        grad.add_color_stop_rgba(0.6, r, g, b, a * 0.8)
+        grad.add_color_stop_rgba(1, r, g, b, 0)
+        ctx.set_source(grad)
+    else:
+        ctx.set_source_rgba(*ball.shadow)
     ctx.fill()
+    ctx.restore()
 
     # body
     _body_path(ctx, ball.x, bottom, w, h)
