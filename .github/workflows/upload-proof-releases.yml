@@ -171,10 +171,17 @@ jobs:
           if [ "$TAGS" = "all" ]; then TAGS=$(ls -d */ | tr -d / | tr '\n' ' '); fi
           echo "$TAGS" > "$RUNNER_TEMP/tags.txt"
           for tag in $TAGS; do
-            case "$tag" in alt817-proofs-*|alt817-states-*|guop3683-proofs-*|guop3683-states-*) ;; *) echo "unexpected tag: $tag"; exit 1 ;; esac
+            case "$tag" in alt817-proofs-*|alt817-states-*|guop3683-proofs-*|guop3683-states-*|guop2280-proofs-*|guop2280-states-*) ;; *) echo "unexpected tag: $tag"; exit 1 ;; esac
             [ -f "$tag/MANIFEST.json" ] || { echo "no staged folder for $tag"; exit 1; }
             if ! gh release view "$tag" >/dev/null 2>&1; then
-              if [ "${tag#guop3683-}" != "$tag" ]; then
+              if [ "${tag#guop2280-}" != "$tag" ]; then
+                {
+                  echo "구없샘(2,280단어, 돌림단어 제거 목록, guopsaem_root/words_2280.txt) 음절별 승패 연구의 파일입니다."
+                  echo
+                  echo "- 파일 이름은 그 파일의 SHA-256입니다. 무엇의 파일인지는 첨부한 MANIFEST.json에 있습니다."
+                  echo "- 저장 상태(.tt.gz)는 계산기의 탐색 저장 파일을 gzip으로 묶은 것입니다. 판정이 아니라 탐색을 이어 가기 위한 파일입니다. 색인: basic_root/alt_first_moves/results/states/INDEX.json"
+                } > "$RUNNER_TEMP/notes.md"
+              elif [ "${tag#guop3683-}" != "$tag" ]; then
                 {
                   echo "구없샘(3,683단어, guopsaem_root/words_3683.txt) 음절별 승패 연구의 파일입니다."
                   echo
