@@ -57,3 +57,17 @@
 GitHub은 100MB가 넘는 파일을 받지 않습니다. 95MB가 넘는 증명서는 `tools/big_files.py pack`으로
 `<이름>.part00 …` 조각과 `<이름>.parts.json`(전체·조각 sha256)으로 나눠 올리고, 원래 파일은 올리지 않습니다.
 다시 받은 저장소에서는 `python3 apmal_root/tools/big_files.py check <폴더> --restore`로 조각을 확인하고 원래 파일을 다시 만듭니다.
+
+## 주요 음절 316단어 다시 풀기 (`main316/`, 2026-12-04)
+
+사용자 제안으로 주요 루트 음절 64개를 **주요 루트 단어 316개**(`source/루트단어_음절1.txt`)만으로 다시 풉니다.
+
+- 돌림단어(`source/루트단어_짝.txt`) 52쌍은 승패를 바꾸지 못합니다. 상대가 짝 하나를 내면 나머지 하나로 바로 돌려주면
+  같은 음절, 같은 남은 단어로 돌아오기 때문입니다(이기던 쪽이 계속 이김). 검사 A.
+- 돌림단어를 빼면 주요 음절에서 시작한 게임에서 받는 음절은 주요 음절 64개뿐이라 희귀 루트 단어는 낼 수 없습니다. 검사 B.
+- 그래서 주요 음절 루트의 승패는 534단어와 316단어에서 같습니다. 316단어 결과도 solver_v5 증명서를 verify_v4가
+  수락 조건 8개로 수락해야 확정입니다.
+- 만들기·검사: `python3 apmal_root/main316/tools/build_316.py` → `main316/words_316.txt`, `main316/build_316.json`.
+- 실행: `sh apmal_root/main316/tools/run_main316.sh` (국면마다 30분, 4개 동시) → `results/main316_roots/`,
+  기록 `results/main316_roots_run.log`. 한도와 순서는 `main316/run_config.json`.
+- 534단어 결과(`results/roots`, `results/roots_split`)는 그대로 둡니다(나눠 풀기는 2026-12-04 09:18에 멈춤).

@@ -1,0 +1,653 @@
+{
+ "what": "주요 루트 음절 64개를 주요 루트 단어 316개(source/루트단어_음절1.txt)만으로 푼다",
+ "why": "돌림단어 52쌍은 되돌려주기로 승패를 바꾸지 못하고(검사 A), 돌림단어를 빼면 주요 음절 게임에서 희귀 루트 단어를 낼 수 없다(검사 B). 그래서 주요 음절 루트의 승패는 534단어와 316단어에서 같다.",
+ "user_ok": "2026-12-04 사용자: \"응응 다시 풀어봐 미확정들도 다시 푸는것도 나쁘지 않겠네 이걸로\"",
+ "counts": {
+  "main_syllables": 64,
+  "main_words": 316,
+  "rare_words": 114,
+  "pair_words": 104,
+  "pairs": 52,
+  "words_534": 534,
+  "in_both_main_and_rare_by_dueum": [
+   "눌눌",
+   "졸눌"
+  ]
+ },
+ "check_A_pairs_cancel": true,
+ "check_B_rare_unreachable": true,
+ "pair_checks": [
+  {
+   "word": "견폐",
+   "partner": "폐견",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "폐견",
+   "partner": "견폐",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "견확",
+   "partner": "확견",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "확견",
+   "partner": "견확",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "겸겸",
+   "partner": "겸지우겸",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "겸지우겸",
+   "partner": "겸겸",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "궤도방향",
+   "partner": "향궤",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "향궤",
+   "partner": "궤도방향",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "궤핍",
+   "partner": "핍궤",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "핍궤",
+   "partner": "궤핍",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "궤휼",
+   "partner": "휼궤",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "휼궤",
+   "partner": "궤휼",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "규춘",
+   "partner": "춘규",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "춘규",
+   "partner": "규춘",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "긴막긴",
+   "partner": "긴불긴",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "긴불긴",
+   "partner": "긴막긴",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "남남",
+   "partner": "남베트남",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "남베트남",
+   "partner": "남남",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "남동미남",
+   "partner": "남서미남",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "남서미남",
+   "partner": "남동미남",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "남동향",
+   "partner": "향남",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "향남",
+   "partner": "남동향",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "남이흥",
+   "partner": "흥남",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "흥남",
+   "partner": "남이흥",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "둔완",
+   "partner": "완둔",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "완둔",
+   "partner": "둔완",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "둔퇴",
+   "partner": "퇴둔",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "퇴둔",
+   "partner": "둔퇴",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "둬둬",
+   "partner": "둬둬둬",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "둬둬둬",
+   "partner": "둬둬",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "따따따",
+   "partner": "따따부따",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "따따부따",
+   "partner": "따따따",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "맹꽁이맹",
+   "partner": "맹맹",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "맹맹",
+   "partner": "맹꽁이맹",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "맹훈",
+   "partner": "훈맹",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "훈맹",
+   "partner": "맹훈",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "몽몽",
+   "partner": "몽중몽",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "몽중몽",
+   "partner": "몽몽",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "몽혼",
+   "partner": "혼몽",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "혼몽",
+   "partner": "몽혼",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "빙빙",
+   "partner": "빙하빙",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "빙하빙",
+   "partner": "빙빙",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "빙폐",
+   "partner": "폐빙",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "폐빙",
+   "partner": "빙폐",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "얼쭝",
+   "partner": "쭝얼",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "쭝얼",
+   "partner": "얼쭝",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "얼쭝얼쭝",
+   "partner": "쭝얼쭝얼",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "쭝얼쭝얼",
+   "partner": "얼쭝얼쭝",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "엠아르비엠",
+   "partner": "엠알비엠",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "엠알비엠",
+   "partner": "엠아르비엠",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "완향",
+   "partner": "향완",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "향완",
+   "partner": "완향",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "융흥",
+   "partner": "흥융",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "흥융",
+   "partner": "융흥",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "익찬",
+   "partner": "찬익",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "찬익",
+   "partner": "익찬",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "잡혼",
+   "partner": "혼잡",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "혼잡",
+   "partner": "잡혼",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "죄기죄",
+   "partner": "죄상첨죄",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "죄상첨죄",
+   "partner": "죄기죄",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "죄상가죄",
+   "partner": "죄죄",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "죄죄",
+   "partner": "죄상가죄",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "찬척",
+   "partner": "척찬",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "척찬",
+   "partner": "찬척",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "찬폄",
+   "partner": "폄찬",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "폄찬",
+   "partner": "찬폄",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "참최",
+   "partner": "최고참",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "최고참",
+   "partner": "참최",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "참훼",
+   "partner": "훼참",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "훼참",
+   "partner": "참훼",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "참흉",
+   "partner": "흉참",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "흉참",
+   "partner": "참흉",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "척퇴",
+   "partner": "퇴척",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "퇴척",
+   "partner": "척퇴",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "척확",
+   "partner": "확대척",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "확대척",
+   "partner": "척확",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "첩쾌",
+   "partner": "쾌첩",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "쾌첩",
+   "partner": "첩쾌",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "춘추시향",
+   "partner": "향춘",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "향춘",
+   "partner": "춘추시향",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "친막친",
+   "partner": "친불친",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "친불친",
+   "partner": "친막친",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "친전향",
+   "partner": "향친",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "향친",
+   "partner": "친전향",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "친족어휘",
+   "partner": "휘휘친친",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "휘휘친친",
+   "partner": "친족어휘",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "택혼",
+   "partner": "혼택",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "혼택",
+   "partner": "택혼",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "퇴장화폐",
+   "partner": "폐퇴",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "폐퇴",
+   "partner": "퇴장화폐",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "퇴휴",
+   "partner": "휴퇴",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "휴퇴",
+   "partner": "퇴휴",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "팽할",
+   "partner": "할팽",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "할팽",
+   "partner": "팽할",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "폄훼",
+   "partner": "훼예포폄",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "훼예포폄",
+   "partner": "폄훼",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "폐휴",
+   "partner": "휴폐",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "휴폐",
+   "partner": "폐휴",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "할흉",
+   "partner": "흉할",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "흉할",
+   "partner": "할흉",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "향훈",
+   "partner": "훈륙향",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "훈륙향",
+   "partner": "향훈",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "혼신결혼",
+   "partner": "혼종혼",
+   "exact_return": true,
+   "dueum_other_sources": []
+  },
+  {
+   "word": "혼종혼",
+   "partner": "혼신결혼",
+   "exact_return": true,
+   "dueum_other_sources": []
+  }
+ ],
+ "sha256": {
+  "source/루트단어_음절1.txt": "74ad7baa1670a84325ab79b2b8c455d0f1a13208f238675cb2b4f9acf8c48c2e",
+  "source/루트단어_음절2.txt": "c249d93571c5638a7a31f349a500875adb36b1663a77256ab421134cc367d4e5",
+  "source/루트단어_짝.txt": "8cacd07b4961eb85fd5cabdd3f7d8fc60f80659b1338ac7b6cfc94c807318d7f",
+  "words_534.txt": "1271450c11a0b20e793f4f74c3bd90039f3d2d0643fcd451ecc3ad5a9434b62b",
+  "main316/words_316.txt": "17be55df62785a5a63bb57346ac4f2f03a453fbd101ffb0047d1b74dc807faf9",
+  "main316/plans/roots_main64.jsonl": "59b0da05f4727a6c2181e667fa0b0bdbdb31db8fa408c06f34b2a3fc67e5b88c"
+ }
+}

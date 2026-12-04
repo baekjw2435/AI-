@@ -1,0 +1,20 @@
+{
+ "fixed_before_running": "2026-12-04",
+ "user_ok": "2026-12-04 사용자: \"응응 다시 풀어봐 미확정들도 다시 푸는것도 나쁘지 않겠네 이걸로\" (돌림단어·희귀 루트 단어를 뺀 주요 루트 단어 316개로 다시 풀기)",
+ "game": "앞말잇기(모든 단어를 뒤집어 끝말잇기로 계산), 주요 루트 음절 64개만",
+ "dictionary": "apmal_root/main316/words_316.txt (source/루트단어_음절1.txt를 뒤집음, tools/build_316.py)",
+ "dictionary_sha256": "17be55df62785a5a63bb57346ac4f2f03a453fbd101ffb0047d1b74dc807faf9",
+ "why_same_as_534": "build_316.json 검사 A(돌림단어 52쌍은 되돌려주기로 승패를 바꾸지 못함)와 검사 B(돌림단어를 빼면 주요 음절 게임에서 희귀 루트 단어를 낼 수 없음)",
+ "solver_sha256": "9a7cacbdb95501d04d140d2d36b4d3c9ea29f898ababe45eba14be6c8c864714",
+ "verifier_sha256": "292670d48e0b30d2e2581181e7e7adec58984678f38374fdd9003e687fc813d1",
+ "limits": {
+  "search_seconds_per_position": 1800,
+  "tt_mb": 3072,
+  "parallel_jobs": 4,
+  "tt_save_max": 4000000,
+  "after": "30분 안에 안 끝나면 미확정으로 두고 사용자에게 묻는다(4코어로 나눠 묶음마다 6시간은 사용자가 이어서 하라고 할 때)"
+ },
+ "order": "534단어 때 30분 안에 확정된 28개 → 미확정이던 21개 → 나눠 풀어서 확정된 15개 (plans/roots_main64_order.jsonl)",
+ "results": "apmal_root/results/main316_roots/ (534단어 결과 apmal_root/results/roots, roots_split 와 따로)",
+ "acceptance": "verify_v4 수락 조건 8개(guopsaem_root/tools/solve_common.verify): 종료 코드 0, verified true, 기대 결과, state_storage deflate-exact, 사전·자리·입력·증명서 sha256 일치"
+}
