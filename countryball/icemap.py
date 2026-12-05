@@ -28,8 +28,9 @@ CACHE = os.path.join(HERE, 'data', 'cache')
 
 # The Korea Strait at the glacial low stand: the data keep it open at -120 m, but only as a
 # thread one grid cell wide along the trough west of Tsushima. Most studies have a narrow
-# channel there (its width is not known), so it is opened to a few kilometres along that
-# trough so that it can be seen.
+# and very shallow channel there (about 10 m deep at the peak, Matsui, Tada & Oba 1998; its
+# width is not known), so it is opened to a few kilometres along that trough, down to -135 m,
+# so that it can be seen.
 STRAIT = [(129.18, 34.755), (129.106, 34.552), (129.078, 34.371), (129.043, 34.235), (128.96, 34.098)]
 
 PAL = {
@@ -62,16 +63,46 @@ def blur(a, sigma):
     return np.fft.irfft2(spec, s=(h, w))[p:-p, p:-p].astype(np.float32)
 
 
+def despike(z):
+    """Single cells far deeper than all round them are errors in the merged data: put them
+    back to the level of their neighbours (only where the neighbours are land or shallow)."""
+    from scipy import ndimage
+    med = ndimage.median_filter(z, size=3, mode='nearest')
+    bad = (z < -60.0) & (z < med - 100.0) & (med > -60.0)
+    out = z.copy()
+    out[bad] = med[bad]
+    return out
+
+
 class IceMap:
     def __init__(self, path=DATA, open_strait=True):
         d = np.load(path)
         self.zoom = int(d['zoom'])
         self.ox, self.oy = int(d['x0']) * 256, int(d['y0']) * 256
-        self.raw = d['elev'].astype(np.float32)
+        self.raw = despike(d['elev'].astype(np.float32))
         self.h, self.w = self.raw.shape
         if open_strait:
-            self.carve(STRAIT, floor=-150.0, radius=2.6)
+            self.carve(STRAIT, floor=-135.0, radius=3.0)
         self.elev = blur(self.raw, 0.8)              # takes the edge off tile seams and steps
+        self.sealed = None
+
+    def seal_hollows(self, sea):
+        """Make land of every hollow below `sea` that the open ocean does not reach: closed
+        pits on the dry shelf (many were scoured by tides after the ice age) would otherwise
+        show as little inland seas. Call once, before base(), coastline() and rivers()."""
+        from scipy import ndimage
+        for _ in range(4):
+            wet = self.elev < sea
+            lab, n = ndimage.label(wet, structure=np.ones((3, 3), bool))
+            border = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
+            ocean = np.isin(lab, border[border > 0])
+            closed = wet & ~ocean
+            if not closed.any():
+                break
+            grow = ndimage.binary_dilation(closed, iterations=2) & ~ocean
+            self.raw[grow] = np.maximum(self.raw[grow], sea + 4.0)
+            self.elev = blur(self.raw, 0.8)
+        self.sealed = sea
 
     def carve(self, pts, floor, radius):
         """Lower the sea floor to at most `floor` along a line of (lon, lat) points."""
@@ -97,7 +128,8 @@ class IceMap:
         grid's edge (it also settles flats and pits), on a grid `step` times coarser.
         Returns (receiver index, accumulated area in km2, grid shape); cached on disk."""
         os.makedirs(CACHE, exist_ok=True)
-        path = os.path.join(CACHE, f'drainage_z{self.zoom}_{int(sea)}_{step}_v4.npz')
+        tag = 's' if self.sealed == sea else 'o'
+        path = os.path.join(CACHE, f'drainage_z{self.zoom}_{int(sea)}_{step}_{tag}_v5.npz')
         if os.path.exists(path):
             d = np.load(path)
             return d['recv'], d['acc'], tuple(d['shape'])

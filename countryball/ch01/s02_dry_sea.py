@@ -1,15 +1,17 @@
 """Chapter 1, scene 2: the dry sea (35 s).
 
 A. On a ridge above the west coast, five balls seen from behind look out over a plain that
-   runs flat to the edge of the sky: dry grass and thin snow, frozen rivers, cloud shadows
-   and wind going over the grass, a herd of horses far off. Two of them turn to each other;
+   runs flat to the edge of the sky: dry grass and thin snow, frozen rivers with reed beds
+   and small frozen ponds along them, cloud shadows and wind going over the grass, bands of
+   wild horses far off and a few deer nearer. Two of them turn to each other;
    the small one bounces where it stands and the one beside it turns to look; one looks
    off at the herd. Caption: 지금의 서해 / 그때는 바다가 아니었다.
 B. The camera tilts up and rises into the cloud, and comes out above the ice-age map: the sea
    120 m lower, the Yellow Sea and the East China Sea shelf dry land with rivers running
    across it, Jeju joined to the mainland, the Korea Strait a narrow channel. Today's
-   coastline is drawn over it in dots. Caption: 바다가 지금보다 약 120m 낮던 때. The camera
-   glides to the strait (제주, 규슈), then down towards the middle of the peninsula, into cloud.
+   coastline is drawn over it in dots. Caption: 해수면이 지금보다 약 120m 낮았던 때 /
+   마지막 빙하기의 절정. The camera glides to the strait (제주, 대마도, 규슈), then down towards
+   the middle of the peninsula, into cloud.
 
     python ch01/s02_dry_sea.py [out.mp4] [--stills 4,12,22,28,33] [--every 3] [--jobs N]
 """
@@ -25,7 +27,7 @@ import numpy as np
 import cairocffi as cairo
 
 from cbkit import Ball, draw_ball, lerp, smoothstep
-from scenery import FilmLook, hexrgb, periodic_noise, surface
+from scenery import FilmLook, hexrgb, periodic_noise, surface, spruce_sprite
 from steppe import DAWN, terrain, ridge, make_sprites, draw_tree, mixa, smooth, rgba_surface
 from icemap import IceMap, MapCamera, draw_base, trace, blur, PAL as MAP
 from captions import draw_text
@@ -53,9 +55,11 @@ SKY = [(0, hexrgb('#ece5e1')), (2.5, hexrgb('#e2cdcb')), (7, hexrgb('#c4c5d3')),
 PLAIN = dict(grass=hexrgb('#b29a6c'), grass_dark=hexrgb('#86734f'), grass_lit=hexrgb('#d6bf8e'),
              sage=hexrgb('#a3a38e'), snow=hexrgb('#eef0f4'), snow_lit=hexrgb('#f8f0e8'),
              ice=hexrgb('#d4e1ea'), ice_dark=hexrgb('#a9bccb'), bank=hexrgb('#6d5b43'),
+             reed=hexrgb('#9a8257'),
              haze=hexrgb('#e4e0e0'), shadow=hexrgb('#68748f'))
 CLOUD = dict(lit=hexrgb('#fdf6ee'), shade=hexrgb('#b5bccd'), core=hexrgb('#939db4'))
 HORSE = hexrgb('#4b3b2d')
+DEER = hexrgb('#6a5544')
 CLOUD_TEX = 1024          # cloud texture size, texels
 CLOUD_M = 14.0            # metres per texel
 
@@ -69,7 +73,7 @@ MAP_KEYS = [(CUT, 126.2, 35.6, 0.58), (23.8, 126.0, 35.3, 0.63), (25.2, 126.2, 3
             (28.8, 128.45, 34.3, 1.30), (30.2, 128.45, 34.45, 1.32), (35.0, 128.2, 36.3, 1.9)]
 REVEAL = (20.8, 24.4)     # today's coastline spreads out from the middle of the Yellow Sea
 REVEAL_FROM = (124.2, 35.2)
-LABELS = [('제주', 126.0, 33.38, 'right'), ('규슈', 130.75, 32.85, 'center')]
+LABELS = [('제주', 126.0, 33.38, 'right'), ('대마도', 129.5, 34.47, 'left'), ('규슈', 130.75, 32.85, 'center')]
 LABEL_T = (26.8, 31.4)
 CLOUD_LAYERS = [dict(seed=11, alt=0.07, wind=(5.0, 1.5), extra=0.0), dict(seed=12, alt=0.15, wind=(8.0, 2.5), extra=0.5)]
 
@@ -185,6 +189,23 @@ def build_plain():
                       np.clip(0.3 + 0.25 * t3, 0, 1)[..., None])
         rgb = rgb + (icecol - rgb) * ice[..., None]
 
+    # wet ground along the rivers: frozen reed and sedge beds, and small frozen ponds
+    dmin = np.minimum(np.minimum(d1, d2 * 0.7), d3 * 0.35)
+    reedv, rk = sinoise(X, Z, 150, 9, fx=fx, fz=fz)
+    near = smooth((190 - dmin) / 110)
+    reed = soft_mask(reedv, rk, -0.2, 0.45, 0.55) * near * (1 - 0.6 * snow)
+    rgb = mixa(rgb, PLAIN['reed'], (reed * 0.5)[..., None])
+    pv, pk = sinoise(X, Z, 50, 10, fx=fx, fz=fz)
+    p2, pk2 = sinoise(X, Z, 18, 11, fx=fx, fz=fz)
+    pv, pk = (pv + 0.35 * p2) / 1.06, (pk + 0.35 * pk2) / 1.35
+    wet = smooth((280 - dmin) / 140) * smooth((dmin - 30) / 20)
+    pond = soft_mask(pv, pk, 1.5, 0.1, 0.02) * wet
+    rim = soft_mask(pv, pk, 1.3, 0.1, 0.035) * wet - pond
+    rgb = mixa(rgb, PLAIN['bank'], (np.clip(rim, 0, 1) * 0.4)[..., None])
+    icecol = mixa(np.broadcast_to(np.array(PLAIN['ice'], np.float32), rgb.shape).copy(), PLAIN['ice_dark'],
+                  np.clip(0.45 + 0.3 * t3, 0, 1)[..., None])
+    rgb = rgb + (icecol - rgb) * (pond * 0.9)[..., None]
+
     haze = (1 - np.exp(-Z / 15000)) + 0 * X
     rgb = mixa(rgb, PLAIN['haze'], np.minimum(0.92 * haze + 0.08 * smooth((Z - 40000) / 60000), 1)[..., None])
 
@@ -263,9 +284,10 @@ def build_ridge(sp):
         g.add_color_stop_rgb(1, *mix3(DAWN['stone'], DAWN['grass_lit'], 0.35))
         ctx.set_source(g)
         ctx.fill()
-    # a pine on the right and a bare larch on the left frame the view
+    # a bare larch on the left and a spruce on the right frame the view; the cold is dry,
+    # so the spruce carries only a dusting of snow
     draw_tree(ctx, sp, 'larch', 1, 150, 1010, 1000, flip=False)
-    draw_tree(ctx, sp, 'spruce', 3, width - 170, 1060, 1180)
+    draw_tree(ctx, {'spruce': [spruce_sprite(3, snow=0.3)]}, 'spruce', 0, width - 170, 1060, 1180)
     A['ridge'] = s
 
 
@@ -274,12 +296,25 @@ def mix3(a, b, t):
 
 
 def build_herd():
+    """Wild horses in loose bands (each a stallion's family) drifting left, and a few deer
+    nearer, by the reeds: deer are the commonest bones in Korean caves of the time."""
     rng = np.random.default_rng(14)
-    n = 44
-    X = 560 + rng.normal(0, 210, n)
-    Z = 1280 + rng.normal(0, 130, n)
-    return dict(X=X, Z=Z, v=rng.uniform(1.8, 3.0, n), ph=rng.uniform(0, 1, n),
-                graze=rng.random(n) < 0.35, gt=rng.uniform(0, 15, n), size=rng.uniform(0.9, 1.1, n))
+    X, Z, V = [], [], []
+    for n, x, sx, z, sz, v in ((14, 470, 150, 1250, 90, 2.4), (9, -430, 110, 1900, 120, 1.9),
+                               (11, 1450, 260, 3000, 250, 2.2)):
+        X.append(x + rng.normal(0, sx, n))
+        Z.append(z + rng.normal(0, sz, n))
+        V.append(v * rng.uniform(0.85, 1.15, n))
+    X, Z, V = np.concatenate(X), np.concatenate(Z), np.concatenate(V)
+    n = len(X)
+    horses = dict(X=X, Z=Z, v=V, ph=rng.uniform(0, 1, n), graze=rng.random(n) < 0.35,
+                  gt=rng.uniform(0, 15, n), size=rng.uniform(0.9, 1.1, n))
+    k = 7
+    deer = dict(X=250 + rng.normal(0, 70, k), Z=900 + rng.normal(0, 35, k), size=rng.uniform(0.85, 1.05, k),
+                stag=np.arange(k) < 2, face=np.where(rng.random(k) < 0.6, 1, -1),
+                v=np.where(rng.random(k) < 0.3, rng.uniform(0.4, 0.7, k), 0.0), ph=rng.uniform(0, 1, k),
+                up=[sorted(rng.uniform(0, 15, 2)) for _ in range(k)])
+    return dict(horses=horses, deer=deer)
 
 
 # ------------------------------------------------------------ the balls
@@ -339,6 +374,7 @@ def squash(m, t):
 
 def build_map():
     m = IceMap()
+    m.seal_hollows(SEA)
     A['map'] = m
     A['map_base'] = m.base(SEA)
     box = (112, 26, 142, 43)
@@ -490,8 +526,66 @@ def draw_horse(ctx, x, y, s, step, graze, col, alpha):
     ctx.restore()
 
 
+def draw_deer(ctx, x, y, s, face, step, graze, stag, col):
+    """A deer, small and far off: slimmer than a horse, long thin legs, the head held high
+    with ears; a stag has antlers."""
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.scale(s * face, s)
+    ctx.set_source_rgb(*col)
+    ctx.save()                                          # body
+    ctx.translate(0, -1.22)
+    ctx.scale(0.82, 0.3)
+    ctx.arc(0, 0, 1, 0, 2 * math.pi)
+    ctx.restore()
+    ctx.fill()
+    if graze:
+        ctx.move_to(0.55, -1.32)
+        ctx.line_to(1.05, -0.45)
+        ctx.line_to(1.28, -0.3)
+        ctx.line_to(1.2, -0.5)
+        ctx.line_to(0.7, -1.05)
+        hx, hy = 1.2, -0.42
+    else:
+        ctx.move_to(0.5, -1.38)
+        ctx.line_to(0.88, -2.15)
+        ctx.line_to(1.3, -2.02)
+        ctx.line_to(1.25, -1.9)
+        ctx.line_to(0.95, -1.92)
+        ctx.line_to(0.72, -1.1)
+        hx, hy = 0.92, -2.15
+    ctx.close_path()
+    ctx.fill()
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.set_line_width(0.09)
+    ctx.move_to(hx - 0.06, hy + 0.02)                   # ears
+    ctx.line_to(hx - 0.26, hy - 0.12)
+    ctx.stroke()
+    if stag:                                            # antlers swept back, a tine or two
+        ctx.set_line_width(0.07)
+        for side in (0.0, 0.1):
+            bx, by = hx + side, hy - 0.04
+            ctx.move_to(bx, by)
+            ctx.curve_to(bx - 0.05, by - 0.4, bx - 0.25, by - 0.65, bx - 0.45, by - 0.85)
+            ctx.move_to(bx - 0.06, by - 0.3)
+            ctx.line_to(bx + 0.12, by - 0.5)
+            ctx.move_to(bx - 0.25, by - 0.62)
+            ctx.line_to(bx - 0.12, by - 0.88)
+        ctx.stroke()
+    ctx.set_line_width(0.1)                             # legs, long and thin
+    for lx, ph in ((0.55, 0), (0.42, 0.5), (-0.5, 0.5), (-0.62, 0)):
+        sw = 0.14 * math.sin(2 * math.pi * (step + ph))
+        ctx.move_to(lx, -1.1)
+        ctx.line_to(lx + sw, 0)
+    ctx.stroke()
+    ctx.move_to(-0.78, -1.32)                           # short tail
+    ctx.line_to(-0.9, -1.12)
+    ctx.stroke()
+    ctx.restore()
+
+
 def draw_herd(ctx, t, dy):
-    hd = A['herd']
+    hd = A['herd']['horses']
     order = np.argsort(-hd['Z'])
     for i in order:
         Z = hd['Z'][i]
@@ -504,6 +598,18 @@ def draw_herd(ctx, t, dy):
         haze = 0.22 + 0.9 * (1 - math.exp(-Z / 15000))
         col = mix3(HORSE, PLAIN['haze'], haze)
         draw_horse(ctx, x, y, s, hd['ph'][i] + t * v / 2.6, grazing, col, 1.0)
+    dr = A['herd']['deer']
+    for i in np.argsort(-dr['Z']):
+        Z = dr['Z'][i]
+        v = dr['v'][i]
+        X = dr['X'][i] + dr['face'][i] * v * t
+        x = W / 2 + X * F / Z
+        y = HOR + F * CAM_H / Z + dy
+        s = F / Z * 5.0 * dr['size'][i]
+        up = any(a < t < a + 2.2 for a in dr['up'][i])     # heads come up now and then
+        graze = v == 0 and not up
+        col = mix3(DEER, PLAIN['haze'], 0.2 + 0.9 * (1 - math.exp(-Z / 15000)))
+        draw_deer(ctx, x, y, s, dr['face'][i], dr['ph'][i] + t * v / 1.4, graze, dr['stag'][i], col)
 
 
 def balls_at(t, xshift, dy):
@@ -675,8 +781,8 @@ def render_b(n, t, ctx, surf):
     ca = ease(t, t0, t0 + 1.2) * (1 - ease(t, t1 - 1.0, t1))
     if ca > 0:                                          # a soft shade so it reads over snowy relief
         ctx.save()
-        ctx.translate(560, 240)
-        ctx.scale(560, 120)
+        ctx.translate(560, 262)
+        ctx.scale(590, 150)
         g = cairo.RadialGradient(0, 0, 0, 0, 0, 1)
         g.add_color_stop_rgba(0.0, 0.04, 0.05, 0.07, 0.34 * ca)
         g.add_color_stop_rgba(0.55, 0.04, 0.05, 0.07, 0.2 * ca)
@@ -685,7 +791,9 @@ def render_b(n, t, ctx, surf):
         ctx.arc(0, 0, 1, 0, 2 * math.pi)
         ctx.fill()
         ctx.restore()
-    draw_text(ctx, '바다가 지금보다 약 120m 낮던 때', 150, 205, ca, font='caption', size=54, tracking=0.06)
+    draw_text(ctx, '해수면이 지금보다 약 120m 낮았던 때', 150, 205, ca, font='caption', size=54, tracking=0.06)
+    cb = ease(t, t0 + 1.0, t0 + 2.2) * (1 - ease(t, t1 - 1.0, t1))
+    draw_text(ctx, '마지막 빙하기의 절정', 152, 205 + 54 * 1.5, cb, font='caption', size=32, tracking=0.14)
 
     white = (1 - ease(t, CUT, CUT + 0.9)) + ease(t, 33.8, 35.0)
     return min(white, 1.0)

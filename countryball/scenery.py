@@ -70,9 +70,10 @@ def blur_surface(surf, radius):
 # ---------------------------------------------------------------- sprites
 # Every sprite's anchor is its bottom centre: (width / 2, height).
 
-def spruce_sprite(seed, w=600, h=1300, scale=1.0):
+def spruce_sprite(seed, w=600, h=1300, scale=1.0, snow=1.0):
     """Spruce weighed down with snow: drooping tiers, needle fringe, snow on each tier.
-    scale renders the same tree at a higher resolution, for trees close to the camera."""
+    scale renders the same tree at a higher resolution, for trees close to the camera.
+    snow below 1 leaves a thinner layer on each tier (0.3: a dusting, for a dry cold)."""
     rnd = random.Random(seed)
     s = surface(round(w * scale), round(h * scale))
     ctx = cairo.Context(s)
@@ -103,20 +104,21 @@ def spruce_sprite(seed, w=600, h=1300, scale=1.0):
         tiers.append((yt, yb, wb, cx + xo + rnd.uniform(-6, 6)))
 
     for yt, yb, wb, tx in reversed(tiers):          # bottom tier first, upper tiers overlap
-        _spruce_tier(ctx, rnd, tx, yt, yb, wb)
+        _spruce_tier(ctx, rnd, tx, yt, yb, wb, snow)
 
     # snow cap on the tip
     yt, yb, wb, tx = tiers[0]
-    ctx.move_to(tx - 13, yt + 30)
-    ctx.curve_to(tx - 9, yt + 8, tx - 3, yt - 6, tx, yt - 10)
-    ctx.curve_to(tx + 4, yt - 6, tx + 10, yt + 8, tx + 14, yt + 28)
-    ctx.curve_to(tx + 5, yt + 34, tx - 5, yt + 36, tx - 13, yt + 30)
+    c = 0.4 + 0.6 * snow
+    ctx.move_to(tx - 13 * c, yt + 30 * c)
+    ctx.curve_to(tx - 9 * c, yt + 8 * c, tx - 3 * c, yt - 6 * c, tx, yt - 10 * c)
+    ctx.curve_to(tx + 4 * c, yt - 6 * c, tx + 10 * c, yt + 8 * c, tx + 14 * c, yt + 28 * c)
+    ctx.curve_to(tx + 5 * c, yt + 34 * c, tx - 5 * c, yt + 36 * c, tx - 13 * c, yt + 30 * c)
     ctx.set_source_rgb(*PAL['snow'])
     ctx.fill()
     return s
 
 
-def _spruce_tier(ctx, rnd, cx, yt, yb, wb):
+def _spruce_tier(ctx, rnd, cx, yt, yb, wb, snow=1.0):
     th = yb - yt
     tips = max(3, int(wb / 38))
     droop_out = th * 0.16
@@ -170,8 +172,8 @@ def _spruce_tier(ctx, rnd, cx, yt, yb, wb):
             ctx.stroke()
 
     # snow resting on the tier: bright top, clumpy lower edge with a blue underside
-    sy = yt + th * rnd.uniform(0.50, 0.62)
-    sw = wb * 0.93
+    sy = yt + th * rnd.uniform(0.50, 0.62) * (0.3 + 0.7 * snow)
+    sw = wb * (0.93 if snow >= 1 else 0.6 + 0.33 * snow)
     bumps = max(3, int(sw / 34))
 
     def snow_shape(dy):
@@ -181,7 +183,7 @@ def _spruce_tier(ctx, rnd, cx, yt, yb, wb):
         for k in range(bumps):
             x0 = cx + sw - 2 * sw * k / bumps
             x1 = cx + sw - 2 * sw * (k + 1) / bumps
-            bulge = th * rnd.uniform(0.05, 0.12)
+            bulge = th * rnd.uniform(0.05, 0.12) * (0.4 + 0.6 * snow)
             ctx.curve_to(x0 - (x0 - x1) * 0.2, sy + bulge + dy, x1 + (x0 - x1) * 0.2, sy + bulge + dy,
                          x1, sy + rnd.uniform(-3, 3) + dy)
         ctx.curve_to(cx - sw * 0.66, sy - th * 0.18 + dy, cx - sw * 0.2, yt + th * 0.24 + dy, cx, yt + 3 + dy)
