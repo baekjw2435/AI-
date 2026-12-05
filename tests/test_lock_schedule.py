@@ -161,7 +161,7 @@ class LockCommandTests(unittest.IsolatedAsyncioTestCase):
         self.addCleanup(self.temp.cleanup)
         self.ns["LOCK_FILE"] = str(Path(self.temp.name) / "lock_state.json")
         self.ns.update({
-            "GUILD_ID": 0, "CHANNEL_ID": 0, "HUNMIN_CHANNELS": set(),
+            "GUILD_ID": 0, "CHANNEL_ID": 0, "HUNMIN_CHANNELS": set(), "EOIN_CHANNELS": set(),
             "ENGLISH_CHANNELS": set(), "CHEMISTRY_CHANNEL_ID": -1,
             "mode_of": lambda channel: "표준", "lookup_channel_notice": lambda content, channel: None,
             "channel_role": lambda channel: ("study", "표준"),
