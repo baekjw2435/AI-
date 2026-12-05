@@ -50,7 +50,7 @@ def run(name, render_frame, n_frames, fps, w, h, build=None, default_out=None, a
             todo = list(range(a, b, every))
         else:
             todo = list(range(0, n_frames, every))
-        writer = VideoWriter(out, w, h, fps // every if every > 1 else fps, crf=crf) \
+        writer = VideoWriter(out, w, h, fps // every if every > 1 else fps, crf=crf, keyint=len(todo)) \
             if (not frames or args) else None
     if png_dir:
         os.makedirs(png_dir, exist_ok=True)

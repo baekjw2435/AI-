@@ -323,15 +323,20 @@ def _closed_eye(ctx, ex, ey, ew, eh, scale, width):
 class VideoWriter:
     """Draw each frame with Cairo and stream it straight into ffmpeg (H.264 MP4)."""
 
-    def __init__(self, path, width=1920, height=1080, fps=30, crf=16):
+    def __init__(self, path, width=1920, height=1080, fps=30, crf=16, keyint=None):
+        """keyint: frames between key frames. At moderate quality x264 drops the film grain
+        from the frames between key frames and refreshes it at each one, so the still parts
+        of the picture shimmer every keyint frames; a scene rendered with keyint = its
+        length has one key frame, at its cut."""
         self.width, self.height, self.fps = width, height, fps
         self.surface = cairo.ImageSurface(cairo.FORMAT_RGB24, width, height)
+        gop = ['-x264-params', f'keyint={keyint}:min-keyint={keyint}:scenecut=0'] if keyint else []
         self.proc = subprocess.Popen(
             ['ffmpeg', '-y', '-v', 'error',
              '-f', 'rawvideo', '-pix_fmt', 'bgr0', '-s', f'{width}x{height}', '-r', str(fps),
              '-i', '-',
-             '-c:v', 'libx264', '-preset', 'slow', '-crf', str(crf),
-             '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path],
+             '-c:v', 'libx264', '-preset', 'slow', '-crf', str(crf)] + gop +
+            ['-pix_fmt', 'yuv420p', '-movflags', '+faststart', path],
             stdin=subprocess.PIPE)
 
     def context(self):

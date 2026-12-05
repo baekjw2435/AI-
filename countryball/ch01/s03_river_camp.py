@@ -202,6 +202,31 @@ class Actor:
                 j = i - 1 if rng.step == 1 else i + 1
                 lg[i] = lg[j] + (lg[i] - lg[j]) * a
         self.look_grid = lg
+        # which side carried props float on: follows the facing, but only switches once
+        # the ball has clearly turned, and then glides over its head (see carried_at)
+        sn = np.sin(np.radians(self.yaw_grid))
+        tgt = np.empty_like(sn)
+        cur = 1.0 if sn[0] >= 0 else -1.0
+        for i, v in enumerate(sn):
+            if v > 0.35:
+                cur = 1.0
+            elif v < -0.35:
+                cur = -1.0
+            tgt[i] = cur
+        s = np.empty_like(tgt)
+        s[0] = tgt[0]
+        step = DT * 2 / 0.42
+        for i in range(1, len(s)):
+            s[i] = s[i - 1] + max(-step, min(step, tgt[i] - s[i - 1]))
+        a2 = 1 - math.exp(-DT / 0.06)
+        for rng in (range(1, len(s)), range(len(s) - 2, -1, -1)):
+            for i in rng:
+                j = i - 1 if rng.step == 1 else i + 1
+                s[i] = s[j] + (s[i] - s[j]) * a2
+        self.side_grid = s
+
+    def side_at(self, t):
+        return float(np.interp(t, TT, self.side_grid))
 
     def ball(self, t):
         x, g = self.pos(t)
@@ -272,6 +297,13 @@ def draw_actor_ball(ctx, b):
 # ============================================================ the script
 
 A = {}
+
+
+def fly_ease(k):
+    """Props flying into place: a gentle start (no jump off the carrier), a quick middle,
+    and a small settle past the mark at the end."""
+    s = smoothstep(clamp01(k))
+    return s + 1.6 * s ** 3 * (1 - s)
 
 
 def ring(theta, rx=318.0, ry=44.0):
@@ -675,12 +707,12 @@ class Shelter:
         if k >= 1 or src is None:
             return b, tip
         sx_, sy_, ang, ln = src
-        u = 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2     # ease out with a little settle
+        u = fly_ease(k)
         fx, fy = (b[0] + tip[0]) / 2, (b[1] + tip[1]) / 2
         fl = math.hypot(tip[0] - b[0], tip[1] - b[1])
         fa = math.atan2(tip[1] - b[1], tip[0] - b[0])
         mx = sx_ + (fx - sx_) * u
-        my = sy_ + (fy - sy_) * u - math.sin(math.pi * min(k, 1)) * 0.9 * self.D
+        my = sy_ + (fy - sy_) * u - math.sin(math.pi * smoothstep(k)) * 0.9 * self.D
         da = (fa - ang + math.pi) % (2 * math.pi) - math.pi
         a = ang + da * u
         L = ln + (fl - ln) * u
@@ -697,9 +729,10 @@ CARRY = {'L': ('poleL', 'hideL'), 'R': ('poleR', 'hideR')}
 def carried_at(actor, t, D, dy=0.62, side=-1.0):
     """Where a carried prop floats: beside the ball, behind it in its walk, bobbing."""
     b = actor.ball(t)
-    face = 1 if b.yaw >= 0 else -1
-    x = b.x + side * face * b.width * 0.78
-    y = b.ground - b.width * dy + math.sin(t * 2.4 + actor.phase * 9) * 0.03 * b.width
+    s = actor.side_at(t)
+    x = b.x + side * s * b.width * 0.78
+    y = (b.ground - b.width * dy + math.sin(t * 2.4 + actor.phase * 9) * 0.03 * b.width
+         - (1 - s * s) * 0.8 * b.width)                     # over the head when it changes sides
     return x, y
 
 
@@ -799,57 +832,135 @@ def hearth_stones():
     return out
 
 
-def draw_hearth(ctx, t, front):
-    """The cobble ring and the laid wood (front = the half nearer us)."""
+STONE_UP = 8.2          # when each carrier starts lifting its cobbles off the bank
+STONE_UP_GAP = 0.15
+STONE_REST = 0.68       # their size lying down on the bank (further away), as a fraction
+WOOD_T = (12.2, 12.75)  # the wood bundle flies from its carrier to the hearth
+
+
+def stone_slots(name):
+    """The hearth stones a carrier brings: (index into A['hstones'], slot in its pile)."""
+    mine = [i for i, s in enumerate(A['hstones']) if s[4] == name]
+    return [(i, j) for j, i in enumerate(mine)]
+
+
+def stone_pile_pos(a, j, t):
+    """Where the j-th cobble floats in a carrier's little pile."""
     D = bw(HEARTH[1])
-    for i, (x, y, r, col, who) in enumerate(A['hstones']):
-        if (y > HEARTH[1]) != front:
-            continue
-        t0 = STONE_T0 + i * STONE_GAP
-        if t < t0:
-            continue
-        k = clamp01((t - t0) / 0.5)
-        a = A['acts'][who]
-        sx_, sy_ = carried_at(a, t0, D, dy=0.45, side=0.9)
-        u = 1 + 2.0 * (k - 1) ** 3 + 1.0 * (k - 1) ** 2
-        px = sx_ + (x - sx_) * u
-        py = sy_ + (y - sy_) * u - math.sin(math.pi * k) * 0.8 * D
-        draw_stone(ctx, px, py - r * 0.3, r, col)
-    if not front:
+    bx, by = carried_at(a, t, D, dy=0.45, side=0.9)
+    return bx + (j - 2) * 0.08 * D, by - j * 0.18 * D
+
+
+def stone_rest_pos(a, j):
+    """Where it lay on the gravel bank below the brink before it was lifted: in a row on
+    the side the pile will float, clear of the carrier."""
+    D = bw(HEARTH[1])
+    t_up = STONE_UP + j * STONE_UP_GAP
+    b = a.ball(t_up)
+    sgn = 1.0 if a.side_at(t_up) >= 0 else -1.0
+    return b.x + sgn * (0.72 * b.width + 0.22 * D * j), BRINK - 18 - 5 * (j % 2)
+
+
+def draw_resting_stones(ctx, t):
+    """The cobbles still lying on the bank (drawn with the river bed, under the terrace)."""
+    for name in ('stone1', 'stone2'):
+        a = A['acts'][name]
+        for i, j in stone_slots(name):
+            if t >= STONE_UP + j * STONE_UP_GAP:
+                continue
+            x, y, r, col, _ = A['hstones'][i]
+            rx, ry = stone_rest_pos(a, j)
+            draw_stone(ctx, rx, ry, r * STONE_REST, col)
+
+
+def draw_flying_stone(ctx, i, t):
+    """A hearth cobble on its way from the pile to its place in the ring, and then lying there."""
+    D = bw(HEARTH[1])
+    x, y, r, col, who = A['hstones'][i]
+    t0 = STONE_T0 + i * STONE_GAP
+    k = clamp01((t - t0) / 0.5)
+    a = A['acts'][who]
+    j = [jj for ii, jj in stone_slots(who) if ii == i][0]
+    sx_, sy_ = stone_pile_pos(a, j, t0)
+    u = fly_ease(k)
+    tx, ty = x, y - r * 0.3
+    px = sx_ + (tx - sx_) * u
+    py = sy_ + (ty - sy_) * u - math.sin(math.pi * smoothstep(k)) * 0.8 * D
+    draw_stone(ctx, px, py, r, col)
+
+
+def stone_sort_g(i, t):
+    x, y, r, col, who = A['hstones'][i]
+    t0 = STONE_T0 + i * STONE_GAP
+    g0 = A['acts'][who].pos(t0)[1]
+    return g0 + (y - g0) * smoothstep(clamp01((t - t0) / 0.5))
+
+
+WOOD = hexrgb('#6b5038')
+
+
+def wood_bundle(x, y, D):
+    """The seven sticks of the carried bundle, as (start, end) pairs."""
+    return [((x - 0.32 * D, y + (j - 3) * 0.05 * D + 0.02 * D * (j % 2)),
+             (x + 0.32 * D, y + (j - 3) * 0.05 * D - 0.02 * D * (j % 2))) for j in range(7)]
+
+
+def wood_laid():
+    """The same seven sticks laid as a little cone in the middle of the ring."""
+    D = bw(HEARTH[1])
+    rnd = random.Random(8)
+    out = []
+    for j in range(7):
+        ang = math.radians(rnd.uniform(-60, 60) + 180 * (j % 2))
+        ln = rnd.uniform(0.35, 0.5) * D
+        cx, cy = HEARTH[0] + rnd.uniform(-0.12, 0.12) * D, HEARTH[1] - 0.05 * D
+        dx, dy = math.cos(ang) * ln / 2, -abs(math.sin(ang)) * ln * 0.35
+        out.append(((cx - dx, cy + 0.06 * D), (cx + dx * 0.3, cy + dy - 0.12 * D)))
+    return out
+
+
+def draw_wood_tie(ctx, x, y, D, alpha=1.0):
+    ctx.move_to(x, y - 0.18 * D)                             # a tie round the middle
+    ctx.line_to(x, y + 0.14 * D)
+    ctx.set_source_rgba(*hexrgb('#3a2e22'), alpha)
+    ctx.set_line_width(0.05 * D)
+    ctx.stroke()
+
+
+def draw_wood(ctx, t):
+    """The wood, flying from its carrier to the middle of the ring (each stick turning from
+    the bundle into its place), then laid as a little cone that slowly chars."""
+    if t < WOOD_T[0]:
         return
-    # the wood, dropped in the middle, then laid as a little cone
-    k = clamp01((t - 12.2) / 0.55)
-    if k > 0:
-        burnt = ease(t, 17.0, 29.0)
-        rnd = random.Random(8)
-        for j in range(7):
-            ang = math.radians(rnd.uniform(-60, 60) + 180 * (j % 2))
-            ln = rnd.uniform(0.35, 0.5) * D
-            cx, cy = HEARTH[0] + rnd.uniform(-0.12, 0.12) * D, HEARTH[1] - 0.05 * D
-            if k < 1:
-                ax, ay = carried_at(A['acts']['wood'], 12.2, D, dy=0.5, side=-0.95)
-                u = 1 + 2.0 * (k - 1) ** 3 + 1.0 * (k - 1) ** 2
-                cx = ax + (cx - ax) * u
-                cy = ay + (cy - ay) * u - math.sin(math.pi * k) * 0.6 * D
-            dx, dy = math.cos(ang) * ln / 2, -abs(math.sin(ang)) * ln * 0.35
-            col = mix(hexrgb('#6b5038'), hexrgb('#2a211c'), burnt * (0.5 + 0.5 * (j % 2)))
-            draw_pole(ctx, (cx - dx, cy + 0.06 * D), (cx + dx * 0.3, cy + dy - 0.12 * D), D * 0.75, col)
+    D = bw(HEARTH[1])
+    k = clamp01((t - WOOD_T[0]) / (WOOD_T[1] - WOOD_T[0]))
+    burnt = ease(t, 17.0, 29.0)
+    ax, ay = carried_at(A['acts']['wood'], WOOD_T[0], D, dy=0.5, side=-0.95)
+    laid = wood_laid()
+    u = fly_ease(k)
+    lift = math.sin(math.pi * smoothstep(k)) * 0.6 * D
+    for j, ((b0, b1), (q0, q1)) in enumerate(zip(wood_bundle(ax, ay, D), laid)):
+        if k < 1:
+            p0 = (b0[0] + (q0[0] - b0[0]) * u, b0[1] + (q0[1] - b0[1]) * u - lift)
+            p1 = (b1[0] + (q1[0] - b1[0]) * u, b1[1] + (q1[1] - b1[1]) * u - lift)
+        else:
+            p0, p1 = q0, q1
+        col = mix(WOOD, hexrgb('#2a211c'), burnt * (0.5 + 0.5 * (j % 2)))
+        draw_pole(ctx, p0, p1, D * (0.8 - 0.05 * min(u, 1.0)), col)
+    if k < 0.3:
+        mx = ax + (HEARTH[0] - ax) * u
+        draw_wood_tie(ctx, mx, ay + (HEARTH[1] - ay) * u - lift, D, 1 - k / 0.3)
 
 
 def draw_wood_carried(ctx, t):
-    if t >= 12.2:
+    if t >= WOOD_T[0]:
         return
     a = A['acts']['wood']
     D = bw(HEARTH[1])
     x, y = carried_at(a, t, D, dy=0.5, side=-0.95)
-    for j in range(6):
-        dy = (j - 3) * 0.05 * D
-        draw_pole(ctx, (x - 0.32 * D, y + dy + 0.02 * D * (j % 2)), (x + 0.32 * D, y + dy - 0.02 * D * (j % 2)), D * 0.8)
-    ctx.move_to(x, y - 0.18 * D)                             # a tie round the middle
-    ctx.line_to(x, y + 0.14 * D)
-    ctx.set_source_rgb(*hexrgb('#3a2e22'))
-    ctx.set_line_width(0.05 * D)
-    ctx.stroke()
+    for p0, p1 in wood_bundle(x, y, D):
+        draw_pole(ctx, p0, p1, D * 0.8, WOOD)
+    draw_wood_tie(ctx, x, y, D)
 
 
 def draw_drill(ctx, t):
@@ -1051,68 +1162,135 @@ def paint_graded(ctx, surf, cam, D, amount, alpha=1.0):
     ctx.restore()
 
 
-def draw_items(ctx, t, below):
-    """Balls, shelters and the hearth on the terrace, back to front (or, with below, the
-    things down on the river bed)."""
+class Item:
+    """One thing on the terrace to draw in depth order: a ball with its props, a shelter,
+    a hearth stone, the wood, the fire. nat is its sort key (ground line first)."""
+
+    def __init__(self, key, nat, draw):
+        self.key, self.nat, self.draw = key, nat, draw
+
+
+def draw_actor(ctx, k, a, t):
+    if k in ('poleL', 'poleR'):                              # carried behind the ball
+        draw_bundle(ctx, a, t, k[-1])
+    draw_actor_ball(ctx, a.ball(t))
+    if k in ('hideL', 'hideR'):
+        draw_roll(ctx, a, t, k[-1])
+    if k == 'wood':
+        draw_wood_carried(ctx, t)
+    if k == 'scraper':
+        draw_scraping(ctx, t)
+    if k in ('stone1', 'stone2'):
+        draw_carried_stones(ctx, a, t)
+
+
+def draw_hearth_middle(ctx, t):
+    draw_wood(ctx, t)
+    draw_drill(ctx, t)
+    draw_fire(ctx, t)
+
+
+def scene_items(t):
+    """Everything up on the terrace at time t."""
     acts = A['acts']
-    items = []
+    out = []
     for k, a in acts.items():
         b = a.ball(t)
-        if (b._g < BRINK - 4) != below:
+        if b._g < BRINK - 4 or b.x < -300 or b.x > W + 400:
             continue
-        if b.x < -300 or b.x > W + 400:
+        out.append(Item(k, (b._g, 1.0), lambda ctx, k=k, a=a: draw_actor(ctx, k, a, t)))
+    for key, S in A['shelters'].items():
+        poles, cover, ring_k, guy_k = shelter_state(key, t)
+        # a pole in flight is drawn on its own, at a depth moving from its carrier's (just
+        # behind the ball, like the bundle) to the shelter's; the shelter draws the rest
+        landed = [(k if k >= 1 else 0.0, src) for k, src in poles]
+        out.append(Item('S' + key, (S.g, 0.0),
+                        lambda ctx, S=S, st=(landed, cover, ring_k, guy_k): S.draw(ctx, *st, t)))
+        if key == 'C':
             continue
-        items.append((b._g, 1, k, b))
-    if not below:
-        for k, S in A['shelters'].items():
-            items.append((S.g, 0, 'S' + k, S))
-        items.append((HEARTH[1] - 0.01, 0, 'H0', None))
-        items.append((HEARTH[1] + 0.3 * bw(HEARTH[1]) * 0.43, 0, 'H1', None))
-    items.sort(key=lambda it: (it[0], it[1]))
+        gc = acts[CARRY[key][0]].pos(POLE_T0[key])[1]
+        for i, (k, src) in enumerate(poles):
+            if 0 < k < 1:
+                g = gc + (S.g - gc) * smoothstep(k)
+                out.append(Item('P%s%d' % (key, i), (g, 0.9),
+                                lambda ctx, S=S, i=i, k=k, src=src:
+                                draw_pole(ctx, *S.flight(S.poles[i][1], S.poles[i][2], k, src), S.D)))
+    for i, (x, y, r, col, who) in enumerate(A['hstones']):
+        if t >= STONE_T0 + i * STONE_GAP:
+            out.append(Item('F%d' % i, (stone_sort_g(i, t), 2.0),
+                            lambda ctx, i=i: draw_flying_stone(ctx, i, t)))
+    if WOOD_T[0] <= t < WOOD_T[1]:
+        gw = acts['wood'].pos(WOOD_T[0])[1]
+        k = smoothstep(clamp01((t - WOOD_T[0]) / (WOOD_T[1] - WOOD_T[0])))
+        out.append(Item('WF', (gw + (HEARTH[1] - gw) * k, 2.0), lambda ctx: draw_wood(ctx, t)))
+    elif t >= WOOD_T[1]:
+        out.append(Item('HC', (HEARTH[1], 0.5), lambda ctx: draw_hearth_middle(ctx, t)))
+    return out
+
+
+SWAP_FRAMES = 6         # two things that swap depth while touching cross-fade over this many frames
+
+
+def draw_items(ctx, t, below):
+    """Balls, shelters, the hearth and its stones on the terrace, back to front (or, with
+    below, the things down on the river bed: cobbles still lying on the gravel bank and the
+    child out on the ice).
+
+    Things are drawn in the order of their ground lines. When that order changes between
+    two things that overlap on screen, one would pop in front of the other; so the order is
+    taken from each of the last few frames (with everything where it is now) and the
+    different orders are blended: a swap becomes a quick dissolve."""
+    acts = A['acts']
     if below:
+        draw_resting_stones(ctx, t)
         draw_crack(ctx, t)
-    for g, _, k, obj in items:
-        if k.startswith('S'):
-            key = k[1]
-            poles, cover, ring_k, guy_k = shelter_state(key, t)
-            obj.draw(ctx, poles, cover, ring_k, guy_k, t)
-        elif k == 'H0':
-            draw_hearth(ctx, t, False)
-        elif k == 'H1':
-            draw_hearth(ctx, t, True)
-            draw_drill(ctx, t)
-            draw_fire(ctx, t)
-        else:
-            a = acts[k]
-            # props carried behind the ball go first
-            if k in ('poleL', 'poleR'):
-                draw_bundle(ctx, a, t, k[-1])
-            draw_actor_ball(ctx, obj)
-            if k in ('hideL', 'hideR'):
-                draw_roll(ctx, a, t, k[-1])
-            if k == 'wood':
-                draw_wood_carried(ctx, t)
-            if k == 'scraper':
-                draw_scraping(ctx, t)
-            if k in ('stone1', 'stone2'):
-                draw_carried_stones(ctx, a, t)
+        bs = []
+        for k, a in acts.items():
+            b = a.ball(t)
+            if b._g < BRINK - 4 and -300 < b.x < W + 400:
+                bs.append((b._g, k, b))
+        for g, k, b in sorted(bs, key=lambda e: (e[0], e[1])):
+            draw_actor_ball(ctx, b)
+        return
+    items = scene_items(t)
+    byk = {it.key: it for it in items}
+    now = {k: it.nat for k, it in byk.items()}
+    orders = {}
+    for j in range(SWAP_FRAMES):
+        tj = t - j / FPS
+        if tj < 0:
+            break
+        then = now if j == 0 else {it.key: it.nat for it in scene_items(tj)}
+        order = tuple(sorted(byk, key=lambda k: (then.get(k, now[k]), k)))
+        orders[order] = orders.get(order, 0) + 1
+    if len(orders) == 1:
+        for k in next(iter(orders)):
+            byk[k].draw(ctx)
+        return
+    total = 0
+    for order, wgt in sorted(orders.items(), key=lambda e: -e[1]):
+        total += wgt
+        ctx.push_group()
+        for k in order:
+            byk[k].draw(ctx)
+        ctx.pop_group_to_source()
+        ctx.paint_with_alpha(wgt / total)
 
 
 def draw_carried_stones(ctx, a, t):
-    """Cobbles lifted from the gravel bank, floating by the ball until they fly to the hearth."""
+    """Cobbles lifted off the gravel bank, floating by the ball until they fly to the hearth."""
     D = bw(HEARTH[1])
-    mine = [(i, s) for i, s in enumerate(A['hstones']) if s[4] == a.name]
-    for j, (i, (x, y, r, col, who)) in enumerate(mine):
-        t_up = 8.2 + j * 0.15
+    for i, j in stone_slots(a.name):
+        x, y, r, col, who = A['hstones'][i]
+        t_up = STONE_UP + j * STONE_UP_GAP
         t0 = STONE_T0 + i * STONE_GAP
         if t < t_up or t >= t0:
             continue
         k = ease(t, t_up, t_up + 0.55)
-        bx, by = carried_at(a, t, D, dy=0.45, side=0.9)
-        by -= j * 0.18 * D
-        sx_ = bx + (j - 2) * 0.08 * D
-        start_y = BRINK - 30
-        draw_stone(ctx, sx_, start_y + (by - start_y) * k, r, col)
+        rx, ry = stone_rest_pos(a, j)
+        px, py = stone_pile_pos(a, j, t)
+        draw_stone(ctx, rx + (px - rx) * k, ry + (py - ry) * k - math.sin(math.pi * k) * 0.25 * D,
+                   r * (STONE_REST + (1 - STONE_REST) * k), col)
 
 
 def render_frame(n):
