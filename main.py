@@ -735,7 +735,8 @@ def lookup_channel_notice(command, channel_id):
     elif command.startswith(DICTIONARY_LOOKUP_COMMANDS):
         if channel_id not in LOOKUP_CHANNELS.values():
             return ("사전 조회·탐색은 전용 채널에서만 사용할 수 있습니다.\n"
-                    f"표준사전: <#{standard}> · 복합사전: <#{complex_}>")
+                    f"표준사전: <#{standard}> · 복합사전: <#{complex_}>\n"
+                    f"표준어인정: <#{EOIN_CHANNELS[0]}> · 복합어인정: <#{EOIN_CHANNELS[1]}>")
     return None
 
 def startcount_of(mode):

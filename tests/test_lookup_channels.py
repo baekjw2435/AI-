@@ -299,6 +299,18 @@ class LookupChannelTests(unittest.IsolatedAsyncioTestCase):
         quiet.channel.send.assert_not_awaited()
         self.ns["embed_analysis"].assert_not_called()
 
+    async def test_lookup_notice_lists_eoin_channels_but_not_inside_them(self):
+        msg = self.message("!공격 기", 1234)
+        await self.handle(msg)
+        text = msg.channel.send.await_args.args[0]
+        for channel in (self.STANDARD, self.COMPLEX, *self.ns["EOIN_CHANNELS"]):
+            self.assertIn(f"<#{channel}>", text)
+        for channel in self.ns["EOIN_CHANNELS"]:
+            for content in ("!공격 기", "!한방 기", "!중간 기", "!루트 벽6"):
+                inside = self.message(content, channel)
+                await self.handle(inside)
+                inside.channel.send.assert_not_awaited()
+
     async def test_eoin_does_not_capture_other_channels(self):
         for channel in (*self.TRAINING, *self.ARENAS, self.STANDARD, self.COMPLEX, 1234):
             await self.handle(self.message("!공격 기", channel))
