@@ -2811,6 +2811,130 @@
    },
    "position_sha256": "8c48a12c4fc960e8e7a4c731bab799d2b6b6b3e08f1d592ed988cda2f8bb443c",
    "input_sha256": "418a33ee0cc033a4deae59feb1b5fb1521866a8d38f14428d20c76917f8ffe03"
+  },
+  {
+   "release_tag": "guop2280-states-2026-12-05-hyeong",
+   "asset": "8279a3cb3f8dbd4c211c437f8d314579af1a0f27a96c0d01ad52614f3076787d.tt.gz",
+   "url": "https://github.com/baekjw2435/AI-/releases/download/guop2280-states-2026-12-05-hyeong/8279a3cb3f8dbd4c211c437f8d314579af1a0f27a96c0d01ad52614f3076787d.tt.gz",
+   "gz_sha256": "8279a3cb3f8dbd4c211c437f8d314579af1a0f27a96c0d01ad52614f3076787d",
+   "gz_bytes": 45506914,
+   "state_sha256": "c730b99ec3ce129eb3b27387c903a73d118e70d7942ee61f3dd4c378692862c7",
+   "state_bytes": 64000096,
+   "carried_search_seconds": 60.0,
+   "work_path": "guop2280/geong_line/형애긍/state.tt",
+   "note": "2026-12-05 새 2,280단어 사전, 면겅 수순(면겅 → 겅겅 → 겅뚱 → 뚱뚱 → 뚱그스름 → 늠름 → 늠균 → 균핵균 → 균형형) 뒤 형에서 상대가 둔 수 4곳의 상태(각 탐색 60초, 미확정)",
+   "staged": "2026-12-05 15:45:33",
+   "uploaded_verified": "2026-12-05 15:47:36",
+   "position": {
+    "initial_syllable": "면",
+    "history": [
+     "면겅",
+     "겅겅",
+     "겅뚱",
+     "뚱뚱",
+     "뚱그스름",
+     "늠름",
+     "늠균",
+     "균핵균",
+     "균형형",
+     "형애긍"
+    ]
+   },
+   "position_sha256": "83ddc21b88a7da0db8e52175f37b6d275a559aa40b448c1c27ba139d558390e9",
+   "input_sha256": "3e8a5715474cd8b5b42cc54eb8ed056150a1bf69bd841a9139bfd139a0337974"
+  },
+  {
+   "release_tag": "guop2280-states-2026-12-05-hyeong",
+   "asset": "8cd10d83863bac1cf477615526faf90a32fe4b4e325df6554b043279c98ba878.tt.gz",
+   "url": "https://github.com/baekjw2435/AI-/releases/download/guop2280-states-2026-12-05-hyeong/8cd10d83863bac1cf477615526faf90a32fe4b4e325df6554b043279c98ba878.tt.gz",
+   "gz_sha256": "8cd10d83863bac1cf477615526faf90a32fe4b4e325df6554b043279c98ba878",
+   "gz_bytes": 45647462,
+   "state_sha256": "b66c29f185543cedb641e44b00bd56faa5e39de179367cbea10ca014562d614f",
+   "state_bytes": 64000096,
+   "carried_search_seconds": 60.0,
+   "work_path": "guop2280/geong_line/형상적뜻/state.tt",
+   "note": "2026-12-05 새 2,280단어 사전, 면겅 수순(면겅 → 겅겅 → 겅뚱 → 뚱뚱 → 뚱그스름 → 늠름 → 늠균 → 균핵균 → 균형형) 뒤 형에서 상대가 둔 수 4곳의 상태(각 탐색 60초, 미확정)",
+   "staged": "2026-12-05 15:45:37",
+   "uploaded_verified": "2026-12-05 15:47:36",
+   "position": {
+    "initial_syllable": "면",
+    "history": [
+     "면겅",
+     "겅겅",
+     "겅뚱",
+     "뚱뚱",
+     "뚱그스름",
+     "늠름",
+     "늠균",
+     "균핵균",
+     "균형형",
+     "형상적뜻"
+    ]
+   },
+   "position_sha256": "8eec7e3caa801ea424c2d25c7d6b196e65fe9911be5cbbf89f97828c58d2a2e0",
+   "input_sha256": "cc18d9fd2b10e9749270aa87dcfdd0cb9ca06415d63dba0a060e48a269f3f40a"
+  },
+  {
+   "release_tag": "guop2280-states-2026-12-05-hyeong",
+   "asset": "b6f33a181877e6a9b69c2ac4a50b4709377b9963dc679e4ad032b6614cf42e5a.tt.gz",
+   "url": "https://github.com/baekjw2435/AI-/releases/download/guop2280-states-2026-12-05-hyeong/b6f33a181877e6a9b69c2ac4a50b4709377b9963dc679e4ad032b6614cf42e5a.tt.gz",
+   "gz_sha256": "b6f33a181877e6a9b69c2ac4a50b4709377b9963dc679e4ad032b6614cf42e5a",
+   "gz_bytes": 45498227,
+   "state_sha256": "57dd25a7c27ab7c79c9ab955b019ceca171fb44f6f434aa85b149f0003fe3664",
+   "state_bytes": 64000096,
+   "carried_search_seconds": 60.0,
+   "work_path": "guop2280/geong_line/형촉/state.tt",
+   "note": "2026-12-05 새 2,280단어 사전, 면겅 수순(면겅 → 겅겅 → 겅뚱 → 뚱뚱 → 뚱그스름 → 늠름 → 늠균 → 균핵균 → 균형형) 뒤 형에서 상대가 둔 수 4곳의 상태(각 탐색 60초, 미확정)",
+   "staged": "2026-12-05 15:45:41",
+   "uploaded_verified": "2026-12-05 15:47:36",
+   "position": {
+    "initial_syllable": "면",
+    "history": [
+     "면겅",
+     "겅겅",
+     "겅뚱",
+     "뚱뚱",
+     "뚱그스름",
+     "늠름",
+     "늠균",
+     "균핵균",
+     "균형형",
+     "형촉"
+    ]
+   },
+   "position_sha256": "f037f392c114e283c9937f13cff86f8d0108c4f3d131aed1ed21826798a70a2f",
+   "input_sha256": "0112b0d4faaa1f2a85563a6942be898e4932a69001847f1fcbe30691f2c767fa"
+  },
+  {
+   "release_tag": "guop2280-states-2026-12-05-hyeong",
+   "asset": "ec908361a0f314d4d090644a1eac280cc8a2b71ef4ad4be58f75ec83a5501335.tt.gz",
+   "url": "https://github.com/baekjw2435/AI-/releases/download/guop2280-states-2026-12-05-hyeong/ec908361a0f314d4d090644a1eac280cc8a2b71ef4ad4be58f75ec83a5501335.tt.gz",
+   "gz_sha256": "ec908361a0f314d4d090644a1eac280cc8a2b71ef4ad4be58f75ec83a5501335",
+   "gz_bytes": 45433646,
+   "state_sha256": "c61ec882b3c0ae8a6670aab68bbcd6e008490cbc07ab5ff2b483f49f3a7b55b4",
+   "state_bytes": 64000096,
+   "carried_search_seconds": 60.0,
+   "work_path": "guop2280/geong_line/형식시험/state.tt",
+   "note": "2026-12-05 새 2,280단어 사전, 면겅 수순(면겅 → 겅겅 → 겅뚱 → 뚱뚱 → 뚱그스름 → 늠름 → 늠균 → 균핵균 → 균형형) 뒤 형에서 상대가 둔 수 4곳의 상태(각 탐색 60초, 미확정)",
+   "staged": "2026-12-05 15:45:44",
+   "uploaded_verified": "2026-12-05 15:47:36",
+   "position": {
+    "initial_syllable": "면",
+    "history": [
+     "면겅",
+     "겅겅",
+     "겅뚱",
+     "뚱뚱",
+     "뚱그스름",
+     "늠름",
+     "늠균",
+     "균핵균",
+     "균형형",
+     "형식시험"
+    ]
+   },
+   "position_sha256": "59021e10799816a99e8f0e319ceddf04a4ce494e0b1044b6a3990d10bfd8f513",
+   "input_sha256": "86d8cc926a7fb9c424159f697097c6066ab9df2f97561ea1cd8f411ec3f567ea"
   }
  ]
 }

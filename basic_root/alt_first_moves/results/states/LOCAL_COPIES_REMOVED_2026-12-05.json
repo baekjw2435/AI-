@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-05 15:43:51",
+ "rule": "외부 릴리스 사본의 SHA-256 확인이 끝난 저장 상태만 로컬에서 지움(옛 3,683단어 사전)",
+ "removed": [
+  {
+   "path": "/home/user/AI-/.work/guop3683_A1/면/state.tt",
+   "state_sha256": "17accec721d71f3ca7c605621466a81aa14ac75b36721602e83f7b75998b3a7c",
+   "bytes": 256000096,
+   "release_tag": "guop3683-states-2026-11-29-s5",
+   "uploaded_verified": "2026-11-29 19:46:32"
+  },
+  {
+   "path": "/home/user/AI-/.work/guop3683_A1/팰/state.tt",
+   "state_sha256": "90bd913ba2191a8225e0d626ac51265233a5c7e093c77a22efbac10b2dd79d06",
+   "bytes": 64000096,
+   "release_tag": "guop3683-states-2026-11-29-pael",
+   "uploaded_verified": "2026-11-29 06:46:04"
+  },
+  {
+   "path": "/home/user/AI-/.work/guop3683_myeonbeot/p_ip/state.tt",
+   "state_sha256": "27ff633f702c3f5c33a7dca1baadc48924ee366ccf72ea51ff45f6b5e3677519",
+   "bytes": 256000096,
+   "release_tag": "guop3683-states-2026-11-29-myeonbeot",
+   "uploaded_verified": "2026-11-29 23:18:27"
+  },
+  {
+   "path": "/home/user/AI-/.work/guop3683_myeonbeot/q/state.tt",
+   "state_sha256": "e37d2725017d7c7f64a39ca95fa8f056df6b95a21b51bf16bfb8146a49af2a6f",
+   "bytes": 256000096,
+   "release_tag": "guop3683-states-2026-11-30-nui",
+   "uploaded_verified": "2026-11-30 02:13:00"
+  },
+  {
+   "path": "/home/user/AI-/.work/guop3683_myeonbeot/r_gup/state.tt",
+   "state_sha256": "3213bfcefabb24376158554da04daf65f2e05a008b5dad7c646e88bed01b000b",
+   "bytes": 256000096,
+   "release_tag": "guop3683-states-2026-11-30-gup",
+   "uploaded_verified": "2026-11-30 05:16:43"
+  }
+ ]
+}
