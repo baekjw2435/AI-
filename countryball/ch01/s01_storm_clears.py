@@ -3,8 +3,12 @@
 Follows the procession clip, which fades to black: the blizzard thins and lifts, and the
 line walks out of the last trees into open forest-steppe at dawn. The snow there is thin
 and wind-scoured, with dry grass and wormwood showing through. There are groves of spruce,
-pine, bare larch and birch, low hills, and far snowy ranges under a big sky. Once a ball
-is out in the open, its worried eyes relax; later a few look up at the sky.
+pine, bare larch and birch, low hills, and far snowy ranges under a big sky.
+The head of the line stops just out of the wood and looks round: across the plain, then
+back at the others coming out of the trees. The line stops behind it, one ball after
+another, and walks on again the same way. The balls behind glance round as they come out.
+Once a ball is out in the open, its worried eyes relax; as the sky clears, some look up,
+and some look ahead at the sun.
 Caption: 약 2만 년 전 · 마지막 빙하기.
 
     python ch01/s01_storm_clears.py [out.mp4] [--stills 1,6.5,13.5] [--every 3] [--jobs N] [--crf N]
@@ -46,6 +50,26 @@ MARGIN = 200
 PAR = {'mount': 0.03, 'hills_far': 0.10, 'hills_mid': 0.28, 'ground': 1.0, 'edge': 1.0, 'fg': 1.45}
 STORM_HAZE = {'mount': 1.0, 'hills_far': 0.92, 'hills_mid': 0.72, 'ground': 0.40, 'edge': 0.28}
 CAPTION = ((9.6, 16.6), [('약 2만 년 전', 66), ('마지막 빙하기', 40)])
+
+# the head of the line stops just out of the wood to look round; each ball behind stops,
+# and walks on again, STOP_WAVE after the one ahead of it (so the gaps close a little)
+STOP = (4.4, 6.95)
+STOP_RAMP = 0.15
+STOP_WAVE = 0.12
+TT = np.arange(0.0, DUR + 0.5, 1 / (FPS * 8))   # time grid for each ball's walk clock
+
+# head turns: keyframes of (seconds from the start of the turn, yaw, eyes lifted by)
+LOOK_ROUND = [(0.2, SIDE_YAW, 0.0), (0.55, 26, 0.035), (0.9, 26, 0.035), (1.3, -18, 0.02),
+              (1.45, -18, 0.02), (1.8, -78, 0.0), (2.2, -78, 0.0), (2.5, SIDE_YAW, 0.0)]
+WAIT_GLANCE = [(0.5, SIDE_YAW, 0.0), (0.85, 12, 0.02), (1.5, 12, 0.02), (1.85, SIDE_YAW, 0.0)]
+GLANCES = {
+    'front': [(0, SIDE_YAW, 0.0), (0.35, 14, 0.02), (1.0, 14, 0.02), (1.35, SIDE_YAW, 0.0)],
+    'back': [(0, SIDE_YAW, 0.0), (0.35, -45, 0.0), (0.85, -45, 0.0), (1.2, SIDE_YAW, 0.0)],
+    'scan': [(0, SIDE_YAW, 0.0), (0.4, 20, 0.03), (0.8, 20, 0.03), (1.25, -30, 0.01),
+             (1.55, -30, 0.01), (1.95, SIDE_YAW, 0.0)],
+    'up': [(0, SIDE_YAW, 0.0), (0.4, SIDE_YAW, 0.085), (1.8, SIDE_YAW, 0.085), (2.3, SIDE_YAW, 0.0)],
+    'sun': [(0, SIDE_YAW, 0.0), (0.5, 80, 0.045), (2.0, 80, 0.045), (2.5, SIDE_YAW, 0.0)],
+}
 
 
 def clear(t):
@@ -273,20 +297,79 @@ def build_trail(width):
     A['trail'] = s
 
 
+def _ease(x):
+    x = np.clip(x, 0.0, 1.0)
+    return x * x * (3 - 2 * x)
+
+
 def build_balls():
     rnd = random.Random(23)
     head0 = EDGE_X - 60 - MARCH_V * 2.2                     # the head steps out at t = 2.2 s
+    dt = TT[1] - TT[0]
     out, x = [], head0
     for k in range(26):
+        a, b = STOP[0] + k * STOP_WAVE, STOP[1] + k * STOP_WAVE
+        halt = _ease((TT - a) / STOP_RAMP) * (1 - _ease((TT - b) / STOP_RAMP))
+        clock = TT - np.concatenate([[0.0], np.cumsum((halt[1:] + halt[:-1]) / 2 * dt)])
+        m = dict(x0=x, phase=rnd.uniform(0, WALK_PERIOD), size=rnd.uniform(0.93, 1.06),
+                 look=rnd.uniform(-0.03, 0.015), halt=halt, clock=clock, stop=(a, b), turns=[])
         blinks, tb = [], rnd.uniform(0.5, 3.0)
         while tb < DUR:
             blinks.append(tb)
             tb += rnd.uniform(2.4, 4.8)
-        out.append(dict(x0=x, phase=rnd.uniform(0, WALK_PERIOD), size=rnd.uniform(0.93, 1.06),
-                        blinks=blinks, look=rnd.uniform(-0.03, 0.015),
-                        gaze=rnd.uniform(10.5, 15.5) if rnd.random() < 0.4 else None))
+        if k == 0:                                           # looking round the plain
+            turn(m, a, LOOK_ROUND)
+            tb = a + 1.62                                     # a blink as the head swings back
+            blinks = sorted([v for v in blinks if abs(v - tb) > 0.6] + [tb])
+        elif k == 1:                                         # waiting behind it, a look out
+            turn(m, a, WAIT_GLANCE)
+        elif rnd.random() < 0.6:                             # a glance round on coming out
+            kind = rnd.choices(('front', 'back', 'scan'), (0.4, 0.3, 0.3))[0]
+            t0 = time_at(m, EDGE_X + rnd.uniform(90, 320))
+            if t0 < DUR - 2.0:
+                turn(m, t0, GLANCES[kind])
+        if rnd.random() < 0.7:                               # the sky opening: once out in
+            keys = GLANCES[rnd.choice(('up', 'sun'))]         # the open, up or to the sun
+            lo = max(10.0, time_at(m, EDGE_X + 300))
+            hi = 16.8 - keys[-1][0]
+            for _ in range(4):
+                if hi <= lo or turn(m, rnd.uniform(lo, hi), keys):
+                    break
+        m['blinks'] = blinks
+        out.append(m)
         x -= GAP * rnd.uniform(0.9, 1.1)
     return out
+
+
+def turn(m, t0, keys):
+    """Add a head turn unless it would overlap one the ball already has."""
+    t1 = t0 + keys[-1][0]
+    if any(t0 < e1 + 0.4 and t1 > e0 - 0.4 for e0, e1, _ in m['turns']):
+        return False
+    m['turns'].append((t0, t1, keys))
+    return True
+
+
+def pos(m, t):
+    """Ground x of a ball at time t."""
+    return m['x0'] + MARCH_V * float(np.interp(t, TT, m['clock']))
+
+
+def time_at(m, X):
+    """When a ball reaches ground x X."""
+    return float(np.interp((X - m['x0']) / MARCH_V, m['clock'], TT))
+
+
+def head_pose(m, t):
+    """(yaw, eye lift) of a ball at time t."""
+    for t0, t1, keys in m['turns']:
+        u = t - t0
+        if keys[0][0] <= u <= keys[-1][0]:
+            for (u0, y0, l0), (u1, y1, l1) in zip(keys, keys[1:]):
+                if u <= u1:
+                    k = smoothstep((u - u0) / (u1 - u0))
+                    return lerp(y0, y1, k), lerp(l0, l1, k)
+    return SIDE_YAW, 0.0
 
 
 def build_glitter():
@@ -347,23 +430,27 @@ def draw_clouds(ctx, t, c):
 def balls_at(t):
     out = []
     for m in A['balls']:
-        X = m['x0'] + MARCH_V * t
+        X = pos(m, t)
         x = X - cam(t)
         w = BALL_W * m['size']
         if x < -w or x > W + w:
             continue
-        b = Ball(x=x, ground=GROUND_Y, width=w, yaw=SIDE_YAW, look_y=m['look'],
+        yaw, lift = head_pose(m, t)
+        b = Ball(x=x, ground=GROUND_Y, width=w, yaw=yaw, look_y=m['look'] + lift,
                  shadow=(0.30, 0.34, 0.48, 0.38), shadow_soft=True)
-        b.sx, b.sy = walk_squash(t + m['phase'])
+        # the stride follows the ball's own walk clock and dies away while it stands
+        moving = 1 - float(np.interp(t, TT, m['halt']))
+        sx, sy = walk_squash(float(np.interp(t, TT, m['clock'])) + m['phase'])
+        b.sx, b.sy = 1 + (sx - 1) * moving, 1 + (sy - 1) * moving
+        u = t - (m['stop'][0] + STOP_RAMP)                   # a little settle on stopping
+        if 0 < u < 0.3:
+            e = 0.03 * math.sin(math.pi * u / 0.3)
+            b.sx, b.sy = b.sx + e, b.sy - e
         # out of the wood and out of the storm, the worry goes
         b.worry = 1 - smoothstep((X - EDGE_X - 40) / 380) * smoothstep((t - 2.5) / 4.0)
         for tb in m['blinks']:
             if 0 <= t - tb < 0.2:
                 b.eye_open = 1 - math.sin(math.pi * (t - tb) / 0.2)
-        if m['gaze'] is not None and X > EDGE_X + 300:      # a look up at the opening sky
-            g = t - m['gaze']
-            k = smoothstep(g / 0.4) * (1 - smoothstep((g - 1.8) / 0.5))
-            b.look_y = lerp(m['look'], 0.075, k)
         out.append(b)
     return out
 
@@ -424,7 +511,7 @@ def render_frame(n):
     paint_layer(ctx, A['ground'], layer_x('ground', t), STORM['fog'], STORM_HAZE['ground'] * haze)
 
     # the trampled trail, up to the head of the line
-    head = max(m['x0'] for m in A['balls']) + MARCH_V * t
+    head = pos(A['balls'][0], t)
     ctx.save()
     ctx.rectangle(0, 0, head - cam(t), H)
     ctx.clip()
