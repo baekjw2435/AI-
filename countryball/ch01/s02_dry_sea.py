@@ -648,7 +648,7 @@ def render_a(n, t, ctx, surf):
     ridge_dy = dy + rise * F / 14                       # the near ridge drops away fastest
     if HOR + dy < H:
         draw_herd(ctx, t, dy)
-    if BRINK - 40 + ridge_dy < H:
+    if ridge_dy < H:                                  # the trees reach far above the brink
         ctx.set_source_surface(A['ridge'], xshift - 100, ridge_dy)
         ctx.paint()
         for b in balls_at(t, xshift, ridge_dy):
