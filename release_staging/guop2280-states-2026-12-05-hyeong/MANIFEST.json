@@ -1,0 +1,35 @@
+{
+ "release_tag": "guop2280-states-2026-12-05-hyeong",
+ "files": {
+  "8279a3cb3f8dbd4c211c437f8d314579af1a0f27a96c0d01ad52614f3076787d.tt.gz": {
+   "sha256": "8279a3cb3f8dbd4c211c437f8d314579af1a0f27a96c0d01ad52614f3076787d",
+   "bytes": 45506914,
+   "state_sha256": "c730b99ec3ce129eb3b27387c903a73d118e70d7942ee61f3dd4c378692862c7",
+   "work_path": "guop2280/geong_line/형애긍/state.tt",
+   "carried_search_seconds": 60.0
+  },
+  "8cd10d83863bac1cf477615526faf90a32fe4b4e325df6554b043279c98ba878.tt.gz": {
+   "sha256": "8cd10d83863bac1cf477615526faf90a32fe4b4e325df6554b043279c98ba878",
+   "bytes": 45647462,
+   "state_sha256": "b66c29f185543cedb641e44b00bd56faa5e39de179367cbea10ca014562d614f",
+   "work_path": "guop2280/geong_line/형상적뜻/state.tt",
+   "carried_search_seconds": 60.0
+  },
+  "b6f33a181877e6a9b69c2ac4a50b4709377b9963dc679e4ad032b6614cf42e5a.tt.gz": {
+   "sha256": "b6f33a181877e6a9b69c2ac4a50b4709377b9963dc679e4ad032b6614cf42e5a",
+   "bytes": 45498227,
+   "state_sha256": "57dd25a7c27ab7c79c9ab955b019ceca171fb44f6f434aa85b149f0003fe3664",
+   "work_path": "guop2280/geong_line/형촉/state.tt",
+   "carried_search_seconds": 60.0
+  },
+  "ec908361a0f314d4d090644a1eac280cc8a2b71ef4ad4be58f75ec83a5501335.tt.gz": {
+   "sha256": "ec908361a0f314d4d090644a1eac280cc8a2b71ef4ad4be58f75ec83a5501335",
+   "bytes": 45433646,
+   "state_sha256": "c61ec882b3c0ae8a6670aab68bbcd6e008490cbc07ab5ff2b483f49f3a7b55b4",
+   "work_path": "guop2280/geong_line/형식시험/state.tt",
+   "carried_search_seconds": 60.0
+  }
+ },
+ "file_count": 4,
+ "total_bytes": 182086249
+}
