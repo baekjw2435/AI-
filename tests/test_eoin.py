@@ -151,15 +151,27 @@ class DictionaryTests(unittest.TestCase):
         d = small_dictionary()
         r = d.analyze("가")
         self.assertEqual(r["hanbang"], ["가다"])
-        self.assertEqual(r["attack"], [("가마", 3)])
+        self.assertEqual(r["attack"], [])
+        self.assertEqual(r["lure"], ["가마"])   # 마로 이을 단어 2개 → 유도
         self.assertEqual(r["palindromes"], ["가가", "가나다가"])
         r = d.analyze("롬")
-        self.assertEqual(r["attack"], [("놈놈", 3)])
+        self.assertEqual(r["lure"], ["놈놈"])
         # 랑을 받으면 낭으로도 시작: 회문 낭랑, 돌림 짝은 한 번만
         r = d.analyze("랑")
         self.assertEqual(r["dollim"], [("랑척", "척랑")])
         self.assertEqual(r["palindromes"], ["낭랑"])
         self.assertEqual(d.analyze("척")["roots"], ["척랑", "랑척"])
+
+    def test_lure_is_attack_with_seven_or_fewer_continuations(self):
+        words = ["가다", "가라"] + [f"다{c}" for c in "가나다라마바사아"] + [f"라{c}" for c in "가나다라마바사"]
+        d = bot.EoinDictionary(bot.STANDARD, words, ["[가]", "깊이 3 : 가다, 가라", "깊이 1 : 가가"])
+        self.assertEqual((d.cont("가다"), d.cont("가라")), (8, 7))
+        r = d.analyze("가")
+        self.assertEqual((r["attack"], r["lure"], r["hanbang"]), (["가다"], ["가라"], ["가가"]))
+        e = bot.embed_analysis(d, "가")
+        self.assertEqual([f.name for f in e.fields][:3], ["⚡ 한방 · 1개", "🗡️ 공격 · 1개", "🎣 유도 · 1개"])
+        text = " ".join([e.title, e.description, e.footer.text] + [f.name + f.value for f in e.fields])
+        self.assertNotIn("깊이", text)
 
     def test_continuation_counts_include_dueum(self):
         d = small_dictionary()
@@ -235,7 +247,7 @@ class RealDictionaryTests(unittest.TestCase):
         self.assertEqual(c.analyze("랑")["dollim"],
                          [("랑딸랑", "랑랑"), ("랑척", "척수신경고랑"), ("랑클립", "립스틱그리고남자의사랑")])
         s = self.dics[bot.STANDARD]
-        self.assertIn(("놈놈놈", 3), s.analyze("롬")["attack"])
+        self.assertIn("놈놈놈", s.analyze("롬")["attack"])   # 놈으로 이을 단어 8개 → 공격
         self.assertEqual(s.analyze("롬")["dollim"], [])
         pages = bot.ending_embeds(c, "기")
         self.assertEqual(len(pages), bot.MAX_PAGES + 1)
