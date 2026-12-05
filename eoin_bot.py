@@ -5,8 +5,12 @@
   eoin_standard_attack.txt / eoin_complex_attack.txt  공격 단어([받은 음절] / 깊이 N : 단어, …)
   eoin_standard_roots.txt / eoin_complex_roots.txt    루트 단어(음절 : 단어, …)
   eoin_complex_dollim.txt                             돌림 단어(한 줄에 짝 하나: 단어, 단어)
+  eoin_standard_root_moves.txt                        표준 루트 음절의 첫 수 유불리(음절 | 승·패 | 이기는 수 | 지는 수)
+  eoin_standard_mid_attack.txt / eoin_complex_mid_attack.txt  중간말잇기 공격 단어(끄글 목록 그대로)
+  eoin_standard_mid_dollim.txt / eoin_complex_mid_dollim.txt  중간말잇기 돌림 짝
 
-공격 단어 파일은 scripts/eoinjeong/build_eoin_attack.py로 만듭니다. 기존 표준·복합 자료와 섞지 않습니다.
+공격·돌림 파일은 scripts/eoinjeong/build_eoin_attack.py, 루트 유불리는 build_eoin_root_moves.py로 만듭니다.
+기존 표준·복합 자료와 섞지 않습니다.
 """
 import asyncio
 from collections import Counter, defaultdict
@@ -23,20 +27,29 @@ COMPLEX = "복합 어인정"
 CHANNEL_MODES = {1578693344479936622: STANDARD, 1578693445495824384: COMPLEX}
 DATA_FILES = {
     STANDARD: {"words": "eoin_standard_words.txt", "attack": "eoin_standard_attack.txt",
-               "roots": "eoin_standard_roots.txt", "dollim": None},
+               "roots": "eoin_standard_roots.txt", "dollim": None,
+               "root_moves": "eoin_standard_root_moves.txt",
+               "mid_attack": "eoin_standard_mid_attack.txt", "mid_dollim": "eoin_standard_mid_dollim.txt"},
     COMPLEX: {"words": "eoin_complex_words.txt", "attack": "eoin_complex_attack.txt",
-              "roots": "eoin_complex_roots.txt", "dollim": "eoin_complex_dollim.txt"},
+              "roots": "eoin_complex_roots.txt", "dollim": "eoin_complex_dollim.txt",
+              "root_moves": None,
+              "mid_attack": "eoin_complex_mid_attack.txt", "mid_dollim": "eoin_complex_mid_dollim.txt"},
 }
+# 중간말잇기에 쓰는 단어 길이(끄글 중간 목록과 같음): 표준 어인정은 3글자만, 복합 어인정은 2글자 이상.
+MID_LENGTH = {STANDARD: (3, 3), COMPLEX: (2, None)}
 DICTIONARIES = {}
 
-# 이 채널의 명령은 네 개뿐입니다. 긴 이름을 먼저 확인합니다(!장문종결 → !장문).
-LOOKUP_COMMANDS = ("!장문종결", "!장문", "!종결", "!공격")
+# 이 채널의 명령은 다섯 개뿐입니다. 긴 이름을 먼저 확인합니다(!장문종결 → !장문).
+LOOKUP_COMMANDS = ("!장문종결", "!장문", "!종결", "!공격", "!중간")
 KEEP_LONGEST = 30
 MAX_PAGES = 15
 FIELD_CAP = 1000
 LURE_MAX = 7   # 공격 단어 중 이을 수가 이 이하이면 유도로 표시합니다.
 COLOR = 0xF2C94C
 COLOR_MUTED = 0x9AA4B2
+COLOR_MID = 0xB07CFF
+COLOR_WIN = 0x2ECC71    # 루트 음절: 받은 쪽 승
+COLOR_LOSE = 0xE74C3C   # 루트 음절: 받은 쪽 패
 
 
 # ---------------------------------------------------------------------------
@@ -112,6 +125,25 @@ def parse_root_lines(lines):
     return out
 
 
+def parse_root_move_lines(lines):
+    """음절 | 승·패 | 이기는 수 | 지는 수 → {음절: ('W'|'L', (이기는 수…), (지는 수…))}"""
+    out = {}
+    for line in lines:
+        if line.lstrip().startswith("#") or line.count("|") != 3:
+            continue
+        key, tag, win, lose = (c.strip() for c in line.split("|"))
+        if len(key) != 1 or not is_syllable(key) or tag not in ("승", "패"):
+            continue
+        out[key] = ("W" if tag == "승" else "L", _cell_words(win), _cell_words(lose))
+    return out
+
+
+def _cell_words(cell):
+    if cell == "없음":
+        return ()
+    return tuple(dict.fromkeys(w for w in map(clean_word, cell.split(",")) if w))
+
+
 def parse_dollim_lines(lines):
     """단어, 단어 (한 줄에 짝 하나) → {단어: (짝, …)}"""
     out = defaultdict(list)
@@ -133,12 +165,15 @@ class EoinDictionary:
     """단어 전체는 메모리에 두지 않습니다(기존 봇 자료만으로도 메모리를 많이 씁니다).
     시작 음절별 단어 수·최장 30개·끝 음절별 최장 30개·회문만 두고, !종결은 파일을 다시 읽습니다."""
 
-    def __init__(self, mode, words, attack_lines, root_lines=(), dollim_lines=(), words_path=None):
+    def __init__(self, mode, words, attack_lines, root_lines=(), dollim_lines=(), words_path=None,
+                 root_move_lines=(), mid_attack_lines=(), mid_dollim_lines=()):
         self.mode = mode
         self.words_path = words_path
         start_count = Counter()
         heads, tails = defaultdict(list), defaultdict(list)
-        palindromes = defaultdict(list)
+        palindromes, mid_palindromes = defaultdict(list), defaultdict(list)
+        mid_lo, mid_hi = MID_LENGTH.get(mode, (2, None))
+        mid_lo = max(mid_lo, 2)
         kept = None if words_path else []
         n = 0
         for raw in words:
@@ -151,6 +186,9 @@ class EoinDictionary:
             start_count[w[0]] += 1
             if w[0] in syllable_keys(w[-1]):
                 palindromes[w[-1]].append(w)
+            # 중간말잇기 회문: 받은 음절(끝에서 두 번째)로 돌아오는 단어. 2글자 단어는 모두 회문입니다.
+            if len(w) >= mid_lo and (mid_hi is None or len(w) <= mid_hi) and w[0] in syllable_keys(w[-2]):
+                mid_palindromes[w[-2]].append(w)
             key = (len(w), w)
             for h in (heads[w[0]], tails[w[-1]]):
                 if len(h) < KEEP_LONGEST:
@@ -164,15 +202,24 @@ class EoinDictionary:
         self.longest_end = {s: tuple(w for _, w in sorted(h, key=lambda t: (-t[0], t[1])))
                             for s, h in tails.items()}
         self.palindromes = {s: tuple(sorted(set(ws))) for s, ws in palindromes.items()}
+        # 복합 어인정은 2글자 단어가 많아 음절마다 한 문자열로 묶어 둡니다(메모리 절약).
+        self._mid_palindromes = {s: "\n".join(sorted(set(ws))) for s, ws in mid_palindromes.items()}
         self.attack = parse_attack_lines(attack_lines)
         self.roots = parse_root_lines(root_lines)
-        dollim = parse_dollim_lines(dollim_lines)
+        self.root_moves = parse_root_move_lines(root_move_lines)
+        self.dollim, self.has_dollim = self._dollim_by_first(dollim_lines)
+        self.mid_attack = parse_attack_lines(mid_attack_lines)
+        self.has_mid = bool(self.mid_attack)
+        self.mid_dollim, _ = self._dollim_by_first(mid_dollim_lines)
+
+    @staticmethod
+    def _dollim_by_first(lines):
+        dollim = parse_dollim_lines(lines)
         by_first = defaultdict(list)
         for w, partners in sorted(dollim.items()):
             for partner in partners:
                 by_first[w[0]].append((w, partner))
-        self.dollim = dict(by_first)
-        self.has_dollim = bool(dollim)
+        return dict(by_first), bool(dollim)
 
     @classmethod
     def from_files(cls, mode, folder=None):
@@ -191,8 +238,11 @@ class EoinDictionary:
 
         words_path = folder / files["words"]
         attack, roots, dollim = lines(files["attack"], True), lines(files["roots"], False), lines(files["dollim"], False)
+        extra = {"root_move_lines": lines(files.get("root_moves"), False),
+                 "mid_attack_lines": lines(files.get("mid_attack"), False),
+                 "mid_dollim_lines": lines(files.get("mid_dollim"), False)}
         with words_path.open(encoding="utf-8-sig") as stream:
-            return cls(mode, stream, attack, roots, dollim, words_path=words_path)
+            return cls(mode, stream, attack, roots, dollim, words_path=words_path, **extra)
 
     # ---- 조회 ----
     def cont(self, word):
@@ -215,12 +265,43 @@ class EoinDictionary:
                 if pair not in seen:
                     seen.add(pair)
                     dollim.append((w, partner))
-        shown = set(attacks) | {w for pair in seen for w in pair}
+        moves = self.root_moves.get(syl)
+        if moves:
+            # 연구로 확정한 첫 수 전체(짝 단어 포함)를 유리·불리로 나눠 보여 줍니다.
+            result, root_win, root_lose = moves[0], list(moves[1]), list(moves[2])
+            roots = []
+        else:
+            result, root_win, root_lose = None, [], []
+            roots = list(self.roots.get(syl, ()))
+        shown = set(attacks) | {w for pair in seen for w in pair} | set(roots) | set(root_win) | set(root_lose)
         palindromes = [w for w in self.palindromes.get(syl, ()) if w not in shown]
         return {
             "hanbang": hanbang, "attack": attack, "lure": lure, "dollim": dollim,
-            "palindromes": palindromes, "roots": list(self.roots.get(syl, ())),
+            "palindromes": palindromes, "roots": roots,
+            "root_result": result, "root_win": root_win, "root_lose": root_lose,
         }
+
+    def mid_palindromes(self, syl):
+        text = self._mid_palindromes.get(syl)
+        return text.split("\n") if text else []
+
+    def analyze_mid(self, syl):
+        """중간말잇기: 한방·공격(끄글 목록, 깊이·유도 없음)·돌림·회문."""
+        attacks = self.mid_attack.get(syl, {})
+        hanbang = sorted(w for w, d in attacks.items() if d == 1)
+        attack = sorted(w for w, d in attacks.items() if d != 1)
+        dollim, seen = [], set()
+        for key in syllable_keys(syl):
+            for w, partner in self.mid_dollim.get(key, ()):
+                pair = frozenset((w, partner))
+                # 받은 음절로 되돌아오는 짝만(두음으로 낸 단어가 다른 음절로 돌아가면 돌림이 아님).
+                # 공격 목록에 있는 단어는 공격으로만 보여 줍니다.
+                if partner[-2] == syl and w not in attacks and pair not in seen:
+                    seen.add(pair)
+                    dollim.append((w, partner))
+        shown = set(attacks) | {w for w, _ in dollim}
+        palindromes = [w for w in self.mid_palindromes(syl) if w not in shown]
+        return {"hanbang": hanbang, "attack": attack, "dollim": dollim, "palindromes": palindromes}
 
     def longest_from(self, syl):
         words = set()
@@ -257,8 +338,11 @@ def load_dictionaries(folder=None):
             continue
         loaded[mode] = d
         n_attack = len({w for a in d.attack.values() for w in a})
+        n_mid = len({w for a in d.mid_attack.values() for w in a})
         print(f"[로드] {mode} {d.word_count:,}단어 · 공격 {len(d.attack):,}음절 {n_attack:,}단어"
-              f" · 루트 {len(d.roots)}음절" + (f" · 돌림 짝 {sum(len(v) for v in d.dollim.values()) // 2}개" if d.has_dollim else ""))
+              f" · 루트 {len(d.roots)}음절" + (f" (유불리 {len(d.root_moves)}음절)" if d.root_moves else "")
+              + (f" · 돌림 짝 {sum(len(v) for v in d.dollim.values()) // 2}개" if d.has_dollim else "")
+              + (f" · 중간 공격 {len(d.mid_attack):,}음절 {n_mid:,}단어" if d.has_mid else " · 중간 자료 없음"))
     DICTIONARIES.clear()
     DICTIONARIES.update(loaded)
     return loaded
@@ -303,6 +387,29 @@ def stamp(embed, mode, extra=""):
     return embed
 
 
+def stamp_mid(embed, mode):
+    lo, hi = MID_LENGTH.get(mode, (2, None))
+    rule = f"{lo}글자 단어만" if lo == hi else f"{max(lo, 2)}글자 이상"
+    embed.set_footer(text=f"{mode} 사전 · 중간말잇기(끝에서 두 번째 음절로 잇기, {rule}) · 표준두음법칙 적용")
+    return embed
+
+
+def dollim_words(pairs):
+    """돌림으로 낼 수 있는 단어(중복 없이)."""
+    return list(dict.fromkeys(w for w, _ in pairs))
+
+
+def dollim_items(pairs):
+    """[(단어, 짝)] → ['단어1·단어2 ↔ 짝1·짝2', …]. 되돌리는 짝이 같은 단어끼리 묶습니다."""
+    partners = {}
+    for w, partner in pairs:
+        partners.setdefault(w, []).append(partner)
+    groups = {}
+    for w, ps in partners.items():
+        groups.setdefault(tuple(ps), []).append(w)
+    return [f"{'·'.join(ws)} ↔ {'·'.join(ps)}" for ps, ws in groups.items()]
+
+
 def unavailable_embed(mode):
     return discord.Embed(title=f"{mode} 자료를 불러오지 못했습니다",
                          description="운영자가 배포 로그를 확인해야 합니다.", color=COLOR_MUTED)
@@ -312,15 +419,19 @@ def embed_analysis(dic, syl):
     r = dic.analyze(syl)
     counts = [f"⚡ 한방 **{len(r['hanbang'])}**", f"🗡️ 공격 **{len(r['attack'])}**", f"🎣 유도 **{len(r['lure'])}**"]
     if dic.has_dollim:
-        counts.append(f"🔄 돌림 **{len(r['dollim'])}**")
+        counts.append(f"🔄 돌림 **{len(dollim_words(r['dollim']))}**")
     counts.append(f"🔁 회문 **{len(r['palindromes'])}**")
-    if r["roots"]:
+    if r["root_result"]:
+        counts.append(f"🟢 루트 유리 **{len(r['root_win'])}**")
+        counts.append(f"🔴 루트 불리 **{len(r['root_lose'])}**")
+    elif r["roots"]:
         counts.append(f"🧭 루트 **{len(r['roots'])}**")
     if not any(r.values()):
         return stamp(discord.Embed(
             title=f"{syl} → 해당 단어가 없습니다",
             description="한방·공격·유도·회문이 모두 없어 양보하시는 편이 좋습니다.", color=COLOR_MUTED), dic.mode)
-    e = discord.Embed(title=f"🎯  '{syl}' 분석 · {dic.mode}", description=" · ".join(counts), color=COLOR)
+    color = {"W": COLOR_WIN, "L": COLOR_LOSE}.get(r["root_result"], COLOR)
+    e = discord.Embed(title=f"🎯  '{syl}' 분석 · {dic.mode}", description=" · ".join(counts), color=color)
     if r["hanbang"]:
         e.add_field(name=f"⚡ 한방 · {len(r['hanbang'])}개",
                     value=join_cap([dic.label(w) for w in r["hanbang"]], FIELD_CAP), inline=False)
@@ -331,17 +442,52 @@ def embed_analysis(dic, syl):
         e.add_field(name=f"🎣 유도 · {len(r['lure'])}개",
                     value=join_cap([dic.label(w) for w in r["lure"]], FIELD_CAP), inline=False)
     if r["dollim"]:
-        items = [f"{w} ↔ {partner}" for w, partner in r["dollim"]]
-        e.add_field(name=f"🔄 돌림 · {len(items)}개", value=join_cap(items, FIELD_CAP), inline=False)
+        e.add_field(name=f"🔄 돌림 · {len(dollim_words(r['dollim']))}개",
+                    value=join_cap(dollim_items(r["dollim"]), FIELD_CAP), inline=False)
     if r["palindromes"]:
         e.add_field(name=f"🔁 회문 · {len(r['palindromes'])}개",
                     value=join_cap([dic.label(w) for w in r["palindromes"]], FIELD_CAP), inline=False)
-    if r["roots"]:
+    if r["root_result"]:
+        for key, name in (("root_win", "🟢 루트 유리"), ("root_lose", "🔴 루트 불리")):
+            words = r[key]
+            e.add_field(name=f"{name} · {len(words)}개",
+                        value=join_cap([dic.label(w) for w in words], FIELD_CAP) if words else "없음", inline=False)
+        who = "받은 쪽이 이깁니다" if r["root_result"] == "W" else "받은 쪽이 집니다(어느 수를 둬도 짐)"
+        e.add_field(name="안내", value=(
+            f"'{syl}'은(는) 루트 음절입니다. 아무 단어도 안 쓴 채 받으면 **{who}**(확정).\n"
+            "🟢 유리 = 두면 이기는 수 · 🔴 불리 = 두면 지는 수. 이미 쓴 단어가 있으면 달라질 수 있습니다."), inline=False)
+    elif r["roots"]:
         e.add_field(name=f"🧭 루트 단어 · {len(r['roots'])}개",
                     value=join_cap([dic.label(w) for w in r["roots"]], FIELD_CAP), inline=False)
-        e.add_field(name="안내", value=f"'{syl}'은(는) 루트 음절입니다. 승패가 바로 정해지지 않는 음절이라 공격 단어가 없습니다.",
-                    inline=False)
+        e.add_field(name="안내", value=(f"'{syl}'은(는) 루트 음절입니다. 승패가 바로 정해지지 않는 음절이라 공격 단어가 없습니다. "
+                                       "이 사전의 루트 유불리 자료는 아직 없습니다."), inline=False)
     return stamp(e, dic.mode)
+
+
+def embed_mid(dic, syl):
+    """!중간: 한방·공격·돌림·회문. 깊이와 유도는 보여 주지 않습니다."""
+    if not dic.has_mid:
+        return discord.Embed(title=f"{dic.mode} 중간말잇기 자료를 불러오지 못했습니다",
+                             description="운영자가 배포 로그를 확인해야 합니다.", color=COLOR_MUTED)
+    r = dic.analyze_mid(syl)
+    if not any(r.values()):
+        return stamp_mid(discord.Embed(
+            title=f"{syl} → 중간말잇기 해당 단어가 없습니다",
+            description="한방·공격·돌림·회문이 모두 없어 양보하시는 편이 좋습니다.", color=COLOR_MUTED), dic.mode)
+    counts = [f"⚡ 한방 **{len(r['hanbang'])}**", f"🗡️ 공격 **{len(r['attack'])}**",
+              f"🔄 돌림 **{len(dollim_words(r['dollim']))}**", f"🔁 회문 **{len(r['palindromes'])}**"]
+    e = discord.Embed(title=f"🔗  '{syl}' 중간말잇기 · {dic.mode}", description=" · ".join(counts), color=COLOR_MID)
+    if r["hanbang"]:
+        e.add_field(name=f"⚡ 한방 · {len(r['hanbang'])}개", value=join_cap(r["hanbang"], FIELD_CAP), inline=False)
+    if r["attack"]:
+        e.add_field(name=f"🗡️ 공격 · {len(r['attack'])}개", value=join_cap(r["attack"], FIELD_CAP), inline=False)
+    if r["dollim"]:
+        e.add_field(name=f"🔄 돌림 · {len(dollim_words(r['dollim']))}개",
+                    value=join_cap(dollim_items(r["dollim"]), FIELD_CAP), inline=False)
+    if r["palindromes"]:
+        e.add_field(name=f"🔁 회문 · {len(r['palindromes'])}개",
+                    value=join_cap(r["palindromes"], FIELD_CAP), inline=False)
+    return stamp_mid(e, dic.mode)
 
 
 
@@ -403,7 +549,7 @@ def parse_command(content):
 
 
 async def handle_message(message):
-    """어인정 채널 메시지를 처리합니다. 네 명령(!공격 !장문 !장문종결 !종결) 말고는 응답하지 않습니다."""
+    """어인정 채널 메시지를 처리합니다. 다섯 명령(!공격 !중간 !장문 !장문종결 !종결) 말고는 응답하지 않습니다."""
     mode = CHANNEL_MODES.get(message.channel.id)
     if mode is None or message.author.bot or message.guild is None:
         return False
@@ -419,6 +565,8 @@ async def handle_message(message):
         return True
     if command == "!공격":
         await message.channel.send(embed=embed_analysis(dic, syl))
+    elif command == "!중간":
+        await message.channel.send(embed=embed_mid(dic, syl))
     elif command == "!장문":
         await message.channel.send(embed=embed_longest(dic, syl))
     elif command == "!장문종결":

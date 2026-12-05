@@ -267,7 +267,7 @@ class LookupChannelTests(unittest.IsolatedAsyncioTestCase):
         self.ns["CHANNEL_ID"] = next(iter(self.TRAINING))
         self.assertEqual(self.ns["EOIN_CHANNELS"], (1578693344479936622, 1578693445495824384))
         for channel in self.ns["EOIN_CHANNELS"]:
-            for content in ("!공격 기", "!장문 기", "!장문종결 기", "!종결 기", "!한방 기", "!루트 벽6", "!경기", "안녕"):
+            for content in ("!공격 기", "!중간 기", "!장문 기", "!장문종결 기", "!종결 기", "!한방 기", "!루트 벽6", "!경기", "안녕"):
                 self.ns["eoin"].handle_message.reset_mock()
                 msg = self.message(content, channel)
                 await self.handle(msg)
@@ -291,9 +291,11 @@ class LookupChannelTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_eoin_import_failure_does_not_fall_through(self):
         self.ns["eoin"] = None
-        msg = self.message("!공격 기", self.ns["EOIN_CHANNELS"][1])
-        await self.handle(msg)
-        self.assertIn("어인정 조회 기능", msg.channel.send.await_args.args[0])
+        for content in ("!공격 기", "!중간 기"):
+            msg = self.message(content, self.ns["EOIN_CHANNELS"][1])
+            await self.handle(msg)
+            self.assertIn("어인정 조회 기능", msg.channel.send.await_args.args[0])
+        self.ns["embed_mid"].assert_not_called()
         quiet = self.message("안녕", self.ns["EOIN_CHANNELS"][0])
         await self.handle(quiet)
         quiet.channel.send.assert_not_awaited()

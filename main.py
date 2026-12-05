@@ -90,7 +90,7 @@ CHANNEL_ID = int(os.environ.get("CHANNEL_ID", "0"))
 CHEMISTRY_CHANNEL_ID = int(os.environ.get("CHEMISTRY_CHANNEL_ID", "1552593568357548032"))
 ENGLISH_CHANNELS = (1553662302371319891, 1553662388752883792)
 HUNMIN_CHANNELS = (1553954061294772335, 1553954129712254976)
-# 어인정 조회 전용: 표준 어인정 · 복합 어인정 (!공격 !장문 !장문종결 !종결)
+# 어인정 조회 전용: 표준 어인정 · 복합 어인정 (!공격 !중간 !장문 !장문종결 !종결)
 EOIN_CHANNELS = (1578693344479936622, 1578693445495824384)
 # ==========================================
 
@@ -2230,7 +2230,7 @@ HELP_TEXT = (
     "**끄투 봇 명령어입니다.**\n"
     f"조회·탐색 전용 — 표준 <#{LOOKUP_CHANNELS[MODE_STANDARD]}> · 복합 <#{LOOKUP_CHANNELS[MODE_COMPLEX]}>\n"
     f"어인정 조회 — 표준 어인정 <#{EOIN_CHANNELS[0]}> · 복합 어인정 <#{EOIN_CHANNELS[1]}> "
-    "(`!공격` `!장문` `!장문종결` `!종결`)\n"
+    "(`!공격` `!중간` `!장문` `!장문종결` `!종결`)\n"
     "훈련실·경기장에서는 사전 조회 없이 대국 기능을 사용합니다.\n"
     f"`!화학` — <#{CHEMISTRY_CHANNEL_ID}>에서 화학 계산기 사용\n"
     "`!시작` — 이 채널 배정대로 대국 시작 (훈련실·경기장 채널)\n"
@@ -2300,7 +2300,7 @@ async def on_message(msg):
             return
         if eoin is not None:
             await eoin.handle_message(msg)
-        elif msg.content.strip().startswith(("!공격", "!장문", "!종결")):
+        elif msg.content.strip().startswith(("!공격", "!중간", "!장문", "!종결")):
             await msg.channel.send("어인정 조회 기능을 불러오지 못했습니다. 운영자가 배포 로그를 확인해야 합니다.")
         return
     # Chemistry and explicitly configured dictionary lookup channels have their

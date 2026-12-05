@@ -19,9 +19,16 @@
   (끝 음절의 회문: 꾐→꾐꾐, 룩→눅눅)뿐인 음절은 끄글 목록처럼 적지 않습니다.
   받을 수 없는 음절(어떤 단어도 그 음절로 끝나지 않음)도 시작 음절이 될 수 있으므로 같은 규칙으로 적습니다.
 
+중간말잇기(--mid): 다음 사람은 끝에서 두 번째 음절을 받습니다. 나머지 규칙은 같습니다.
+  2글자 단어는 첫 음절로 돌아오므로 그 음절의 회문입니다. 끄글 중간 목록과 맞추려면
+  표준 어인정은 3글자 단어만(--min-len 3 --max-len 3), 복합 어인정은 2글자 이상을 씁니다.
+  --dollim-out: 돌림 짝(X→Y 단어, Y→X 단어, X≠Y)을 적습니다. 계산에서 지운 짝 전부와
+  끝까지 정해지지 않은 음절 사이의 짝 전부입니다.
+
 사용
   python3 scripts/eoinjeong/build_eoin_attack.py 사전.txt -o 공격.txt --title "표준 어인정"
   python3 scripts/eoinjeong/build_eoin_attack.py 사전.txt --check 받은_공격단어_목록.txt
+  python3 scripts/eoinjeong/build_eoin_attack.py 사전.txt --mid --min-len 3 --max-len 3 --check 받은_중간.txt
 """
 import argparse
 import collections
@@ -73,13 +80,23 @@ def read_words(path):
     return words, bad
 
 
+def last_syllable(w):
+    return w[-1]
+
+
+def middle_syllable(w):
+    """중간말잇기: 끝에서 두 번째 음절."""
+    return w[-2]
+
+
 class AttackModel:
-    def __init__(self, words):
+    def __init__(self, words, nx=last_syllable):
         self.words = words
+        self.nx = nx            # 단어를 내면 상대가 받는 음절
         self.by_first = collections.defaultdict(list)
         for w in words:
             self.by_first[w[0]].append(w)
-        self.nodes = sorted(set(w[-1] for w in words))
+        self.nodes = sorted(set(nx(w) for w in words))
         self.removed = frozenset()
 
     def moves(self, x, removed=None):
@@ -90,17 +107,18 @@ class AttackModel:
         return out
 
     def _solve_once(self, removed):
-        cnt = {x: sum(1 for w in self.moves(x, removed) if w[-1] == x) for x in self.nodes}
+        nx = self.nx
+        cnt = {x: sum(1 for w in self.moves(x, removed) if nx(w) == x) for x in self.nodes}
 
         def land(w):
-            y = w[-1]
+            y = nx(w)
             if w[0] in firsts(y):        # y의 회문: 쓰였으므로 하나 줄어듦
                 return (y, (cnt[y] - 1) % 2)
             return (y, cnt[y] % 2)
 
         succ = {}
         for x in self.nodes:
-            base = {land(w) for w in self.moves(x, removed) if w[-1] != x}
+            base = {land(w) for w in self.moves(x, removed) if nx(w) != x}
             succ[(x, 0)] = base
             succ[(x, 1)] = base | {(x, 0)}
         pred = collections.defaultdict(list)
@@ -130,27 +148,30 @@ class AttackModel:
                         heapq.heappush(heap, (d, s))
         return val, cnt, land
 
-    def _cancel(self, region, removed):
+    def _cancel(self, region, removed, pairs=None):
         rm = set()
         region = sorted(region)
         out = {x: self.moves(x, removed) for x in region}
         for i, x in enumerate(region):
             for y in region[i + 1:]:
-                a = [w for w in out[x] if w[-1] == y and w not in rm]
-                b = [w for w in out[y] if w[-1] == x and w not in rm]
+                a = [w for w in out[x] if self.nx(w) == y and w not in rm]
+                b = [w for w in out[y] if self.nx(w) == x and w not in rm]
                 m = min(len(a), len(b))
                 rm.update(a[:m])
                 rm.update(b[:m])
+                if pairs is not None:
+                    pairs.extend(zip(a[:m], b[:m]))
         return rm
 
     def solve(self):
         removed = frozenset()
         rounds = 0
+        self.cancelled_pairs = []
         while True:
             rounds += 1
             val, cnt, land = self._solve_once(removed)
             undecided = {x for x in self.nodes if (x, cnt[x] % 2) not in val}
-            new = self._cancel(undecided, removed) - removed
+            new = self._cancel(undecided, removed, self.cancelled_pairs) - removed
             if not new:
                 break
             removed = frozenset(removed | new)
@@ -165,10 +186,9 @@ class AttackModel:
         v = self.val.get(self.land(w))
         return v[1] + 1 if v and v[0] == "L" else None
 
-    @staticmethod
-    def is_palindrome_type(w):
-        """w가 끝 음절의 회문인가(그 음절을 받았을 때 낼 수 있고 그 음절로 끝남)."""
-        return w[0] in firsts(w[-1])
+    def is_palindrome_type(self, w):
+        """w가 받는 음절의 회문인가(그 음절을 받았을 때 낼 수 있고 그 음절로 돌아옴)."""
+        return w[0] in firsts(self.nx(w))
 
     def attacks_received(self, x):
         """x를 받았을 때의 공격 단어 {단어: 깊이}. 회문으로만 이기는 음절은 빈 목록(끄글 목록과 같음)."""
@@ -180,6 +200,20 @@ class AttackModel:
         if out and all(self.is_palindrome_type(w) for w in out):
             return {}
         return out
+
+    def cycle_pairs(self):
+        """돌림 짝 (X→Y 단어, Y→X 단어), X≠Y: 지운 짝 전부 + 끝까지 정해지지 않은 음절 사이의 짝 전부."""
+        nx, none = self.nx, frozenset()
+        out = {p for a, b in self.cancelled_pairs for p in ((a, b), (b, a))}
+        for x in sorted(self.undecided):
+            for w in self.moves(x, none):
+                y = nx(w)
+                if y == x or y not in self.undecided:
+                    continue
+                for v in self.moves(y, none):
+                    if nx(v) == x:
+                        out.add((w, v))
+        return sorted(out)
 
     def all_attacks(self):
         """{받은 음절: {단어: 깊이}} — 받을 수 없는 음절(시작 음절)도 포함."""
@@ -249,11 +283,19 @@ def main():
     ap.add_argument("--title", default="어인정")
     ap.add_argument("--check", help="받은 공격 단어 목록과 받은 음절별로 비교(깊이 포함)")
     ap.add_argument("--roots", help="받은 루트 단어 파일(음절 : 단어, …)과 루트 음절 비교")
+    ap.add_argument("--mid", action="store_true", help="중간말잇기(끝에서 두 번째 음절로 잇기)")
+    ap.add_argument("--min-len", type=int, default=1, help="이 길이 이상 단어만(중간은 2 이상)")
+    ap.add_argument("--max-len", type=int, default=0, help="이 길이 이하 단어만(0 = 제한 없음)")
+    ap.add_argument("--dollim-out", help="정해지지 않은 음절 사이 돌림 짝을 적을 파일")
     args = ap.parse_args()
 
     words, bad = read_words(args.dictionary)
     print(f"[사전] {len(words):,}단어 (한글 아닌 줄 {bad}개 제외)")
-    model = AttackModel(words).solve()
+    lo = max(args.min_len, 2 if args.mid else 1)
+    words = [w for w in words if len(w) >= lo and (not args.max_len or len(w) <= args.max_len)]
+    if lo > 1 or args.max_len:
+        print(f"[길이] {lo}~{args.max_len or '∞'}글자 단어만: {len(words):,}개")
+    model = AttackModel(words, middle_syllable if args.mid else last_syllable).solve()
     print(f"[계산] {model.rounds}번 계산 · 정해지지 않은 음절 {len(model.undecided)}개 · 지운 돌림 짝 단어 {len(model.removed)}개")
     attacks = model.all_attacks()
     uniq = {w: d for a in attacks.values() for w, d in a.items()}
@@ -296,6 +338,18 @@ def main():
     if args.out:
         write_attack_file(args.out, attacks, args.title, args.dictionary, len(words), model)
         print(f"[저장] {args.out}")
+
+    if args.dollim_out:
+        pairs = model.cycle_pairs()
+        rule = "중간말잇기" if args.mid else "끝말잇기"
+        lines = [f"# {args.title} {rule} 돌림 짝 — scripts/eoinjeong/build_eoin_attack.py 로 만들었습니다.",
+                 f"# 사전: {Path(args.dictionary).name} (sha256 {sha256(args.dictionary)[:16]}), "
+                 f"{lo}~{args.max_len or '∞'}글자 단어 {len(words):,}개",
+                 f"# 돌림 짝 {len(pairs)}줄: 지운 짝 {len(model.cancelled_pairs)}쌍(양방향) + 정해지지 않은 음절 {len(model.undecided)}개 사이의 짝."
+                 " 한 줄 = 앞 단어를 내면 상대가 뒤 단어로 되돌림."]
+        lines += [f"{w}, {v}" for w, v in pairs]
+        Path(args.dollim_out).write_text("\n".join(lines) + "\n", encoding="utf-8")
+        print(f"[돌림] {len({x for w, _ in pairs for x in [w[0]]})}개 시작 음절 · {len(pairs)}줄 → {args.dollim_out}")
     return 0 if ok else 1
 
 
