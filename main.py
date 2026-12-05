@@ -2934,7 +2934,10 @@ if english is not None:
     except (OSError, ValueError) as _e:
         print(f"[경고] 영어 사전 로드 실패: {_e}")
 if eoin is not None:
-    eoin.load_dictionaries()
+    try:
+        eoin.load_dictionaries()
+    except Exception as _e:      # 어인정 자료 문제로 봇 전체가 멈추지 않게 합니다.
+        print(f"[경고] 어인정 자료 로드 실패: {_e}")
 lock_load()
 
 token = os.environ.get("DISCORD_TOKEN")
