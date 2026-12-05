@@ -1,0 +1,545 @@
+{
+ "facts": [
+  {
+   "topic": "Start of the Korean Paleolithic: textbook '약 70만 년 전' versus dated sites",
+   "statement": "No absolute date supports the textbook figure of about 700,000 years ago. It comes from two cave sites dated only by their fauna or by the excavators' estimates. The first is 상원 검은모루 동굴: North Korean scholars say about 1 million years, South Korean texts about 700,000, some Western texts about 600,000, and some scholars question whether its 'tools' are man-made at all. The second is the lowest layer of 단양 금굴, which its excavators put at 600,000 to 700,000 years from the fossils found with it. The best-dated early framework is the Imjin-Hantan basin (전곡리). The basalt under it gives a maximum age of about 0.5 million years, and occupation is most often put at about 350,000 to 300,000 years ago, though some researchers argue for much younger ages. Safe film wording: '수십만 년 전'.",
+   "verdict": "disputed",
+   "note": "검은모루: 29 animal species including warm-climate forms; English Wikipedia calls the evidence for 1 Ma 'exiguous'. 금굴: excavated 1983-85, 14 strata, 7 cultural layers; the lowest has large choppers and 'proto-handaxes' attributed to Homo erectus, dated by fossils, not by absolute methods. Encykorea and Wikipedia pages could not be opened (host blocked); this comes from search excerpts.",
+   "sources": [
+    {
+     "title": "상원 검은모루 동굴 (itwiki, citing Korean reference works)",
+     "url": "https://itwiki.kr/w/%EC%83%81%EC%9B%90_%EA%B2%80%EC%9D%80%EB%AA%A8%EB%A3%A8_%EB%8F%99%EA%B5%B4"
+    },
+    {
+     "title": "Komun Moru (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Komun_Moru"
+    },
+    {
+     "title": "단양 금굴 구석기 유적 (한국민족문화대백과사전)",
+     "url": "https://encykorea.aks.ac.kr/Article/E0013622"
+    },
+    {
+     "title": "Seoul Shinmun 1993: 85년 발굴팀 ... 중기구석기 고루 분포 (금굴 60만~70만년)",
+     "url": "https://www.seoul.co.kr/news/1993/04/16/19930416017002"
+    },
+    {
+     "title": "Norton et al. 2006, Middle Pleistocene handaxes from the Korean Peninsula (J. Human Evolution)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16949133/"
+    }
+   ]
+  },
+  {
+   "topic": "연천 전곡리: discovery, handaxes, Movius line",
+   "statement": "In 1978 Greg Bowen, a US Air Force serviceman stationed in Korea, found Acheulean-like bifacial handaxes (주먹도끼) on the Hantan River at 전곡리. Hallam Movius had held that Acheulean bifaces were absent east of India (the Movius line), and the 전곡리 finds challenged that view; they are the most famous Korean Paleolithic artifacts. A 2017 review argues that Korean handaxes are not true Acheulean handaxes of the western kind: they are typologically different and probably later.",
+   "verdict": "confirmed",
+   "note": "The discovery facts are confirmed. Whether the handaxes are 'Acheulean' is a typology question that remains open: call them '아슐리안형' (Acheulean-type), not Acheulean. In March 2026 the 전곡선사박물관 put on display a 42 cm, 10 kg giant 주먹찌르개 (pick) from the lowest layer at 전곡리 85-12번지 (press reports).",
+   "sources": [
+    {
+     "title": "Korea Herald 2022 on the Jeongok-ri handaxe and Greg Bowen",
+     "url": "https://www.koreaherald.com/view.php?ud=20220210000659"
+    },
+    {
+     "title": "Springer 2017 review of Korean handaxes and the Movius Line (Archaeologies)",
+     "url": "https://link.springer.com/doi/10.1007/s11759-017-9326-6"
+    },
+    {
+     "title": "Google Arts & Culture exhibit (Jeongok Prehistory Museum)",
+     "url": "https://artsandculture.google.com/exhibit/swICUqGwlsp4Iw"
+    },
+    {
+     "title": "Newsis 2026-03-12: 25만년 전 전곡리 구석기인, 42㎝ 거대 '주먹찌르개'",
+     "url": "https://www.newsis.com/view/NISX20260312_0003546023"
+    }
+   ]
+  },
+  {
+   "topic": "전곡리 dating range",
+   "statement": "The site's deposits lie on the Jeongok basalt, which has at least two lava flows dated to about 0.52 and 0.17 Ma (K-Ar/Ar-Ar), so the artifacts must be younger than the basalt below them. Norton et al. 2006 put hominin occupation at about 350,000 to 300,000 years ago. A Korean review counts about 20 absolute-dating results over 42 years (K-Ar, TL/OSL, fission-track and others) and finds no agreed date. Some researchers argue for much younger ages, down to the late Pleistocene; one quoted researcher said 70,000 to 40,000 years. The 2026 museum exhibition dates the lowest stratum at 85-12번지 to about 250,000 to 200,000 years ago.",
+   "verdict": "disputed",
+   "note": "For the film: 'some hundreds of thousands of years ago' is safe, and so is 'about 300,000 years ago (debated)'. Do not caption '70만 년 전' over 전곡리. A 1980s press figure of 27만 years rested on K-Ar dates of the basalt that are themselves contested.",
+   "sources": [
+    {
+     "title": "Re-evaluation of the chronology of the Palaeolithic site at Jeongok-ri (Aberystwyth)",
+     "url": "https://research.aber.ac.uk/en/publications/re-evaluation-of-the-chronology-of-the-palaeolithic-site-at-jeong/"
+    },
+    {
+     "title": "Review article on Imjin-Hantan chronology (Review of Korean Studies 12-2)",
+     "url": "https://www.accesson.kr/rks/assets/pdf/7658/journal-12-2-11.pdf"
+    },
+    {
+     "title": "Korean journal article on 전곡리 absolute dates (교보 스콜라)",
+     "url": "https://scholar.kyobobook.co.kr/article/detail/4010028681244"
+    },
+    {
+     "title": "Kim 2009 thesis, OSL dating of Jeongok sediments",
+     "url": "https://union.aber.ac.uk/en/media/departmental/dges/ancienttl/pdf/theses/kim_thesis_2009.pdf"
+    },
+    {
+     "title": "Newsis 2026 전곡선사박물관 전시 개편",
+     "url": "https://mobile.newsis.com/view/NISX20260312_0003545911"
+    }
+   ]
+  },
+  {
+   "topic": "End of the Paleolithic and start of the Neolithic (제주 고산리)",
+   "statement": "The Ice Age (Pleistocene) formally ends and the Holocene begins about 11,700 years ago; this is the global standard and was not re-searched here. 제주 고산리 has Korea's oldest pottery (고산리식 토기). An OSL study (Kim 2016) combined with earlier 14C dates puts the site's formation after about 9000 BC, that is roughly 11,000 years ago, with occupation running into the mid-4th millennium BC. So the Neolithic, with pottery, starts about 10,000 to 11,000 years ago, and the Paleolithic chapter ends about there.",
+   "verdict": "confirmed",
+   "note": "I could not verify the often-quoted figure of 10,180 BP for 고산리 or its calibrated range. Textbooks say '약 1만 년 전' or '기원전 8000년경'. In the last millennia of the Pleistocene, tanged points and microblades were still in use (to about 13 ka).",
+   "sources": [
+    {
+     "title": "Kim 2016, OSL dating of the Gosan-ri site (분석과학)",
+     "url": "https://koreascience.kr/article/JAKO201607365699742.do"
+    },
+    {
+     "title": "제주 고산리 유적 (한국민족문화대백과사전)",
+     "url": "https://encykorea.aks.ac.kr/Article/E0024717"
+    },
+    {
+     "title": "제주 고산리 유적 (itwiki)",
+     "url": "https://itwiki.kr/w/%EC%A0%9C%EC%A3%BC_%EA%B3%A0%EC%82%B0%EB%A6%AC_%EC%9C%A0%EC%A0%81"
+    }
+   ]
+  },
+  {
+   "topic": "단양 수양개: tool workshop, 슴베찌르개, 좀돌날",
+   "statement": "이융조 (Chungbuk National University) found the site in 1980; more than 100,000 artifacts have been recovered. In Locality I, about 20,000 years ago, people knapped stone at about 50 tool-making spots, each around an anvil stone (모룻돌). They used shale carried from 산제골, about 1.5 km downstream, and left large numbers of microblade cores (좀돌날몸돌) and tanged points (슴베찌르개). In Locality VI, a 2021 paper by 한국선사문화연구원 reported tanged points radiocarbon-dated to about 46,000 years ago, claimed as the earliest in the world. Cultural layer 4 there (about 42,000 years) yielded 73 tanged points made on large blades.",
+   "verdict": "confirmed",
+   "note": "The 46 ka figure is the excavators' claim, from press and a 2021 paper; a 2025 critical review in Radiocarbon prefers about 43-40 ka for the start of blade and tanged-point industries in Korea. A source that says '200,000 years ago' for Locality I is a typo for 20,000. The site lies on the 남한강 river terrace, a good setting for a riverside workshop.",
+   "sources": [
+    {
+     "title": "Dong-A via Daum 2023: 수양개 유적은 구석기 시대 테크노폴리스 (46,000-year tanged points)",
+     "url": "https://v.daum.net/v/20230308144626427"
+    },
+    {
+     "title": "단양 수양개 유적 (itwiki)",
+     "url": "https://itwiki.kr/w/%EB%8B%A8%EC%96%91_%EC%88%98%EC%96%91%EA%B0%9C_%EC%9C%A0%EC%A0%81"
+    },
+    {
+     "title": "수양개 Locality VI cultural layer 4 study (교보 스콜라)",
+     "url": "https://scholar.kyobobook.co.kr/article/detail/4050028096640"
+    },
+    {
+     "title": "The Early Upper Paleolithic of Korea: a chronological review (Radiocarbon, 2025)",
+     "url": "https://www.cambridge.org/core/product/122B2B48CE6EE1A77EB0BB4BF97F7D78"
+    }
+   ]
+  },
+  {
+   "topic": "수양개 notched stone (눈금 돌): the clearest 'symbolic' object",
+   "statement": "In 2014 a cobble was excavated at 수양개 Locality VI. It is 20.6 cm long, 8.1 cm wide and 4.2 cm thick, with 23 notches cut at 4 mm intervals. It came from cultural layer 3, dated about 30,000 to 40,000 years ago. Its purpose is unknown; suggestions include number symbols, a tally of kills or days, and a lunar calendar, but none is accepted. It was shown at the 국립청주박물관 in 2024.",
+   "verdict": "confirmed",
+   "note": "A 'face-engraved stone' from 수양개 is mentioned in some summaries, but I could not verify it. Do not show a carved face as fact; the notched stone is safe.",
+   "sources": [
+    {
+     "title": "매일경제 via Daum 2024: 4mm 간격의 23개 눈금...구석기 '눈금 돌'의 정체",
+     "url": "https://v.daum.net/v/20240624143611496"
+    }
+   ]
+  },
+  {
+   "topic": "슴베찌르개 (tanged points): when, and what they were for",
+   "statement": "Blade-based tool kits with tanged points mark the Korean Upper Paleolithic. They appeared about 43,000 to 40,000 cal BP: the 2025 Radiocarbon review places Hajin-ri layer 4 at about 43-41 ka and layer 3 at about 40 ka, while 수양개 VI claims about 46 ka. Tanged points lasted until about 13 ka, alongside microblades in the later part. Size and cross-section studies conclude that most were the heads of thrusting or throwing spears, hafted on wooden shafts; only a minority could have tipped darts or arrows.",
+   "verdict": "confirmed",
+   "note": "Show them hafted on a spear floating beside a ball, not as arrowheads on a bow. Similar points in Kyushu date from about 32 ka; Korea is usually seen as the source of the Japanese tanged points.",
+   "sources": [
+    {
+     "title": "The Early Upper Paleolithic of Korea: a chronological review (Radiocarbon)",
+     "url": "https://core-cms.cambridgecore.org/core/services/aop-cambridge-core/content/view/122B2B48CE6EE1A77EB0BB4BF97F7D78/S0033822224001383a.pdf/the-early-upper-paleolithic-of-korea-a-chronological-review.pdf"
+    },
+    {
+     "title": "Tanged points, microblades and late Palaeolithic hunting in Korea (Antiquity)",
+     "url": "https://www.cambridge.org/core/journals/antiquity/article/abs/tanged-points-microblades-and-late-palaeolithic-hunting-in-korea/53C0B97F9019648FAFFAB159EE919A00"
+    },
+    {
+     "title": "EBS 최경석 한국사 해설 (슴베찌르개 = 창처럼 쓰는 뗀석기)",
+     "url": "https://sgsg.hankyung.com/article/2015010295441"
+    }
+   ]
+  },
+  {
+   "topic": "좀돌날 / 좀돌날몸돌 (microblades)",
+   "statement": "Microblades (tiny blades set into slotted bone or wood shafts) appear in Korea by about 30,000 cal BP according to AMS dates from 장흥리 and 신북, or by about 25 ka in more conservative reviews, and continue to the end of the Pleistocene. 신북 has Yubetsu-type wedge-shaped microblade cores, a technique shared across Siberia, Hokkaido and northeast Asia.",
+   "verdict": "disputed",
+   "note": "The start date is debated (30 ka versus 25 ka), but 'microblades by the Last Glacial Maximum' is safe. 만달리 (Pyongyang) also has microblade cores with a late-Paleolithic human skull.",
+   "sources": [
+    {
+     "title": "Korean Upper Paleolithic studies (Springer, J. Archaeological Science / Archaeol. Anthropol. Sci.)",
+     "url": "https://link.springer.com/article/10.1007/s12520-018-0703-x"
+    },
+    {
+     "title": "Diversity of Lithic Assemblages and Evolution of Late Palaeolithic Culture in Korea",
+     "url": "https://scholarspace.manoa.hawaii.edu/items/bd9128bd-fc04-41d4-a73e-2a70efd315c6"
+    },
+    {
+     "title": "장흥 신북 유적 study (교보 스콜라)",
+     "url": "https://scholar.kyobobook.co.kr/article/detail/4010028388868"
+    }
+   ]
+  },
+  {
+   "topic": "흑요석 (obsidian): 백두산 and Kyushu sources, long-distance movement",
+   "statement": "백두산 is the only known obsidian source on the Korean peninsula. A PIXE study of Upper Paleolithic sites (sites radiocarbon-dated about 25,000 to 15,000 BP) found that about 85% of the obsidian came from 백두산, and Japanese-origin obsidian only at 장흥 신북. Later LA-ICP-MS work found 신북's obsidian 'bimodal': 백두산 and Kyushu. Yi and Jwa (2016) generalize: central and northern Korean sites trace to 백두산, southern sites relate to Kyushu. Kyushu obsidian in Korea means contact across the Korea Strait. My straight-line map estimates: 백두산 to 신북 about 800 km; Kyushu sources such as Koshidake (Imari area, Saga) to 신북 about 300 km, including the sea crossing.",
+   "verdict": "confirmed",
+   "note": "The distances are my own map estimates, not from a paper. Whether people travelled or traded (passed hand to hand) cannot be told from the stone; say 'carried or exchanged'. The share of Kyushu obsidian at 신북 differs between studies. One paper raised the possibility of a non-Baekdu source in the north, and a re-examination disputed it.",
+   "sources": [
+    {
+     "title": "PIXE provenancing of obsidian artefacts from Paleolithic sites in Korea (IPPA Bulletin 27)",
+     "url": "https://journals.lib.washington.edu/index.php/BIPPA/article/view/11983"
+    },
+    {
+     "title": "Open Archaeology 2019 (citing Lee & Kim 2015 on Sinbuk bimodal sources)",
+     "url": "https://www.degruyterbrill.com/document/doi/10.1515/opar-2019-0008/pdf"
+    },
+    {
+     "title": "On the provenance of prehistoric obsidian artifacts in South Korea (Yi & Jwa)",
+     "url": "https://scholarworks.gnu.ac.kr/item/6beba207-c279-4342-aaf1-f50a722a2006"
+    },
+    {
+     "title": "Springer chapter on Korean Paleolithic obsidian and cross-strait interaction",
+     "url": "https://link.springer.com/10.1007/978-981-19-1118-7_2"
+    }
+   ]
+  },
+  {
+   "topic": "장흥 신북: a Last-Glacial camp with hearths",
+   "statement": "신북 was a late Paleolithic open-air camp of about 22,000 years ago. About 6,000 평 (about 2 ha) was excavated, yielding about 31,000 artifacts and 4 hearths (화덕자리). Tanged points (long-range hunting), Siberian-type Yubetsu microblade cores, and obsidian from both 백두산 and Kyushu were found together.",
+   "verdict": "confirmed",
+   "note": "Some summaries mention ground or edge-ground stone axes at 신북; I could not verify this here, so do not show it. The hearth dates were not checked separately.",
+   "sources": [
+    {
+     "title": "장흥 신북 구석기유적 (AKS 디지털인문학 heritage wiki)",
+     "url": "https://dh.aks.ac.kr/~heritage/wiki/index.php/%EC%9E%A5%ED%9D%A5_%EC%8B%A0%EB%B6%81_%EA%B5%AC%EC%84%9D%EA%B8%B0%EC%9C%A0%EC%A0%81"
+    },
+    {
+     "title": "신북 후기구석기 유적 연구 (교보 스콜라)",
+     "url": "https://scholar.kyobobook.co.kr/article/detail/4010028388868"
+    }
+   ]
+  },
+  {
+   "topic": "공주 석장리: the first South Korean Paleolithic site, and dwelling traces",
+   "statement": "An American couple (Albert Mohr and Sarah Sample) found the site in April 1964. 손보기's Yonsei University team began excavating on 11 November 1964 and continued until 1974, with further seasons in 1990 and 1992. It was the first site to show that people lived in South Korea in the Paleolithic. It has 27 strata, 11 of them cultural layers, on the 금강 river terrace. A dwelling (막집/집터) was reported in an Upper Paleolithic layer. It is 사적 제334호, and 석장리박물관 stands on the site.",
+   "verdict": "confirmed",
+   "note": "Unverified here: the often-cited hearth radiocarbon date of about 20,830 BP for the dwelling (from memory of the literature, not found in search); excavator claims of human hair and of dog, bear or turtle-shaped carved stones, which many scholars doubt. Show the dwelling as a light 막집 with a hearth; do not show figurines.",
+   "sources": [
+    {
+     "title": "석장리박물관 (공주시)",
+     "url": "https://www.gongju.go.kr/sjnmuseum/index.do"
+    },
+    {
+     "title": "공주 석장리 유적 (itwiki)",
+     "url": "https://itwiki.kr/w/%EA%B3%B5%EC%A3%BC_%EC%84%9D%EC%9E%A5%EB%A6%AC_%EC%9C%A0%EC%A0%81"
+    },
+    {
+     "title": "공주 석장리 유적 (한국민족문화대백과사전)",
+     "url": "https://encykorea.aks.ac.kr/Article/E0069359"
+    }
+   ]
+  },
+  {
+   "topic": "청원(청주) 두루봉 동굴: fauna and the 'bear ritual' claim",
+   "statement": "두루봉 was a limestone cave complex of at least 6 small caves, since destroyed by quarrying. Stone tools, bone tools, animal fossils, human fossils and claimed 'art objects' were found. The index fossils of Cave 2 are 쌍코뿔소 (Dicerorhinus, a two-horned rhino), cave hyena (동굴하이에나), cave bear (동굴곰), 첫소 (early wild cattle) and a large macaque (큰원숭이): a warm-interval fauna in a dense forest with lush grass. The excavators reported a cave bear skeleton deliberately laid out facing east, with a 꽃사슴 antler placed in the middle.",
+   "verdict": "confirmed",
+   "note": "The faunal list comes from the encyclopedia entry by the excavating school. The 'deliberate placement' is the excavators' interpretation, not proven ritual. Lion and 큰꽃사슴 at 두루봉 were not verified.",
+   "sources": [
+    {
+     "title": "두루봉 동굴 유적 (한국민족문화대백과사전)",
+     "url": "https://encykorea.aks.ac.kr/Article/E0016980"
+    },
+    {
+     "title": "1990 paper on the 흥수굴 child (한국제4기학회지)",
+     "url": "https://koreascience.kr/article/JAKO199011921864151.page?lang=ko"
+    }
+   ]
+  },
+  {
+   "topic": "흥수아이 (Heungsu child): 'flowers on the burial' and the re-dating",
+   "statement": "In 1982 (some sources say 1983), in 흥수굴 at 두루봉, a nearly complete child skeleton was found. It is aged about 5 (4-6), with an estimated cranial capacity of 1,260 to 1,300 cc. It is named after 김흥수, the worker who found it (widely reported; not re-verified here). The excavators described the body as laid on a flat stone, sprinkled with fine soil and decorated with flowers (pollen, often said to be chrysanthemum) — a 'funeral ritual'. 1994 press called the child 40,000 years old; the 1990 paper says the exact age was unknown and that the fauna suggested a warm late-Pleistocene phase. A direct AMS radiocarbon date on a bone fragment, obtained by A. Vialet and published in de Lumley et al. 2011, gave about AD 1630-1893. The original team attributes this to contamination; the bone has little datable collagen and was treated with PVA, which makes re-dating hard. A 12,100 BP charcoal date circulates only on namu.wiki.",
+   "verdict": "disputed",
+   "note": "It is not established that the 흥수아이 is Paleolithic, and the flower burial is not a secure Paleolithic burial. If the film uses it, frame it as ambiguous (a symbolic farewell) and do not caption it as fact. The famous Neanderthal 'flower burial' at Shanidar was likewise undermined: the pollen was probably brought in by burrowing bees.",
+   "sources": [
+    {
+     "title": "Hŭngsu Child (Wikipedia)",
+     "url": "https://www.Wikipedia.org/wiki/H%C5%ADngsu_Child"
+    },
+    {
+     "title": "heungsoo child (NamuWiki, English)",
+     "url": "https://en.namu.wiki/w/%ED%9D%A5%EC%88%98%EC%95%84%EC%9D%B4"
+    },
+    {
+     "title": "1990 study of the Heungsu cave child (한국제4기학회지)",
+     "url": "https://koreascience.kr/article/JAKO199011921864151.page?lang=en"
+    },
+    {
+     "title": "Seoul Shinmun 1994: 4만년전 어린이 ... 시신에 흙뿌리고 꽃 장식",
+     "url": "https://www.seoul.co.kr/news/1994/10/21/19941021011002"
+    },
+    {
+     "title": "Live Science: Neanderthal 'flower burial' debunked (bees)",
+     "url": "https://www.livescience.com/archaeology/famous-neanderthal-flower-burial-debunked-because-pollen-was-left-by-burrowing-bees"
+    }
+   ]
+  },
+  {
+   "topic": "제천 점말동굴",
+   "statement": "점말동굴 is a limestone cave excavated by Yonsei University. It yielded animal fossils (described as 털 코뿔이 or woolly rhino, cave bear, and short-tailed macaque), stone tools, bone tools and claimed 'art objects'. Layers III to VII are cultural. Layer V has a U-series date of 66,000 +30,000/−18,000 BP and layer VI a 14C date of 13,000 ± 700 BP. The cave entrance is now barred.",
+   "verdict": "confirmed",
+   "note": "The species names come from a tourism or encyclopedia summary; the 'woolly' rhino may be a loose identification for a Dicerorhinus rhino. The claimed art object (a face carved on a rhino bone has been rumoured) was not verified.",
+   "sources": [
+    {
+     "title": "점말동굴 (Korea tourism site)",
+     "url": "https://www.ktriptips.com/kor/tourspot/1627373"
+    },
+    {
+     "title": "제천 점말동굴 유적 (한국민족문화대백과사전)",
+     "url": "https://encykorea.aks.ac.kr/Article/E0049838"
+    }
+   ]
+  },
+  {
+   "topic": "단양 상시 바위그늘, 구낭굴, 진안 진그늘",
+   "statement": "Yonsei University excavated 상시 바위그늘 in 1981. Rock shelter 1 is Paleolithic: layers 5, 7 and 9 yielded fauna, bone tools, stone tools and human fossils (상시인, at least 2 individuals). A secondary source gives a U-Th date of about 30,000 years. 단양 구낭굴 has a published late-Pleistocene modern-human fossil (Quaternary International). 진안 진그늘 is cited as a tanged-point production site, but I found no date for it.",
+   "verdict": "unverified",
+   "note": "The 상시 date comes from a low-reliability wiki; the 진그늘 date was not found. Use these only as generic 'rock shelter' and 'cave' settings.",
+   "sources": [
+    {
+     "title": "상시 바위그늘 유적 (한국민족문화대백과사전)",
+     "url": "https://encykorea.aks.ac.kr/Article/E0027178"
+    },
+    {
+     "title": "단양 상시 바위그늘 유적 (itwiki)",
+     "url": "https://itwiki.kr/w/%EB%8B%A8%EC%96%91_%EC%83%81%EC%8B%9C_%EB%B0%94%EC%9C%84%EA%B7%B8%EB%8A%98_%EC%9C%A0%EC%A0%81"
+    },
+    {
+     "title": "A Late Pleistocene modern human fossil from the Gunang Cave, Danyang (Quaternary International)",
+     "url": "https://www.sciencedirect.com/science/article/abs/pii/S1040618218311200"
+    },
+    {
+     "title": "Tohoku University Museum, Glacial Human exhibition notes (mentions 진그늘)",
+     "url": "https://www.museum.tohoku.ac.jp/pdf/exhibition_info/other/glacial_human_explanatory_note.pdf"
+    }
+   ]
+  },
+  {
+   "topic": "North Korean sites and human fossils: 승리산, 만달리, 용곡, 검은모루",
+   "statement": "The North Korean Academy of Social Sciences excavated 덕천 승리산 동굴 in 1972-73. In layer 4 it found '덕천인': 2 molars and a clavicle, found 18 m from the entrance next to a cave-hyena mandible, and dated to the Middle Paleolithic only by the fauna. An upper layer gave '승리산인', the mandible of a man of about 35 who was an early modern human (late Paleolithic). 만달리 cave (Pyongyang, excavated 1979-80) has a late Paleolithic skull with microblade cores. 용곡 동굴 No. 1 (상원, Pyongyang area) has 954 faunal specimens of 29 species, including deer, brown bear and horse; it has U-series dates of about 72,000 to 44,000 years and reported human fossils.",
+   "verdict": "confirmed",
+   "note": "North Korean stratigraphy and dating are weak: fauna were reported mixed across layers, and dates are mostly relative. Treat any North Korean date as approximate.",
+   "sources": [
+    {
+     "title": "승리산 동굴 유적 (한국민족문화대백과사전)",
+     "url": "https://encykorea.aks.ac.kr/Article/E0032176"
+    },
+    {
+     "title": "덕천 승리산 동굴 (itwiki)",
+     "url": "https://itwiki.kr/w/%EB%8D%95%EC%B2%9C_%EC%8A%B9%EB%A6%AC%EC%82%B0_%EB%8F%99%EA%B5%B4"
+    },
+    {
+     "title": "Seoul Shinmun 1994: 북의 「승리산 사람」과 「만달 사람」",
+     "url": "https://m.seoul.co.kr/news/1994/10/28/19941028011002"
+    },
+    {
+     "title": "Choe 2021, Ryonggok Cave No. 1, Sangwon (preliminary faunal report)",
+     "url": "https://rhinoresourcecenter.com/wp-content/uploads/2026/04/2021-Choe-Ryonggok-Cave-No-1-Sangwon.pdf"
+    },
+    {
+     "title": "Potential Contributions of Korean Pleistocene Hominin Fossils: A View from Ryonggok Cave",
+     "url": "https://www.researchgate.net/publication/288208391_Potential_Contributions_of_Korean_Pleistocene_Hominin_Fossils_to_Palaeoanthropology_A_View_from_Ryonggok_Cave"
+    }
+   ]
+  },
+  {
+   "topic": "Woolly mammoth at 화대 장덕리 (North Hamgyong)",
+   "statement": "In late December 1961, cooperative-farm workers cutting peat at 뻘늪골, 장덕리, 화대군 (함경북도) found bones that the Academy of Sciences identified as woolly mammoth (털코끼리). They lay in the middle of a peat bed at the base of Quaternary deposits. A tusk is about 1.7 m long, and a molar has about 22 enamel plates. Pollen and plants in the peat show a climate colder than today.",
+   "verdict": "confirmed",
+   "note": "No absolute date was found, and the bones were not found with human tools. This is the main mammoth find on the peninsula and it is in the far northeast. A woolly rhino (Coelodonta) fossil from 태백 (Gangwon) is held by the 전곡선사박물관, but its details and date were not verified.",
+   "sources": [
+    {
+     "title": "장덕리 동물화석산지 (한국민족문화대백과사전)",
+     "url": "https://encykorea.aks.ac.kr/Article/E0048375"
+    },
+    {
+     "title": "털코끼리가 발견된 함북 화대군 장덕리 4기층의 층서와 고지리적 환경에 대한 고찰 (AKS 북한 wiki)",
+     "url": "https://dh.aks.ac.kr/~nkh/wiki/index.php/%ED%84%B8%EC%BD%94%EB%81%BC%EB%A6%AC%EA%B0%80_%EB%B0%9C%EA%B2%AC%EB%90%9C_%ED%95%A8%EB%B6%81_%ED%99%94%EB%8C%80%EA%B5%B0_%EC%9E%A5%EB%8D%95%EB%A6%AC_4%EA%B8%B0%EC%B8%B5%EC%9D%98_%EC%B8%B5%EC%84%9C%EC%99%80_%EA%B3%A0%EC%A7%80%EB%A6%AC%EC%A0%81_%ED%99%98%EA%B2%BD%EC%97%90_%EB%8C%80%ED%95%9C_%EA%B3%A0%EC%B0%B0"
+    },
+    {
+     "title": "털코뿔소 Coelodonta antiquitatis (Google Arts & Culture, Jeongok Prehistory Museum)",
+     "url": "https://artsandculture.google.com/asset/coelodonta-antiquitatis/rgHw0zPuWBt_SQ"
+    }
+   ]
+  },
+  {
+   "topic": "Fauna summary: what is actually attested",
+   "statement": "Attested in Korean Pleistocene deposits:\n- 두루봉 Cave 2: Dicerorhinus (two-horned rhino), cave hyena, cave bear, early wild cattle, large macaque.\n- 점말: rhino, cave bear and short-tailed macaque.\n- 승리산: cave hyena.\n- 용곡: deer, brown bear, horse.\n- 청파대 cave, Hwangju (DPRK): 33 mammal species, dominated by horse/rhino-type and deer/cattle-type hoofed animals, plus 8 carnivores and 1 primate; 34,770 to 21,340 cal BP, which spans the run-up to the Last Glacial Maximum.\n- 연이굴, Yeongwol: roe deer, deer, goral (산양), bear, hare and rodents, at about 17,000 to 14,000 BP.\n- 제주 빌레못: brown bear, red deer, roe deer.\n- Woolly mammoth: only in the far northeast (화대).\n- Woolly rhino: one fossil from 태백.\nThe warm-climate fauna (macaques, Dicerorhinus) belongs to older interglacial or interstadial layers, not to the Last Glacial Maximum.",
+   "verdict": "confirmed",
+   "note": "Not found in this search, so treat as unattested for film purposes: cave lion, saber-tooth cat, mammoth herds in the south, giant deer (큰꽃사슴; unverified at the sites checked). For a Last-Glacial-Maximum scene, the safe animals are deer, roe deer, horse, bear, hare, wild cattle or bison-type cattle, and possibly woolly rhino in the north. Use silhouettes, eyes in the dark and tracks.",
+   "sources": [
+    {
+     "title": "Late Pleistocene fauna from Chongphadae Cave, Hwangju County, DPRK (Quaternary Research 2020)",
+     "url": "https://www.cambridge.org/core/journals/quaternary-research/article/late-pleistocene-fauna-from-chongphadae-cave-hwangju-county-democratic-peoples-republic-of-korea/29A96A91255CB11288B3F3FE2F365836"
+    },
+    {
+     "title": "두루봉 동굴 유적 (한국민족문화대백과사전)",
+     "url": "https://encykorea.aks.ac.kr/Article/E0016980"
+    },
+    {
+     "title": "제주 빌레못 동굴 (itwiki)",
+     "url": "https://itwiki.kr/w/%EC%A0%9C%EC%A3%BC_%EB%B9%8C%EB%A0%88%EB%AA%BB_%EB%8F%99%EA%B5%B4"
+    }
+   ]
+  },
+  {
+   "topic": "Fishing: 매둔동굴 net sinkers",
+   "statement": "In 2018 a Yonsei University Museum team (led by Han Chang-gyun) reported 14 grooved limestone pebbles from 매둔동굴 (Gangwon) as net sinkers. They are dated by radiocarbon on charcoal from the same layers to about 29,460 to 28,550 years ago, which would make them the world's oldest net sinkers, about 19,000 years earlier than the Finnish nets. They were probably used for small fish in shallow streams.",
+   "verdict": "disputed",
+   "note": "Critics say they look like Korea's many Neolithic sinkers, or like naturally weathered stones. The cave's exact location is reported inconsistently (AFP said the east coast); not re-verified. A brief, understated stream-fishing shot is defensible; do not make it central.",
+   "sources": [
+    {
+     "title": "Archaeology magazine 2018: Prehistoric Fishing Gear Recovered in South Korea",
+     "url": "https://archaeology.org/news/2018/08/07/180807-korea-net-weights/"
+    },
+    {
+     "title": "Hakai Magazine: Possible Evidence of World's Oldest Fishing Nets Unearthed in Korea",
+     "url": "https://hakaimagazine.com/news/possible-evidence-of-worlds-oldest-fishing-nets-unearthed-in-korea/"
+    },
+    {
+     "title": "Inquirer/AFP: World's oldest fishing net sinkers, 29,000 years old",
+     "url": "https://newsinfo.inquirer.net/1018640/worlds-oldest-fishing-net-sinkers-29000-years-old-found-in-south-korea"
+    }
+   ]
+  },
+  {
+   "topic": "Daily life: camps, shelters, fire, burial, art, hunting",
+   "statement": "Since the 1990s more than 100 Paleolithic sites have been found, and most of the peninsula was inhabited in the late Pleistocene. Most sites are open-air camps on river terraces (임진-한탄강, 금강, 남한강, 영산강 basins); caves and rock shelters were used too (금굴, 점말, 두루봉, 상시, 용곡, 승리산, and 빌레못 on Jeju). Fire and hearths are documented at sites such as 신북 (4 hearths). Dwellings were light huts (막집); pit houses (움집) belong to the Neolithic. Hunting used spears tipped with tanged points; plant gathering is assumed, but direct evidence was not found here. The only symbolic object that is safe to show is the 수양개 notched stone. Burial evidence is limited to the disputed 흥수아이.",
+   "verdict": "confirmed",
+   "note": "Fishing is possible but disputed (매둔). Bows are not attested. Korea has no Paleolithic cave paintings. The 막집 versus 움집 distinction is standard textbook usage; the source I found for it was weak (a blog).",
+   "sources": [
+    {
+     "title": "배기동 2002, review of Korean Paleolithic archaeology since the 1990s (헤리티지: 역사와 과학)",
+     "url": "https://koreascience.kr/article/JAKO200271663777214.page?lang=en"
+    },
+    {
+     "title": "장흥 신북 구석기유적 (AKS heritage wiki)",
+     "url": "https://dh.aks.ac.kr/~heritage/wiki/index.php/%EC%9E%A5%ED%9D%A5_%EC%8B%A0%EB%B6%81_%EA%B5%AC%EC%84%9D%EA%B8%B0%EC%9C%A0%EC%A0%81"
+    }
+   ]
+  },
+  {
+   "topic": "Bow and arrow in the Korean Paleolithic",
+   "statement": "There is no direct evidence of bows in Korean Paleolithic sites. Tanged points were mostly spear heads, and only a minority are small enough to have been dart or arrow tips. Korean textbooks introduce the bow and arrow with the Neolithic. Elsewhere there are claims of much earlier bows, for example possible 80,000-year-old arrow points at Obi-Rakhmat, Uzbekistan (2025), but these are debated.",
+   "verdict": "unverified",
+   "note": "Show thrusting or throwing spears; no bows.",
+   "sources": [
+    {
+     "title": "EBS 술술 읽히는 한국사 (구석기: 슴베찌르개, 창)",
+     "url": "https://sgsg.hankyung.com/article/2015010295441"
+    },
+    {
+     "title": "Archaeology magazine 2025: bows and arrows earlier than expected",
+     "url": "https://archaeology.org/news/2025/08/22/new-evidence-suggests-humans-may-have-used-bows-and-arrows-earlier-than-expected/"
+    }
+   ]
+  },
+  {
+   "topic": "Last Glacial Maximum geography: sea level, Yellow Sea, Korea Strait, Jeju",
+   "statement": "During the Last Glacial Maximum (about 26,500 to 19,000 years ago) the sea stood about 120 to 130 m below today; shells near Tsushima indicate about 130 m, and some studies give up to 140 m. The Yellow Sea, mostly shallower than this drop, was a dry plain joining Korea and China, and the southern Yellow Sea shelf was fully exposed. The Korea Strait has a sill about 140 m deep, so most studies conclude it stayed open as a narrow channel; one seismic study argues it was land. Today Busan to Tsushima is about 50 km. Jeju was joined to the mainland across the exposed shelf. Regional sources say the rising sea made Jeju an island again by about 15,000 years ago; this timing is from a popular source and was not verified technically.",
+   "verdict": "confirmed",
+   "note": "Confirmed: a dry Yellow Sea plain and Jeju joined to the mainland. Disputed: a land bridge to Japan. Most evidence says the strait was a narrow sea channel, so show Kyushu across water, not walkable. Kyushu obsidian at 신북 implies crossing it by boat or along a shrunken strait. I found no verified width for the strait at the LGM. Vegetation, from the earlier verification in the user's notes: open forest-steppe with spruce, pine and birch plus Artemisia, and thin snow.",
+   "sources": [
+    {
+     "title": "South Yellow Sea shelf fully exposed at LGM (PMC article)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7532222"
+    },
+    {
+     "title": "Postglacial Sea-Level Change of the Korean Southern Sea Shelf (J. Coastal Research)",
+     "url": "https://bioone.org/journals/Journal-of-Coastal-Research/volume-24/issue-sp3/06-0737.1/Postglacial-Sea-Level-Change-of-the-Korean-Southern-Sea-Shelf/10.2112/06-0737.1.full"
+    },
+    {
+     "title": "Park et al. 2000, Korea Strait not closed during the last glacial (Geo-Marine Letters)",
+     "url": "https://link.springer.com/doi/10.1007/s003670000039"
+    },
+    {
+     "title": "KOPRI paper: Korea Strait sill depth about 140 m",
+     "url": "https://repository.kopri.re.kr/bitstream/201206/6300/1/111159.pdf"
+    },
+    {
+     "title": "Paleoenvironment and human activity on the central Korean peninsula during late MIS 3 and MIS 2 (Quaternary Research)",
+     "url": "https://core-prod.cambridgecore.org/core/journals/quaternary-research/article/paleoenvironment-and-human-activity-on-the-central-korean-peninsula-during-the-late-mis-3-and-mis-2/28652BF3E28B52BD1A722E754B2E3C7A"
+    },
+    {
+     "title": "Jeju history essay (Jeju joined to the mainland; island by about 15 ka)",
+     "url": "https://brunch.co.kr/@soyeonful/6"
+    }
+   ]
+  },
+  {
+   "topic": "End of the Ice Age and the flooding of the Yellow Sea plain",
+   "statement": "After the Last Glacial Maximum the sea rose step by step and drowned the Yellow Sea plain from south to north. The Holocene begins about 11,700 years ago. In the early Holocene, sea level off Korea's west coast rose fast, about 1.4 cm a year, as the polar ice sheets decayed. The last major transgression on the Chinese and Korean coasts came between about 8,100 and 7,000 years ago. Marine conditions reached the present Korean west coast (Gomso Bay) about 7,000 years ago, and a highstand 1 to 2 m above today followed from about 7,000 to 4,000 years ago.",
+   "verdict": "confirmed",
+   "note": "I did not verify a precise date for when the Yellow Sea plain was mostly drowned (often said to be about 10,000 to 8,000 years ago). Safe for film: by the end of the Paleolithic the coast was moving inland, and the full Yellow Sea did not exist until after the Paleolithic chapter ends. That puts the final drowning of the plain in the Neolithic.",
+   "sources": [
+    {
+     "title": "Yang et al. 2022, Holocene relative sea level, west coast of Korea",
+     "url": "https://echoi.github.io/uploads/Yang_etal_P3_2022_SeaLevel.pdf"
+    },
+    {
+     "title": "Holocene environmental change, mouth of Gomso Bay (Quaternary Research)",
+     "url": "https://www.cambridge.org/core/journals/quaternary-research/article/abs/holocene-environmental-change-inferred-from-multiple-proxies-in-the-mouth-of-gomso-bay-on-the-west-coast-of-south-korea/27CC2AAC0D7AEB314E99D5E1A8E2E6AD"
+    },
+    {
+     "title": "Holocene relative sea-level changes, west coast of South Korea (AGRIS)",
+     "url": "https://agris.fao.org/search/en/records/65de31f64c5aef494fdad0d6"
+    },
+    {
+     "title": "황해 분지의 해수면 변동 (koreascience)",
+     "url": "https://koreascience.kr/article/JAKO199411920648411.page?lang=ko"
+    }
+   ]
+  },
+  {
+   "topic": "Research method note (network limits)",
+   "statement": "WebFetch could not open en.wikipedia.org or newsis.com from this session; both hosts are blocked by the network settings. Encykorea, koreascience and namu content was read only through search-engine excerpts. Dates and figures above come from those excerpts, not from full texts.",
+   "verdict": "confirmed",
+   "note": "Before captioning any exact number on screen, check it against the full paper or the museum page, especially 석장리's 20,830 BP, 상시's 30 ka, the 고산리 10,180 BP, and the 흥수아이 AMS date.",
+   "sources": [
+    {
+     "title": "Search excerpt source example: 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0016980"
+    }
+   ]
+  }
+ ],
+ "avoid": [
+  "Cave paintings like Lascaux or Altamira: none are known in Korea. 반구대/천전리 암각화 (rock carvings) are Neolithic to Bronze Age, so do not put them in the Paleolithic.",
+  "Pottery or clay pots of any kind: Korea's oldest pottery (제주 고산리) is Neolithic, about 10,000-11,000 years ago or later.",
+  "Bows and arrows: there is no Korean Paleolithic evidence. Use thrusting or throwing spears with hafted 슴베찌르개 points.",
+  "Polished (ground) stone tools, stone arrowheads and grinding slabs used as Neolithic markers: Paleolithic tools are flaked (뗀석기).",
+  "Pit houses (움집) with thatched conical roofs, or villages: Paleolithic shelters are caves, rock shelters and light 막집 at temporary river-terrace camps.",
+  "Farming, domesticated animals or dogs, boats shown as ships, fishing villages.",
+  "A walkable land bridge from Korea to Japan at the Last Glacial Maximum: most studies say the Korea Strait stayed a narrow sea channel. Do show the dry Yellow Sea plain and Jeju joined to the mainland.",
+  "Mammoth herds or woolly rhinos roaming southern Korea: the only mammoth is from 화대 in the far northeast (no date), and one woolly rhino fossil comes from 태백. Also avoid saber-tooth cats and cave lions; I found no attestation.",
+  "Showing the warm-climate animals of the older interglacials (macaques, Dicerorhinus rhinos) in the same frame as Ice-Age snow scenes: they belong to warmer, older layers.",
+  "Stating '70만 년 전' as a hard date for 전곡리 or the start of Korean history: the dated 전곡리 range is about 350,000-300,000 years at most and debated. Use '수십만 년 전'.",
+  "Calling the 전곡리 handaxes simply 'Acheulean': say 아슐리안형 (Acheulean-type); their classification is debated.",
+  "Presenting the 흥수아이 flower burial as a proven Paleolithic funeral: one AMS date on the bone gives AD 1630-1893, and the matter is unresolved.",
+  "Showing carved animal figurines, human hair or 'dog statues' from 석장리, or a face-engraved stone: these are claims that are unverified or doubted.",
+  "Heavy deep snow and glaciers covering Korea: the Last Glacial Maximum here was cold, dry, open forest-steppe with thin snow (from the earlier verification in the user's notes). The ice-sheet point was not searched in this run, but Korea was not under an ice sheet.",
+  "Oak-dominated forests in Last-Glacial-Maximum scenes: per the earlier tree check, spruce, pine and birch with Artemisia steppe fits. Oak forest suits the Neolithic.",
+  "Metal, woven cloth, jewelry beads, writing, ritual altars or chiefs with crowns: none are attested for the Korean Paleolithic.",
+  "A modern Korean coastline or a full Yellow Sea during the Last Glacial Maximum: the Yellow Sea was dry land; the sea only reached roughly today's west coast about 7,000 years ago."
+ ],
+ "scene_worthy": [
+  "About 20,000 years ago, on the 남한강 bank at 수양개, about 50 knapping spots were clustered around anvil stones, using shale hauled from 1.5 km downstream: a riverside 'workshop' of balls with floating stones, sparks and flying flakes.",
+  "At 수양개 VI, tanged points (슴베찌르개) radiocarbon-dated to about 46,000 years ago, claimed as the oldest in the world: a ball fits a fresh point onto a spear shaft.",
+  "The 수양개 notched stone: 23 notches cut 4 mm apart on a 20.6 cm cobble, 30,000-40,000 years old, purpose unknown (counting? days? moons?). A ball alone by the fire adds one notch, then looks up at the moon.",
+  "Black glass from far away: obsidian from 백두산 (about 800 km away by my map estimate) and from Kyushu across the sea, found together at 장흥 신북 about 22,000 years ago, beside 4 hearths. A shard glinting in the firelight, passed between balls.",
+  "The last Ice Age map: the sea about 120-130 m lower, the Yellow Sea a dry grassy plain where one could walk toward China, Jeju a hill on the mainland, and Kyushu visible across a narrow channel of water.",
+  "The end of the Ice Age (from about 11,700 years ago onward): the sea creeps over the old plain year after year; balls step back as the shoreline advances, and Jeju becomes an island.",
+  "A cave of eyes in the dark (두루봉): cave bear, cave hyena, rhino and macaque bones; the excavators believed a cave bear was laid out facing east with a deer antler at its center.",
+  "승리산 cave: a human tooth found next to a cave hyena's jaw, the predator and the people sharing the same cave.",
+  "화대 장덕리: a woolly mammoth with a 1.7 m tusk sealed in a cold northern peat bog, found by peat-cutters in 1961. Good as a giant silhouette in northern fog.",
+  "Possible 29,000-year-old net sinkers at 매둔동굴 (disputed): a quiet shot of grooved stones dropped into a shallow stream.",
+  "전곡리: a 42 cm, 10 kg giant 주먹찌르개 from the oldest layer (about 250,000-200,000 years ago, stratigraphic); a massive floating stone tool for the chapter's 'deep time' opening beat.",
+  "Bookend option: in 1978 a US airman, Greg Bowen, picks up a handaxe on the Hantan riverbank and overturns the Movius line, a modern frame that cuts back hundreds of thousands of years."
+ ]
+}
