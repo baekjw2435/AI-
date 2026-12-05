@@ -34,6 +34,7 @@ LOOKUP_COMMANDS = ("!장문종결", "!장문", "!종결", "!공격")
 KEEP_LONGEST = 30
 MAX_PAGES = 15
 FIELD_CAP = 1000
+LURE_MAX = 7   # 공격 단어 중 이을 수가 이 이하이면 유도로 표시합니다.
 COLOR = 0xF2C94C
 COLOR_MUTED = 0x9AA4B2
 
@@ -204,7 +205,9 @@ class EoinDictionary:
     def analyze(self, syl):
         attacks = self.attack.get(syl, {})
         hanbang = sorted(w for w, d in attacks.items() if d == 1)
-        attack = sorted(((w, d) for w, d in attacks.items() if d != 1), key=lambda t: (t[1], t[0]))
+        others = sorted(w for w, d in attacks.items() if d != 1)
+        lure = [w for w in others if self.cont(w) <= LURE_MAX]
+        attack = [w for w in others if self.cont(w) > LURE_MAX]
         dollim, seen = [], set()
         for key in syllable_keys(syl):
             for w, partner in self.dollim.get(key, ()):
@@ -215,7 +218,7 @@ class EoinDictionary:
         shown = set(attacks) | {w for pair in seen for w in pair}
         palindromes = [w for w in self.palindromes.get(syl, ()) if w not in shown]
         return {
-            "hanbang": hanbang, "attack": attack, "dollim": dollim,
+            "hanbang": hanbang, "attack": attack, "lure": lure, "dollim": dollim,
             "palindromes": palindromes, "roots": list(self.roots.get(syl, ())),
         }
 
@@ -281,27 +284,6 @@ def join_cap(items, cap, total=None):
     return text
 
 
-def depth_block(dic, pairs, cap=FIELD_CAP):
-    """깊이별 줄: '`깊이 3` 단어(이을 수), …' 를 cap 글자 안에서."""
-    groups = defaultdict(list)
-    for w, d in pairs:
-        groups[d].append(w)
-    lines, used, shown = [], 0, 0
-    for d in sorted(groups):
-        head = f"`깊이 {d}` "
-        room = cap - used - len(head) - 1 - 14
-        if room < 20:
-            break
-        ws = groups[d]
-        line = head + join_cap([dic.label(w) for w in ws], room)
-        lines.append(line)
-        used += len(line) + 1
-        shown += len(ws)
-    rest = len(pairs) - shown
-    if rest > 0:
-        lines.append(f"…외 {rest}개")
-    return "\n".join(lines)
-
 
 def ranked_lines(words, cap=3900):
     """'1. 단어  `N자`' 줄을 cap 글자 안에서(아주 긴 단어가 많아도 디스코드 한도를 넘지 않게)."""
@@ -317,7 +299,7 @@ def ranked_lines(words, cap=3900):
 
 
 def stamp(embed, mode, extra=""):
-    embed.set_footer(text=f"{mode} 사전 · 표준두음법칙 적용 · 괄호 안 숫자 = 이을 수" + extra)
+    embed.set_footer(text=f"{mode} 사전 · 표준두음법칙 적용 · 괄호 안 숫자 = 이을 수 · 유도 = 이을 수 {LURE_MAX} 이하인 공격 단어" + extra)
     return embed
 
 
@@ -328,7 +310,7 @@ def unavailable_embed(mode):
 
 def embed_analysis(dic, syl):
     r = dic.analyze(syl)
-    counts = [f"⚡ 한방 **{len(r['hanbang'])}**", f"🗡️ 공격 **{len(r['attack'])}**"]
+    counts = [f"⚡ 한방 **{len(r['hanbang'])}**", f"🗡️ 공격 **{len(r['attack'])}**", f"🎣 유도 **{len(r['lure'])}**"]
     if dic.has_dollim:
         counts.append(f"🔄 돌림 **{len(r['dollim'])}**")
     counts.append(f"🔁 회문 **{len(r['palindromes'])}**")
@@ -337,14 +319,17 @@ def embed_analysis(dic, syl):
     if not any(r.values()):
         return stamp(discord.Embed(
             title=f"{syl} → 해당 단어가 없습니다",
-            description="한방·공격·회문이 모두 없어 양보하시는 편이 좋습니다.", color=COLOR_MUTED), dic.mode)
+            description="한방·공격·유도·회문이 모두 없어 양보하시는 편이 좋습니다.", color=COLOR_MUTED), dic.mode)
     e = discord.Embed(title=f"🎯  '{syl}' 분석 · {dic.mode}", description=" · ".join(counts), color=COLOR)
     if r["hanbang"]:
         e.add_field(name=f"⚡ 한방 · {len(r['hanbang'])}개",
                     value=join_cap([dic.label(w) for w in r["hanbang"]], FIELD_CAP), inline=False)
     if r["attack"]:
-        e.add_field(name=f"🗡️ 공격 · {len(r['attack'])}개 (깊이 = 이길 때까지 두는 수)",
-                    value=depth_block(dic, r["attack"]), inline=False)
+        e.add_field(name=f"🗡️ 공격 · {len(r['attack'])}개",
+                    value=join_cap([dic.label(w) for w in r["attack"]], FIELD_CAP), inline=False)
+    if r["lure"]:
+        e.add_field(name=f"🎣 유도 · {len(r['lure'])}개",
+                    value=join_cap([dic.label(w) for w in r["lure"]], FIELD_CAP), inline=False)
     if r["dollim"]:
         items = [f"{w} ↔ {partner}" for w, partner in r["dollim"]]
         e.add_field(name=f"🔄 돌림 · {len(items)}개", value=join_cap(items, FIELD_CAP), inline=False)
