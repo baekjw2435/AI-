@@ -28,7 +28,7 @@ class LookupChannelTests(unittest.IsolatedAsyncioTestCase):
         path = Path(__file__).resolve().parents[1] / "main.py"
         tree = ast.parse(path.read_text(encoding="utf-8"))
         constants = {
-            "ENGLISH_CHANNELS", "HUNMIN_CHANNELS",
+            "ENGLISH_CHANNELS", "HUNMIN_CHANNELS", "EOIN_CHANNELS",
             "MODE_STANDARD", "MODE_COMPLEX", "ARENA", "TRAINING", "STUDY", "CHESS", "OMOK", "QUORIDOR",
             "LOOKUP_CHANNELS", "STANDARD_LOOKUP_COMMANDS", "DICTIONARY_LOOKUP_COMMANDS", "LOOKUP_COMMANDS",
             "CHANNEL_ROLES", "LOCK_COMMANDS_ALWAYS", "LOCK_COMMANDS_STANDARD", "LOCK_COMMANDS",
@@ -47,6 +47,7 @@ class LookupChannelTests(unittest.IsolatedAsyncioTestCase):
         self.ns = {
             "hunmin": SimpleNamespace(handle_message=AsyncMock()),
             "english": SimpleNamespace(handle_message=AsyncMock()),
+            "eoin": SimpleNamespace(handle_message=AsyncMock()),
             "GUILD_ID": 0, "CHANNEL_ID": 0, "CHEMISTRY_CHANNEL_ID": 1552593568357548032,
             "DEFAULT_MODE": "복합", "CHANNEL_MODE": {}, "re": re, "random": random, "discord": discord,
             "CHESS_READY": False, "OMOK_READY": False, "QUORIDOR_READY": False,
@@ -261,6 +262,47 @@ class LookupChannelTests(unittest.IsolatedAsyncioTestCase):
         for channel in (*self.TRAINING, *self.ARENAS, self.STANDARD, self.COMPLEX, 1234):
             await self.handle(self.message("!ㅎㅅ", channel))
         self.ns["hunmin"].handle_message.assert_not_awaited()
+
+    async def test_eoin_has_dedicated_routing_before_legacy_filter(self):
+        self.ns["CHANNEL_ID"] = next(iter(self.TRAINING))
+        self.assertEqual(self.ns["EOIN_CHANNELS"], (1578693344479936622, 1578693445495824384))
+        for channel in self.ns["EOIN_CHANNELS"]:
+            for content in ("!공격 기", "!장문 기", "!장문종결 기", "!종결 기", "!한방 기", "!루트 벽6", "!경기", "안녕"):
+                self.ns["eoin"].handle_message.reset_mock()
+                msg = self.message(content, channel)
+                await self.handle(msg)
+                self.ns["eoin"].handle_message.assert_awaited_once_with(msg)
+                msg.channel.send.assert_not_awaited()
+        for name in self.RENDERERS + ("RouteSearchView", "lock_now"):
+            self.ns[name].assert_not_called()
+        self.ns["begin_game"].assert_not_awaited()
+        self.ns["JoinView"].assert_not_called()
+        self.ns["hunmin"].handle_message.assert_not_awaited()
+        self.ns["english"].handle_message.assert_not_awaited()
+
+    async def test_eoin_respects_guild_dm_and_bot_guards(self):
+        self.ns["GUILD_ID"] = 1
+        for msg in (self.message("!공격 기", self.ns["EOIN_CHANNELS"][0], guild=2),
+                    self.message("!공격 기", self.ns["EOIN_CHANNELS"][1], guild=None),
+                    self.message("!공격 기", self.ns["EOIN_CHANNELS"][0], bot=True)):
+            await self.handle(msg)
+            msg.channel.send.assert_not_awaited()
+        self.ns["eoin"].handle_message.assert_not_awaited()
+
+    async def test_eoin_import_failure_does_not_fall_through(self):
+        self.ns["eoin"] = None
+        msg = self.message("!공격 기", self.ns["EOIN_CHANNELS"][1])
+        await self.handle(msg)
+        self.assertIn("어인정 조회 기능", msg.channel.send.await_args.args[0])
+        quiet = self.message("안녕", self.ns["EOIN_CHANNELS"][0])
+        await self.handle(quiet)
+        quiet.channel.send.assert_not_awaited()
+        self.ns["embed_analysis"].assert_not_called()
+
+    async def test_eoin_does_not_capture_other_channels(self):
+        for channel in (*self.TRAINING, *self.ARENAS, self.STANDARD, self.COMPLEX, 1234):
+            await self.handle(self.message("!공격 기", channel))
+        self.ns["eoin"].handle_message.assert_not_awaited()
 
 
 if __name__ == "__main__":
