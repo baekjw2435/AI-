@@ -2935,6 +2935,67 @@
    },
    "position_sha256": "59021e10799816a99e8f0e319ceddf04a4ce494e0b1044b6a3990d10bfd8f513",
    "input_sha256": "86d8cc926a7fb9c424159f697097c6066ab9df2f97561ea1cd8f411ec3f567ea"
+  },
+  {
+   "release_tag": "guop2280-states-2026-12-06-chum",
+   "asset": "281e285d5b3277de4c8b365a62df75e8a5249db34585b838150a960e3f97031e.tt.gz",
+   "url": "https://github.com/baekjw2435/AI-/releases/download/guop2280-states-2026-12-06-chum/281e285d5b3277de4c8b365a62df75e8a5249db34585b838150a960e3f97031e.tt.gz",
+   "gz_sha256": "281e285d5b3277de4c8b365a62df75e8a5249db34585b838150a960e3f97031e",
+   "gz_bytes": 181927726,
+   "state_sha256": "18293ea63a89bb23fe0621473a0bdd7f6619ec28e41cf48d644f37eb35a8889c",
+   "state_bytes": 256000096,
+   "carried_search_seconds": 300.0,
+   "work_path": "guop2280/mong_chum/state.tt",
+   "note": "2026-12-06 새 2,280단어 사전, 면 → 면벨벳 → 벳짚 → 짚홰 → 홰꾼 → 꾼둑 → 둑슨 → 슨몽 → 몽둥이춤 뒤 춤 자리(처음 면을 받은 쪽 차례, 탐색 300초)와, 이어서 춤꾼 → 꾼둑꾼둑 → 둑지꽝 뒤 꽝 자리(상대 차례, 탐색 300초) 상태. 둘 다 미확정",
+   "staged": "2026-12-06 14:23:42",
+   "uploaded_verified": "2026-12-06 14:25:39",
+   "position": {
+    "initial_syllable": "면",
+    "history": [
+     "면벨벳",
+     "벳짚",
+     "짚홰",
+     "홰꾼",
+     "꾼둑",
+     "둑슨",
+     "슨몽",
+     "몽둥이춤"
+    ]
+   },
+   "position_sha256": "550e97935e50358f51375680c0051e21ac90bc2d6d7ec213efb34f5692612cff",
+   "input_sha256": "5f30b21eddbcf69f0bc1d678457319ac61b19c572771e6870a619d0c8ae73b33"
+  },
+  {
+   "release_tag": "guop2280-states-2026-12-06-chum",
+   "asset": "5bd025d6d97d240077908544a5314fa1312404d42c93a847675d619b77c61201.tt.gz",
+   "url": "https://github.com/baekjw2435/AI-/releases/download/guop2280-states-2026-12-06-chum/5bd025d6d97d240077908544a5314fa1312404d42c93a847675d619b77c61201.tt.gz",
+   "gz_sha256": "5bd025d6d97d240077908544a5314fa1312404d42c93a847675d619b77c61201",
+   "gz_bytes": 47469970,
+   "state_sha256": "2df29f605543d3ce833120f74010ec38cccaaceffc09cea17b23e7ca141cbf66",
+   "state_bytes": 64000096,
+   "carried_search_seconds": 300.0,
+   "work_path": "guop2280/kwang/state.tt",
+   "note": "2026-12-06 새 2,280단어 사전, 면 → 면벨벳 → 벳짚 → 짚홰 → 홰꾼 → 꾼둑 → 둑슨 → 슨몽 → 몽둥이춤 뒤 춤 자리(처음 면을 받은 쪽 차례, 탐색 300초)와, 이어서 춤꾼 → 꾼둑꾼둑 → 둑지꽝 뒤 꽝 자리(상대 차례, 탐색 300초) 상태. 둘 다 미확정",
+   "staged": "2026-12-06 14:23:46",
+   "uploaded_verified": "2026-12-06 14:25:39",
+   "position": {
+    "initial_syllable": "면",
+    "history": [
+     "면벨벳",
+     "벳짚",
+     "짚홰",
+     "홰꾼",
+     "꾼둑",
+     "둑슨",
+     "슨몽",
+     "몽둥이춤",
+     "춤꾼",
+     "꾼둑꾼둑",
+     "둑지꽝"
+    ]
+   },
+   "position_sha256": "599410cceecb69aa3a68d608d88bd7dbbe21da43dcf94a843e68f80e61a74139",
+   "input_sha256": "56dc747c7877214e7ff779823b265d3e19625f94e5fe67045a1cb16eeddb0b2e"
   }
  ]
 }
