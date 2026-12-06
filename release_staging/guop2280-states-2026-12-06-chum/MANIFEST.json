@@ -1,0 +1,38 @@
+{
+ "release_tag": "guop2280-states-2026-12-06-chum",
+ "files": {
+  "281e285d5b3277de4c8b365a62df75e8a5249db34585b838150a960e3f97031e.tt.gz": {
+   "sha256": "281e285d5b3277de4c8b365a62df75e8a5249db34585b838150a960e3f97031e",
+   "bytes": 181927726,
+   "state_sha256": "18293ea63a89bb23fe0621473a0bdd7f6619ec28e41cf48d644f37eb35a8889c",
+   "work_path": "guop2280/mong_chum/state.tt",
+   "carried_search_seconds": 300.0,
+   "parts": [
+    {
+     "name": "281e285d5b3277de4c8b365a62df75e8a5249db34585b838150a960e3f97031e.tt.gz.part01",
+     "sha256": "180a7f558cc2affcb17c066de249e6fce10e2ce27cd0fbe6687908ef88f871ce",
+     "bytes": 90000000
+    },
+    {
+     "name": "281e285d5b3277de4c8b365a62df75e8a5249db34585b838150a960e3f97031e.tt.gz.part02",
+     "sha256": "2fa9d36656b275e9d4674774886e58f6380efc29924e8fe329baf0d1cea09ada",
+     "bytes": 90000000
+    },
+    {
+     "name": "281e285d5b3277de4c8b365a62df75e8a5249db34585b838150a960e3f97031e.tt.gz.part03",
+     "sha256": "23be7a2a74bb93f3a4d4e629458f991ff7e4fb3f1f5530e1e0fab49e937d5dba",
+     "bytes": 1927726
+    }
+   ]
+  },
+  "5bd025d6d97d240077908544a5314fa1312404d42c93a847675d619b77c61201.tt.gz": {
+   "sha256": "5bd025d6d97d240077908544a5314fa1312404d42c93a847675d619b77c61201",
+   "bytes": 47469970,
+   "state_sha256": "2df29f605543d3ce833120f74010ec38cccaaceffc09cea17b23e7ca141cbf66",
+   "work_path": "guop2280/kwang/state.tt",
+   "carried_search_seconds": 300.0
+  }
+ },
+ "file_count": 2,
+ "total_bytes": 229397696
+}
