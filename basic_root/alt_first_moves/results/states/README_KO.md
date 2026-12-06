@@ -127,6 +127,8 @@
 | `guop2280-states-2026-12-05-hyeong` | 면 받음, 면겅 | `guop2280/geong_line/형식시험/state.tt` | 60 | 45 | 2026-12-05 15:47:36 | ? |
 | `guop2280-states-2026-12-05-hyeong` | 면 받음, 면겅 | `guop2280/geong_line/형애긍/state.tt` | 60 | 46 | 2026-12-05 15:47:36 | ? |
 | `guop2280-states-2026-12-05-hyeong` | 면 받음, 면겅 | `guop2280/geong_line/형촉/state.tt` | 60 | 45 | 2026-12-05 15:47:36 | ? |
+| `guop2280-states-2026-12-06-chum` | 면 받음, 면벨벳 | `guop2280/kwang/state.tt` | 300 | 47 | 2026-12-06 14:25:39 | ? |
+| `guop2280-states-2026-12-06-chum` | 면 받음, 면벨벳 | `guop2280/mong_chum/state.tt` | 300 | 182 | 2026-12-06 14:25:39 | ? |
 | `guop3683-states-2026-11-28a` | 면 받음, 단어 없음(원본) | `guop3683_A1/면/state.tt` | 600 | 183 | 2026-11-28 14:08:25 | 원본 미완성 |
 | `guop3683-states-2026-11-28a` | 팰 받음, 단어 없음(원본) | `guop3683_A1/팰/state.tt` | 600 | 48 | 2026-11-28 14:08:25 | 원본 미완성 |
 | `guop3683-states-2026-11-29-myeonbeot` | 면 받음, 면벚 | `guop3683_myeonbeot/p_ip/state.tt` | 600 | 183 | 2026-11-29 23:18:27 | ? |
