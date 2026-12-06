@@ -89,10 +89,15 @@ class Actor:
         self.sits.append((t0, t1))
 
     def expr(self, t0, t1, name, k=1.0, ramp=0.25):
-        """Wear a named expression from t0 to t1, easing in and out over ramp seconds.
-        Later-starting ones are laid over earlier ones, so a whole-scene base expression
-        can be broken by short reactions. Once an actor has any, smile / worry from
-        eyes() no longer shape its eyes (open= still squeezes them, as do blinks)."""
+        """Wear a named expression (faces.py) from t0 to t1, easing in and out over ramp
+        seconds. Later-starting ones are laid over earlier ones, so a whole-scene base
+        expression can be broken by short reactions. k scales how strongly it shows; it
+        only weakens expressions of the same kind of eye as what is under it (a change to
+        closed arcs, X and the like is always made in full). Once an actor has any, eyes()
+        no longer shapes its eyes; blinks still do."""
+        if name not in faces.EXPR:
+            raise KeyError(f'no expression {name!r}')
+        ramp = max(1e-3, min(ramp, (t1 - t0) / 2))
         self.exprs.append((t0, t1, name, k, ramp))
 
     def face_at(self, t):
@@ -100,9 +105,10 @@ class Actor:
             return None
         f = faces.EXPR['neutral']
         for t0, t1, name, k, ramp in sorted(self.exprs, key=lambda e: e[0]):
-            w = k * ease(t, t0, t0 + ramp) * (1 - ease(t, t1 - ramp, t1))
-            if w > 0:
-                f = faces.blend(f, faces.EXPR[name], w)
+            env = ease(t, t0, t0 + ramp) * (1 - ease(t, t1 - ramp, t1))
+            if env > 0:
+                g = faces.EXPR[name]
+                f = faces.blend(f, g, env if faces.kinds_differ(f, g) else k * env)
         return f
 
     def pos(self, t):
@@ -228,10 +234,13 @@ class Actor:
             if k > 0:
                 b.smile += kw.get('smile', 0.0) * k
                 b.worry += kw.get('worry', 0.0) * k
-                b.eye_open += (kw.get('open', 1.0) - 1.0) * k
+                if not self.exprs:
+                    b.eye_open += (kw.get('open', 1.0) - 1.0) * k
         for tb in self.blinks:
             if 0 <= t - tb < 0.2:
                 b.eye_open *= 1 - math.sin(math.pi * (t - tb) / 0.2)
+        if self.exprs:
+            b.fx_side = self.side_at(t)
         b.ground = g - lift
         b._lift = lift
         b._g = g
