@@ -1,0 +1,55 @@
+{
+ "release_tag": "guop2280-states-2026-12-06-n4",
+ "files": {
+  "ad7722107f85920f598ece446a1560316b9552ff5ecece67a7a905c38f1fdf22.tt.gz": {
+   "sha256": "ad7722107f85920f598ece446a1560316b9552ff5ecece67a7a905c38f1fdf22",
+   "bytes": 195864471,
+   "state_sha256": "333fd27d83a09a8b7520ef6ef6fbee743016b1904a4eb8e328ce0a34d5da223f",
+   "work_path": "guop2280/mong_chum/state.tt",
+   "carried_search_seconds": 21082.28,
+   "parts": [
+    {
+     "name": "ad7722107f85920f598ece446a1560316b9552ff5ecece67a7a905c38f1fdf22.tt.gz.part01",
+     "sha256": "787a135cb3b15c41ea179aa3e4e42f6163ec0d66d245de3bca59f6c8a26b5ef1",
+     "bytes": 90000000
+    },
+    {
+     "name": "ad7722107f85920f598ece446a1560316b9552ff5ecece67a7a905c38f1fdf22.tt.gz.part02",
+     "sha256": "72173dba25748fef79b21b49d999af042ad0ae3161dd46e74dfc9c127def60ae",
+     "bytes": 90000000
+    },
+    {
+     "name": "ad7722107f85920f598ece446a1560316b9552ff5ecece67a7a905c38f1fdf22.tt.gz.part03",
+     "sha256": "c66c11944f603ce833df44f6e6534c7a2b87463e431ffe1503a4460ffcf6faf1",
+     "bytes": 15864471
+    }
+   ]
+  },
+  "6c8667b5af12cefc3ade0b1ab0e260fe2eaa82e7802e3ca2edc52fd4b462bdd7.tt.gz": {
+   "sha256": "6c8667b5af12cefc3ade0b1ab0e260fe2eaa82e7802e3ca2edc52fd4b462bdd7",
+   "bytes": 195335961,
+   "state_sha256": "a364a1cfbf060d028ea612167f5148b1a765c82574aac3977ddd5ca8bd9ff6ac",
+   "work_path": "guop2280/kwang/state.tt",
+   "carried_search_seconds": 21082.69,
+   "parts": [
+    {
+     "name": "6c8667b5af12cefc3ade0b1ab0e260fe2eaa82e7802e3ca2edc52fd4b462bdd7.tt.gz.part01",
+     "sha256": "e5d9f1fe95c594a3f501ad27cc4b2267164dabbec6e0cbd2cbc8f7fce7a0964c",
+     "bytes": 90000000
+    },
+    {
+     "name": "6c8667b5af12cefc3ade0b1ab0e260fe2eaa82e7802e3ca2edc52fd4b462bdd7.tt.gz.part02",
+     "sha256": "9e12fc4ee4c2a7ec71c83527a173b56e92c427422af0feb98ba75da752074051",
+     "bytes": 90000000
+    },
+    {
+     "name": "6c8667b5af12cefc3ade0b1ab0e260fe2eaa82e7802e3ca2edc52fd4b462bdd7.tt.gz.part03",
+     "sha256": "d3dad62d97db05e620440fb3027316a99036ead1263bb69a1d0671868f389cd9",
+     "bytes": 15335961
+    }
+   ]
+  }
+ },
+ "file_count": 2,
+ "total_bytes": 391200432
+}
