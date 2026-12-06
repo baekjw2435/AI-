@@ -321,21 +321,27 @@ def build_actors():
     gather = {'lead': (1310, 918), 'poleR': (1190, 892), 'hideR': (1180, 960), 'fire': (1075, 965),
               'stone2': (1040, 884), 'wood': (790, 962), 'stone1': (785, 892), 'poleL': (690, 904),
               'hideL': (575, 940), 'parent': (450, 950), 'child': (385, 962)}
-    x = 1000.0
+    # they come in two loose files, one a little behind the other, so what one carries
+    # trailing at its side lies below the face of the one behind, or behind that one
+    # (each takes the file on the side of where it is going, so no one crosses another)
+    file_g = {k: (950.0 if k in ('hideR', 'fire', 'wood', 'hideL') else 902.0) for k in order}
+    file_g['child'] = 962.0                                  # at the parent's side
+    gap = {'parent': 0.9, 'hideR': 1.75}                     # room for the roll behind it
+    x = 1090.0
     for i, k in enumerate(order):
-        a = Actor(k, sizes[k], x, 925.0, speed=1.0, seed=11 + i)
+        a = Actor(k, sizes[k], x, file_g[k], speed=1.0, seed=11 + i)
         acts[k] = a
-        x -= bw(925, 1.0) * (1.22 if k != 'parent' else 0.9)
+        x -= bw(925, 1.0) * gap.get(k, 1.22)
     # arriving: along the terrace, then each veers to its place in a loose ring
     for k in order:
         a = acts[k]
         gx_, gg = gather[k]
         if k == 'child':
             a.speed = 1.8
-            a.walk(0.0, gx_ - 40, 928, hop=0.12)
+            a.walk(0.0, gx_ - 40, file_g[k], hop=0.12)
             a.walk(a.t, gx_, gg, hop=0.12)
         else:
-            a.walk(0.0, gx_ - 45, 925.0)
+            a.walk(0.0, gx_ - 45, file_g[k])
             a.walk(a.t, gx_, gg)
     lead = acts['lead']
     lead.face(lead.t + 0.15, -40)                            # turns to the band
@@ -357,13 +363,13 @@ def build_actors():
 
     # the shelters: carriers take their bundles to the places
     for k, (px, pg), t0 in (('poleL', (612, 874), 7.8), ('hideL', (190, 924), 7.9),
-                            ('poleR', (1238, 908), 7.7), ('hideR', (1708, 922), 7.75)):
+                            ('poleR', (1290, 876), 7.7), ('hideR', (1708, 922), 7.75)):
         a = acts[k]
         a.walk(t0, px, pg, speed=F)
         site = sL if k.endswith('L') else sR
         a.face_point(a.t + 0.05, site[0], site[1] - 40)
         a.look(a.t, 0.06)
-    lead.walk(8.6, 1140, 860, speed=1.2)                    # out of the pole carrier's way, behind the fire maker
+    lead.walk(7.85, 1172, 925, speed=1.2)                   # out of the poles' way
     lead.face_point(lead.t + 0.05, *HEARTH)
     lead.look(lead.t, -0.03)
     # cobbles for the hearth from the gravel bank below the brink
@@ -389,8 +395,8 @@ def build_actors():
     acts['fire'].eyes(16.5, 18.8, smile=1.0)
 
     # then everyone settles round the fire
-    spots = {'lead': 128, 'poleR': 100, 'wood': -160, 'stone1': -175, 'stone2': 170}
-    starts = {'lead': 15.4, 'poleR': 14.3, 'wood': 13.3, 'stone1': 12.0, 'stone2': 11.9}
+    spots = {'lead': 128, 'wood': -160, 'stone1': -175, 'stone2': 170}
+    starts = {'lead': 13.9, 'wood': 13.3, 'stone1': 12.8, 'stone2': 11.9}
     for k, th in spots.items():
         a = acts[k]
         px, pg = ring(th)
@@ -407,6 +413,9 @@ def build_actors():
     acts['hideL'].face_point(14.3, *HEARTH)
     acts['hideL'].look(14.3, -0.02)
     acts['hideL'].sit(14.6)
+    acts['poleR'].face_point(14.3, *HEARTH)                   # stays by its shelter, facing the fire
+    acts['poleR'].look(14.3, -0.03)
+    acts['poleR'].sit(14.5)
     acts['hideR'].walk(14.4, 1688, 936, speed=1.2)            # stays by its shelter, facing the fire
     acts['hideR'].face_point(acts['hideR'].t + 0.05, *HEARTH)
     acts['hideR'].sit(acts['hideR'].t + 0.2)
@@ -424,9 +433,9 @@ def build_actors():
     ch.eyes(10.6, 14.0, smile=0.8)
     par.walk(9.9, 690, 970, speed=1.2)                       # beside the wood carrier
     par.face_point(par.t + 0.05, *HEARTH)
-    par.walk(13.4, 765, 972, speed=1.0)                      # closer, once the wood is laid
+    par.walk(13.4, 790, 975, speed=1.0)                      # closer, once the wood is laid
     par.face_point(par.t + 0.05, *HEARTH)
-    ch.walk(13.9, 700, 978, hop=0.2, dur=0.6)                # after it, in front
+    ch.walk(13.9, 690, 980, hop=0.2, dur=0.6)                # after it, at its side
     ch.face_point(14.4, *HEARTH)
     ch.look(14.4, 0)
     par.sit(par.t + 0.2, 18.5)
@@ -434,8 +443,8 @@ def build_actors():
     # seated balls, then one big hop down the bank (high enough to clear its edge)
     CX = 727                                                 # the open way through the ring
     ICE = (716, 741)
-    ch.walk(17.2, CX, 905, hop=0.22, dur=0.6)
-    ch.walk(ch.t, CX - 2, 842, hop=0.22, dur=0.42)
+    ch.walk(17.2, 716, 922, hop=0.22, dur=0.5)
+    ch.walk(ch.t, CX - 2, 842, hop=0.22, dur=0.5)
     ch.walk(ch.t, ICE[0], ICE[1], hop=0.95, dur=0.42)
     ch.eyes(17.1, ch.t + 0.6, smile=1.2)
     ch.walk(ch.t + 0.1, ICE[0] + 13, ICE[1] - 2, hop=0.15, dur=0.3)   # a little stamp on the ice
@@ -456,17 +465,17 @@ def build_actors():
     par.eyes(19.4, par.t + 1.3, worry=1.0)
     tcall = max(par.t, tc) + 0.4
     ch.face_point(tcall, *BANK)
-    ch.walk(tcall + 0.3, BANK[0] + 40, BANK[1] - 5, hop=0.22, dur=0.42)   # to the parent
+    ch.walk(tcall + 0.3, BANK[0] + 45, BANK[1] + 6, hop=0.22, dur=0.42)   # to the parent, in front of it
     ch.face_point(ch.t + 0.02, *BANK)
     ch.eyes(ch.t - 0.3, ch.t + 1.2, worry=0.5, open=0.9)
     par.eyes(ch.t, ch.t + 1.6, smile=0.9)
     t_back = ch.t + 0.7
     ch.walk(t_back, CX - 3, 842, hop=0.95, dur=0.42)          # back up the bank, the child first
-    ch.walk(ch.t, CX, 905, hop=0.2, dur=0.5)
-    ch.walk(ch.t, 700, 978, hop=0.12, dur=0.7)
+    ch.walk(ch.t, 716, 922, hop=0.2, dur=0.5)
+    ch.walk(ch.t, 690, 980, hop=0.12, dur=0.6)
     par.walk(t_back + 0.45, CX - 3, 842, hop=0.6, dur=0.42)
     par.walk(par.t, CX, 905, speed=1.5)
-    par.walk(par.t, 765, 972, speed=1.5)
+    par.walk(par.t, 790, 975, speed=1.5)
     par.face_point(par.t + 0.05, *HEARTH)
     ch.face_point(ch.t + 0.05, *HEARTH)
     par.sit(par.t + 0.2)
@@ -477,12 +486,13 @@ def build_actors():
     lead.look(24.6, 0.08)
     acts['poleR'].talk(25.4, 26.6, 0.025)
     # a hide being scraped by the third shelter (seen as the camera pulls back)
-    acts['scraper'] = Actor('scraper', 0.99, 2000, 964, yaw=-40, seed=99)
-    acts['scraper'].look(0, -0.05)
+    acts['scraper'] = Actor('scraper', 0.99, 2010, 960, yaw=-62, seed=99)
+    acts['scraper'].look(0, -0.09)                           # down at the hide
     acts['scraper'].sit(0.0)
-    acts['scraper'].talk(0.0, DUR, 0.012)                      # the small rocking of the work
-    acts['scraper'].face(26.5, -10)
-    acts['scraper'].face(27.6, -40)
+    acts['scraper'].face(26.9, -25)                          # a glance at the camp
+    acts['scraper'].look(26.9, -0.02)
+    acts['scraper'].face(27.9, -62)
+    acts['scraper'].look(27.9, -0.09)
     for a in acts.values():
         a.bake()
     return acts
@@ -609,8 +619,8 @@ class Shelter:
                 continue
             p0, p1 = self.flight(b, tip, k, src)
             draw_pole(ctx, p0, p1, D)
+        ax, ay = self.apex
         if cover > 0:
-            ax, ay = self.apex
             front_y = ay + (self.g + self.ry - ay) * cover
             ctx.save()
             ctx.rectangle(self.cx - 3 * self.rx, ay - D, 6 * self.rx, front_y - ay + D)
@@ -687,15 +697,10 @@ class Shelter:
             ctx.set_line_join(cairo.LINE_JOIN_ROUND)
             ctx.stroke()
             ctx.restore()
-            if cover < 1:                                    # the rolled edge still unfolding
-                yy = front_y
-                ctx.save()
-                self.cover_path(ctx)
-                ctx.clip()
-                ctx.rectangle(self.cx - 3 * self.rx, yy - 0.09 * D, 6 * self.rx, 0.12 * D)
-                ctx.set_source_rgb(*mix(self.cols[1], INK, 0.35))
-                ctx.fill()
-                ctx.restore()
+            if cover < 1:                                    # the roll, still unrolling down
+                x, y, rx = self.roll_at(self.roll_u(cover))
+                draw_hide_roll(ctx, x, y, rx, ROLL_RY * D, -0.15 * (1 - smoothstep(clamp01(cover * 3))),
+                               D, alpha=clamp01((1 - cover) / 0.12))
             # the pole tips above the cover
             for th, b, tip in self.poles:
                 ax, ay = self.apex
@@ -708,6 +713,7 @@ class Shelter:
             bx, by = self.base(th)
             drop = (1 - smoothstep(k)) * 0.6 * D
             draw_stone(ctx, bx, by - r * 0.25 - drop, r, col)
+        draw_stone(ctx, self.anchor[0], self.anchor[1], 0.22 * D, STONES[2])
         if guy_k > 0:
             ax, ay = self.apex
             s = 1 if self.anchor[0] > self.cx else -1
@@ -720,13 +726,22 @@ class Shelter:
             ctx.set_source_rgb(*hexrgb('#3a2e22'))
             ctx.set_line_width(max(1.0, 0.018 * D))
             ctx.stroke()
-            ak = smoothstep(clamp01(guy_k * 2.5))                # the anchor stone drops in first
-            ctx.save()
-            ctx.push_group()
-            draw_stone(ctx, self.anchor[0], self.anchor[1] - (1 - ak) * 0.8 * D, 0.22 * D, STONES[2])
-            ctx.pop_group_to_source()
-            ctx.paint_with_alpha(clamp01(guy_k * 6))
-            ctx.restore()
+
+    def roll_u(self, cover):
+        """How far down the cone (0 apex, 1 base) the roll is: it waits where it landed
+        while the cover spreads from the top down to it, then goes down with the edge."""
+        return max(ROLL_U0, cover)
+
+    def roll_at(self, u):
+        """The roll at the cover's unrolling edge: centre and half length."""
+        ax, ay = self.apex
+        y = ay + (self.g + self.ry - ay) * u
+        x = self.cx + (ax - self.cx) * (1 - min(1.0, u))
+        if y <= self.g:
+            hw = self.rx * (y - ay) / (self.g - ay)
+        else:                                                # round the front of the foot
+            hw = self.rx * math.sqrt(max(0.0, 1 - ((y - self.g) / self.ry) ** 2))
+        return x, y, max(ROLL_RX * self.D, hw * 1.04)
 
     def flight(self, b, tip, k, src):
         """Pole ends while flying from its bundle (src: (x, y, angle, length)) into place."""
@@ -814,12 +829,25 @@ def draw_roll(ctx, actor, t, key):
     D = S.D
     x, y = carried_at(actor, t, D, dy=0.4, side=-0.9)
     k = ease(t, c0 - 0.45, c0)
-    x = x + (S.apex[0] - x) * k
-    y = y + (S.apex[1] + 0.15 * D - y) * k - math.sin(math.pi * k) * 0.5 * D
-    rx, ry = 0.55 * D * (1 - 0.5 * k), 0.17 * D
+    lx, ly, lrx = S.roll_at(ROLL_U0)                         # where the cone takes it over
+    x = x + (lx - x) * k
+    y = y + (ly - y) * k - math.sin(math.pi * k) * 0.5 * D
+    rx = 0.55 * D + (lrx - 0.55 * D) * k
+    draw_hide_roll(ctx, x, y, rx, ROLL_RY * D, -0.15, D)
+
+
+ROLL_U0 = 0.16                                               # the roll lands this far down the cone
+ROLL_RX, ROLL_RY = 0.3, 0.17
+
+
+def draw_hide_roll(ctx, x, y, rx, ry, rot, D, alpha=1.0):
+    if alpha <= 0:
+        return
     ctx.save()
+    if alpha < 1:
+        ctx.push_group()
     ctx.translate(x, y)
-    ctx.rotate(-0.15)
+    ctx.rotate(rot)
     ctx.rectangle(-rx, -ry, 2 * rx, 2 * ry)
     ctx.set_source_rgb(*HIDES[1])
     ctx.fill_preserve()
@@ -840,6 +868,9 @@ def draw_roll(ctx, actor, t, key):
     ctx.fill_preserve()
     ctx.set_source_rgb(*INK)
     ctx.stroke()
+    if alpha < 1:
+        ctx.pop_group_to_source()
+        ctx.paint_with_alpha(alpha)
     ctx.restore()
 
 
@@ -1135,47 +1166,140 @@ def draw_crack(ctx, t):
         ctx.stroke()
 
 
-def draw_scraping(ctx, t):
-    """By the third shelter: a hide pegged out on the ground and an end-scraper at work."""
-    a = A['acts']['scraper']
-    b = a.ball(t)
+SCRAPE_HZ = 1.15                                             # pull strokes a second
+
+
+def scrape_phase(t):
+    """0..1 through one stroke: a pull towards the ball (to 0.62), then lifted and back."""
+    return (t * SCRAPE_HZ) % 1.0
+
+
+def scrape_lean(t):
+    """How far the ball leans into the pull: 0 .. 1."""
+    p = scrape_phase(t)
+    return smoothstep(p / 0.62) if p < 0.62 else 1 - smoothstep((p - 0.62) / 0.38)
+
+
+def hide_spot(b):
     D = b.width
-    hx, hy = b.x - 0.95 * D, b.ground + 0.1 * D             # on its left, before the door
+    return b.x - 1.22 * D, b.ground + 0.2 * D, D           # on its left, on the snow
+
+
+def draw_pegged_hide(ctx, t, b):
+    """A hide pegged out flesh side up: a skin's outline with its leg flaps, the hairy rim
+    showing, a pale band where it has been scraped, a peg at each flap."""
+    hx, hy, D = hide_spot(b)
+    L, Wd = 0.6 * D, 0.5 * D                                 # half length, half width (before flattening)
+    fy = (hy - YH) / 900                                     # flattened as the ground is there
+    pts = []
+    rnd = random.Random(7)
+    flaps = (25, 155, 205, 335, 90, 270)                     # legs at the corners, neck and tail
+    for i in range(48):
+        a = 2 * math.pi * i / 48
+        deg = math.degrees(a)
+        r = 1.0 + 0.04 * math.sin(5 * a + 1.3) + rnd.uniform(-0.02, 0.02)
+        for fd in flaps:
+            dd = (deg - fd + 180) % 360 - 180
+            r += 0.2 * math.exp(-(dd / 9.0) ** 2)
+        pts.append((hx + math.cos(a) * L * r, hy + math.sin(a) * Wd * r * fy))
+    def outline():
+        ctx.move_to(*pts[0])
+        for q in pts[1:]:
+            ctx.line_to(*q)
+        ctx.close_path()
+    # its shadow-softened edge on the snow
     ctx.save()
-    ctx.translate(hx, hy)
-    ctx.scale(1, 0.32)
-    ctx.move_to(-0.5 * D, 0)
-    ctx.curve_to(-0.45 * D, -0.6 * D, 0.45 * D, -0.7 * D, 0.55 * D, -0.05 * D)
-    ctx.curve_to(0.5 * D, 0.55 * D, -0.4 * D, 0.65 * D, -0.5 * D, 0)
-    ctx.restore()
-    ctx.set_source_rgb(*hexrgb('#b08a60'))
+    outline()
+    ctx.set_source_rgb(*hexrgb('#6e5236'))                   # the hair showing at the rim
     ctx.fill_preserve()
     ctx.set_source_rgb(*INK)
     ctx.set_line_width(outline_w(D))
     ctx.stroke()
-    for px_, py_ in ((-0.5, 0), (0.55, -0.02), (0, -0.2), (0.05, 0.19)):
-        ctx.move_to(hx + px_ * D, hy + py_ * D)
-        ctx.line_to(hx + px_ * D, hy + py_ * D - 0.08 * D)
-        ctx.set_source_rgb(*POLE_DARK)
-        ctx.set_line_width(0.03 * D)
+    ctx.restore()
+    # flesh side, inset from the rim
+    ctx.save()
+    ctx.translate(hx, hy)
+    ctx.scale(0.86, 0.8)
+    ctx.translate(-hx, -hy)
+    outline()
+    ctx.restore()
+    ctx.set_source_rgb(*hexrgb('#d9c4a0'))
+    ctx.fill()
+    # the scraped band (paler), along the strokes
+    ctx.save()
+    ctx.translate(hx + 0.2 * D, hy)
+    ctx.scale(0.34 * D, 0.14 * D)
+    ctx.arc(0, 0, 1, 0, 2 * math.pi)
+    ctx.restore()
+    ctx.set_source_rgba(*hexrgb('#efe4cc'), 0.9)
+    ctx.fill()
+    # pegs at the flaps
+    for fd in flaps[:4]:
+        a = math.radians(fd)
+        px_, py_ = hx + math.cos(a) * L * 1.12, hy + math.sin(a) * Wd * 1.12 * fy
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(px_, py_ + 0.01 * D)
+        ctx.line_to(px_ + 0.015 * D, py_ - 0.13 * D)
+        ctx.set_source_rgb(*INK)
+        ctx.set_line_width(0.05 * D + 2 * outline_w(D))
+        ctx.stroke_preserve()
+        ctx.set_source_rgb(*POLE)
+        ctx.set_line_width(0.05 * D)
         ctx.stroke()
-    s = math.sin(t * 5.0)
-    sx_, sy_ = hx + s * 0.25 * D, hy - 0.12 * D - abs(math.cos(t * 5.0)) * 0.05 * D
-    ctx.move_to(sx_ - 0.07 * D, sy_)
-    ctx.line_to(sx_ + 0.05 * D, sy_ - 0.04 * D)
-    ctx.line_to(sx_ + 0.08 * D, sy_ + 0.02 * D)
+
+
+def draw_scraper_tool(ctx, t, b):
+    """A flint end-scraper drawn over the hide towards the ball, then lifted and taken back;
+    curls of scraped fat left along the way."""
+    hx, hy, D = hide_spot(b)
+    p = scrape_phase(t)
+    x0, x1 = hx - 0.12 * D, hx + 0.52 * D                     # the stroke, towards the ball
+    if p < 0.62:
+        u = smoothstep(p / 0.62)
+        x, lift = x0 + (x1 - x0) * u, 0.0
+    else:
+        u = smoothstep((p - 0.62) / 0.38)
+        x, lift = x1 + (x0 - x1) * u, math.sin(math.pi * u)
+    y = hy - 0.07 * D - lift * 0.16 * D
+    # scraped curls: a few flecks behind the tool on this pull
+    if p < 0.62:
+        rnd = random.Random(int(t * SCRAPE_HZ))
+        for j in range(4):
+            fx = x0 + (x - x0) * rnd.uniform(0.2, 0.95)
+            ctx.arc(fx, hy - 0.01 * D + rnd.uniform(-0.04, 0.04) * D, 0.018 * D, 0, 2 * math.pi)
+            ctx.set_source_rgba(*hexrgb('#f6efdd'), 0.9)
+            ctx.fill()
+    # the scraper: a thick flake, its working end down
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(-0.35 + 0.25 * lift)
+    w2, h2 = 0.15 * D, 0.085 * D
+    ctx.move_to(-w2, -h2 * 0.6)
+    ctx.curve_to(-w2 * 0.3, -h2 * 1.3, w2 * 0.7, -h2 * 1.1, w2, -h2 * 0.1)
+    ctx.curve_to(w2 * 1.05, h2 * 0.7, w2 * 0.5, h2 * 1.05, 0, h2)
+    ctx.curve_to(-w2 * 0.6, h2 * 0.95, -w2 * 1.1, h2 * 0.3, -w2, -h2 * 0.6)
     ctx.close_path()
-    ctx.set_source_rgb(*hexrgb('#4b4d55'))
+    g = cairo.LinearGradient(0, -h2, 0, h2)
+    g.add_color_stop_rgb(0, *hexrgb('#c3c9cf'))
+    g.add_color_stop_rgb(1, *hexrgb('#7f8892'))
+    ctx.set_source(g)
     ctx.fill_preserve()
     ctx.set_source_rgb(*INK)
+    ctx.set_line_width(outline_w(D))
     ctx.stroke()
+    ctx.move_to(-w2 * 0.4, -h2 * 0.5)                          # a flake scar
+    ctx.curve_to(-w2 * 0.1, -h2 * 0.1, w2 * 0.3, -h2 * 0.2, w2 * 0.55, -h2 * 0.55)
+    ctx.set_source_rgba(1, 1, 1, 0.45)
+    ctx.set_line_width(max(1.0, 0.012 * D))
+    ctx.stroke()
+    ctx.restore()
 
 
 # ============================================================ build and render
 
 def build():
     A['set'] = RS.build_set(keep_clear=[(HEARTH[0], HEARTH[1], 200, 40), (415, 898, 220, 30), (1470, 890, 220, 30),
-                                        (1960, 900, 200, 30)],
+                                        (1960, 900, 200, 30), (1850, 985, 130, 25)],
                                 fg_skip=(100, 2200))
     A['sky'] = RS.Sky()
     A['film'] = FilmLook(W, H, bar=BAR, grain=2.0, vignette=0.34)
@@ -1209,13 +1333,17 @@ class Item:
 def draw_actor(ctx, k, a, t):
     if k in ('poleL', 'poleR'):                              # carried behind the ball
         draw_bundle(ctx, a, t, k[-1])
-    draw_actor_ball(ctx, a.ball(t))
+    b = a.ball(t)
+    if k == 'scraper':
+        draw_pegged_hide(ctx, t, b)
+        b.x -= 0.05 * b.width * scrape_lean(t)               # leaning into the pull
+    draw_actor_ball(ctx, b)
     if k in ('hideL', 'hideR'):
         draw_roll(ctx, a, t, k[-1])
     if k == 'wood':
         draw_wood_carried(ctx, t)
     if k == 'scraper':
-        draw_scraping(ctx, t)
+        draw_scraper_tool(ctx, t, a.ball(t))
     if k in ('stone1', 'stone2'):
         draw_carried_stones(ctx, a, t)
 
@@ -1247,7 +1375,7 @@ def scene_items(t):
         gc = acts[CARRY[key][0]].pos(POLE_T0[key])[1]
         for i, (k, src) in enumerate(poles):
             if 0 < k < 1:
-                g = gc + (S.g - gc) * smoothstep(k)
+                g = gc + (S.g - gc) * smoothstep(clamp01((k - 0.55) / 0.45))
                 out.append(Item('P%s%d' % (key, i), (g, 0.9),
                                 lambda ctx, S=S, i=i, k=k, src=src:
                                 draw_pole(ctx, *S.flight(S.poles[i][1], S.poles[i][2], k, src),
