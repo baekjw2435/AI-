@@ -581,14 +581,9 @@ def build_river(cliff, seed=7):
         ctx.set_source_rgb(*mix(LATE['ice'], LATE['ice_shade'], rnd.uniform(0.3, 0.6)))
         ctx.fill()
     # driftwood and bare willow on the bars
+    rw = random.Random(seed + 1)
     for x, y, ln, a in ((260, 706, 70, -0.06), (1180, 714, 95, 0.05), (1820, 622, 50, 0.1), (-120, 625, 40, -0.1)):
-        ctx.save()
-        ctx.translate(sx(x), sy(y))
-        ctx.rotate(a)
-        ctx.rectangle(-ln / 2, -2.5 * (y - YH) / 200, ln, 5 * (y - YH) / 200)
-        ctx.restore()
-        ctx.set_source_rgb(*mix(LATE['gravel_lit'], DAWN['grass_dark'], 0.45))
-        ctx.fill()
+        driftwood(ctx, sx(x), sy(y), ln, a, 5 * (y - YH) / 200, rw)
     bare_d, bare_l = mix(DAWN['grass_dark'], LATE['lime_deep'], 0.4), mix(DAWN['grass_lit'], LATE['sun_glow'], 0.3)
     for _ in range(30):
         x = rnd.uniform(-OX, W + OX)
@@ -627,6 +622,56 @@ def river_shimmer(R, t, sun_x, warm=1.0, current=26.0):
 
 # ============================================================ the gravel bank
 
+def driftwood(ctx, x, y, ln, a, th, rnd):
+    """A bleached log lying on the gravel: tapered, rounded ends, lit from above, a few bark
+    cracks, a broken branch stub and a soft shadow under it (canvas coordinates)."""
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(a)
+    sh = cairo.RadialGradient(0, 0, 0, 0, 0, 1)
+    sh.add_color_stop_rgba(0, 0.12, 0.11, 0.12, 0.35)
+    sh.add_color_stop_rgba(1, 0.12, 0.11, 0.12, 0)
+    ctx.save()
+    ctx.translate(0, th * 0.55)
+    ctx.scale(ln * 0.58, th * 0.9)
+    ctx.arc(0, 0, 1, 0, 2 * math.pi)
+    ctx.set_source(sh)
+    ctx.fill()
+    ctx.restore()
+    r0, r1 = th / 2, th * 0.36                             # thicker at the root end
+    ctx.move_to(-ln / 2, -r0)
+    ctx.curve_to(-ln / 6, -r0 * 1.04, ln / 6, -r1 * 1.1, ln / 2, -r1)
+    ctx.curve_to(ln / 2 + r1 * 0.8, -r1 * 0.5, ln / 2 + r1 * 0.8, r1 * 0.5, ln / 2, r1)
+    ctx.curve_to(ln / 6, r1 * 1.1, -ln / 6, r0 * 1.04, -ln / 2, r0)
+    ctx.curve_to(-ln / 2 - r0 * 0.9, r0 * 0.5, -ln / 2 - r0 * 0.9, -r0 * 0.5, -ln / 2, -r0)
+    ctx.close_path()
+    g = cairo.LinearGradient(0, -r0, 0, r0)
+    g.add_color_stop_rgb(0, *mix(LATE['gravel_lit'], (0.95, 0.9, 0.82), 0.35))
+    g.add_color_stop_rgb(0.45, *mix(LATE['gravel_lit'], DAWN['grass_dark'], 0.35))
+    g.add_color_stop_rgb(1, *mix(LATE['gravel_lit'], DAWN['grass_dark'], 0.75))
+    ctx.set_source(g)
+    ctx.fill_preserve()
+    ctx.set_source_rgba(0.16, 0.13, 0.12, 0.55)
+    ctx.set_line_width(max(0.6, th * 0.08))
+    ctx.stroke()
+    ctx.set_line_width(max(0.5, th * 0.06))
+    for _ in range(max(2, int(ln / 30))):                   # cracks along the grain
+        u = rnd.uniform(-0.42, 0.38) * ln
+        v = rnd.uniform(-0.25, 0.2) * th
+        ctx.move_to(u, v)
+        ctx.line_to(u + rnd.uniform(0.12, 0.25) * ln, v + rnd.uniform(-0.06, 0.06) * th)
+        ctx.set_source_rgba(0.2, 0.16, 0.13, 0.45)
+        ctx.stroke()
+    u = rnd.uniform(-0.1, 0.25) * ln                       # a broken branch stub
+    ctx.move_to(u, -r0 * 0.7)
+    ctx.line_to(u + th * 0.5, -r0 * 0.7 - th * 0.75)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.set_line_width(th * 0.28)
+    ctx.set_source_rgb(*mix(LATE['gravel_lit'], DAWN['grass_dark'], 0.55))
+    ctx.stroke()
+    ctx.restore()
+
+
 def build_gravel(sp, seed=9):
     """Our side of the river bed: the gravel bank below the terrace's brink."""
     rnd = random.Random(seed)
@@ -640,14 +685,9 @@ def build_gravel(sp, seed=9):
     s = rgba_surface(np.clip(rgb, 0, 1), alpha.astype(np.float32), full_h=CH, y0=sy(y0))
     ctx = cairo.Context(s)
     cobbles(ctx, rnd, NEAR_WATER + 2, BRINK + 24, int(CW * 0.6), 4.6)
+    rw = random.Random(seed + 1)
     for x, y, ln, a in ((380, 772, 120, -0.08), (1310, 786, 160, 0.05), (2050, 768, 90, 0.1)):
-        ctx.save()
-        ctx.translate(sx(x), sy(y))
-        ctx.rotate(a)
-        ctx.rectangle(-ln / 2, -5, ln, 10)
-        ctx.restore()
-        ctx.set_source_rgb(*mix(LATE['gravel_lit'], DAWN['grass_dark'], 0.45))
-        ctx.fill()
+        driftwood(ctx, sx(x), sy(y), ln, a, 11.0, rw)
     return s
 
 
@@ -765,8 +805,9 @@ def build_terrace(sp, seed=21, keep_clear=()):
     return s, brink
 
 
-def build_fg(sp, seed=33):
-    """Out-of-focus grass along the bottom, revealed as the camera pulls back."""
+def build_fg(sp, seed=33, skip=None):
+    """Out-of-focus grass along the bottom, revealed as the camera pulls back. skip: a span
+    of x (scene coordinates) kept clear, where it would only smudge the actors."""
     rnd = random.Random(seed)
     s = canvas()
     ctx = cairo.Context(s)
@@ -774,6 +815,8 @@ def build_fg(sp, seed=33):
         x = rnd.uniform(0, CW)
         spr = sp['tuft'][rnd.randrange(len(sp['tuft']))]
         k = rnd.uniform(0.9, 1.3)
+        if skip and skip[0] < x - OX < skip[1]:
+            continue
         ctx.save()
         ctx.translate(x, sy(rnd.uniform(1050, 1110)))
         ctx.scale(k, k)
@@ -909,7 +952,7 @@ def paint(ctx, surf, cam, D, alpha=1.0):
     ctx.restore()
 
 
-def build_set(keep_clear=()):
+def build_set(keep_clear=(), fg_skip=None):
     sp = make_sprites()
     S = {'sprites': sp}
     S['ridges'] = build_ridges()
@@ -917,5 +960,5 @@ def build_set(keep_clear=()):
     S['river'] = build_river(S['cliff'])
     S['gravel'] = build_gravel(sp)
     S['terrace'], S['brink'] = build_terrace(sp, keep_clear=keep_clear)
-    S['fg'] = build_fg(sp)
+    S['fg'] = build_fg(sp, skip=fg_skip)
     return S

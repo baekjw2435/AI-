@@ -45,7 +45,7 @@ DT = 1 / 120
 TT = np.arange(0.0, DUR + 1.0, DT)
 
 HEARTH = (935.0, 930.0)
-SHELTERS = {'L': (415.0, 898.0, 1.0), 'R': (1470.0, 890.0, 1.0), 'C': (2105.0, 900.0, 0.95)}
+SHELTERS = {'L': (415.0, 898.0, 1.0), 'R': (1470.0, 890.0, 1.0), 'C': (1960.0, 900.0, 0.9)}
 DUSK_TINT = hexrgb('#262d4a')
 GRADE = {'ridges': 0.72, 'cliff': 0.66, 'river': 0.58, 'gravel': 0.54, 'terrace': 0.5, 'fg': 0.6, 'act': 0.3}
 PULL = (23.4, 30.0)
@@ -313,11 +313,13 @@ def ring(theta, rx=318.0, ry=44.0):
 
 def build_actors():
     acts = {}
-    order = ['lead', 'poleR', 'hideR', 'stone2', 'wood', 'fire', 'stone1', 'poleL', 'hideL', 'parent', 'child']
+    order = ['lead', 'poleR', 'hideR', 'fire', 'stone2', 'wood', 'stone1', 'poleL', 'hideL', 'parent', 'child']
     sizes = {'lead': 1.08, 'poleL': 1.0, 'hideL': 0.95, 'fire': 0.97, 'stone1': 1.03, 'wood': 0.94,
              'poleR': 1.02, 'hideR': 0.98, 'stone2': 0.96, 'parent': 1.0, 'child': 0.6}
-    gather = {'lead': (1310, 918), 'poleR': (1190, 892), 'hideR': (1090, 950), 'stone2': (1010, 884),
-              'wood': (950, 962), 'fire': (845, 952), 'stone1': (785, 892), 'poleL': (690, 904),
+    # the hearth's place (x 850-1020) is left clear: the wood carrier waits on its left, the
+    # fire maker on its right
+    gather = {'lead': (1310, 918), 'poleR': (1190, 892), 'hideR': (1180, 960), 'fire': (1075, 965),
+              'stone2': (1040, 884), 'wood': (790, 962), 'stone1': (785, 892), 'poleL': (690, 904),
               'hideL': (575, 940), 'parent': (450, 950), 'child': (385, 962)}
     x = 1000.0
     for i, k in enumerate(order):
@@ -354,14 +356,14 @@ def build_actors():
     F = 1.7                                                  # brisk walking for the jobs
 
     # the shelters: carriers take their bundles to the places
-    for k, (px, pg), t0 in (('poleL', (645, 914), 7.8), ('hideL', (190, 924), 7.9),
+    for k, (px, pg), t0 in (('poleL', (612, 874), 7.8), ('hideL', (190, 924), 7.9),
                             ('poleR', (1238, 908), 7.7), ('hideR', (1708, 922), 7.75)):
         a = acts[k]
         a.walk(t0, px, pg, speed=F)
         site = sL if k.endswith('L') else sR
         a.face_point(a.t + 0.05, site[0], site[1] - 40)
         a.look(a.t, 0.06)
-    lead.walk(8.6, 1120, 900, speed=1.2)
+    lead.walk(8.6, 1140, 860, speed=1.2)                    # out of the pole carrier's way, behind the fire maker
     lead.face_point(lead.t + 0.05, *HEARTH)
     lead.look(lead.t, -0.03)
     # cobbles for the hearth from the gravel bank below the brink
@@ -375,20 +377,20 @@ def build_actors():
     for k in ('stone1', 'stone2'):
         acts[k].look(9.05, -0.02)
     # wood for the fire
-    acts['wood'].walk(11.4, 1060, 958, speed=F)
-    acts['wood'].face_point(acts['wood'].t + 0.05, *HEARTH)
+    acts['wood'].face(10.5, yaw_towards(-170, 18))          # turns to the little one: its wood
+    acts['wood'].face_point(12.3, *HEARTH)                   # swings round to the hearth side, and goes
     acts['fire'].face_point(9.3, *HEARTH)
     acts['fire'].look(9.3, -0.03)
     # the fire maker kneels at the hearth
-    acts['fire'].walk(13.6, HEARTH[0] + 152, HEARTH[1] + 12, speed=1.3)
+    acts['fire'].walk(13.6, HEARTH[0] + 152, HEARTH[1] + 12, speed=1.0)
     acts['fire'].face_point(acts['fire'].t + 0.05, *HEARTH)
     acts['fire'].look(acts['fire'].t, -0.05)
     acts['fire'].eyes(14.7, 16.2, open=0.62)                 # concentrating
     acts['fire'].eyes(16.5, 18.8, smile=1.0)
 
     # then everyone settles round the fire
-    spots = {'lead': 128, 'poleR': 100, 'wood': 156, 'stone2': 180, 'hideL': -152, 'poleL': -124, 'stone1': -98}
-    starts = {'lead': 15.4, 'poleR': 14.3, 'wood': 13.3, 'stone2': 11.9, 'hideL': 14.3, 'poleL': 14.2, 'stone1': 11.8}
+    spots = {'lead': 128, 'poleR': 100, 'wood': -160, 'stone1': -175, 'stone2': 170}
+    starts = {'lead': 15.4, 'poleR': 14.3, 'wood': 13.3, 'stone1': 12.0, 'stone2': 11.9}
     for k, th in spots.items():
         a = acts[k]
         px, pg = ring(th)
@@ -399,55 +401,72 @@ def build_actors():
     for k in ('stone1', 'stone2'):                           # watching the fire being made
         acts[k].face_point(14.9, *HEARTH)
     acts['fire'].sit(acts['fire'].t + 0.2)
+    acts['poleL'].walk(12.95, 630, 918, speed=1.0)            # stays by its shelter, facing the fire
+    acts['poleL'].face_point(acts['poleL'].t + 0.05, *HEARTH)
+    acts['poleL'].sit(acts['poleL'].t + 0.2)
+    acts['hideL'].face_point(14.3, *HEARTH)
+    acts['hideL'].look(14.3, -0.02)
+    acts['hideL'].sit(14.6)
     acts['hideR'].walk(14.4, 1688, 936, speed=1.2)            # stays by its shelter, facing the fire
     acts['hideR'].face_point(acts['hideR'].t + 0.05, *HEARTH)
     acts['hideR'].sit(acts['hideR'].t + 0.2)
     for k in ('hideL', 'wood', 'poleR', 'stone2'):
         acts[k].eyes(16.6, 18.9, smile=0.85)
     acts['poleL'].talk(19.2, 20.2, 0.025)
-    acts['wood'].face_point(19.0, *ring(-124))
+    acts['wood'].face_point(19.0, 640, 900)
     acts['wood'].face_point(20.6, *HEARTH)
 
-    # the parent and the child
+    # the parent and the child (they sit in front, left of the hearth)
     par, ch = acts['parent'], acts['child']
-    par.walk(9.6, 765, 972, speed=1.2)
-    par.face_point(par.t + 0.05, *HEARTH)
-    ch.walk(9.4, 690, 978, hop=0.18, dur=1.5)
+    ch.walk(9.2, 620, 980, hop=0.18, dur=1.5)
     ch.face(ch.t + 0.05, -40)                                # watching the shelters go up
     ch.look(ch.t, 0.06)
     ch.eyes(10.6, 14.0, smile=0.8)
-    ch.walk(12.9, 722, 972, hop=0.2, dur=0.6)
-    ch.walk(13.6, 690, 978, hop=0.2, dur=0.6)
+    par.walk(9.9, 690, 970, speed=1.2)                       # beside the wood carrier
+    par.face_point(par.t + 0.05, *HEARTH)
+    par.walk(13.4, 765, 972, speed=1.0)                      # closer, once the wood is laid
+    par.face_point(par.t + 0.05, *HEARTH)
+    ch.walk(13.9, 700, 978, hop=0.2, dur=0.6)                # after it, in front
     ch.face_point(14.4, *HEARTH)
     ch.look(14.4, 0)
     par.sit(par.t + 0.2, 18.5)
-    # off to the ice, while the others watch the fire take
-    ch.walk(17.2, 655, 852, hop=0.22, dur=0.9)
-    ch.walk(ch.t, 662, 800, hop=0.32, dur=0.4)
-    ch.walk(ch.t, 668, 739, hop=0.22, dur=0.7)
+    # off to the ice while the others watch the fire take: up the open way between the
+    # seated balls, then one big hop down the bank (high enough to clear its edge)
+    CX = 727                                                 # the open way through the ring
+    ICE = (716, 741)
+    ch.walk(17.2, CX, 905, hop=0.22, dur=0.6)
+    ch.walk(ch.t, CX - 2, 842, hop=0.22, dur=0.42)
+    ch.walk(ch.t, ICE[0], ICE[1], hop=0.95, dur=0.42)
     ch.eyes(17.1, ch.t + 0.6, smile=1.2)
-    ch.walk(ch.t + 0.1, 681, 738, hop=0.15, dur=0.3)         # a little stamp on the ice
+    ch.walk(ch.t + 0.1, ICE[0] + 13, ICE[1] - 2, hop=0.15, dur=0.3)   # a little stamp on the ice
     tc = ch.t + 0.05
-    A['crack'] = (681.0, 738.0, tc)
+    A['crack'] = (ICE[0] + 13.0, ICE[1] - 2.0, tc)
     ch.eyes(tc, tc + 1.6, open=1.25, worry=0.9)
     ch.face(tc + 0.05, 0)
-    par.face_point(18.2, 665, 790)                           # the parent sees where it has gone
+    # the parent sees where it has gone, hurries after it and goes down to the water's edge
+    # beside it, where it can be seen calling (side on, at the child's own depth)
+    BANK = (652, 758)
+    par.face_point(18.2, *ICE)
     par.eyes(18.3, 19.4, worry=0.5)
-    par.walk(18.55, 600, 828, speed=1.9)
-    par.face_point(par.t + 0.02, 681, 738)
+    par.walk(18.55, CX, 905, speed=1.9)
+    par.walk(par.t, CX - 3, 842, speed=1.9)
+    par.walk(par.t, BANK[0], BANK[1], hop=0.6, dur=0.42)
+    par.face(par.t + 0.02, yaw_towards(ICE[0] + 13 - BANK[0], 14))   # side on, so its face shows
     par.talk(max(par.t + 0.05, tc + 0.2), max(par.t, tc + 0.2) + 0.9, 0.06)
     par.eyes(19.4, par.t + 1.3, worry=1.0)
     tcall = max(par.t, tc) + 0.4
-    ch.face(tcall, 170)
-    ch.walk(tcall + 0.3, 676, 800, hop=0.22, dur=0.6)
-    ch.walk(ch.t, 690, 846, hop=0.3, dur=0.4)
-    ch.walk(ch.t, 735, 852, hop=0.15, dur=0.35)
-    ch.face_point(ch.t + 0.02, 600, 828)
+    ch.face_point(tcall, *BANK)
+    ch.walk(tcall + 0.3, BANK[0] + 40, BANK[1] - 5, hop=0.22, dur=0.42)   # to the parent
+    ch.face_point(ch.t + 0.02, *BANK)
     ch.eyes(ch.t - 0.3, ch.t + 1.2, worry=0.5, open=0.9)
     par.eyes(ch.t, ch.t + 1.6, smile=0.9)
     t_back = ch.t + 0.7
-    par.walk(t_back, 765, 972, speed=1.5)
-    ch.walk(t_back + 0.1, 690, 978, hop=0.12, dur=1.2)
+    ch.walk(t_back, CX - 3, 842, hop=0.95, dur=0.42)          # back up the bank, the child first
+    ch.walk(ch.t, CX, 905, hop=0.2, dur=0.5)
+    ch.walk(ch.t, 700, 978, hop=0.12, dur=0.7)
+    par.walk(t_back + 0.45, CX - 3, 842, hop=0.6, dur=0.42)
+    par.walk(par.t, CX, 905, speed=1.5)
+    par.walk(par.t, 765, 972, speed=1.5)
     par.face_point(par.t + 0.05, *HEARTH)
     ch.face_point(ch.t + 0.05, *HEARTH)
     par.sit(par.t + 0.2)
@@ -458,11 +477,12 @@ def build_actors():
     lead.look(24.6, 0.08)
     acts['poleR'].talk(25.4, 26.6, 0.025)
     # a hide being scraped by the third shelter (seen as the camera pulls back)
-    acts['scraper'] = Actor('scraper', 0.99, 1990, 948, yaw=40, seed=99)
+    acts['scraper'] = Actor('scraper', 0.99, 2000, 964, yaw=-40, seed=99)
     acts['scraper'].look(0, -0.05)
     acts['scraper'].sit(0.0)
-    acts['scraper'].face(26.5, 10)
-    acts['scraper'].face(27.6, 40)
+    acts['scraper'].talk(0.0, DUR, 0.012)                      # the small rocking of the work
+    acts['scraper'].face(26.5, -10)
+    acts['scraper'].face(27.6, -40)
     for a in acts.values():
         a.bake()
     return acts
@@ -700,7 +720,13 @@ class Shelter:
             ctx.set_source_rgb(*hexrgb('#3a2e22'))
             ctx.set_line_width(max(1.0, 0.018 * D))
             ctx.stroke()
-            draw_stone(ctx, self.anchor[0], self.anchor[1], 0.22 * D * min(1, guy_k * 3), STONES[2])
+            ak = smoothstep(clamp01(guy_k * 2.5))                # the anchor stone drops in first
+            ctx.save()
+            ctx.push_group()
+            draw_stone(ctx, self.anchor[0], self.anchor[1] - (1 - ak) * 0.8 * D, 0.22 * D, STONES[2])
+            ctx.pop_group_to_source()
+            ctx.paint_with_alpha(clamp01(guy_k * 6))
+            ctx.restore()
 
     def flight(self, b, tip, k, src):
         """Pole ends while flying from its bundle (src: (x, y, angle, length)) into place."""
@@ -726,13 +752,13 @@ COVER_T = {'L': (12.75, 13.75), 'R': (12.95, 13.95)}
 CARRY = {'L': ('poleL', 'hideL'), 'R': ('poleR', 'hideR')}
 
 
-def carried_at(actor, t, D, dy=0.62, side=-1.0):
+def carried_at(actor, t, D, dy=0.42, side=-1.0):
     """Where a carried prop floats: beside the ball, behind it in its walk, bobbing."""
     b = actor.ball(t)
     s = actor.side_at(t)
     x = b.x + side * s * b.width * 0.78
     y = (b.ground - b.width * dy + math.sin(t * 2.4 + actor.phase * 9) * 0.03 * b.width
-         - (1 - s * s) * 0.8 * b.width)                     # over the head when it changes sides
+         - (1 - s * s) * 1.0 * b.width)                     # over the head when it changes sides
     return x, y
 
 
@@ -746,7 +772,10 @@ def shelter_state(key, t):
         t0 = POLE_T0[key] + i * POLE_GAP
         k = clamp01((t - t0) / 0.55)
         bx, by = carried_at(carrier, min(t, t0), S.D)
-        src = (bx, by - i * 0.03 * S.D, math.pi, 2.0 * S.D)
+        # leaving from just where the bundle draws it (as the outermost of those still left)
+        f = -(len(S.poles) - i - 1) / 10.0
+        tilt = math.atan2((0.1 - 0.08 * f) * S.D, 2.0 * S.D)
+        src = (bx, by + (f * 0.12 - 0.01) * S.D, math.pi + tilt, 2.0 * S.D)
         poles.append((max(k, 1e-3) if t >= t0 else 0.0, src))
     c0, c1 = COVER_T[key]
     cover = clamp01((t - c0) / (c1 - c0))
@@ -768,7 +797,7 @@ def draw_bundle(ctx, actor, t, key):
     n = len(left)
     for j, i in enumerate(left):
         f = (j - (n - 1) / 2) / 5.0
-        draw_pole(ctx, (x - ln / 2, y + f * 0.16 * D - 0.06 * D), (x + ln / 2, y + f * 0.08 * D + 0.04 * D), D * 0.55)
+        draw_pole(ctx, (x + ln / 2, y + f * 0.08 * D + 0.04 * D), (x - ln / 2, y + f * 0.16 * D - 0.06 * D), D * 0.55)
     ctx.move_to(x - 0.05 * D, y - 0.2 * D)                    # a thong round the middle
     ctx.line_to(x + 0.02 * D, y + 0.12 * D)
     ctx.set_source_rgb(*hexrgb('#3a2e22'))
@@ -783,7 +812,7 @@ def draw_roll(ctx, actor, t, key):
     if t >= c0:
         return
     D = S.D
-    x, y = carried_at(actor, t, D, dy=0.55, side=-0.9)
+    x, y = carried_at(actor, t, D, dy=0.4, side=-0.9)
     k = ease(t, c0 - 0.45, c0)
     x = x + (S.apex[0] - x) * k
     y = y + (S.apex[1] + 0.15 * D - y) * k - math.sin(math.pi * k) * 0.5 * D
@@ -844,11 +873,15 @@ def stone_slots(name):
     return [(i, j) for j, i in enumerate(mine)]
 
 
+PILE = ((-1.0, 0.0), (0.0, 0.0), (1.0, 0.0), (-0.5, 1.0), (0.5, 1.0))
+
+
 def stone_pile_pos(a, j, t):
-    """Where the j-th cobble floats in a carrier's little pile."""
+    """Where the j-th cobble floats in a carrier's little heap (three below, two on top)."""
     D = bw(HEARTH[1])
-    bx, by = carried_at(a, t, D, dy=0.45, side=0.9)
-    return bx + (j - 2) * 0.08 * D, by - j * 0.18 * D
+    bx, by = carried_at(a, t, D, dy=0.3, side=0.95)
+    ox, oy = PILE[j]
+    return bx + ox * 0.25 * D, by - oy * 0.16 * D
 
 
 def stone_rest_pos(a, j):
@@ -935,10 +968,10 @@ def draw_wood(ctx, t):
     D = bw(HEARTH[1])
     k = clamp01((t - WOOD_T[0]) / (WOOD_T[1] - WOOD_T[0]))
     burnt = ease(t, 17.0, 29.0)
-    ax, ay = carried_at(A['acts']['wood'], WOOD_T[0], D, dy=0.5, side=-0.95)
+    ax, ay = carried_at(A['acts']['wood'], WOOD_T[0], D, dy=0.36, side=-0.95)
     laid = wood_laid()
     u = fly_ease(k)
-    lift = math.sin(math.pi * smoothstep(k)) * 0.6 * D
+    lift = math.sin(math.pi * smoothstep(k)) * 1.05 * D
     for j, ((b0, b1), (q0, q1)) in enumerate(zip(wood_bundle(ax, ay, D), laid)):
         if k < 1:
             p0 = (b0[0] + (q0[0] - b0[0]) * u, b0[1] + (q0[1] - b0[1]) * u - lift)
@@ -957,7 +990,7 @@ def draw_wood_carried(ctx, t):
         return
     a = A['acts']['wood']
     D = bw(HEARTH[1])
-    x, y = carried_at(a, t, D, dy=0.5, side=-0.95)
+    x, y = carried_at(a, t, D, dy=0.36, side=-0.95)
     for p0, p1 in wood_bundle(x, y, D):
         draw_pole(ctx, p0, p1, D * 0.8, WOOD)
     draw_wood_tie(ctx, x, y, D)
@@ -1082,15 +1115,17 @@ def draw_crack(ctx, t):
         return
     rnd = random.Random(4)
     ctx.set_line_cap(cairo.LINE_CAP_ROUND)
-    for j in range(8):
-        ang = rnd.uniform(0, 2 * math.pi)
-        ln = rnd.uniform(22, 46) * k
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    n = 9
+    for j in range(n):
+        ang = 2 * math.pi * (j + rnd.uniform(-0.3, 0.3)) / n
+        ln = rnd.uniform(26, 52) * k
         x, y = cx, cy + 2
         ctx.move_to(x, y)
-        for s in range(3):
-            ang += rnd.uniform(-0.5, 0.5)
-            x += math.cos(ang) * ln / 3
-            y += math.sin(ang) * ln / 3 * 0.25
+        for s in range(4):
+            a2 = ang + (0.35 if s % 2 else -0.35) * rnd.uniform(0.5, 1.0)   # zigzag
+            x += math.cos(a2) * ln / 4
+            y += math.sin(a2) * ln / 4 * 0.45
             ctx.line_to(x, y)
         ctx.set_source_rgba(0.16, 0.2, 0.28, 0.9)
         ctx.set_line_width(2.2)
@@ -1105,7 +1140,7 @@ def draw_scraping(ctx, t):
     a = A['acts']['scraper']
     b = a.ball(t)
     D = b.width
-    hx, hy = b.x + 0.95 * D, b.ground + 0.1 * D
+    hx, hy = b.x - 0.95 * D, b.ground + 0.1 * D             # on its left, before the door
     ctx.save()
     ctx.translate(hx, hy)
     ctx.scale(1, 0.32)
@@ -1140,7 +1175,8 @@ def draw_scraping(ctx, t):
 
 def build():
     A['set'] = RS.build_set(keep_clear=[(HEARTH[0], HEARTH[1], 200, 40), (415, 898, 220, 30), (1470, 890, 220, 30),
-                                        (2105, 900, 220, 30)])
+                                        (1960, 900, 200, 30)],
+                                fg_skip=(100, 2200))
     A['sky'] = RS.Sky()
     A['film'] = FilmLook(W, H, bar=BAR, grain=2.0, vignette=0.34)
     A['acts'] = build_actors()
@@ -1214,7 +1250,8 @@ def scene_items(t):
                 g = gc + (S.g - gc) * smoothstep(k)
                 out.append(Item('P%s%d' % (key, i), (g, 0.9),
                                 lambda ctx, S=S, i=i, k=k, src=src:
-                                draw_pole(ctx, *S.flight(S.poles[i][1], S.poles[i][2], k, src), S.D)))
+                                draw_pole(ctx, *S.flight(S.poles[i][1], S.poles[i][2], k, src),
+                                          S.D * (0.55 + 0.45 * smoothstep(k)))))
     for i, (x, y, r, col, who) in enumerate(A['hstones']):
         if t >= STONE_T0 + i * STONE_GAP:
             out.append(Item('F%d' % i, (stone_sort_g(i, t), 2.0),
@@ -1293,6 +1330,40 @@ def draw_carried_stones(ctx, a, t):
                    r * (STONE_REST + (1 - STONE_REST) * k), col)
 
 
+def draw_graded_items(ctx, t, below, dusk, glow):
+    """draw_items in a group of its own, with the dusk grade and the firelight on it."""
+    ctx.push_group()
+    draw_items(ctx, t, below)
+    fog_over(ctx, DUSK_TINT, GRADE['act'] * dusk)
+    if glow > 0:                                             # firelight on the balls and hides near it
+        g = cairo.RadialGradient(HEARTH[0], HEARTH[1] - 40, 0, HEARTH[0], HEARTH[1] - 40, 520)
+        g.add_color_stop_rgba(0, 1.0, 0.6, 0.28, 0.42 * glow)
+        g.add_color_stop_rgba(0.5, 1.0, 0.55, 0.25, 0.14 * glow)
+        g.add_color_stop_rgba(1, 1.0, 0.55, 0.25, 0)
+        ctx.save()
+        ctx.set_operator(cairo.OPERATOR_ATOP)
+        ctx.set_source(g)
+        ctx.paint()
+        ctx.restore()
+    ctx.pop_group_to_source()
+    ctx.paint()
+
+
+def caption_shade(ctx, cx, cy, rx, ry, a):
+    """A soft dark pool behind a caption so it reads on the bright snow and sky."""
+    ctx.save()
+    ctx.translate(cx, cy)
+    ctx.scale(rx, ry)
+    g = cairo.RadialGradient(0, 0, 0, 0, 0, 1)
+    g.add_color_stop_rgba(0.0, 0.04, 0.05, 0.07, 0.34 * a)
+    g.add_color_stop_rgba(0.55, 0.04, 0.05, 0.07, 0.2 * a)
+    g.add_color_stop_rgba(1.0, 0.04, 0.05, 0.07, 0.0)
+    ctx.set_source(g)
+    ctx.arc(0, 0, 1, 0, 2 * math.pi)
+    ctx.fill()
+    ctx.restore()
+
+
 def render_frame(n):
     t = n / FPS
     dusk = dusk_at(t)
@@ -1323,15 +1394,15 @@ def render_frame(n):
     paint_graded(ctx, S['gravel'], cam, DIST['gravel'], GRADE['gravel'] * dusk)
 
     # the river bed's actors (the child on the ice), then the terrace over them
+    f = fire_at(t)
+    glow = f * (0.25 + 0.75 * dusk)
     ctx.save()
     cam.apply(ctx, 1.0)
     ctx.translate(OX, OY)
-    draw_items(ctx, t, below=True)
+    draw_graded_items(ctx, t, True, dusk, glow)
     ctx.restore()
     paint_graded(ctx, S['terrace'], cam, DIST['terrace'], GRADE['terrace'] * dusk)
 
-    f = fire_at(t)
-    glow = f * (0.25 + 0.75 * dusk)
     ctx.save()
     cam.apply(ctx, 1.0)
     ctx.translate(OX, OY)
@@ -1349,21 +1420,7 @@ def render_frame(n):
         ctx.arc(0, 0, 3.6 * D, 0, 2 * math.pi)
         ctx.fill()
         ctx.restore()
-    ctx.push_group()
-    draw_items(ctx, t, below=False)
-    fog_over(ctx, DUSK_TINT, GRADE['act'] * dusk)
-    if glow > 0:                                             # and on the balls and hides near it
-        g = cairo.RadialGradient(HEARTH[0], HEARTH[1] - 40, 0, HEARTH[0], HEARTH[1] - 40, 520)
-        g.add_color_stop_rgba(0, 1.0, 0.6, 0.28, 0.42 * glow)
-        g.add_color_stop_rgba(0.5, 1.0, 0.55, 0.25, 0.14 * glow)
-        g.add_color_stop_rgba(1, 1.0, 0.55, 0.25, 0)
-        ctx.save()
-        ctx.set_operator(cairo.OPERATOR_ATOP)
-        ctx.set_source(g)
-        ctx.paint()
-        ctx.restore()
-    ctx.pop_group_to_source()
-    ctx.paint()
+    draw_graded_items(ctx, t, False, dusk, glow)
     draw_smoke(ctx, t)
     ctx.restore()
     paint_graded(ctx, S['fg'], cam, DIST['fg'], GRADE['fg'] * dusk)
@@ -1371,21 +1428,12 @@ def render_frame(n):
     # captions
     a = ease(t, PLACE[0], PLACE[0] + 0.7) * (1 - ease(t, PLACE[1] - 0.7, PLACE[1]))
     if a > 0:
+        caption_shade(ctx, 530, 228, 540, 100, a * 0.85)
         draw_text(ctx, '남한강 상류 · 지금의 충북 단양 수양개', 150, 205, a, font='caption', size=40, tracking=0.1)
     t0, t1 = CAPTION
     ca = ease(t, t0, t0 + 1.2) * (1 - ease(t, t1 - 1.0, t1))
     if ca > 0:
-        ctx.save()
-        ctx.translate(560, 262)
-        ctx.scale(600, 150)
-        g = cairo.RadialGradient(0, 0, 0, 0, 0, 1)
-        g.add_color_stop_rgba(0.0, 0.04, 0.05, 0.07, 0.34 * ca)
-        g.add_color_stop_rgba(0.55, 0.04, 0.05, 0.07, 0.2 * ca)
-        g.add_color_stop_rgba(1.0, 0.04, 0.05, 0.07, 0.0)
-        ctx.set_source(g)
-        ctx.arc(0, 0, 1, 0, 2 * math.pi)
-        ctx.fill()
-        ctx.restore()
+        caption_shade(ctx, 560, 262, 600, 150, ca)
     draw_text(ctx, '강가의 높고 평평한 땅에 머물렀다', 150, 205, ca, font='caption', size=54, tracking=0.06)
     cb = ease(t, t0 + 1.0, t0 + 2.2) * (1 - ease(t, t1 - 1.0, t1))
     draw_text(ctx, '장대를 세우고 가죽이나 풀을 덮은 막집', 152, 205 + 54 * 1.5, cb, font='caption', size=32, tracking=0.14)
