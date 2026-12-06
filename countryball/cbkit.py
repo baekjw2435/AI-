@@ -137,8 +137,9 @@ class EyeShape:
                            # down), line, chev (> <, pointing in), x, spiral, dot
     bend: float = 0.0      # for line: + = sags in the middle; for chev: how far it opens
     tilt: float = 0.0      # for line: + = inner end lower
-    overlay: str = ''      # drawn inside the white: star (sparkle), shine (big glossy pupil)
-    ov: float = 0.0        # overlay strength
+    square: float = 0.0    # 0 round, 1 rounded-square (eyes stretched wide open)
+    shade: float = 0.0     # grey shadow inside the top of the eye (strain)
+    water: float = 0.0     # tears welling up inside the eye: fraction of its height
 
 
 @dataclass
@@ -151,6 +152,8 @@ class Face:
     vein: float = 0.0      # an anger mark on the upper head
     gloom: float = 0.0     # dark vertical lines over the brow (dread)
     blush: float = 0.0     # pink under the eyes
+    strain: float = 0.0    # short tension lines at the outer lower corner of each eye
+    sparkle: float = 0.0   # little sparkles about the head (awe)
 
 
 OUTLINE = 0.022        # body outline width / ball width
@@ -455,6 +458,8 @@ def _shaped_eye(ctx, ball, es, ex, ey, ew, eh, side, line):
     ctx.new_path()
     if es.worry > 0:
         _worried_eye_path(ctx, ex, ey, rx, ry, inner, es.worry)
+    elif es.square > 0 and es.smile <= 0:
+        _square_eye_path(ctx, ex, ey, rx, ry, es.square)
     elif not _eye_path(ctx, ex, ey, rx, ry, es.smile):
         ctx.new_path()
         return
@@ -483,12 +488,11 @@ def _shaped_eye(ctx, ball, es, ex, ey, ew, eh, side, line):
     t = max(0.0, min(1.0, es.tint))
     ctx.set_source_rgb(*(lerp(1.0, c, t) for c in EYE_RED))
     ctx.fill_preserve()
-    if es.overlay and es.ov > 0:
-        ctx.save()
-        ctx.clip_preserve()
+    if es.shade > 0 or es.water > 0:
         path = ctx.copy_path()
-        ctx.new_path()
-        _eye_overlay(ctx, es, ex, ey, rx, ry, eye_line)
+        ctx.save()
+        ctx.clip()
+        _eye_inside(ctx, es, ex, ey, rx, ry, eye_line)
         ctx.restore()
         ctx.new_path()
         ctx.append_path(path)
@@ -506,29 +510,51 @@ def _shut_line(ctx, ex, ey, ew, eye_line):
     ctx.stroke()
 
 
-def _eye_overlay(ctx, es, ex, ey, rx, ry, eye_line):
-    r = min(rx, ry)
-    if es.overlay == 'star':                        # a four-point sparkle
-        cx, cy, R, ri = ex, ey - 0.04 * ry, 0.78 * r, 0.2 * r
-        for i in range(8):
-            a = -math.pi / 2 + i * math.pi / 4
-            rr = R if i % 2 == 0 else ri
-            (ctx.move_to if i == 0 else ctx.line_to)(cx + rr * math.cos(a), cy + rr * math.sin(a))
+def _square_eye_path(ctx, ex, ey, rx, ry, square, steps=96):
+    """A rounded-square eye: a superellipse between a circle (0) and a squarer shape (1)."""
+    n = 2 + 1.6 * square
+    for i in range(steps):
+        t = 2 * math.pi * i / steps
+        c, s = math.cos(t), math.sin(t)
+        x = ex + rx * math.copysign(abs(c) ** (2 / n), c)
+        y = ey + ry * math.copysign(abs(s) ** (2 / n), s)
+        (ctx.move_to if i == 0 else ctx.line_to)(x, y)
+    ctx.close_path()
+
+
+def _eye_inside(ctx, es, ex, ey, rx, ry, eye_line):
+    """Inside the white (clipped to it): a shadow under the top, tears welling up."""
+    if es.shade > 0:
+        g = cairo.LinearGradient(0, ey - ry, 0, ey - 0.35 * ry)
+        g.add_color_stop_rgba(0, 0.66, 0.66, 0.76, 0.85 * min(1.0, es.shade))
+        g.add_color_stop_rgba(1, 0.66, 0.66, 0.76, 0.0)
+        ctx.rectangle(ex - 2 * rx, ey - 2 * ry, 4 * rx, 1.7 * ry)
+        ctx.set_source(g)
+        ctx.fill()
+    if es.water > 0:
+        level = ey + ry * (1 - 2 * min(1.0, es.water))
+        n = 24
+        pts = [(ex - 1.2 * rx + 2.4 * rx * i / n,
+                level + 0.07 * ry * math.sin(i / n * 3 * math.pi + 0.6)) for i in range(n + 1)]
+        ctx.move_to(*pts[0])
+        for p in pts[1:]:
+            ctx.line_to(*p)
+        ctx.line_to(ex + 1.2 * rx, ey + 1.2 * ry)
+        ctx.line_to(ex - 1.2 * rx, ey + 1.2 * ry)
         ctx.close_path()
-        ctx.set_source_rgba(1.0, 0.80, 0.28, es.ov)
-        ctx.fill_preserve()
-        ctx.set_source_rgba(0, 0, 0, es.ov)
-        ctx.set_line_width(eye_line * 0.7)
+        ctx.set_source_rgba(*TEAR, 0.95)
+        ctx.fill()
+        ctx.move_to(*pts[0])
+        for p in pts[1:]:
+            ctx.line_to(*p)
+        ctx.set_source_rgb(0.30, 0.55, 0.85)
+        ctx.set_line_width(eye_line * 0.6)
         ctx.stroke()
-    elif es.overlay == 'shine':                     # big glossy pupil, lit from the upper left
-        ctx.arc(ex, ey + 0.1 * ry, 0.74 * r, 0, 2 * math.pi)
-        ctx.set_source_rgba(0.06, 0.06, 0.08, es.ov)
-        ctx.fill()
-        ctx.arc(ex - 0.26 * r, ey - 0.18 * r, 0.27 * r, 0, 2 * math.pi)
-        ctx.set_source_rgba(1, 1, 1, es.ov)
-        ctx.fill()
-        ctx.arc(ex + 0.24 * r, ey + 0.34 * r, 0.12 * r, 0, 2 * math.pi)
-        ctx.fill()
+        for gx, gy, gr in ((-0.35, 0.3, 0.13), (0.25, 0.42, 0.08)):   # glints on the water
+            y = level + (ey + ry - level) * gy
+            ctx.arc(ex + gx * rx, y, gr * min(rx, ry), 0, 2 * math.pi)
+            ctx.set_source_rgba(1, 1, 1, 0.95)
+            ctx.fill()
 
 
 def _eye_mark(ctx, es, ex, ey, rx, ry, inner, line):
@@ -637,32 +663,52 @@ def _face_over_eyes(ctx, ball, eyes, w, h, top, line):
     f = ball.face
     eye_line = line * EYE_OUTLINE
     bottom = top + h
-    if f.tears > 0:
+    if f.tears > 0:                              # streams from the outer corners
+        k = min(1.0, f.tears)
         for ex, ey, ew, eh, side in eyes:
             es = f.a if side < 0 else f.b
-            y0 = ey + es.dy * eh / 2 + eh * 0.12
-            L = (bottom - y0) * min(1.0, f.tears)
-            wd = ew * 0.3 * (0.6 + 0.4 * min(1.0, f.tears))
+            x0 = ex + side * 0.72 * ew / 2 * es.size        # the outer corner, at the eye's bottom
+            y0 = ey + (es.dy + min(0.3, es.bot + 0.02)) * eh / 2 * es.size
+            L = (bottom - y0) * k
             n = 16
             left, right = [], []
             for i in range(n + 1):
-                yy = y0 + L * i / n
-                wob = math.sin(i * 0.9 + side) * 0.06 * wd
-                spread = wd * (0.75 + 0.35 * i / n)
-                left.append((ex - spread / 2 + wob, yy))
-                right.append((ex + spread / 2 + wob, yy))
+                f_ = i / n
+                yy = y0 + L * f_
+                wd = ew * (0.3 + 0.2 * f_) * (0.5 + 0.5 * k)
+                xc = x0 + side * 0.06 * ew * f_ + math.sin(f_ * 5 + side) * 0.012 * ew
+                left.append((xc - wd / 2, yy))
+                right.append((xc + wd / 2, yy))
             ctx.move_to(*left[0])
             for p in left[1:]:
                 ctx.line_to(*p)
-            ctx.line_to(*right[-1])
-            for p in reversed(right[:-1]):
+            for p in reversed(right):
                 ctx.line_to(*p)
             ctx.close_path()
-            ctx.set_source_rgba(*TEAR, 0.95)
+            g = cairo.LinearGradient(0, y0, 0, y0 + max(L, 1))
+            g.add_color_stop_rgba(0, *TEAR, 0.95)
+            g.add_color_stop_rgba(1, *TEAR, 0.55)
+            ctx.set_source(g)
             ctx.fill_preserve()
-            ctx.set_source_rgb(0, 0, 0)
-            ctx.set_line_width(eye_line * 0.8)
+            ctx.set_source_rgba(0.30, 0.55, 0.85, 0.8)
+            ctx.set_line_width(eye_line * 0.5)
             ctx.stroke()
+            # the tears pooling at the corner: one lumpy cloud (outline stroked under the fill
+            # so the bubbles merge)
+            puff = [(0.1, -0.02, 0.13), (-0.08, 0.0, 0.12), (0.0, 0.06, 0.12), (0.17, 0.05, 0.09)]
+            for width, colour in ((eye_line * 1.6, (0, 0, 0)), (0, (0.84, 0.94, 1.0))):
+                for dx, dy, r in puff:
+                    ctx.new_sub_path()
+                    ctx.arc(x0 + side * dx * ew, y0 + dy * ew, r * ew * (0.5 + 0.5 * k), 0, 2 * math.pi)
+                ctx.set_source_rgb(*colour)
+                if width:
+                    ctx.set_line_width(width)
+                    ctx.stroke()
+                else:
+                    ctx.fill()
+            ctx.arc(x0 + side * 0.06 * ew, y0 - 0.04 * ew, 0.04 * ew * k, 0, 2 * math.pi)
+            ctx.set_source_rgb(1, 1, 1)
+            ctx.fill()
     if f.drop > 0:
         for ex, ey, ew, eh, side in eyes:
             es = f.a if side < 0 else f.b
@@ -677,12 +723,43 @@ def _face_over_eyes(ctx, ball, eyes, w, h, top, line):
             ctx.set_source_rgb(0, 0, 0)
             ctx.set_line_width(eye_line * 0.7)
             ctx.stroke()
+    if f.strain > 0:                             # a short line hugging each eye's outer lower corner
+        for ex, ey, ew, eh, side in eyes:
+            es = f.a if side < 0 else f.b
+            rx, ry = ew / 2 * es.size, eh / 2 * es.size * max(es.open, 0.2)
+            cy = ey + es.dy * eh / 2 * es.size
+            span = 0.27 * min(1.0, f.strain)
+            for i in range(13):
+                ph = math.pi * (0.28 - span / 2 + span * i / 12)
+                ctx.line_to(ex + side * 1.3 * rx * math.cos(ph), cy + 1.22 * ry * math.sin(ph))
+            ctx.set_source_rgb(0, 0, 0)
+            ctx.set_line_width(eye_line * 1.15)
+            ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+            ctx.stroke()
 
 
 def _face_outside(ctx, ball, w, h, top, line):
     """Extras that sit over the outline: a sweat drop, an anger mark."""
     f = ball.face
     sgn = 1 if ball.yaw >= 0 else -1
+    if f.sparkle > 0:                            # little four-point sparkles about the head
+        k = min(1.0, f.sparkle)
+        for dx, dy, r in ((-0.6, 0.12, 0.075), (0.62, 0.02, 0.06), (0.42, -0.14, 0.04)):
+            R = r * ball.width * k
+            if R < 0.8:
+                continue
+            cx, cy = ball.x + dx * w, top + dy * h
+            for i in range(8):
+                a = -math.pi / 2 + i * math.pi / 4
+                rr = R if i % 2 == 0 else 0.3 * R
+                (ctx.move_to if i == 0 else ctx.line_to)(cx + rr * math.cos(a), cy + rr * math.sin(a))
+            ctx.close_path()
+            ctx.set_source_rgb(1.0, 0.96, 0.78)
+            ctx.fill_preserve()
+            ctx.set_source_rgb(0, 0, 0)
+            ctx.set_line_width(line * 0.5)
+            ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+            ctx.stroke()
     if f.sweat > 0:                                 # high on the side the face is turned from
         r = 0.065 * ball.width * min(1.0, f.sweat)
         if r > 0.6:

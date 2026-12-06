@@ -42,10 +42,10 @@ PRESETS = {
     'content': ('흐뭇', both(eye(mark='cup'))),
     'laugh': ('폭소', Face(eye(mark='arc'), eye(mark='chev', bend=-0.1), drop=1.0)),
     'wink': ('윙크', Face(eye(mark='arc'), eye(smile=0.6))),
-    'amazed': ('감탄', both(eye(size=1.14, dy=-0.05, overlay='star', ov=1.0))),
-    'proud': ('뿌듯', both(eye(smile=0.75, top=-0.55, top_tilt=0.08), blush=0.6)),
+    'amazed': ('감탄', both(eye(size=1.18, open=1.06, dy=-0.16, square=0.15), sparkle=1.0)),
+    'proud': ('뿌듯', both(eye(smile=0.85, top=-0.42, top_tilt=0.05, dy=-0.2))),
     # surprise and doubt
-    'shocked': ('깜짝', both(eye(size=1.22, open=1.08, dy=-0.08))),
+    'shocked': ('깜짝', both(eye(size=1.24, open=1.06, dy=-0.06, square=0.55, shade=1.0), strain=1.0)),
     'confused': ('갸웃', Face(eye(top=-0.15, top_tilt=-0.12, size=0.9),
                              eye(size=1.1, dy=-0.1))),
     'suspicious': ('의심', both(eye(top=-0.02, top_tilt=0.1, bot=0.42))),
@@ -64,16 +64,16 @@ PRESETS = {
     'worried': ('걱정', both(eye(worry=1.0))),
     'anxious': ('불안', both(eye(worry=0.45, size=1.04), sweat=1.0)),
     'fear': ('공포', both(eye(worry=0.7, size=1.08), gloom=1.0)),
-    'tearful': ('글썽', both(eye(top=-0.22, top_tilt=-0.38, bot=0.78), drop=1.0)),
-    'crying': ('울음', both(eye(mark='line', bend=-0.28, tilt=-0.2), tears=1.0)),
-    'pleading': ('애원', both(eye(size=1.18, worry=0.55, overlay='shine', ov=1.0))),
+    'tearful': ('글썽', both(eye(top=-0.22, top_tilt=-0.38, water=0.36))),
+    'crying': ('울음', both(eye(worry=1.0, bot=-0.2, size=1.08), tears=1.0)),
+    'pleading': ('애원', both(eye(size=1.16, worry=0.85, water=0.42))),
     'dead': ('기절', both(eye(mark='x'))),
 }
 
 EXPR = {k: v[1] for k, v in PRESETS.items()}
 LABEL = {k: v[0] for k, v in PRESETS.items()}
 
-_NUM = [f.name for f in fields(EyeShape) if f.name not in ('mark', 'overlay')]
+_NUM = [f.name for f in fields(EyeShape) if f.name != 'mark']
 _EXTRAS = [f.name for f in fields(Face) if f.name not in ('a', 'b')]
 
 
@@ -87,8 +87,6 @@ def _same_kind(a, b):
 
 def _lerp_eye(a, b, u):
     kw = {n: getattr(a, n) + (getattr(b, n) - getattr(a, n)) * u for n in _NUM}
-    # an overlay fades in or out on its own; the eye keeps whichever kind is showing
-    kw['overlay'] = b.overlay if b.overlay and (u >= 0.5 or not a.overlay) else a.overlay
     kw['mark'] = a.mark
     return EyeShape(**kw)
 
