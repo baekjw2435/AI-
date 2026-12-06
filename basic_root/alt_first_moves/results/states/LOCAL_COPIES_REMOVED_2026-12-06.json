@@ -1,0 +1,298 @@
+{
+ "date": "2026-12-06 15:07:09",
+ "rule": "외부 릴리스 사본의 SHA-256 확인이 끝난 저장 상태만 로컬에서 지움(guop2280 제외)",
+ "removed": [
+  {
+   "path": "/home/user/AI-/.work/branch2/b2_023/state.tt",
+   "state_sha256": "cc171ddc2112d3d6d45570f874c6668da147a428a4a6b0dbe35e0087e2dabe49",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-15c"
+  },
+  {
+   "path": "/home/user/AI-/.work/branch2/b2_025/state.tt",
+   "state_sha256": "3f4b815872f08c53288b22aff55c5678680f0d40765bef545d2fff3c4e2ec23b",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-15c"
+  },
+  {
+   "path": "/home/user/AI-/.work/branch2/b2_027/state.tt",
+   "state_sha256": "ae9a57149fc28ed4e43f1bca5c7aaa1644d0706a8437a2cf0a57e6e100de8be6",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-15c"
+  },
+  {
+   "path": "/home/user/AI-/.work/branch2/b2_029/state.tt",
+   "state_sha256": "36188d198671955d2ab3441652ad40e7072935e33dcb6296a55e0f3934a13993",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-18a"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_100/state.tt",
+   "state_sha256": "a02fd07d1d4229ccbb6a39e86a724b72b0822a8d156a00ddc2668bbd7f701971",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-21b"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_120/state.tt",
+   "state_sha256": "656d597e1d8114c15cbd1a5213973cb76542644aad1917bc013a1972bb181f2e",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-19b"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_194/state.tt",
+   "state_sha256": "a5e7f4f6c2d747b041cd71290220b9d71735905e339a99809b12975d92fdd83e",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-19c"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_256/state.tt",
+   "state_sha256": "ed8ca34c90898aa532df5da1aef4685a5f113ddc8e13ca868258ad9fa00d56ed",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23a"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_258/state.tt",
+   "state_sha256": "0c06dd0acb9df6e782a37f47ca99666f655774b3d62dc4c1714cbf8400b16c40",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-21a"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_329/state.tt",
+   "state_sha256": "ba2b39203818a6408a7f08f675ba8681ecf0c9b6a15f43d0db51ac8871fd7e92",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-20a"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_337/state.tt",
+   "state_sha256": "88adac054c9811f2522dec2bf1eab30352ea7a0fc4e77bada4744bd13dfb3bd3",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23b"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_352/state.tt",
+   "state_sha256": "afdd3c8aafe21abd9d6f62007154ca1b1f0a4f5f14ef6b3ed65ca844b3d59cf3",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23a"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_357/state.tt",
+   "state_sha256": "d99527514b67566a402d722d8196c2dd280f2bb932216dd8bc1a058256e5776f",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23a"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_379/state.tt",
+   "state_sha256": "a072f3ba1b586bc07cc74d399c32d864c25c4150538a5212a0d883b83943e63b",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23b"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_414/state.tt",
+   "state_sha256": "dcefa0197a03b5260e57e6f1ead8e4c9cdd7f170de3fa62d5ea5b651d7440016",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23a"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_432/state.tt",
+   "state_sha256": "d01eaf6b06c2b86c1baad8eca8d37e8a77eb8cb6a03519a0ba7cd7ea9ccdfa8f",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23c"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_434/state.tt",
+   "state_sha256": "0c556e491ad4cac13f3f3ecee5150ab1bf1e3b926325463c6e3be0fa80e649ac",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23b"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_435/state.tt",
+   "state_sha256": "c095b1b0d2fdab8c1542798e57e698ba1f6e8dcd7c7f5c23d78f1c660d5fc3bc",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23c"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_438/state.tt",
+   "state_sha256": "6fc0d19f05ab20975fb5833898ec442679bc9cd1fdb91f43f64c02012943189b",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23c"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_439/state.tt",
+   "state_sha256": "a4422fbc88af0cbaa163f126059f4142600bff74c1918cd2628b66d62a704995",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23a"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_441/state.tt",
+   "state_sha256": "dcf22876fd1e9f6c07803a32d1a0eed48f8695508b106ab6e331895fb3843506",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23b"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_442/state.tt",
+   "state_sha256": "3044ea35491cd0b1c029cc08db016462b41679ccdd997f782f80f9cbf6598e98",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23c"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_454/state.tt",
+   "state_sha256": "ee7ee0a3be9d19c49316798c0dfb7a641011ae985c14fd54239e76dc6501964f",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23b"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_455/state.tt",
+   "state_sha256": "42d92de53870b56e4679089444b136a8554ab2b07b774304c35ff8e2e066ab90",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23b"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_467/state.tt",
+   "state_sha256": "a81ec4081fe6e852f8e42b11e35081d0adfb093b270871cfb825950f69820121",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23c"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_477/state.tt",
+   "state_sha256": "03e656beeca41201f6dc386907e84eaa38fae1dacdce8a48ac16668d494053d9",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23c"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_488/state.tt",
+   "state_sha256": "429c47d4489d1a6c6305a97b6137aea7840d50136b21bd13e9a435c4d153eeb3",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23b"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_494/state.tt",
+   "state_sha256": "df10c11ff954c79c9f694c28b1237faa20aae9e853d9ae041586b20e8955f9cf",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23a"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_495/state.tt",
+   "state_sha256": "fa4e948050165d704ebff877507ef522688c88696c534eaef0d1c94cd7fa079b",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23b"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_497/state.tt",
+   "state_sha256": "6b2ea786fdd99380d89790a6bcd1d73f723f3ba98c2d5c999414056f7eebbd04",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23c"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_498/state.tt",
+   "state_sha256": "7bc3b7ea3fb94f4c842662bab992572ba5318cc5a53e8f662cc98ee5fbe3d70b",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23c"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_504/state.tt",
+   "state_sha256": "77b1e3497575315f2139dd05d1c89b2c361102c96af7b882736892131574fe9c",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23a"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_505/state.tt",
+   "state_sha256": "ad4be69c3506de040e15c4c0ac5e2312587aebbe29d04c0b58dbe23494954ddf",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23a"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_506/state.tt",
+   "state_sha256": "4d6cbf8a098577dd805f53dfb69aca5073b168b856d96334dad2a71150bcc44b",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23a"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_509/state.tt",
+   "state_sha256": "2508ba60b81731bd4ca8d9e9996b3edbccd2ff77db61b77df9829b6983b68e83",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23b"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_513/state.tt",
+   "state_sha256": "a265f492a29be45b718be23d0447fb06a9b0cfa4745298077c4eef21cd632bc6",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23b"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_518/state.tt",
+   "state_sha256": "76b29f725dee97404bc8c2a9ad8dc761ca68292ec3917eef5b4fecd167862d16",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23b"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_566/state.tt",
+   "state_sha256": "5d8be795115836942acbd28cde1889931293a523f0ff9e55e3d7a14300e4a0a7",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23a"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_571/state.tt",
+   "state_sha256": "2e2a26aefc90142a2b9ace61ec078a7d10c050f4a88d11e52502ccc2fdf29958",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23b"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_582/state.tt",
+   "state_sha256": "db387ea2ab2fc31bbe675c62e044cf33b3c5aa3c993ada0a1c94760a69a77af6",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23c"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_583/state.tt",
+   "state_sha256": "c6aa1e3217454e042d4e1be5613cebdd7bca355fd1285fa3f209e71c97cce256",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23c"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_586/state.tt",
+   "state_sha256": "5532d592a70050c4272897f0f59605eca1163adaca1e72dd936d2774bf9fc4d0",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23c"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_587/state.tt",
+   "state_sha256": "20f49947b5c909aef2110828eef0b55765291a430ec85aa97789d23681050eed",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23c"
+  },
+  {
+   "path": "/home/user/AI-/.work/general1/g1_590/state.tt",
+   "state_sha256": "4ebacf6bd298d0653e766274cfcd9005d6a3f1c10d970e44629f00c8ca34f158",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-23c"
+  },
+  {
+   "path": "/home/user/AI-/.work/sources/득/state.tt",
+   "state_sha256": "a4e6ec59e6793814166a2caffebceddba43ccdc4d320047cdd0c5bbc3b371ef4",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-15a"
+  },
+  {
+   "path": "/home/user/AI-/.work/sources/습/state.tt",
+   "state_sha256": "0244afeb930add172367f346b3648b91e92e6c3ca8dc28d875acd6cf5f3d4e28",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-14e"
+  },
+  {
+   "path": "/home/user/AI-/.work/sources/표/state.tt",
+   "state_sha256": "a86b63b39757b6a3b207e21354ee21e4837c94bca7737d481861af7d7dd99a4c",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-15a"
+  },
+  {
+   "path": "/home/user/AI-/.work/sources/할/state.tt",
+   "state_sha256": "08591c9e6b1047ac99e8abd168ac3ada395da04890a266cbc1c4a71440b6d552",
+   "bytes": 64000096,
+   "release_tag": "alt817-states-2026-11-15a"
+  }
+ ],
+ "kept_not_verified": [
+  "/home/user/AI-/.work/replay1/test_restart/src/역/state.tt",
+  "/home/user/AI-/.work/test_state/state.tt"
+ ]
+}
