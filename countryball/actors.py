@@ -15,6 +15,7 @@ import cairocffi as cairo
 from cbkit import Ball, draw_ball, smoothstep, walk_squash, SIDE_YAW, WALK_PERIOD, \
     WALK_SPEED_BALL_WIDTHS, WALK_RAMP, travel
 from riverside import YH
+import faces
 
 DT = 1 / 120
 
@@ -51,6 +52,7 @@ class Actor:
         self.bobs = []           # (t0, t1, amp)
         self.faces = []          # (t0, t1, dict)
         self.sits = []           # (t0, t1)
+        self.exprs = []          # (t0, t1, name, k, ramp): named expressions (faces.py)
         rnd = random.Random(seed)
         self.phase = rnd.uniform(0, WALK_PERIOD)
         self.blinks, tb = [], rnd.uniform(0.6, 3.0)
@@ -85,6 +87,23 @@ class Actor:
 
     def sit(self, t0, t1=1e9):
         self.sits.append((t0, t1))
+
+    def expr(self, t0, t1, name, k=1.0, ramp=0.25):
+        """Wear a named expression from t0 to t1, easing in and out over ramp seconds.
+        Later-starting ones are laid over earlier ones, so a whole-scene base expression
+        can be broken by short reactions. Once an actor has any, smile / worry from
+        eyes() no longer shape its eyes (open= still squeezes them, as do blinks)."""
+        self.exprs.append((t0, t1, name, k, ramp))
+
+    def face_at(self, t):
+        if not self.exprs:
+            return None
+        f = faces.EXPR['neutral']
+        for t0, t1, name, k, ramp in sorted(self.exprs, key=lambda e: e[0]):
+            w = k * ease(t, t0, t0 + ramp) * (1 - ease(t, t1 - ramp, t1))
+            if w > 0:
+                f = faces.blend(f, faces.EXPR[name], w)
+        return f
 
     def pos(self, t):
         x, g = self.x0, self.g0
@@ -179,7 +198,7 @@ class Actor:
         yaw = float(np.interp(t, self.TT, self.yaw_grid))
         yaw = (yaw + 180) % 360 - 180
         b = Ball(x=x, ground=g, width=w, yaw=yaw, look_y=float(np.interp(t, self.TT, self.look_grid)),
-                 shadow=(0.24, 0.27, 0.40, 0.36), shadow_soft=True)
+                 shadow=(0.24, 0.27, 0.40, 0.36), shadow_soft=True, face=self.face_at(t))
         lift = 0.0
         m = self.move_at(t)
         if m is not None:
