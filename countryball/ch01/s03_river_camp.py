@@ -321,11 +321,10 @@ def build_actors():
     gather = {'lead': (1310, 918), 'poleR': (1190, 892), 'hideR': (1180, 960), 'fire': (1075, 965),
               'stone2': (1040, 884), 'wood': (790, 962), 'stone1': (785, 892), 'poleL': (690, 904),
               'hideL': (575, 940), 'parent': (450, 950), 'child': (385, 962)}
-    # they come in two loose files, one a little behind the other, so what one carries
-    # trailing at its side lies below the face of the one behind, or behind that one
-    # (each takes the file on the side of where it is going, so no one crosses another)
-    file_g = {k: (950.0 if k in ('hideR', 'fire', 'wood', 'hideL') else 902.0) for k in order}
-    file_g['child'] = 962.0                                  # at the parent's side
+    # they come in a loose band, each already at the depth of where it is going: no two
+    # swap front and back on the way, and what one carries trailing at its side lies below
+    # the face of the one behind, or behind that one
+    file_g = {k: float(gather[k][1]) for k in order}
     gap = {'parent': 0.9, 'hideR': 1.75}                     # room for the roll behind it
     x = 1090.0
     for i, k in enumerate(order):
@@ -407,9 +406,9 @@ def build_actors():
     for k in ('stone1', 'stone2'):                           # watching the fire being made
         acts[k].face_point(14.9, *HEARTH)
     acts['fire'].sit(acts['fire'].t + 0.2)
-    acts['poleL'].walk(12.95, 630, 918, speed=1.0)            # stays by its shelter, facing the fire
-    acts['poleL'].face_point(acts['poleL'].t + 0.05, *HEARTH)
-    acts['poleL'].sit(acts['poleL'].t + 0.2)
+    acts['poleL'].face_point(12.95, *HEARTH)                  # stays by its shelter, facing the fire
+    acts['poleL'].look(12.95, -0.03)
+    acts['poleL'].sit(13.2)
     acts['hideL'].face_point(14.3, *HEARTH)
     acts['hideL'].look(14.3, -0.02)
     acts['hideL'].sit(14.6)
@@ -422,7 +421,7 @@ def build_actors():
     for k in ('hideL', 'wood', 'poleR', 'stone2'):
         acts[k].eyes(16.6, 18.9, smile=0.85)
     acts['poleL'].talk(19.2, 20.2, 0.025)
-    acts['wood'].face_point(19.0, 640, 900)
+    acts['wood'].face_point(19.0, 612, 874)
     acts['wood'].face_point(20.6, *HEARTH)
 
     # the parent and the child (they sit in front, left of the hearth)
@@ -435,7 +434,7 @@ def build_actors():
     par.face_point(par.t + 0.05, *HEARTH)
     par.walk(13.4, 790, 975, speed=1.0)                      # closer, once the wood is laid
     par.face_point(par.t + 0.05, *HEARTH)
-    ch.walk(13.9, 690, 980, hop=0.2, dur=0.6)                # after it, at its side
+    ch.walk(13.9, 682, 980, hop=0.2, dur=0.6)                # after it, at its side
     ch.face_point(14.4, *HEARTH)
     ch.look(14.4, 0)
     par.sit(par.t + 0.2, 18.5)
@@ -457,8 +456,8 @@ def build_actors():
     BANK = (652, 758)
     par.face_point(18.2, *ICE)
     par.eyes(18.3, 19.4, worry=0.5)
-    par.walk(18.55, CX, 905, speed=1.9)
-    par.walk(par.t, CX - 3, 842, speed=1.9)
+    par.walk(18.55, CX - 6, 905, speed=1.9)
+    par.walk(par.t, CX - 9, 842, speed=1.9)
     par.walk(par.t, BANK[0], BANK[1], hop=0.6, dur=0.42)
     par.face(par.t + 0.02, yaw_towards(ICE[0] + 13 - BANK[0], 14))   # side on, so its face shows
     par.talk(max(par.t + 0.05, tc + 0.2), max(par.t, tc + 0.2) + 0.9, 0.06)
@@ -472,9 +471,9 @@ def build_actors():
     t_back = ch.t + 0.7
     ch.walk(t_back, CX - 3, 842, hop=0.95, dur=0.42)          # back up the bank, the child first
     ch.walk(ch.t, 716, 922, hop=0.2, dur=0.5)
-    ch.walk(ch.t, 690, 980, hop=0.12, dur=0.6)
-    par.walk(t_back + 0.45, CX - 3, 842, hop=0.6, dur=0.42)
-    par.walk(par.t, CX, 905, speed=1.5)
+    ch.walk(ch.t, 682, 980, hop=0.12, dur=0.6)
+    par.walk(t_back + 0.45, CX - 9, 842, hop=0.6, dur=0.42)
+    par.walk(par.t, CX - 6, 905, speed=1.5)
     par.walk(par.t, 790, 975, speed=1.5)
     par.face_point(par.t + 0.05, *HEARTH)
     ch.face_point(ch.t + 0.05, *HEARTH)
@@ -1261,14 +1260,16 @@ def draw_scraper_tool(ctx, t, b):
         u = smoothstep((p - 0.62) / 0.38)
         x, lift = x1 + (x0 - x1) * u, math.sin(math.pi * u)
     y = hy - 0.07 * D - lift * 0.16 * D
-    # scraped curls: a few flecks behind the tool on this pull
-    if p < 0.62:
-        rnd = random.Random(int(t * SCRAPE_HZ))
-        for j in range(4):
-            fx = x0 + (x - x0) * rnd.uniform(0.2, 0.95)
-            ctx.arc(fx, hy - 0.01 * D + rnd.uniform(-0.04, 0.04) * D, 0.018 * D, 0, 2 * math.pi)
-            ctx.set_source_rgba(*hexrgb('#f6efdd'), 0.9)
-            ctx.fill()
+    # scraped curls: a few flecks left behind the tool on this pull, fading as it goes back
+    rnd = random.Random(int(t * SCRAPE_HZ))
+    reach = (x - x0) if p < 0.62 else (x1 - x0)
+    fa = 0.9 if p < 0.62 else 0.9 * (1 - smoothstep((p - 0.62) / 0.38))
+    for j in range(4):
+        fu = rnd.uniform(0.2, 0.95)
+        fdy = rnd.uniform(-0.04, 0.04)
+        ctx.arc(x0 + reach * fu, hy - 0.01 * D + fdy * D, 0.018 * D, 0, 2 * math.pi)
+        ctx.set_source_rgba(*hexrgb('#f6efdd'), fa)
+        ctx.fill()
     # the scraper: a thick flake, its working end down
     ctx.save()
     ctx.translate(x, y)
@@ -1365,8 +1366,8 @@ def scene_items(t):
         out.append(Item(k, (b._g, 1.0), lambda ctx, k=k, a=a: draw_actor(ctx, k, a, t)))
     for key, S in A['shelters'].items():
         poles, cover, ring_k, guy_k = shelter_state(key, t)
-        # a pole in flight is drawn on its own, at a depth moving from its carrier's (just
-        # behind the ball, like the bundle) to the shelter's; the shelter draws the rest
+        # a pole in flight is drawn on its own, just behind its carrier like the bundle
+        # (the shelter, in front, draws the landed ones; they never touch the carrier)
         landed = [(k if k >= 1 else 0.0, src) for k, src in poles]
         out.append(Item('S' + key, (S.g, 0.0),
                         lambda ctx, S=S, st=(landed, cover, ring_k, guy_k): S.draw(ctx, *st, t)))
@@ -1375,8 +1376,7 @@ def scene_items(t):
         gc = acts[CARRY[key][0]].pos(POLE_T0[key])[1]
         for i, (k, src) in enumerate(poles):
             if 0 < k < 1:
-                g = gc + (S.g - gc) * smoothstep(clamp01((k - 0.55) / 0.45))
-                out.append(Item('P%s%d' % (key, i), (g, 0.9),
+                out.append(Item('P%s%d' % (key, i), (gc, 0.9),
                                 lambda ctx, S=S, i=i, k=k, src=src:
                                 draw_pole(ctx, *S.flight(S.poles[i][1], S.poles[i][2], k, src),
                                           S.D * (0.55 + 0.45 * smoothstep(k)))))
@@ -1387,7 +1387,8 @@ def scene_items(t):
     if WOOD_T[0] <= t < WOOD_T[1]:
         gw = acts['wood'].pos(WOOD_T[0])[1]
         k = smoothstep(clamp01((t - WOOD_T[0]) / (WOOD_T[1] - WOOD_T[0])))
-        out.append(Item('WF', (gw + (HEARTH[1] - gw) * k, 2.0), lambda ctx: draw_wood(ctx, t)))
+        kd = smoothstep(clamp01((t - WOOD_T[0]) / (WOOD_T[1] - WOOD_T[0]) / 0.45 - 0.55 / 0.45))
+        out.append(Item('WF', (gw + (HEARTH[1] - gw) * kd, 2.0), lambda ctx: draw_wood(ctx, t)))
     elif t >= WOOD_T[1]:
         out.append(Item('HC', (HEARTH[1], 0.5), lambda ctx: draw_hearth_middle(ctx, t)))
     return out
