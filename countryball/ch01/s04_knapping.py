@@ -133,6 +133,7 @@ class Station:
         self.L = T.anvil_half(self.Dg, seed, self.sc)
         rnd = random.Random(seed * 13)
         self.strikes, self.rubs = [], []
+        self.duds = set()                             # blows that glance off: chips, no blade
         if kind in ('blade', 'child'):
             self.core = T.BladeCore(seed * 7 + 1, w=0.36 if key == 'W1' else 0.3, h=0.4 if key == 'W1' else 0.34)
             if key == 'W1':
@@ -140,14 +141,15 @@ class Station:
                 self.rubs = K1_RUBS
             elif kind == 'child':
                 self.strikes = strike_times(seed, 0.5, 40.0, 1.9)
+                self.duds = {i for i, tb in enumerate(self.strikes) if abs(tb - CHILD_MISS) < 0.3}
             else:
                 self.strikes = strike_times(seed, 0.0, 40.0, rnd.uniform(1.0, 1.35))
             mid = (K1_TURN[0] + K1_TURN[1]) / 2
             self.face_of = [1 if key == 'W1' and tb > mid else 0 for tb in self.strikes]
             self.scar_of, cnt = [], [0, 0]
-            for f in self.face_of:
+            for i, f in enumerate(self.face_of):
                 self.scar_of.append(min(self.core.old[f] + cnt[f], len(self.core.slots) - 1))
-                cnt[f] += 1
+                cnt[f] += i not in self.duds
         n = {'W1': 170, 'Wc': 45}.get(key, 120)
         self.debris = T.debris(seed * 5 + 3, n, 1.15 if kind != 'child' else 0.7, self.Dg, 1.0,
                                blades=0.02 if kind == 'press' else 0.05, spalls=0.06 if kind == 'press' else 0.0)
@@ -191,8 +193,8 @@ class Station:
 
     def n_scars(self, t):
         cnt = [0, 0]
-        for tb, f in zip(self.strikes, self.face_of):
-            if tb <= t:
+        for i, (tb, f) in enumerate(zip(self.strikes, self.face_of)):
+            if tb <= t and i not in self.duds:
                 cnt[f] += 1
         return tuple(cnt)
 
@@ -290,7 +292,9 @@ class Station:
             a_, b_, c_ = 0.5 * g, vy, by - land
             tl = (-b_ + math.sqrt(max(b_ * b_ - 4 * a_ * c_, 0))) / (2 * a_)
             a_land = rnd.uniform(-0.35, 0.35)
-            if age < tl:
+            if i in self.duds:
+                pass
+            elif age < tl:
                 u = age / tl
                 out.append(('blade', bx + vx * age, by + vy * age + 0.5 * g * age * age,
                             math.pi / 2 + (a_land - math.pi / 2) * u * u - s * 0.6 * math.sin(math.pi * u),
@@ -459,6 +463,8 @@ def spear_state(st, t):
     return None, ang, butt, ang, 0.0, 1.0, glint
 
 
+CHILD_MISS = 26.26                # the child's blow glances off; the fire tender jumps
+
 # the block of shale brought from downstream
 SLAB_T = [25.0, 33.0]             # the carriers walk; they set it down at SLAB_T[1] (set in build)
 SLAB = T.ShaleBlock(4)
@@ -469,12 +475,97 @@ SLAB = T.ShaleBlock(4)
 A = {}
 
 
+# ---- acting: who wears which face when (faces.py). (actor, t0, t1, expression, k, ramp);
+# a whole-scene base first, then short reactions laid over it. k < 1 holds back an
+# expression of the same kind of eye as the one under it.
+
+def day_acting(sl):
+    """sl: when the carriers set the block down (SLAB_T[1])."""
+    return [
+        # K1: the close shot (0-8.6) - reads the edge, turns the core, checks the new face
+        ('K1', -1.0, 41.0, 'serious', 1.0, 0.25),
+        ('K1', 0.9, 5.0, 'focused', 0.8, 0.3),
+        ('K1', 4.75, 6.15, 'think', 1.0, 0.3),
+        ('K1', 5.95, 7.55, 'suspicious', 1.0, 0.25),
+        ('K1', 7.38, 8.95, 'happy', 0.75, 0.22),
+        ('K1', 24.5, 35.0, 'focused', 0.8, 0.3),
+        ('K1', 29.36, 30.5, 'happy', 0.75, 0.22),
+        # K2: the microblade close shot (8.6-15): a good one, a stubborn one, then it comes
+        ('K2', -1.0, 41.0, 'serious', 1.0, 0.25),
+        ('K2', 8.2, 15.6, 'focused', 0.8, 0.25),
+        ('K2', 11.36, 12.4, 'happy', 0.75, 0.2),
+        ('K2', 13.4, 14.42, 'discomfort', 0.8, 0.2),
+        ('K2', 14.32, 15.6, 'content', 1.0, 0.18),
+        ('K2', 27.66, 28.8, 'content', 1.0, 0.2),
+        # K3: the tanged point (15-25): trims, looks it over, binds it, the spear stands
+        ('K3', -1.0, 41.0, 'serious', 1.0, 0.25),
+        ('K3', 14.6, 18.6, 'focused', 0.8, 0.25),
+        ('K3', 18.42, 19.5, 'suspicious', 1.0, 0.22),
+        ('K3', 19.35, 20.35, 'happy', 0.7, 0.2),
+        ('K3', 21.7, 22.75, 'worried', 0.75, 0.25),
+        ('K3', 23.5, 24.55, 'joyful', 1.0, 0.2),
+        ('K3', 24.4, 28.0, 'proud', 1.0, 0.3),
+        ('K3', 27.7, 41.0, 'tired', 1.0, 0.3),
+        ('K3', sl - 0.75, 35.0, 'think', 1.0, 0.3),
+        # K4 brings the shaft and holds it while K3 binds
+        ('K4', -1.0, 41.0, 'neutral', 1.0, 0.25),
+        ('K4', 19.1, 21.9, 'focused', 0.8, 0.25),
+        ('K4', 21.66, 22.58, 'discomfort', 0.85, 0.18),
+        ('K4', 23.42, 24.5, 'amazed', 0.9, 0.22),
+        ('K4', 24.3, 28.0, 'happy', 1.0, 0.3),
+        ('K4', sl - 1.07, 35.0, 'happy', 0.8, 0.3),
+        # K5, the scraper: at work in the wide shot
+        ('K5', -1.0, 41.0, 'serious', 1.0, 0.25),
+        ('K5', -1.0, 41.0, 'focused', 0.8, 0.25),
+        ('K5', 26.6, 29.6, 'tired', 1.0, 0.35),
+        ('scraper', -1.0, 41.0, 'serious', 1.0, 0.25),
+        ('scraper', 26.8, 29.8, 'tired', 1.0, 0.3),
+        # the child misses, sulks, then gets a good one
+        ('child', -1.0, 41.0, 'focused', 1.0, 0.25),
+        ('child', CHILD_MISS + 0.06, 27.5, 'frustrated', 1.0, 0.15),
+        ('child', 28.52, 29.75, 'joyful', 1.0, 0.18),
+        ('child', 29.65, 31.4, 'proud', 1.0, 0.3),
+        # the fire tender dozes; the child's miss wakes it
+        ('fire', -1.0, 41.0, 'tired', 1.0, 0.25),
+        ('fire', 12.0, CHILD_MISS + 0.29, 'sleeping', 1.0, 0.4),
+        ('fire', CHILD_MISS + 0.02, 27.45, 'shocked', 1.0, 0.12),
+        ('fire', 27.3, 28.45, 'annoyed', 1.0, 0.25),
+        ('fire', 28.55, 30.6, 'happy', 0.85, 0.3),
+        ('fire', 31.6, 41.0, 'sleeping', 1.0, 0.5),
+        # the carriers: a heavy load, a wobble on the bank, then it is down
+        ('C1', -1.0, 41.0, 'tired', 1.0, 0.25),
+        ('C1', 28.3, 29.95, 'worried', 0.9, 0.25),
+        ('C1', sl + 0.05, 35.0, 'content', 1.0, 0.2),
+        ('C2', -1.0, 41.0, 'annoyed', 1.0, 0.25),
+        ('C2', 28.35, 29.95, 'discomfort', 0.9, 0.25),
+        ('C2', 29.8, sl + 0.43, 'tired', 1.0, 0.3),
+        ('C2', sl + 0.18, 35.0, 'proud', 1.0, 0.25),
+    ]
+
+
+DUSK_ACTING = [
+    ('K1', -1.0, 41.0, 'tired', 1.0, 0.25),
+    ('K5', -1.0, 41.0, 'suspicious', 1.0, 0.25),
+    ('K3', -1.0, 41.0, 'content', 1.0, 0.25),
+    ('K4', -1.0, 41.0, 'happy', 0.85, 0.25),
+    ('fire', -1.0, 41.0, 'happy', 0.6, 0.25),
+    ('fire', 36.5, 37.75, 'joyful', 1.0, 0.2),
+    ('K2', -1.0, 41.0, 'neutral', 1.0, 0.25),
+    ('K2', 36.35, 37.8, 'laugh', 1.0, 0.2),
+    ('C2', -1.0, 41.0, 'happy', 1.0, 0.25),
+    ('child', -1.0, 41.0, 'tired', 1.0, 0.25),
+    ('child', 36.4, 37.9, 'happy', 1.0, 0.25),
+    ('child', 38.3, 41.0, 'sleeping', 1.0, 0.5),
+    ('C1', -1.0, 41.0, 'think', 1.0, 0.25),
+    ('scraper', -1.0, 41.0, 'tired', 1.0, 0.25),
+]
+
+
 def build_actors():
     acts = {}
 
-    def add(name, size, x, g, yaw, seed, eyes=0.62):
+    def add(name, size, x, g, yaw, seed):
         a = Actor(name, size, x, g, yaw=yaw, seed=seed, dur=DUR)
-        a.eyes(0.0, DUR + 1, open=eyes)
         acts[name] = a
         return a
 
@@ -482,46 +573,41 @@ def build_actors():
     for i, (key, st) in enumerate(STATIONS.items()):
         x, g = knapper_spot(st)
         name = st['ball']
-        add(name, sizes[name], x, g, -30 if st['side'] > 0 else 35, 30 + i,
-            eyes=1.0 if name == 'child' else 0.8)
+        add(name, sizes[name], x, g, -30 if st['side'] > 0 else 35, 30 + i)
     # K1: squints at the edge, opens its eyes to look while it turns the core
     k1 = acts['K1']
     k1.look(0.0, -0.04)
     k1.look(K1_TURN[0] + 0.1, 0.05)
     k1.look(K1_TURN[1] - 0.1, -0.04)
-    k1.eyes(K1_TURN[0] + 0.1, K1_TURN[1] + 0.1, open=1.6)
     # K2 looks down at its work
     k2 = acts['K2']
     k2.look(0.0, -0.07)
     # K3 trims, looks at the point, then bounces when the spear stands
     k3 = acts['K3']
     k3.look(0.0, -0.03)
-    k3.eyes(LOOK_T[0], LOOK_T[1], open=1.6)
-    k3.eyes(23.6, 27.0, smile=1.0, open=1.45)
     k3.walk(23.7, k3.x0, k3.g0, hop=0.16, dur=0.36)
     # K4 brings the shaft from beside the far shelter
     st3 = STATIONS['W3']
     ax, ag = st3['anvil']
-    k4 = add('K4', 0.96, K4_START[0], K4_START[1], -SIDE_YAW, 41, eyes=1.0)
+    k4 = add('K4', 0.96, K4_START[0], K4_START[1], -SIDE_YAW, 41)
     k4.walk(K4_WALK_T, ax + 0.7 * bw(ag), ag - 6)
     k4.face(k4.t + 0.05, -40)
     k4.look(k4.t, -0.03)
-    k4.eyes(23.5, 24.4, open=1.35)
-    k4.eyes(24.3, 28.0, smile=0.9)
     # the scraper at its hide, as yesterday
-    sc = add('scraper', 0.99, 2010, 960, -62, 99, eyes=0.62)
+    sc = add('scraper', 0.99, 2010, 960, -62, 99)
     sc.look(0.0, -0.09)
     # the child practises on a scrap by the fire; it stops now and then to look
     ch = acts['child']
     ch.look(0.0, -0.02)
     # a ball tending the fire
-    fr = add('fire', 0.97, 870, 897, 60, 55, eyes=0.8)
+    fr = add('fire', 0.97, 870, 897, 60, 55)
+    fr.blinks = [b for b in fr.blinks if not CHILD_MISS - 0.1 < b < CHILD_MISS + 1.25]
     fr.face_point(0.1, *HEARTH)
     fr.sit(0.0)
     # the carriers: along the gravel bank from downstream, up between the shelters,
     # forward to set the block down
-    c1 = add('C1', 1.02, 1990, 781, -SIDE_YAW, 61, eyes=0.9)
-    c2 = add('C2', 0.98, 2110, 784, -SIDE_YAW, 62, eyes=0.9)
+    c1 = add('C1', 1.02, 1990, 781, -SIDE_YAW, 61)
+    c2 = add('C2', 0.98, 2110, 784, -SIDE_YAW, 62)
     for c, path in ((c1, [(1680, 790), (1672, 838), (SLAB_SPOT[0] - 70, SLAB_SPOT[1] - 6)]),
                     (c2, [(1800, 793), (1792, 841), (SLAB_SPOT[0] + 72, SLAB_SPOT[1] - 2)])):
         c.walk(SLAB_T[0], *path[0])
@@ -536,7 +622,8 @@ def build_actors():
     c2.face_point(SLAB_T[1] + 0.05, *SLAB_SPOT)
     k3.face_point(SLAB_T[1] - 0.8, *SLAB_SPOT)
     k4.face_point(SLAB_T[1] - 1.2, *SLAB_SPOT)
-    k4.eyes(SLAB_T[1] - 1.0, DUR + 1, open=1.2)
+    for name, t0, t1, e, k, ramp in day_acting(SLAB_T[1]):
+        acts[name].expr(t0, t1, e, k, ramp)
     for a in acts.values():
         a.bake()
     return acts
@@ -546,25 +633,28 @@ def build_dusk_actors():
     """The same people later on, at dusk: two still at their anvils, most round the fire."""
     acts = {}
 
-    def add(name, size, x, g, yaw, seed, eyes=1.0):
+    def add(name, size, x, g, yaw, seed):
         a = Actor(name, size, x, g, yaw=yaw, seed=seed, dur=DUR)
-        a.eyes(0.0, DUR + 1, open=eyes)
         acts[name] = a
         return a
     for key, name, size in (('W1', 'K1', 1.03), ('W5', 'K5', 0.95)):
         x, g = knapper_spot(STATIONS[key])
-        add(name, size, x, g, -30, 130 + len(acts), eyes=0.62)
+        add(name, size, x, g, -30, 130 + len(acts))
     x, g = knapper_spot(STATIONS['W3'])
-    add('K3', 1.0, x, g, 40, 133, eyes=0.8).sit(0.0)
+    add('K3', 1.0, x, g, 40, 133).sit(0.0)
     ax, ag = STATIONS['W3']['anvil']
-    add('K4', 0.96, ax + 0.7 * bw(ag), ag - 6, -30, 134, eyes=0.9).sit(0.0)
+    add('K4', 0.96, ax + 0.7 * bw(ag), ag - 6, -30, 134).sit(0.0)
     ring = [(838, 893, 'fire', 0.97), (1032, 888, 'K2', 0.97), (1005, 968, 'child', 0.6),
             (1108, 935, 'C2', 0.98)]
     for x, g, name, size in ring:
         a = add(name, size, x, g, yaw_towards(HEARTH[0] - x, HEARTH[1] - g), 140 + len(acts))
         a.sit(0.0)
     add('C1', 1.02, SLAB_SPOT[0] - 80, SLAB_SPOT[1] - 4, 40, 151).face_point(0.0, *SLAB_SPOT)
-    add('scraper', 0.99, 2010, 960, -62, 99, eyes=0.62)
+    add('scraper', 0.99, 2010, 960, -62, 99)
+    acts['C2'].talk(35.4, 36.3)                      # a story round the fire
+    acts['K2'].talk(36.4, 37.5, amp=0.03)
+    for name, t0, t1, e, k, ramp in DUSK_ACTING:
+        acts[name].expr(t0, t1, e, k, ramp)
     for a in acts.values():
         a.bake()
     return acts
@@ -593,7 +683,7 @@ def draw_station(ctx, st, t, dusk_mode=False):
                 T.draw_blade(ctx, x, y, D, a, seed=s, fl=fl)
         cx, cy = st.core_pos(t)
         k = st.last_strike(t)
-        fresh_k = 0.0 if k is None else math.exp(-(t - st.strikes[k]) * 2.5)
+        fresh_k = 0.0 if k is None or k in st.duds else math.exp(-(t - st.strikes[k]) * 2.5)
         st.core.draw(ctx, cx, cy, D, a=st.core_angle(t), squash=st.core_squash(t), n=st.n_scars(t),
                      fresh=k, fresh_k=fresh_k)
         if alive:
