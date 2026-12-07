@@ -1,0 +1,56 @@
+{
+ "state": "/home/user/AI-/.work/guop2280/mong_chum/state.tt",
+ "state_records": 8000000,
+ "root_key": [
+  "272bd4ae396c6015",
+  "9d17e512bf5b7c76"
+ ],
+ "note": "search records from the saved table only; not verdicts (verify_v4 decides)",
+ "counts": {
+  "win_for_opponent": 0,
+  "loss_for_opponent": 0,
+  "undecided": 3,
+  "not_in_table": 0
+ },
+ "children": [
+  {
+   "child": "c_0",
+   "group": 1281,
+   "word": "춤꾼",
+   "key": [
+    "dd958c9733624039",
+    "05eb52dba54892bb"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 1073741823,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_1",
+   "group": 1282,
+   "word": "춤가락",
+   "key": [
+    "734a2cf4424fe7b4",
+    "ba69b9c8e3a926db"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 1073741823,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_2",
+   "group": 1283,
+   "word": "춤알못",
+   "key": [
+    "ed153053f41fa850",
+    "6f62cf203b7a3a97"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 1073741823,
+   "stored": "undecided"
+  }
+ ]
+}
