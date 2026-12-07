@@ -1,0 +1,43 @@
+{
+ "state": "/home/user/AI-/.work/guop2280/kwang/state.tt",
+ "state_records": 8000000,
+ "root_key": [
+  "7c42dc05db4a72af",
+  "d417073674289e70"
+ ],
+ "note": "search records from the saved table only; not verdicts (verify_v4 decides)",
+ "counts": {
+  "win_for_opponent": 0,
+  "loss_for_opponent": 0,
+  "undecided": 2,
+  "not_in_table": 0
+ },
+ "children": [
+  {
+   "child": "c_0",
+   "group": 271,
+   "word": "꽝꽝",
+   "key": [
+    "1688e0cc171c6258",
+    "1fe335faa62ceb83"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 1073741823,
+   "stored": "undecided"
+  },
+  {
+   "child": "c_1",
+   "group": 272,
+   "word": "꽝쇄",
+   "key": [
+    "5471b5e8ff6e03b7",
+    "150b538246f90dc1"
+   ],
+   "child_run_result": "unknown",
+   "child_run_mid_calls": 1024,
+   "work": 1073741823,
+   "stored": "undecided"
+  }
+ ]
+}
