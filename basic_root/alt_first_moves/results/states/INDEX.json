@@ -3301,6 +3301,67 @@
    },
    "position_sha256": "599410cceecb69aa3a68d608d88bd7dbbe21da43dcf94a843e68f80e61a74139",
    "input_sha256": "56dc747c7877214e7ff779823b265d3e19625f94e5fe67045a1cb16eeddb0b2e"
+  },
+  {
+   "release_tag": "guop2280-states-2026-12-07-final",
+   "asset": "48c1117cdd6283823255fac9cf737ad5e572b4bc470841e7992e8f491affc596.tt.gz",
+   "url": "https://github.com/baekjw2435/AI-/releases/download/guop2280-states-2026-12-07-final/48c1117cdd6283823255fac9cf737ad5e572b4bc470841e7992e8f491affc596.tt.gz",
+   "gz_sha256": "48c1117cdd6283823255fac9cf737ad5e572b4bc470841e7992e8f491affc596",
+   "gz_bytes": 198274717,
+   "state_sha256": "84a352a14dd7ae64a3a24c88dc92dedb266c2602b15c2b60159691e6dae3c1f1",
+   "state_bytes": 256000096,
+   "carried_search_seconds": 57900.0,
+   "work_path": "guop2280/mong_chum/state.tt",
+   "note": "2026-12-07 밤샘 2 끝 최종 상태: 춤 자리·꽝 자리, 각 탐색 57,900초 포함, 미확정",
+   "staged": "2026-12-07 10:44:37",
+   "uploaded_verified": "2026-12-07 10:47:38",
+   "position": {
+    "initial_syllable": "면",
+    "history": [
+     "면벨벳",
+     "벳짚",
+     "짚홰",
+     "홰꾼",
+     "꾼둑",
+     "둑슨",
+     "슨몽",
+     "몽둥이춤"
+    ]
+   },
+   "position_sha256": "550e97935e50358f51375680c0051e21ac90bc2d6d7ec213efb34f5692612cff",
+   "input_sha256": "5f30b21eddbcf69f0bc1d678457319ac61b19c572771e6870a619d0c8ae73b33"
+  },
+  {
+   "release_tag": "guop2280-states-2026-12-07-final",
+   "asset": "aa76c7defb6f0b7aeb158f10b059e4dd7c5ecde746ae4ad0a461584ce33d8be1.tt.gz",
+   "url": "https://github.com/baekjw2435/AI-/releases/download/guop2280-states-2026-12-07-final/aa76c7defb6f0b7aeb158f10b059e4dd7c5ecde746ae4ad0a461584ce33d8be1.tt.gz",
+   "gz_sha256": "aa76c7defb6f0b7aeb158f10b059e4dd7c5ecde746ae4ad0a461584ce33d8be1",
+   "gz_bytes": 197823085,
+   "state_sha256": "85836e0c82340da9d2d6c816bd3c1e631c59388c1171183d0807928756b1485b",
+   "state_bytes": 256000096,
+   "carried_search_seconds": 57900.0,
+   "work_path": "guop2280/kwang/state.tt",
+   "note": "2026-12-07 밤샘 2 끝 최종 상태: 춤 자리·꽝 자리, 각 탐색 57,900초 포함, 미확정",
+   "staged": "2026-12-07 10:44:58",
+   "uploaded_verified": "2026-12-07 10:47:38",
+   "position": {
+    "initial_syllable": "면",
+    "history": [
+     "면벨벳",
+     "벳짚",
+     "짚홰",
+     "홰꾼",
+     "꾼둑",
+     "둑슨",
+     "슨몽",
+     "몽둥이춤",
+     "춤꾼",
+     "꾼둑꾼둑",
+     "둑지꽝"
+    ]
+   },
+   "position_sha256": "599410cceecb69aa3a68d608d88bd7dbbe21da43dcf94a843e68f80e61a74139",
+   "input_sha256": "56dc747c7877214e7ff779823b265d3e19625f94e5fe67045a1cb16eeddb0b2e"
   }
  ]
 }
