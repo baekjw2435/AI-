@@ -391,11 +391,12 @@ LOOK_T = (18.55, 19.25)           # K3 lifts the finished point and looks at it
 SEAT_T = (19.3, 20.0)             # the shaft's slit end slides over the tang
 BIND_T = (20.15, 21.75)
 TUG_T = (21.85, 22.4)
-RISE_T = (22.55, 23.45)           # the spear stands up between them
+RISE_T = (22.45, 23.45)           # the spear stands up between them, from the sp2 cut
+RISE_CUT = 0.45                   # the sp2 cut lands this far into the rise (cut on action)
 GLINT_T = 23.55
 SHAFT_L = 1.45
 K4_START = (1730, 905)
-K4_WALK_T = 15.25
+K4_WALK_T = 16.05                 # arrives just after the trimming hammer is laid down
 
 
 def tang_k(t):
@@ -437,7 +438,7 @@ def k4_to_station(st, q, t):
 
 def spear_state(st, t):
     """(point origin, point angle, shaft butt, shaft angle, split, bind, glint) where the
-    spear is still being made, the point alone before the shaft comes; or after RISE_T[0]
+    spear is still being made, the point alone before the shaft comes; or from RISE_T[0]
     (None, ..) for the finished spear (butt, angle)."""
     D = st.D
     po = point_rest(st)
@@ -465,7 +466,7 @@ def spear_state(st, t):
         split = 1.0 - 0.6 * ease(t, BIND_T[0], BIND_T[1])
         return po2, pa, (ex + SHAFT_L * D, ey), math.pi, split, bind, 0.0, D
     # the finished spear turns upright about its middle and floats to stand on the anvil
-    r = smoothstep((t - RISE_T[0]) / (RISE_T[1] - RISE_T[0]))
+    r = smoothstep(RISE_CUT + (1 - RISE_CUT) * clamp01((t - RISE_T[0]) / (RISE_T[1] - RISE_T[0])))
     L = SHAFT_L * D
     total = L + (T.PT_L - T.PT_BACK + 0.05) * D
     butt0 = (end_target[0] + L, end_target[1])
@@ -487,7 +488,7 @@ CHILD_MISS = 26.26                # the child's blow glances off; the fire tende
 # the block of shale brought from downstream
 SLAB_T = [25.0, 33.0]             # the carriers walk; they set it down at SLAB_T[1] (set in build)
 SLAB = T.ShaleBlock(4)
-SLAB_LIFT = 0.24                  # carried this far (ball widths) above the ground
+SLAB_LIFT = 0.13                  # carried this far (ball widths) above the ground
 
 
 # ============================================================ actors
