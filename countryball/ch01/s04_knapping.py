@@ -224,7 +224,7 @@ class Station:
             down = (ax + s * 0.05 * D, self.ty - 0.07 * D)
             rest = (rest[0] + (down[0] - rest[0]) * k, rest[1] + (down[1] - rest[1]) * k)
             a_rest += (1.3 * s - a_rest) * k
-        for r0, r1 in self.rubs:
+        for r0, r1 in self.rubs:                             # rubbing the edge; a blow starts from here
             if r0 - 0.35 <= t <= r1 + 0.35:
                 i = self.next_slot(t)
                 px, py = self.impact(i) if i is not None else (cx, cy)
@@ -232,7 +232,9 @@ class Station:
                 u = clamp01((t - r0) / (r1 - r0))
                 rub = (at[0] + 0.045 * D * math.sin(2 * math.pi * 3 * u), at[1])
                 k = ease(t, r0 - 0.35, r0) * (1 - ease(t, r1, r1 + 0.35))
-                return rest[0] + (rub[0] - rest[0]) * k, rest[1] + (rub[1] - rest[1]) * k, a_rest + (0.6 * s - a_rest) * k
+                rest = (rest[0] + (rub[0] - rest[0]) * k, rest[1] + (rub[1] - rest[1]) * k)
+                a_rest += (0.6 * s - a_rest) * k
+                break
         for i, tb in enumerate(self.strikes):
             if not (tb - 0.62 <= t <= tb + 0.5):
                 continue
@@ -334,8 +336,8 @@ def presser_at(st, t):
     bears down slowly (trembling), and jumps when the microblade lets go."""
     D, x0, y0, pad = mb_geom(st)
     edge = (x0 + 0.004 * D, y0 - 0.002 * D)
-    away = (edge[0] + 0.06 * D, edge[1] - 0.09 * D)
-    a0 = -0.9
+    away = (edge[0] - 0.1 * D, edge[1] - 0.08 * D)       # resting off to the left, clear of the face
+    a0 = -2.3
     for tp in mb_presses():
         if tp - 0.95 <= t <= tp + 0.5:
             if t < tp - 0.62:
@@ -415,8 +417,22 @@ def shaft_carried(t):
     """While K4 brings it: (butt, end) of the shaft, floating level across its front."""
     b = A['acts']['K4'].ball(t)
     D = b.width
-    y = b.ground - 0.2 * D + 0.012 * D * math.sin(t * 2.4)
+    y = b.ground - 0.3 * D + 0.012 * D * math.sin(t * 2.4)
     return (b.x + 0.72 * D, y), (b.x + 0.72 * D - SHAFT_L * D, y)
+
+
+def k4_to_station(st, q, t):
+    """A point K4 draws (in its own local projection) in the station's local projection,
+    and the scale between the two; in the painted wide both are base coordinates."""
+    if PJ.view is None:
+        return q, 1.0
+    b = A['acts']['K4'].ball(t)
+    pk, qk, mk, _ = PJ.view.spot(b.x, b._g)
+    ax, ag = st.anvil
+    pa_, qa_, ma, _ = PJ.view.spot(ax, ag)
+    sx = pk + mk * (q[0] - b.x)
+    sy = qk + mk * (q[1] - b._g)
+    return (ax + (sx - pa_) / ma, ag + (sy - qa_) / ma), mk / ma
 
 
 def spear_state(st, t):
@@ -430,13 +446,16 @@ def spear_state(st, t):
         lift = ease(t, LOOK_T[0], LOOK_T[0] + 0.25) * (1 - ease(t, LOOK_T[1] - 0.25, LOOK_T[1]))
         wig = math.sin(math.pi * clamp01((t - LOOK_T[0] - 0.2) / 0.5)) * 0.18 * lift
         po = (po[0] + 0.02 * D * lift, po[1] - 0.08 * D * lift)
-        return po, pa + wig, None, None, 1.0, 0.0, 0.0
+        return po, pa + wig, None, None, 1.0, 0.0, 0.0, D
     end_target = (po[0] + (T.PT_BACK - 0.05) * D, po[1])      # the shaft's end, over the tang
     if t < RISE_T[0]:
         butt0, end0 = shaft_carried(SEAT_T[0])
+        D4 = A['acts']['K4'].ball(SEAT_T[0]).width
+        end0, m = k4_to_station(st, end0, SEAT_T[0])
         u = smoothstep((t - SEAT_T[0]) / (SEAT_T[1] - SEAT_T[0]))
         ex = end0[0] + (end_target[0] - end0[0]) * u
         ey = end0[1] + (end_target[1] - end0[1]) * u
+        D = D4 * m + (D - D4 * m) * u                          # its size there eases to the station's
         tug = 0.0
         if TUG_T[0] <= t <= TUG_T[1]:
             tug = 0.02 * D * math.sin(2 * math.pi * 2 * (t - TUG_T[0]) / (TUG_T[1] - TUG_T[0])) ** 2
@@ -444,7 +463,7 @@ def spear_state(st, t):
         po2 = (po[0] + tug * (1.0 if t >= SEAT_T[1] else 0.0), po[1])
         bind = clamp01((t - BIND_T[0]) / (BIND_T[1] - BIND_T[0]))
         split = 1.0 - 0.6 * ease(t, BIND_T[0], BIND_T[1])
-        return po2, pa, (ex + SHAFT_L * D, ey), math.pi, split, bind, 0.0
+        return po2, pa, (ex + SHAFT_L * D, ey), math.pi, split, bind, 0.0, D
     # the finished spear turns upright about its middle and floats to stand on the anvil
     r = smoothstep((t - RISE_T[0]) / (RISE_T[1] - RISE_T[0]))
     L = SHAFT_L * D
@@ -460,7 +479,7 @@ def spear_state(st, t):
         my += 0.012 * D * math.sin((t - RISE_T[1]) * 2.0)
     butt = (mx - math.cos(ang) * total / 2, my - math.sin(ang) * total / 2)
     glint = math.sin(math.pi * clamp01((t - GLINT_T) / 0.55))
-    return None, ang, butt, ang, 0.0, 1.0, glint
+    return None, ang, butt, ang, 0.0, 1.0, glint, D
 
 
 CHILD_MISS = 26.26                # the child's blow glances off; the fire tender jumps
@@ -468,6 +487,7 @@ CHILD_MISS = 26.26                # the child's blow glances off; the fire tende
 # the block of shale brought from downstream
 SLAB_T = [25.0, 33.0]             # the carriers walk; they set it down at SLAB_T[1] (set in build)
 SLAB = T.ShaleBlock(4)
+SLAB_LIFT = 0.24                  # carried this far (ball widths) above the ground
 
 
 # ============================================================ actors
@@ -647,7 +667,8 @@ def build_dusk_actors():
     ring = [(838, 893, 'fire', 0.97), (1032, 888, 'K2', 0.97), (1005, 968, 'child', 0.6),
             (1108, 935, 'C2', 0.98)]
     for x, g, name, size in ring:
-        a = add(name, size, x, g, yaw_towards(HEARTH[0] - x, HEARTH[1] - g), 140 + len(acts))
+        yaw = -55 if name == 'child' else yaw_towards(HEARTH[0] - x, HEARTH[1] - g)   # its face to us
+        a = add(name, size, x, g, yaw, 140 + len(acts))
         a.sit(0.0)
     add('C1', 1.02, SLAB_SPOT[0] - 80, SLAB_SPOT[1] - 4, 40, 151).face_point(0.0, *SLAB_SPOT)
     add('scraper', 0.99, 2010, 960, -62, 99)
@@ -724,47 +745,106 @@ def draw_station(ctx, st, t, dusk_mode=False):
             if not lying:
                 T.draw_microblade(ctx, x, y, Dg, a, seed=s)
     elif st.kind == 'spear':
-        draw_spear_work(ctx, st, t, fl)
+        draw_spear_work(ctx, st, t, fl, part='pad' if spear_behind(t) else 'all')
 
 
-def draw_spear_work(ctx, st, t, fl):
+SPEAR_BEHIND = (SHOT_T['sp2'][0], SHOT_T['sp2'][1])   # the rising spear is drawn behind K3 and K4
+
+
+def spear_behind(t):
+    return SPEAR_BEHIND[0] <= t < SPEAR_BEHIND[1]
+
+
+def coil_spot(st):
+    """Where the hank of sinew lies: on the hide, in front of the binding."""
+    return st.anvil[0] + 0.06 * st.D, st.ty + 0.035 * st.D
+
+
+def draw_spear_work(ctx, st, t, fl, part='all'):
+    """part: 'all', 'pad' (the hide, hank and hammer only) or 'spear' (point and shaft only)."""
     D = st.D
     ax, ag = st.anvil
-    T.draw_hide_pad(ctx, ax - 0.02 * D, st.ty + 0.01 * D, D, fl, w=0.26, seed=5)
-    po, pa, butt, sa, split, bind, glint = spear_state(st, t)
+    po, pa, butt, sa, split, bind, glint, Ds = spear_state(st, t)
+    if part != 'spear':
+        T.draw_hide_pad(ctx, ax - 0.02 * D, st.ty + 0.01 * D, D, fl, w=0.26, seed=5)
+        if t < BIND_T[1]:                                 # the hank of sinew, used up by the binding
+            cx_, cy_ = coil_spot(st)
+            T.draw_coil(ctx, cx_, cy_ + 0.01 * D * math.sin(t * 3), D, left=1 - bind)
+    if part == 'pad':
+        draw_trim_hammer(ctx, st, t)
+        return
     if po is None:
         T.draw_spear(ctx, butt, D, sa, length=SHAFT_L, glint=glint)
+        if part == 'all':
+            draw_trim_hammer(ctx, st, t)
         return
     if butt is not None:
-        end = (butt[0] + math.cos(sa) * SHAFT_L * D, butt[1] + math.sin(sa) * SHAFT_L * D)
-        T.draw_shaft(ctx, butt, end, D, split=split)
+        end = (butt[0] + math.cos(sa) * SHAFT_L * Ds, butt[1] + math.sin(sa) * SHAFT_L * Ds)
+        T.draw_shaft(ctx, butt, end, Ds, split=split)
     T.draw_point(ctx, po[0], po[1], D, pa, tang=tang_k(t))
     if butt is not None and bind > 0:
         T.draw_binding(ctx, end, D, sa, bind)
-        coil = (end[0] + 0.12 * D, end[1] + 0.2 * D + 0.01 * D * math.sin(t * 3))
         if bind < 1:
+            cx_, cy_ = coil_spot(st)
+            coil = (cx_, cy_ + 0.01 * D * math.sin(t * 3))
             k = bind * 9 % 1.0
-            T.draw_thread(ctx, (end[0] + 0.075 * D - bind * 0.13 * D, end[1] + (0.02 if k < 0.5 else -0.02) * D), coil, D)
-            T.draw_coil(ctx, coil[0], coil[1], D, left=1 - bind)
-    # trimming taps: a small hammerstone nibbles both edges of the tang, chips fly
+            p = (end[0] + 0.075 * D - bind * 0.13 * D, end[1] + (0.02 if k < 0.5 else -0.02) * D)
+            r = 1 - smoothstep((bind - 0.8) / 0.2)       # the last of the strand is drawn in
+            T.draw_thread(ctx, p, (p[0] + (coil[0] - p[0]) * r, p[1] + (coil[1] - p[1]) * r), D)
+    if part == 'all':
+        draw_trim_hammer(ctx, st, t)
+        draw_tap_chips(ctx, st, t, po, pa)
+
+
+def tap_index(t):
+    tk = None
+    for i, tp in enumerate(TAPS):
+        if tp - 0.3 <= t <= tp + 0.15:
+            tk = i
+    return tk
+
+
+def draw_trim_hammer(ctx, st, t):
+    """The small hammerstone that trims the tang: it nibbles one edge, then the other,
+    passing round the tang's tip, and is laid on the hide when the tang is done."""
+    if not (TAPS[0] - 0.6 <= t < SHOT_T['sp2'][1]):
+        return
+    D = st.D
+    po, pa = spear_state(st, min(t, LOOK_T[0]))[:2]
     tb = T.tang_base(po[0], po[1], D, pa)
-    if TAPS[0] - 0.6 <= t <= TAPS[-1] + 0.45:
-        tk = None
-        for i, tp in enumerate(TAPS):
-            if tp - 0.3 <= t <= tp + 0.15:
-                tk = i
-        sgn = -1 if (tk if tk is not None else 0) % 2 == 0 else 1
+    tk = tap_index(t)
+    i = tk if tk is not None else (0 if t < TAPS[0] else len(TAPS) - 1)
+    sgn = -1 if i % 2 == 0 else 1
+    sf = float(sgn)
+    u = 0.0
+    if tk is not None:
+        d = t - TAPS[tk]
+        u = smoothstep((d + 0.3) / 0.3) ** 2 if d < 0 else 1 - smoothstep(d / 0.15)
+        if d > 0 and tk + 1 < len(TAPS):                 # going round to the other edge
+            sf = sgn + (-2 * sgn) * smoothstep(d / 0.15)
+    hit = (tb[0] - 0.05 * D, tb[1] + sgn * 0.045 * D)
+    rest = (tb[0] + 0.11 * D + 0.06 * D * (1 - sf * sf), tb[1] + sf * 0.16 * D)
+    hx = rest[0] + (hit[0] - rest[0]) * u
+    hy = rest[1] + (hit[1] - rest[1]) * u
+    a = (-0.5 if sf < 0 else 2.6) if tk is None else -0.5 + 3.1 * (sf + 1) / 2
+    k_in = ease(t, TAPS[0] - 0.6, TAPS[0] - 0.3)
+    hy += (1 - k_in) * 0.3 * D
+    k_out = ease(t, TAPS[-1] + 0.15, TAPS[-1] + 0.5)        # laid down on the hide, out of the way
+    lie = (tb[0] + 0.2 * D, tb[1] + 0.12 * D)
+    hx += (lie[0] - hx) * k_out
+    hy += (lie[1] - hy) * k_out - math.sin(math.pi * k_out) * 0.04 * D
+    a += (1.3 - a) * k_out
+    T.draw_hammer(ctx, hx, hy, D, a=a, scale=0.5)
+
+
+def draw_tap_chips(ctx, st, t, po, pa):
+    D = st.D
+    tb = T.tang_base(po[0], po[1], D, pa)
+    tk = tap_index(t)
+    if tk is not None:
+        sgn = -1 if tk % 2 == 0 else 1
         hit = (tb[0] - 0.05 * D, tb[1] + sgn * 0.045 * D)
-        rest = (tb[0] + 0.11 * D, tb[1] + sgn * 0.16 * D)
-        u = 0.0
-        if tk is not None:
-            d = t - TAPS[tk]
-            u = smoothstep((d + 0.3) / 0.3) ** 2 if d < 0 else 1 - smoothstep(d / 0.15)
-        k = ease(t, TAPS[0] - 0.6, TAPS[0] - 0.3) * (1 - ease(t, TAPS[-1] + 0.15, TAPS[-1] + 0.45))
-        hx = rest[0] + (hit[0] - rest[0]) * u
-        hy = rest[1] + (hit[1] - rest[1]) * u + (1 - k) * 0.3 * D
-        T.draw_hammer(ctx, hx, hy, D, a=(-0.5 if sgn < 0 else 2.6), scale=0.5)
-        if tk is not None and t >= TAPS[tk]:
+        if t >= TAPS[tk]:
             age = t - TAPS[tk]
             rnd = random.Random(tk)
             for j in range(3):
@@ -792,13 +872,13 @@ def draw_slab(ctx, t):
         b1, b2 = c1.ball(t), c2.ball(t)
         Dl = (b1.width + b2.width) / 2
         x = (b1.x + b2.x) / 2
-        y = (b1.ground + b2.ground) / 2 - 0.3 * Dl + 0.02 * Dl * math.sin(t * 2.6)
+        y = (b1.ground + b2.ground) / 2 - SLAB_LIFT * Dl + 0.02 * Dl * math.sin(t * 2.6)
         SLAB.draw(ctx, x, y, Dl, a=0.04 * math.sin(t * 1.3))
         return
     k = ease(t, SLAB_T[1], SLAB_T[1] + 0.6)
     b1, b2 = c1.ball(SLAB_T[1]), c2.ball(SLAB_T[1])
     Dl = (b1.width + b2.width) / 2
-    x0, y0 = (b1.x + b2.x) / 2, (b1.ground + b2.ground) / 2 - 0.3 * Dl
+    x0, y0 = (b1.x + b2.x) / 2, (b1.ground + b2.ground) / 2 - SLAB_LIFT * Dl
     x1, y1 = SLAB_SPOT[0], SLAB_SPOT[1] + 0.01 * D
     SLAB.draw(ctx, x0 + (x1 - x0) * k, y0 + (y1 - y0) * k, Dl + (D - Dl) * k)
     if k >= 1:
@@ -853,6 +933,10 @@ def knapper_ball(name, a, t, dusk_mode=False):
             b.sx, b.sy = b.sx + 0.035 * k, b.sy - 0.05 * k
         elif st.kind == 'press':
             tx, ty_, pa, press = presser_at(st, t)
+            for tp in mb_presses():
+                r = (t - tp) / 0.3
+                if 0 <= r < 1:
+                    press = math.cos(1.5 * math.pi * r) * (1 - r) ** 2
             b.sx, b.sy = b.sx + 0.03 * press, b.sy - 0.045 * press
             b.x -= 0.02 * b.width * press
         elif st.kind == 'spear' and not dusk_mode:
@@ -886,12 +970,18 @@ def scene_items(t, acts, dusk_mode=False, dusk=0.0):
                         nat=(st.anvil[1], 2.0)))
         out.append(Item('d' + key, st.anvil[0], st.anvil[1], lambda ctx, st=st: draw_station_debris(ctx, st, t),
                         nat=(st.anvil[1] - 40, 0.0), zg=st.anvil[1] - 40))
+    if not dusk_mode and spear_behind(t):
+        st = A['st']['W3']
+        gb = min(acts['K3'].pos(t)[1], acts['K4'].pos(t)[1]) - 3
+        out.append(Item('spear', st.anvil[0], st.anvil[1],
+                        lambda ctx, st=st: draw_spear_work(ctx, st, t, flat(*st.anvil), part='spear'),
+                        nat=(gb, 1.0), zg=gb))
     for i, (x, g, anvil) in enumerate(OLD):
         out.append(Item('O%d' % i, x, g, lambda ctx, i=i, x=x, g=g, an=anvil: draw_old(ctx, i, x, g, an, t),
                         nat=(g - 30, 0.0), zg=g - 30))
     for name, a in acts.items():
         b0 = a.ball(t)
-        if b0._g < BRINK - 4 or b0.x < -400 or b0.x > W + 500:
+        if b0._g < BRINK - BANK_BAND[0] or b0.x < -400 or b0.x > W + 500:
             continue
 
         def draw(ctx, name=name, a=a):
@@ -905,26 +995,52 @@ def scene_items(t, acts, dusk_mode=False, dusk=0.0):
             if name == 'K4' and not dusk_mode and t < SEAT_T[0]:
                 butt, end = shaft_carried(t)
                 T.draw_shaft(ctx, butt, end, b.width, split=1.0)
-        out.append(Item(name, b0.x, b0._g, draw))
+        nat = None
+        if name in ('C1', 'C2') and not dusk_mode:
+            nat = (max(b0._g, CARRY_FRONT), 1.0)             # beside the shelters, never behind them
+        out.append(Item(name, b0.x, b0._g, on_bank(draw, bank_k(b0._g)), nat=nat))
     if not dusk_mode and t >= SLAB_T[0]:
         g = slab_g(t)
-        if g >= BRINK - 4:
-            out.append(Item('slab', SLAB_SPOT[0], g, lambda ctx: draw_slab(ctx, t), nat=(g, 3.0)))
+        if g >= BRINK - BANK_BAND[0]:
+            out.append(Item('slab', SLAB_SPOT[0], g, on_bank(lambda ctx: draw_slab(ctx, t), bank_k(g)),
+                            nat=(max(g, CARRY_FRONT), 3.0)))
     if dusk_mode:
         out.append(Item('slab', SLAB_SPOT[0], SLAB_SPOT[1], lambda ctx: draw_slab(ctx, 40.0), nat=(SLAB_SPOT[1], 3.0)))
     return out
 
 
+BANK_BAND = (12, 6)               # balls between BRINK-12 and BRINK+6 fade from under the terrace's edge to over it
+CARRY_FRONT = 912                 # the carriers sort in front of the shelters R and C
+
+
+def bank_k(g):
+    """0 below the terrace's edge (drawn under its grass), 1 on the terrace."""
+    return smoothstep((g - (BRINK - BANK_BAND[0])) / (BANK_BAND[0] + BANK_BAND[1]))
+
+
+def on_bank(draw, k):
+    if k >= 1:
+        return draw
+
+    def faded(ctx):
+        ctx.push_group()
+        draw(ctx)
+        ctx.pop_group_to_source()
+        ctx.paint_with_alpha(k)
+    return faded
+
+
 def below_items(ctx, t, acts):
-    """Balls down on the gravel bank (and the block they carry), under the terrace."""
+    """Balls down on the gravel bank (and the block they carry), under the terrace; those
+    climbing onto it are drawn here too and again, fading in, over the terrace."""
     bs = []
     for name, a in acts.items():
         b = a.ball(t)
-        if b._g < BRINK - 4 and -400 < b.x < W + 500:
+        if b._g < BRINK + BANK_BAND[1] and -400 < b.x < W + 500:
             bs.append((b._g, name, b))
     for g, name, b in sorted(bs, key=lambda e: (e[0], e[1])):
         draw_actor_ball(ctx, b)
-    if SLAB_T[0] <= t < SLAB_T[1] and slab_g(t) < BRINK - 4:
+    if SLAB_T[0] <= t < SLAB_T[1] and slab_g(t) < BRINK + BANK_BAND[1]:
         draw_slab(ctx, t)
 
 
@@ -996,7 +1112,7 @@ def build():
 # ============================================================ rendering
 
 def dusk_at(t):
-    if t < DISSOLVE[0]:
+    if t <= DISSOLVE[0]:
         return 0.04 + 0.12 * ease(t, 25.0, DISSOLVE[0])
     return 0.62 + 0.3 * ease(t, DISSOLVE[0], DUR)
 
@@ -1146,8 +1262,8 @@ def render_frame(n):
         if t >= DISSOLVE[0]:
             k = ease(t, *DISSOLVE)
             ctx.push_group()
-            render_wide(ctx, t, A['dusk_acts'], dusk_at(max(t, DISSOLVE[1] - 0.001)), True,
-                        Dolly(0.235 + 0.025 * ease(t, DISSOLVE[0], DUR)))
+            d_dusk = d_day if t < DISSOLVE[1] else 0.21 + 0.05 * ease(t, DISSOLVE[1], DUR)
+            render_wide(ctx, t, A['dusk_acts'], dusk_at(max(t, DISSOLVE[1] - 0.001)), True, Dolly(d_dusk))
             ctx.pop_group_to_source()
             ctx.paint_with_alpha(k)
         caption(ctx, t)

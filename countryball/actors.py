@@ -130,6 +130,9 @@ class Actor:
 
     def bake(self):
         """Sample facing and gaze on the time grid, easing the turns."""
+        if self.exprs:                   # no blink right by a change of kind of eye (that is a squeeze already)
+            self.blinks = [tb for tb in self.blinks
+                           if not faces.kinds_differ(self.face_at(tb - 0.45), self.face_at(tb + 0.5))]
         TT = self.TT = np.arange(0.0, self.dur + 1.0, DT)
         target = np.empty_like(TT)
         last, cur = self.yaw0, self.yaw0

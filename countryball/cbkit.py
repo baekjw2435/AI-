@@ -845,7 +845,7 @@ def _face_outside(ctx, ball, w, h, top, line):
             ctx.arc(x - 0.35 * r, y - 0.2 * r, 0.22 * r, 0, 2 * math.pi)
             ctx.set_source_rgb(1, 1, 1)
             ctx.fill()
-        _faded(ctx, 1.5 * k, sweat)
+        _faded(ctx, min(1.0, 3.0 * k), sweat)            # the amount sets its size; opaque once there
     if f.vein > 0:                               # an anger mark, red over a black edge
         k = min(1.0, f.vein)
 
@@ -864,7 +864,7 @@ def _face_outside(ctx, ball, w, h, top, line):
                 ctx.set_line_width(width)
                 ctx.set_line_cap(cairo.LINE_CAP_ROUND)
                 ctx.stroke()
-        _faded(ctx, 1.5 * k, vein)
+        _faded(ctx, min(1.0, 3.0 * k), vein)
 
 
 # ---------------------------------------------------------------- video output

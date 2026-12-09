@@ -796,18 +796,22 @@ def draw_thread(ctx, p, q, D):
 
 
 def draw_coil(ctx, x, y, D, left=1.0):
-    """A small hank of sinew, shrinking as it is used (left 0..1)."""
-    r = 0.045 * D * (0.5 + 0.5 * left)
+    """A small hank of sinew, shrinking as it is used up (left 0..1)."""
+    if left <= 0.02:
+        return
+    q = left ** 0.6
+    r = 0.045 * D * q
+    lw = 0.4 + 0.6 * q
     ctx.save()
     ctx.translate(x, y)
     ctx.scale(1, 0.75)
-    for k in range(3):
+    for k in range(3 if q > 0.5 else 2):
         ctx.arc(0, 0, r * (1 - 0.22 * k), 0, 2 * math.pi)
         ctx.set_source_rgb(*INK)
-        ctx.set_line_width(0.016 * D)
+        ctx.set_line_width(0.016 * D * lw)
         ctx.stroke_preserve()
         ctx.set_source_rgb(*SINEW)
-        ctx.set_line_width(0.008 * D)
+        ctx.set_line_width(0.008 * D * lw)
         ctx.stroke()
     ctx.restore()
 
