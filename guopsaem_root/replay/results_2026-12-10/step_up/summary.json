@@ -53,5 +53,19 @@
   "11": 4,
   "21": 1,
   "51": 1
- }
+ },
+ "moves_pushed_up_contiguous_total": 172,
+ "moves_pushed_up_contiguous_hist": {
+  "0": 56,
+  "1": 11,
+  "2": 15,
+  "3": 1,
+  "4": 7,
+  "6": 2,
+  "8": 6,
+  "9": 2,
+  "10": 1,
+  "12": 1
+ },
+ "note": "moves_pushed_up_* is measured to the earliest verified position (4 undecided positions in 3 segments lie inside); *_contiguous_* counts only an unbroken verified run from k0. 2 of 102 processed segments were cut by the deadline. 1 merge was refused (canonical form dropped the actual move) and solved by search instead."
 }
