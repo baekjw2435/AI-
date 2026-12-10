@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "e76c12aee5784e2bd3ea3c949e498ec8a1bbf24c0345dabda8ff6f35860c163c",
+ "seconds": 0.001533,
+ "nodes": 735,
+ "proof_nodes": 173,
+ "static": -1,
+ "core_words": 282,
+ "mover": 0,
+ "actual": "형성면"
+}

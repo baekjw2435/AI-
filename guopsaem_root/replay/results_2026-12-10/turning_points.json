@@ -1,0 +1,1931 @@
+[
+ {
+  "match": "253233868750983467",
+  "round": 1,
+  "ply": 20,
+  "player": "둑지꽝",
+  "actual": "푼푼",
+  "alternatives": [
+   "푼체꽝"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "꽝": 2
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "253233868750983467_r1_s0_p19",
+   "253233868750983467_r1_s0_p20"
+  ]
+ },
+ {
+  "match": "253641547772334591",
+  "round": 1,
+  "ply": 33,
+  "player": "갓갓다리",
+  "actual": "낙낙",
+  "alternatives": [
+   "낙하립",
+   "낙타사슴"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "립": 0,
+   "슴": 0
+  },
+  "round_loser": "갓갓다리",
+  "keys": [
+   "253641547772334591_r1_s0_p32",
+   "253641547772334591_r1_s0_p33"
+  ]
+ },
+ {
+  "match": "254037605618815852",
+  "round": 2,
+  "ply": 59,
+  "player": "즈나니에츠키",
+  "actual": "운곤",
+  "alternatives": [
+   "운도남녀",
+   "운남바둑",
+   "운두란"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "녀": 0,
+   "란": 0,
+   "둑": 2
+  },
+  "round_loser": "즈나니에츠키",
+  "keys": [
+   "254037605618815852_r2_s0_p58",
+   "254037605618815852_r2_s0_p59"
+  ]
+ },
+ {
+  "match": "254051062242087893",
+  "round": 2,
+  "ply": 15,
+  "player": "즈나니에츠키",
+  "actual": "또또또",
+  "alternatives": [
+   "또꼬냥꽝",
+   "또꼬망꽝"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "꽝": 2
+  },
+  "round_loser": "즈나니에츠키",
+  "keys": [
+   "254051062242087893_r2_s0_p14",
+   "254051062242087893_r2_s0_p15"
+  ]
+ },
+ {
+  "match": "254070018738754592",
+  "round": 3,
+  "ply": 48,
+  "player": "둑지꽝",
+  "actual": "뽈뽈",
+  "alternatives": [
+   "뽈룩",
+   "뽈룩뽈룩"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "룩": 2
+  },
+  "round_loser": "즈나니에츠키",
+  "keys": [
+   "254070018738754592_r3_s1_p47",
+   "254070018738754592_r3_s1_p48"
+  ]
+ },
+ {
+  "match": "254400679286674693",
+  "round": 3,
+  "ply": 46,
+  "player": "둑지꽝",
+  "actual": "홰꾼",
+  "alternatives": [
+   "홰불춤"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "춤": 2
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "254400679286674693_r3_s0_p45",
+   "254400679286674693_r3_s0_p46"
+  ]
+ },
+ {
+  "match": "254714057427260614",
+  "round": 2,
+  "ply": 32,
+  "player": "둑지꽝",
+  "actual": "효종갱",
+  "alternatives": [
+   "효자템"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "템": 0
+  },
+  "round_loser": "샘창자샘",
+  "keys": [
+   "254714057427260614_r2_s0_p31",
+   "254714057427260614_r2_s0_p32"
+  ]
+ },
+ {
+  "match": "254714057427260614",
+  "round": 2,
+  "ply": 37,
+  "player": "샘창자샘",
+  "actual": "잎혀",
+  "alternatives": [
+   "잎덧거름"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "름": 4
+  },
+  "round_loser": "샘창자샘",
+  "keys": [
+   "254714057427260614_r2_s0_p36",
+   "254714057427260614_r2_s0_p37"
+  ]
+ },
+ {
+  "match": "254714057427260614",
+  "round": 2,
+  "ply": 38,
+  "player": "둑지꽝",
+  "actual": "혀면",
+  "alternatives": [
+   "혀나믄"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "믄": 0
+  },
+  "round_loser": "샘창자샘",
+  "keys": [
+   "254714057427260614_r2_s0_p37",
+   "254714057427260614_r2_s0_p38"
+  ]
+ },
+ {
+  "match": "255065181225227810",
+  "round": 1,
+  "ply": 19,
+  "player": "2606이엇던것",
+  "actual": "쩍하면",
+  "alternatives": [
+   "쩍쩍"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "쩍": 1
+  },
+  "round_loser": "2606이엇던것",
+  "keys": [
+   "255065181225227810_r1_s0_p18",
+   "255065181225227810_r1_s0_p19"
+  ]
+ },
+ {
+  "match": "255085116181714834",
+  "round": 1,
+  "ply": 87,
+  "player": "단몌",
+  "actual": "뽈락",
+  "alternatives": [
+   "뽈그름",
+   "뽈그스름"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "름": 4
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "255085116181714834_r1_s0_p86",
+   "255085116181714834_r1_s0_p87"
+  ]
+ },
+ {
+  "match": "255119390540831074",
+  "round": 3,
+  "ply": 31,
+  "player": "갓갓다리",
+  "actual": "핵소겐",
+  "alternatives": [
+   "핵산란",
+   "핵클럽",
+   "핵론"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "럽": 0,
+   "란": 0,
+   "론": 0
+  },
+  "round_loser": "갓갓다리",
+  "keys": [
+   "255119390540831074_r3_s1_p30",
+   "255119390540831074_r3_s1_p31"
+  ]
+ },
+ {
+  "match": "255126661874325903",
+  "round": 3,
+  "ply": 51,
+  "player": "둑지꽝",
+  "actual": "뉘뉘",
+  "alternatives": [
+   "뉘우춤"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "춤": 2
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "255126661874325903_r3_s0_p50",
+   "255126661874325903_r3_s0_p51"
+  ]
+ },
+ {
+  "match": "255415459543783712",
+  "round": 3,
+  "ply": 32,
+  "player": "둑지꽝",
+  "actual": "푼푼",
+  "alternatives": [
+   "푼체꽝"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "꽝": 2
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "255415459543783712_r3_s0_p31",
+   "255415459543783712_r3_s0_p32"
+  ]
+ },
+ {
+  "match": "255418395577555286",
+  "round": 1,
+  "ply": 63,
+  "player": "즈나니에츠키",
+  "actual": "객죽",
+  "alternatives": [
+   "객려",
+   "객론",
+   "객첩"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "첩": 4,
+   "려": 0,
+   "론": 0
+  },
+  "round_loser": "즈나니에츠키",
+  "keys": [
+   "255418395577555286_r1_s0_p62",
+   "255418395577555286_r1_s0_p63"
+  ]
+ },
+ {
+  "match": "255420640830429546",
+  "round": 2,
+  "ply": 32,
+  "player": "둑지꽝",
+  "actual": "쇄쇄",
+  "alternatives": [
+   "쇄수룩"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "룩": 2
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "255420640830429546_r2_s0_p31",
+   "255420640830429546_r2_s0_p32"
+  ]
+ },
+ {
+  "match": "266632659759796511",
+  "round": 2,
+  "ply": 72,
+  "player": "Life",
+  "actual": "푼샬",
+  "alternatives": [
+   "푼체꽝",
+   "푼꾼"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "꾼": 3,
+   "꽝": 2
+  },
+  "round_loser": "대괄호",
+  "keys": [
+   "266632659759796511_r2_s0_p71",
+   "266632659759796511_r2_s0_p72"
+  ]
+ },
+ {
+  "match": "266632659759796511",
+  "round": 2,
+  "ply": 77,
+  "player": "대괄호",
+  "actual": "급급",
+  "alternatives": [
+   "급수꾼",
+   "급총기년",
+   "급팽창론"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "꾼": 3,
+   "년": 0,
+   "론": 0
+  },
+  "round_loser": "대괄호",
+  "keys": [
+   "266632659759796511_r2_s0_p76",
+   "266632659759796511_r2_s0_p77"
+  ]
+ },
+ {
+  "match": "266685996173628292",
+  "round": 1,
+  "ply": 16,
+  "player": "대괄호",
+  "actual": "빙빙",
+  "alternatives": [
+   "빙끗",
+   "빙끗빙끗",
+   "빙례"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "끗": 0,
+   "례": 0
+  },
+  "round_loser": "대괄호",
+  "keys": [
+   "266685996173628292_r1_s0_p15",
+   "266685996173628292_r1_s0_p16"
+  ]
+ },
+ {
+  "match": "266695262095807812",
+  "round": 1,
+  "ply": 37,
+  "player": "대괄호",
+  "actual": "틀라솔테오틀",
+  "alternatives": [
+   "틀톱"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "톱": 2
+  },
+  "round_loser": "대괄호",
+  "keys": [
+   "266695262095807812_r1_s0_p36",
+   "266695262095807812_r1_s0_p37"
+  ]
+ },
+ {
+  "match": "266695262095807812",
+  "round": 1,
+  "ply": 38,
+  "player": "둑지꽝",
+  "actual": "틀틀",
+  "alternatives": [
+   "틀톱"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "톱": 2
+  },
+  "round_loser": "대괄호",
+  "keys": [
+   "266695262095807812_r1_s0_p37",
+   "266695262095807812_r1_s0_p38"
+  ]
+ },
+ {
+  "match": "266695262095807812",
+  "round": 2,
+  "ply": 50,
+  "player": "둑지꽝",
+  "actual": "쩍하면",
+  "alternatives": [
+   "쩍쩍"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "쩍": 1
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "266695262095807812_r2_s0_p49",
+   "266695262095807812_r2_s0_p50"
+  ]
+ },
+ {
+  "match": "266697210194826240",
+  "round": 3,
+  "ply": 57,
+  "player": "둑지꽝",
+  "actual": "푼꾼",
+  "alternatives": [
+   "푼체꽝"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "꽝": 2
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "266697210194826240_r3_s0_p56",
+   "266697210194826240_r3_s0_p57"
+  ]
+ },
+ {
+  "match": "266701403190203447",
+  "round": 3,
+  "ply": 23,
+  "player": "대괄호",
+  "actual": "벅구춤",
+  "alternatives": [
+   "벅벅"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "벅": 1
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "266701403190203447_r3_s0_p22",
+   "266701403190203447_r3_s0_p23"
+  ]
+ },
+ {
+  "match": "266708942854296738",
+  "round": 1,
+  "ply": 40,
+  "player": "Iamhandsome",
+  "actual": "탁중탁",
+  "alternatives": [
+   "탁주꾼",
+   "탁란",
+   "탁지정례"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "꾼": 3,
+   "례": 0,
+   "란": 0
+  },
+  "round_loser": "Iamhandsome",
+  "keys": [
+   "266708942854296738_r1_s0_p39",
+   "266708942854296738_r1_s0_p40"
+  ]
+ },
+ {
+  "match": "266853371065931379",
+  "round": 1,
+  "ply": 35,
+  "player": "Life",
+  "actual": "면면",
+  "alternatives": [
+   "면역량",
+   "면려",
+   "면벚"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "벚": 0,
+   "려": 0,
+   "량": 0
+  },
+  "round_loser": "갓갓다리",
+  "keys": [
+   "266853371065931379_r1_s0_p34",
+   "266853371065931379_r1_s0_p35"
+  ]
+ },
+ {
+  "match": "266853371065931379",
+  "round": 1,
+  "ply": 36,
+  "player": "갓갓다리",
+  "actual": "면천면",
+  "alternatives": [
+   "면역량",
+   "면려",
+   "면벚"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "벚": 0,
+   "려": 0,
+   "량": 0
+  },
+  "round_loser": "갓갓다리",
+  "keys": [
+   "266853371065931379_r1_s0_p35",
+   "266853371065931379_r1_s0_p36"
+  ]
+ },
+ {
+  "match": "266855491882194897",
+  "round": 1,
+  "ply": 44,
+  "player": "Life",
+  "actual": "향령춤",
+  "alternatives": [
+   "향도꾼",
+   "향접란"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "꾼": 1,
+   "란": 0
+  },
+  "round_loser": "Life",
+  "keys": [
+   "266855491882194897_r1_s0_p43",
+   "266855491882194897_r1_s0_p44"
+  ]
+ },
+ {
+  "match": "266860345069409995",
+  "round": 1,
+  "ply": 73,
+  "player": "갓갓다리",
+  "actual": "댕댕",
+  "alternatives": [
+   "댕기망둑"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "둑": 2
+  },
+  "round_loser": "갓갓다리",
+  "keys": [
+   "266860345069409995_r1_s0_p72",
+   "266860345069409995_r1_s0_p73"
+  ]
+ },
+ {
+  "match": "266880344270051718",
+  "round": 2,
+  "ply": 53,
+  "player": "Life",
+  "actual": "곤덕",
+  "alternatives": [
+   "곤두꾼",
+   "곤핍"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "꾼": 3,
+   "핍": 0
+  },
+  "round_loser": "Life",
+  "keys": [
+   "266880344270051718_r2_s0_p52",
+   "266880344270051718_r2_s0_p53"
+  ]
+ },
+ {
+  "match": "266934351445368073",
+  "round": 2,
+  "ply": 21,
+  "player": "Life",
+  "actual": "늠름",
+  "alternatives": [
+   "늠쩍"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "쩍": 2
+  },
+  "round_loser": "Life",
+  "keys": [
+   "266934351445368073_r2_s1_p20",
+   "266934351445368073_r2_s1_p21"
+  ]
+ },
+ {
+  "match": "266937056662396527",
+  "round": 3,
+  "ply": 44,
+  "player": "Life",
+  "actual": "짐짐",
+  "alternatives": [
+   "짐뻑"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "뻑": 2
+  },
+  "round_loser": "(손님)",
+  "keys": [
+   "266937056662396527_r3_s1_p43",
+   "266937056662396527_r3_s1_p44"
+  ]
+ },
+ {
+  "match": "267032923075515363",
+  "round": 3,
+  "ply": 54,
+  "player": "DarkFountain",
+  "actual": "틀틀",
+  "alternatives": [
+   "틀톱"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "톱": 2
+  },
+  "round_loser": "DarkFountain",
+  "keys": [
+   "267032923075515363_r3_s0_p53",
+   "267032923075515363_r3_s0_p54"
+  ]
+ },
+ {
+  "match": "267032923075515363",
+  "round": 3,
+  "ply": 55,
+  "player": "대괄호",
+  "actual": "틀라솔테오틀",
+  "alternatives": [
+   "틀톱"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "톱": 2
+  },
+  "round_loser": "DarkFountain",
+  "keys": [
+   "267032923075515363_r3_s0_p54",
+   "267032923075515363_r3_s0_p55"
+  ]
+ },
+ {
+  "match": "267032923075515363",
+  "round": 3,
+  "ply": 56,
+  "player": "DarkFountain",
+  "actual": "틀시험",
+  "alternatives": [
+   "틀톱"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "톱": 2
+  },
+  "round_loser": "DarkFountain",
+  "keys": [
+   "267032923075515363_r3_s0_p55",
+   "267032923075515363_r3_s0_p56"
+  ]
+ },
+ {
+  "match": "267399665576579856",
+  "round": 3,
+  "ply": 56,
+  "player": "Life",
+  "actual": "틀가락",
+  "alternatives": [
+   "틀톱"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "톱": 2
+  },
+  "round_loser": "대괄호",
+  "keys": [
+   "267399665576579856_r3_s0_p55",
+   "267399665576579856_r3_s0_p56"
+  ]
+ },
+ {
+  "match": "267415407483164148",
+  "round": 1,
+  "ply": 35,
+  "player": "둑지꽝",
+  "actual": "푼푼",
+  "alternatives": [
+   "푼체꽝",
+   "푼꾼"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "꾼": 2,
+   "꽝": 2
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "267415407483164148_r1_s0_p34",
+   "267415407483164148_r1_s0_p35"
+  ]
+ },
+ {
+  "match": "267420661641647129",
+  "round": 2,
+  "ply": 30,
+  "player": "대괄호",
+  "actual": "청청",
+  "alternatives": [
+   "청글녀",
+   "청둑",
+   "청방둑",
+   "청랑",
+   "청량",
+   "청소량",
+   "청력",
+   "청회전사례",
+   "청결률"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "률": 0,
+   "녀": 0,
+   "둑": 2,
+   "랑": 0,
+   "례": 0,
+   "력": 0,
+   "량": 0
+  },
+  "round_loser": "대괄호",
+  "keys": [
+   "267420661641647129_r2_s0_p29",
+   "267420661641647129_r2_s0_p30"
+  ]
+ },
+ {
+  "match": "267473411222017475",
+  "round": 2,
+  "ply": 68,
+  "player": "둑지꽝",
+  "actual": "굽은균",
+  "alternatives": [
+   "굽이흐름",
+   "굽벅",
+   "굽벅굽벅"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "름": 3,
+   "벅": 2
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "267473411222017475_r2_s0_p67",
+   "267473411222017475_r2_s0_p68"
+  ]
+ },
+ {
+  "match": "267478865096480799",
+  "round": 1,
+  "ply": 58,
+  "player": "갓갓다리",
+  "actual": "섭섭",
+  "alternatives": [
+   "섭벅"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "벅": 2
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "267478865096480799_r1_s1_p57",
+   "267478865096480799_r1_s1_p58"
+  ]
+ },
+ {
+  "match": "267768432550745528",
+  "round": 3,
+  "ply": 102,
+  "player": "단몌",
+  "actual": "짱짱",
+  "alternatives": [
+   "짱구형"
+  ],
+  "static_before": true,
+  "core_before": 0,
+  "alt_end_sent_before": {
+   "형": 10
+  },
+  "round_loser": "Life",
+  "keys": [
+   "267768432550745528_r3_s1_p101",
+   "267768432550745528_r3_s1_p102"
+  ]
+ },
+ {
+  "match": "253641547772334591",
+  "round": 3,
+  "ply": 35,
+  "player": "갓갓다리",
+  "actual": "궤도면",
+  "alternatives": [
+   "궤기구덕"
+  ],
+  "static_before": false,
+  "core_before": 134,
+  "alt_end_sent_before": {
+   "덕": 0
+  },
+  "round_loser": "갓갓다리",
+  "keys": [
+   "253641547772334591_r3_s0_p34",
+   "253641547772334591_r3_s0_p35"
+  ]
+ },
+ {
+  "match": "253641547772334591",
+  "round": 3,
+  "ply": 34,
+  "player": "둑지꽝",
+  "actual": "궤궤",
+  "alternatives": [
+   "궤기구덕"
+  ],
+  "static_before": false,
+  "core_before": 135,
+  "alt_end_sent_before": {
+   "덕": 0
+  },
+  "round_loser": "갓갓다리",
+  "keys": [
+   "253641547772334591_r3_s0_p33",
+   "253641547772334591_r3_s0_p34"
+  ]
+ },
+ {
+  "match": "254064549114680331",
+  "round": 3,
+  "ply": 62,
+  "player": "즈나니에츠키",
+  "actual": "척축꼿",
+  "alternatives": [
+   "척수뻬"
+  ],
+  "static_before": false,
+  "core_before": 282,
+  "alt_end_sent_before": {
+   "뻬": 0
+  },
+  "round_loser": "즈나니에츠키",
+  "keys": [
+   "254064549114680331_r3_s0_p61",
+   "254064549114680331_r3_s0_p62"
+  ]
+ },
+ {
+  "match": "266925159590403058",
+  "round": 2,
+  "ply": 60,
+  "player": "Life",
+  "actual": "형성면",
+  "alternatives": [
+   "형권형",
+   "형기무형",
+   "형형"
+  ],
+  "static_before": false,
+  "core_before": 282,
+  "alt_end_sent_before": {
+   "형": 2
+  },
+  "round_loser": "Life",
+  "keys": [
+   "266925159590403058_r2_s0_p59",
+   "266925159590403058_r2_s0_p60"
+  ]
+ },
+ {
+  "match": "267473411222017475",
+  "round": 2,
+  "ply": 61,
+  "player": "갓갓다리",
+  "actual": "긍휼",
+  "alternatives": [
+   "긍긍"
+  ],
+  "static_before": false,
+  "core_before": 294,
+  "alt_end_sent_before": {
+   "긍": 1
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "267473411222017475_r2_s0_p60",
+   "267473411222017475_r2_s0_p61"
+  ]
+ },
+ {
+  "match": "267473411222017475",
+  "round": 2,
+  "ply": 54,
+  "player": "둑지꽝",
+  "actual": "낙지저냐",
+  "alternatives": [
+   "낙하립"
+  ],
+  "static_before": false,
+  "core_before": 308,
+  "alt_end_sent_before": {
+   "립": 0
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "267473411222017475_r2_s0_p53",
+   "267473411222017475_r2_s0_p54"
+  ]
+ },
+ {
+  "match": "266860345069409995",
+  "round": 1,
+  "ply": 71,
+  "player": "갓갓다리",
+  "actual": "덕거뮈",
+  "alternatives": [
+   "덕틀"
+  ],
+  "static_before": false,
+  "core_before": 310,
+  "alt_end_sent_before": {
+   "틀": 2
+  },
+  "round_loser": "갓갓다리",
+  "keys": [
+   "266860345069409995_r1_s0_p70",
+   "266860345069409995_r1_s0_p71"
+  ]
+ },
+ {
+  "match": "266860345069409995",
+  "round": 1,
+  "ply": 72,
+  "player": "Life",
+  "actual": "뮈스카댕",
+  "alternatives": [
+   "뮈쌈"
+  ],
+  "static_before": false,
+  "core_before": 309,
+  "alt_end_sent_before": {
+   "쌈": 1
+  },
+  "round_loser": "갓갓다리",
+  "keys": [
+   "266860345069409995_r1_s0_p71",
+   "266860345069409995_r1_s0_p72"
+  ]
+ },
+ {
+  "match": "266860345069409995",
+  "round": 1,
+  "ply": 66,
+  "player": "Life",
+  "actual": "흉곽",
+  "alternatives": [
+   "흉괘"
+  ],
+  "static_before": false,
+  "core_before": 326,
+  "alt_end_sent_before": {
+   "괘": 0
+  },
+  "round_loser": "갓갓다리",
+  "keys": [
+   "266860345069409995_r1_s0_p65",
+   "266860345069409995_r1_s0_p66"
+  ]
+ },
+ {
+  "match": "266860345069409995",
+  "round": 1,
+  "ply": 65,
+  "player": "갓갓다리",
+  "actual": "흉흉",
+  "alternatives": [
+   "흉괘"
+  ],
+  "static_before": false,
+  "core_before": 327,
+  "alt_end_sent_before": {
+   "괘": 0
+  },
+  "round_loser": "갓갓다리",
+  "keys": [
+   "266860345069409995_r1_s0_p64",
+   "266860345069409995_r1_s0_p65"
+  ]
+ },
+ {
+  "match": "268041188156641779",
+  "round": 3,
+  "ply": 55,
+  "player": "둑지꽝",
+  "actual": "균탁",
+  "alternatives": [
+   "균핵균"
+  ],
+  "static_before": false,
+  "core_before": 342,
+  "alt_end_sent_before": {
+   "균": 1
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "268041188156641779_r3_s0_p54",
+   "268041188156641779_r3_s0_p55"
+  ]
+ },
+ {
+  "match": "266704415291872353",
+  "round": 3,
+  "ply": 57,
+  "player": "둑지꽝",
+  "actual": "탁객",
+  "alternatives": [
+   "탁자형"
+  ],
+  "static_before": false,
+  "core_before": 356,
+  "alt_end_sent_before": {
+   "형": 5
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "266704415291872353_r3_s0_p56",
+   "266704415291872353_r3_s0_p57"
+  ]
+ },
+ {
+  "match": "255063114037335555",
+  "round": 3,
+  "ply": 64,
+  "player": "둑지꽝",
+  "actual": "뚱깃뚱깃",
+  "alternatives": [
+   "뚱그스름"
+  ],
+  "static_before": false,
+  "core_before": 357,
+  "alt_end_sent_before": {
+   "름": 2
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "255063114037335555_r3_s0_p63",
+   "255063114037335555_r3_s0_p64"
+  ]
+ },
+ {
+  "match": "266704415291872353",
+  "round": 3,
+  "ply": 56,
+  "player": "푼체꽝",
+  "actual": "촉탁",
+  "alternatives": [
+   "촉스톤"
+  ],
+  "static_before": false,
+  "core_before": 357,
+  "alt_end_sent_before": {
+   "톤": 0
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "266704415291872353_r3_s0_p55",
+   "266704415291872353_r3_s0_p56"
+  ]
+ },
+ {
+  "match": "266848338530276944",
+  "round": 2,
+  "ply": 35,
+  "player": "갓갓다리",
+  "actual": "흉곽",
+  "alternatives": [
+   "흉흉"
+  ],
+  "static_before": false,
+  "core_before": 382,
+  "alt_end_sent_before": {
+   "흉": 1
+  },
+  "round_loser": "갓갓다리",
+  "keys": [
+   "266848338530276944_r2_s0_p34",
+   "266848338530276944_r2_s0_p35"
+  ]
+ },
+ {
+  "match": "267418503307334659",
+  "round": 3,
+  "ply": 34,
+  "player": "둑지꽝",
+  "actual": "쇄쇄",
+  "alternatives": [
+   "쇄겅"
+  ],
+  "static_before": false,
+  "core_before": 389,
+  "alt_end_sent_before": {
+   "겅": 2
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "267418503307334659_r3_s0_p33",
+   "267418503307334659_r3_s0_p34"
+  ]
+ },
+ {
+  "match": "255085116181714834",
+  "round": 1,
+  "ply": 92,
+  "player": "둑지꽝",
+  "actual": "궤궤",
+  "alternatives": [
+   "궤도면"
+  ],
+  "static_before": false,
+  "core_before": 401,
+  "alt_end_sent_before": {
+   "면": 13
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "255085116181714834_r1_s0_p91",
+   "255085116181714834_r1_s0_p92"
+  ]
+ },
+ {
+  "match": "255085116181714834",
+  "round": 1,
+  "ply": 82,
+  "player": "둑지꽝",
+  "actual": "쩍쩍",
+  "alternatives": [
+   "쩍하면"
+  ],
+  "static_before": false,
+  "core_before": 415,
+  "alt_end_sent_before": {
+   "면": 11
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "255085116181714834_r1_s0_p81",
+   "255085116181714834_r1_s0_p82"
+  ]
+ },
+ {
+  "match": "254077683724456903",
+  "round": 2,
+  "ply": 45,
+  "player": "둑지꽝",
+  "actual": "궤틀",
+  "alternatives": [
+   "궤궤"
+  ],
+  "static_before": false,
+  "core_before": 417,
+  "alt_end_sent_before": {
+   "궤": 1
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "254077683724456903_r2_s1_p44",
+   "254077683724456903_r2_s1_p45"
+  ]
+ },
+ {
+  "match": "266704415291872353",
+  "round": 2,
+  "ply": 39,
+  "player": "둑지꽝",
+  "actual": "궤궤",
+  "alternatives": [
+   "궤탁"
+  ],
+  "static_before": false,
+  "core_before": 436,
+  "alt_end_sent_before": {
+   "탁": 1
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "266704415291872353_r2_s0_p38",
+   "266704415291872353_r2_s0_p39"
+  ]
+ },
+ {
+  "match": "254731238949000510",
+  "round": 2,
+  "ply": 32,
+  "player": "둑지꽝",
+  "actual": "뽈뽈",
+  "alternatives": [
+   "뽈그름",
+   "뽈그스름"
+  ],
+  "static_before": false,
+  "core_before": 442,
+  "alt_end_sent_before": {
+   "름": 3
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "254731238949000510_r2_s0_p31",
+   "254731238949000510_r2_s0_p32"
+  ]
+ },
+ {
+  "match": "267399665576579856",
+  "round": 3,
+  "ply": 59,
+  "player": "대괄호",
+  "actual": "벅벅",
+  "alternatives": [
+   "벅구춤"
+  ],
+  "static_before": false,
+  "core_before": 490,
+  "alt_end_sent_before": {
+   "춤": 1
+  },
+  "round_loser": "대괄호",
+  "keys": [
+   "267399665576579856_r3_s0_p58",
+   "267399665576579856_r3_s0_p59"
+  ]
+ },
+ {
+  "match": "266850716151191467",
+  "round": 3,
+  "ply": 58,
+  "player": "대괄호",
+  "actual": "쩍하면",
+  "alternatives": [
+   "쩍쩍"
+  ],
+  "static_before": false,
+  "core_before": 491,
+  "alt_end_sent_before": {
+   "쩍": 1
+  },
+  "round_loser": "갓갓다리",
+  "keys": [
+   "266850716151191467_r3_s0_p57",
+   "266850716151191467_r3_s0_p58"
+  ]
+ },
+ {
+  "match": "254044011415737245",
+  "round": 2,
+  "ply": 19,
+  "player": "즈나니에츠키",
+  "actual": "윤곽",
+  "alternatives": [
+   "륜전인쇄"
+  ],
+  "static_before": false,
+  "core_before": 504,
+  "alt_end_sent_before": {
+   "쇄": 2
+  },
+  "round_loser": "즈나니에츠키",
+  "keys": [
+   "254044011415737245_r2_s0_p18",
+   "254044011415737245_r2_s0_p19"
+  ]
+ },
+ {
+  "match": "267399665576579856",
+  "round": 3,
+  "ply": 49,
+  "player": "대괄호",
+  "actual": "똑똑",
+  "alternatives": [
+   "똑딱머리핀",
+   "똑딱핀"
+  ],
+  "static_before": false,
+  "core_before": 509,
+  "alt_end_sent_before": {
+   "핀": 0
+  },
+  "round_loser": "대괄호",
+  "keys": [
+   "267399665576579856_r3_s0_p48",
+   "267399665576579856_r3_s0_p49"
+  ]
+ },
+ {
+  "match": "266632659759796511",
+  "round": 2,
+  "ply": 69,
+  "player": "대괄호",
+  "actual": "잎점무늬",
+  "alternatives": [
+   "잎덧거름"
+  ],
+  "static_before": false,
+  "core_before": 519,
+  "alt_end_sent_before": {
+   "름": 2
+  },
+  "round_loser": "대괄호",
+  "keys": [
+   "266632659759796511_r2_s0_p68",
+   "266632659759796511_r2_s0_p69"
+  ]
+ },
+ {
+  "match": "266632659759796511",
+  "round": 2,
+  "ply": 66,
+  "player": "Life",
+  "actual": "혀면",
+  "alternatives": [
+   "혀나믄"
+  ],
+  "static_before": false,
+  "core_before": 522,
+  "alt_end_sent_before": {
+   "믄": 0
+  },
+  "round_loser": "대괄호",
+  "keys": [
+   "266632659759796511_r2_s0_p65",
+   "266632659759796511_r2_s0_p66"
+  ]
+ },
+ {
+  "match": "266632659759796511",
+  "round": 2,
+  "ply": 65,
+  "player": "대괄호",
+  "actual": "잎혀",
+  "alternatives": [
+   "잎덧거름"
+  ],
+  "static_before": false,
+  "core_before": 523,
+  "alt_end_sent_before": {
+   "름": 2
+  },
+  "round_loser": "대괄호",
+  "keys": [
+   "266632659759796511_r2_s0_p64",
+   "266632659759796511_r2_s0_p65"
+  ]
+ },
+ {
+  "match": "254041771800007561",
+  "round": 2,
+  "ply": 31,
+  "player": "즈나니에츠키",
+  "actual": "눅십",
+  "alternatives": [
+   "눅눅"
+  ],
+  "static_before": false,
+  "core_before": 530,
+  "alt_end_sent_before": {
+   "눅": 0
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "254041771800007561_r2_s0_p30",
+   "254041771800007561_r2_s0_p31"
+  ]
+ },
+ {
+  "match": "267406256908539252",
+  "round": 1,
+  "ply": 21,
+  "player": "포리pori포리",
+  "actual": "죽엽죽",
+  "alternatives": [
+   "죽제지름"
+  ],
+  "static_before": false,
+  "core_before": 554,
+  "alt_end_sent_before": {
+   "름": 2
+  },
+  "round_loser": "포리pori포리",
+  "keys": [
+   "267406256908539252_r1_s0_p20",
+   "267406256908539252_r1_s0_p21"
+  ]
+ },
+ {
+  "match": "267406256908539252",
+  "round": 1,
+  "ply": 23,
+  "player": "포리pori포리",
+  "actual": "죽는시늉",
+  "alternatives": [
+   "죽제지름"
+  ],
+  "static_before": false,
+  "core_before": 554,
+  "alt_end_sent_before": {
+   "름": 2
+  },
+  "round_loser": "포리pori포리",
+  "keys": [
+   "267406256908539252_r1_s0_p22",
+   "267406256908539252_r1_s0_p23"
+  ]
+ },
+ {
+  "match": "267406256908539252",
+  "round": 1,
+  "ply": 22,
+  "player": "Life",
+  "actual": "죽죽",
+  "alternatives": [
+   "죽제지름"
+  ],
+  "static_before": false,
+  "core_before": 555,
+  "alt_end_sent_before": {
+   "름": 2
+  },
+  "round_loser": "포리pori포리",
+  "keys": [
+   "267406256908539252_r1_s0_p21",
+   "267406256908539252_r1_s0_p22"
+  ]
+ },
+ {
+  "match": "267406256908539252",
+  "round": 1,
+  "ply": 20,
+  "player": "Life",
+  "actual": "죽력죽",
+  "alternatives": [
+   "죽제지름"
+  ],
+  "static_before": false,
+  "core_before": 555,
+  "alt_end_sent_before": {
+   "름": 2
+  },
+  "round_loser": "포리pori포리",
+  "keys": [
+   "267406256908539252_r1_s0_p19",
+   "267406256908539252_r1_s0_p20"
+  ]
+ },
+ {
+  "match": "253287709211104361",
+  "round": 3,
+  "ply": 23,
+  "player": "라이니",
+  "actual": "쇄겅",
+  "alternatives": [
+   "쇄쇄"
+  ],
+  "static_before": false,
+  "core_before": 557,
+  "alt_end_sent_before": {
+   "쇄": 1
+  },
+  "round_loser": "라이니",
+  "keys": [
+   "253287709211104361_r3_s1_p22",
+   "253287709211104361_r3_s1_p23"
+  ]
+ },
+ {
+  "match": "266704415291872353",
+  "round": 3,
+  "ply": 45,
+  "player": "둑지꽝",
+  "actual": "멸치저냐",
+  "alternatives": [
+   "멸균"
+  ],
+  "static_before": false,
+  "core_before": 556,
+  "alt_end_sent_before": {
+   "균": 2
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "266704415291872353_r3_s0_p44",
+   "266704415291872353_r3_s0_p45"
+  ]
+ },
+ {
+  "match": "266704415291872353",
+  "round": 3,
+  "ply": 44,
+  "player": "푼체꽝",
+  "actual": "궤멸",
+  "alternatives": [
+   "궤틀"
+  ],
+  "static_before": false,
+  "core_before": 557,
+  "alt_end_sent_before": {
+   "틀": 1
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "266704415291872353_r3_s0_p43",
+   "266704415291872353_r3_s0_p44"
+  ]
+ },
+ {
+  "match": "266704415291872353",
+  "round": 3,
+  "ply": 43,
+  "player": "둑지꽝",
+  "actual": "궤궤",
+  "alternatives": [
+   "궤틀"
+  ],
+  "static_before": false,
+  "core_before": 558,
+  "alt_end_sent_before": {
+   "틀": 1
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "266704415291872353_r3_s0_p42",
+   "266704415291872353_r3_s0_p43"
+  ]
+ },
+ {
+  "match": "266695262095807812",
+  "round": 2,
+  "ply": 40,
+  "player": "둑지꽝",
+  "actual": "궤궤",
+  "alternatives": [
+   "궤탁"
+  ],
+  "static_before": false,
+  "core_before": 565,
+  "alt_end_sent_before": {
+   "탁": 1
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "266695262095807812_r2_s0_p39",
+   "266695262095807812_r2_s0_p40"
+  ]
+ },
+ {
+  "match": "267391598818497641",
+  "round": 1,
+  "ply": 65,
+  "player": "Life",
+  "actual": "궤휼",
+  "alternatives": [
+   "궤팡"
+  ],
+  "static_before": false,
+  "core_before": 708,
+  "alt_end_sent_before": {
+   "팡": 2
+  },
+  "round_loser": "Life",
+  "keys": [
+   "267391598818497641_r1_s0_p64",
+   "267391598818497641_r1_s0_p65"
+  ]
+ },
+ {
+  "match": "267391598818497641",
+  "round": 1,
+  "ply": 64,
+  "player": "둑지꽝",
+  "actual": "궤궤",
+  "alternatives": [
+   "궤팡"
+  ],
+  "static_before": false,
+  "core_before": 709,
+  "alt_end_sent_before": {
+   "팡": 2
+  },
+  "round_loser": "Life",
+  "keys": [
+   "267391598818497641_r1_s0_p63",
+   "267391598818497641_r1_s0_p64"
+  ]
+ },
+ {
+  "match": "267391598818497641",
+  "round": 1,
+  "ply": 66,
+  "player": "둑지꽝",
+  "actual": "휼궤",
+  "alternatives": [
+   "휼형"
+  ],
+  "static_before": false,
+  "core_before": 709,
+  "alt_end_sent_before": {
+   "형": 3
+  },
+  "round_loser": "Life",
+  "keys": [
+   "267391598818497641_r1_s0_p65",
+   "267391598818497641_r1_s0_p66"
+  ]
+ },
+ {
+  "match": "267404099262092620",
+  "round": 2,
+  "ply": 63,
+  "player": "푼체꽝",
+  "actual": "형촉",
+  "alternatives": [
+   "형상적뜻"
+  ],
+  "static_before": false,
+  "core_before": 715,
+  "alt_end_sent_before": {
+   "뜻": 0
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "267404099262092620_r2_s1_p62",
+   "267404099262092620_r2_s1_p63"
+  ]
+ },
+ {
+  "match": "255418395577555286",
+  "round": 1,
+  "ply": 65,
+  "player": "즈나니에츠키",
+  "actual": "죽엽죽",
+  "alternatives": [
+   "죽제지름"
+  ],
+  "static_before": false,
+  "core_before": 759,
+  "alt_end_sent_before": {
+   "름": 3
+  },
+  "round_loser": "즈나니에츠키",
+  "keys": [
+   "255418395577555286_r1_s0_p64",
+   "255418395577555286_r1_s0_p65"
+  ]
+ },
+ {
+  "match": "255418395577555286",
+  "round": 1,
+  "ply": 64,
+  "player": "둑지꽝",
+  "actual": "죽력죽",
+  "alternatives": [
+   "죽제지름"
+  ],
+  "static_before": false,
+  "core_before": 760,
+  "alt_end_sent_before": {
+   "름": 3
+  },
+  "round_loser": "즈나니에츠키",
+  "keys": [
+   "255418395577555286_r1_s0_p63",
+   "255418395577555286_r1_s0_p64"
+  ]
+ },
+ {
+  "match": "255418395577555286",
+  "round": 1,
+  "ply": 66,
+  "player": "둑지꽝",
+  "actual": "죽죽",
+  "alternatives": [
+   "죽제지름"
+  ],
+  "static_before": false,
+  "core_before": 760,
+  "alt_end_sent_before": {
+   "름": 3
+  },
+  "round_loser": "즈나니에츠키",
+  "keys": [
+   "255418395577555286_r1_s0_p65",
+   "255418395577555286_r1_s0_p66"
+  ]
+ },
+ {
+  "match": "266863624922863371",
+  "round": 3,
+  "ply": 52,
+  "player": "Life",
+  "actual": "낙죽",
+  "alternatives": [
+   "락형"
+  ],
+  "static_before": false,
+  "core_before": 864,
+  "alt_end_sent_before": {
+   "형": 7
+  },
+  "round_loser": "갓갓다리",
+  "keys": [
+   "266863624922863371_r3_s0_p51",
+   "266863624922863371_r3_s0_p52"
+  ]
+ },
+ {
+  "match": "266863624922863371",
+  "round": 3,
+  "ply": 51,
+  "player": "갓갓다리",
+  "actual": "죽은나락",
+  "alternatives": [
+   "죽제지름"
+  ],
+  "static_before": false,
+  "core_before": 865,
+  "alt_end_sent_before": {
+   "름": 2
+  },
+  "round_loser": "갓갓다리",
+  "keys": [
+   "266863624922863371_r3_s0_p50",
+   "266863624922863371_r3_s0_p51"
+  ]
+ },
+ {
+  "match": "255085116181714834",
+  "round": 1,
+  "ply": 79,
+  "player": "단몌",
+  "actual": "형틀",
+  "alternatives": [
+   "형광면",
+   "형성면"
+  ],
+  "static_before": false,
+  "core_before": 929,
+  "alt_end_sent_before": {
+   "면": 11
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "255085116181714834_r1_s0_p78",
+   "255085116181714834_r1_s0_p79"
+  ]
+ },
+ {
+  "match": "267393162773795969",
+  "round": 3,
+  "ply": 59,
+  "player": "대괄호",
+  "actual": "탁락",
+  "alternatives": [
+   "탁자형"
+  ],
+  "static_before": false,
+  "core_before": 932,
+  "alt_end_sent_before": {
+   "형": 4
+  },
+  "round_loser": "Life",
+  "keys": [
+   "267393162773795969_r3_s0_p58",
+   "267393162773795969_r3_s0_p59"
+  ]
+ },
+ {
+  "match": "267393162773795969",
+  "round": 3,
+  "ply": 60,
+  "player": "Life",
+  "actual": "락막락",
+  "alternatives": [
+   "낙형"
+  ],
+  "static_before": false,
+  "core_before": 933,
+  "alt_end_sent_before": {
+   "형": 4
+  },
+  "round_loser": "Life",
+  "keys": [
+   "267393162773795969_r3_s0_p59",
+   "267393162773795969_r3_s0_p60"
+  ]
+ },
+ {
+  "match": "255085116181714834",
+  "round": 1,
+  "ply": 74,
+  "player": "둑지꽝",
+  "actual": "격격",
+  "alternatives": [
+   "격면",
+   "격세안면",
+   "격자면"
+  ],
+  "static_before": false,
+  "core_before": 942,
+  "alt_end_sent_before": {
+   "면": 10
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "255085116181714834_r1_s0_p73",
+   "255085116181714834_r1_s0_p74"
+  ]
+ },
+ {
+  "match": "255085116181714834",
+  "round": 1,
+  "ply": 69,
+  "player": "단몌",
+  "actual": "급급",
+  "alternatives": [
+   "급경사면",
+   "급사면"
+  ],
+  "static_before": false,
+  "core_before": 943,
+  "alt_end_sent_before": {
+   "면": 9
+  },
+  "round_loser": "둑지꽝",
+  "keys": [
+   "255085116181714834_r1_s0_p68",
+   "255085116181714834_r1_s0_p69"
+  ]
+ }
+]

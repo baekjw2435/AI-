@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "04343cfc6612332ccd782f2e5978c1f890edf9f8194ba7ec9da7829cbdb9cfe8",
+ "seconds": 0.000622,
+ "nodes": 2,
+ "proof_nodes": 3,
+ "static": -1,
+ "core_words": 290,
+ "mover": 0,
+ "actual": "휼형"
+}

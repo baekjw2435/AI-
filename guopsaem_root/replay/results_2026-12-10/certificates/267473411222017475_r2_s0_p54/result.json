@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "9314d93e5a146f983926184b8abf9641437cd8290f2988d22dd44bf3a9508eb2",
+ "seconds": 0.002642,
+ "nodes": 1800,
+ "proof_nodes": 229,
+ "static": -1,
+ "core_words": 307,
+ "mover": 1,
+ "actual": "냐짱"
+}

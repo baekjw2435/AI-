@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "d8f04c97903751ef4a41af23cee5e3d10908c8af3ab0343b03cb0c0478512ed1",
+ "seconds": 0.541046,
+ "nodes": 586404,
+ "proof_nodes": 17855,
+ "static": -1,
+ "core_words": 382,
+ "mover": 0,
+ "actual": "흉곽"
+}

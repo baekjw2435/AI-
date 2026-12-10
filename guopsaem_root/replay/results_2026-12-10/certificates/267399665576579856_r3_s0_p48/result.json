@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "a11844419b613d88d6c82b8991a823b86ce250305ebb7be12253c4638405d001",
+ "seconds": 0.259318,
+ "nodes": 221307,
+ "proof_nodes": 4037,
+ "static": -1,
+ "core_words": 509,
+ "mover": 1,
+ "actual": "똑똑"
+}

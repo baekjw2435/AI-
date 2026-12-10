@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "9ac603bfd7a48f6d3a9273f2d8599f64da5e7744b27116de01123bb39a376624",
+ "seconds": 0.202949,
+ "nodes": 164844,
+ "proof_nodes": 5166,
+ "static": -1,
+ "core_words": 556,
+ "mover": 0,
+ "actual": "멸치저냐"
+}

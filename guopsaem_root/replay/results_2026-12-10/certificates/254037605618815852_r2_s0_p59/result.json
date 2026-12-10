@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "aecede8e17546cde3d69c8b8c8fbe02181a530e733c472fcb09e764f03755682",
+ "seconds": 0.000694,
+ "nodes": 2,
+ "proof_nodes": 3,
+ "static": -1,
+ "core_words": 859,
+ "mover": 0,
+ "actual": "곤급"
+}

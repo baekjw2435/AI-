@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "e2e19c37177f87c8f45b3893f4dd0911eb4f27065b9e1f57a1d15a34e4fc5859",
+ "seconds": 0.000818,
+ "nodes": 50,
+ "proof_nodes": 28,
+ "static": -1,
+ "core_words": 557,
+ "mover": 1,
+ "actual": "궤멸"
+}

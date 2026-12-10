@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "99601ead315a2ec2a09d54c3c91b1a155c1dd1f402d4317a017427acdb396802",
+ "seconds": 0.00082,
+ "nodes": 106,
+ "proof_nodes": 40,
+ "static": -1,
+ "core_words": 317,
+ "mover": 0,
+ "actual": "곽산뻬"
+}

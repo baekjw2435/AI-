@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "9257cab5133f318ffe518f7508237463fd7834fb9926a234cbce7ed400ce55c9",
+ "seconds": 1.691885,
+ "nodes": 1052842,
+ "proof_nodes": 13060,
+ "static": -1,
+ "core_words": 933,
+ "mover": 0,
+ "actual": "락막락"
+}

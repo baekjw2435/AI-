@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "018d5bb42a531bab6700a002b3863f6c91efb5c453fc41312168cc6e3b7ae11e",
+ "seconds": 0.001815,
+ "nodes": 1025,
+ "proof_nodes": 116,
+ "static": -1,
+ "core_words": 308,
+ "mover": 0,
+ "actual": "낙지저냐"
+}

@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "7148f29b785a9ea28e6d1165bb2e8fed10a782b62d6087c689615d48849bcf64",
+ "seconds": 0.000805,
+ "nodes": 2,
+ "proof_nodes": 3,
+ "static": -1,
+ "core_words": 357,
+ "mover": 0,
+ "actual": "뚱깃뚱깃"
+}

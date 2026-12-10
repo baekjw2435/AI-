@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "8f9351483b7a7774501fa51baf258f25b9fb3edd178357575bc81d6857b0b89d",
+ "seconds": 0.000538,
+ "nodes": 4,
+ "proof_nodes": 5,
+ "static": -1,
+ "core_words": 522,
+ "mover": 0,
+ "actual": "혀면"
+}

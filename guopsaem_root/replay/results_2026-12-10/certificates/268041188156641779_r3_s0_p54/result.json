@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "28616de0248084a4f6a4d1c36ff25e10e04822f4a83f57853ff809451fe0e340",
+ "seconds": 0.203143,
+ "nodes": 210636,
+ "proof_nodes": 5006,
+ "static": -1,
+ "core_words": 342,
+ "mover": 0,
+ "actual": "균탁"
+}

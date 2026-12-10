@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "c5761fc2df2cb1e5f199608074be237b22217115f7b8322b153c425ff299956b",
+ "seconds": 0.099022,
+ "nodes": 54639,
+ "proof_nodes": 3516,
+ "static": -1,
+ "core_words": 520,
+ "mover": 0,
+ "actual": "십운맛"
+}

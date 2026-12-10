@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "8ec8492817cf3ea4eed07b8101af1590dc78285ad4c15d36961b2a8847f81f97",
+ "seconds": 0.000555,
+ "nodes": 4,
+ "proof_nodes": 5,
+ "static": -1,
+ "core_words": 389,
+ "mover": 0,
+ "actual": "쇄쇄"
+}

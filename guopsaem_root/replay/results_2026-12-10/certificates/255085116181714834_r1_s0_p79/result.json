@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "bacca4144ff57474c6f141e99280cc1a51a8fe48241de0e7972e85ed477df156",
+ "seconds": 0.001143,
+ "nodes": 143,
+ "proof_nodes": 69,
+ "static": -1,
+ "core_words": 928,
+ "mover": 1,
+ "actual": "틀기름"
+}

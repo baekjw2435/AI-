@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "864ed0f10556360cc4db4c6e2a2474b2c7814523131f5c805dae97833ff606bb",
+ "seconds": 0.000604,
+ "nodes": 2,
+ "proof_nodes": 3,
+ "static": -1,
+ "core_words": 521,
+ "mover": 1,
+ "actual": "면벚"
+}

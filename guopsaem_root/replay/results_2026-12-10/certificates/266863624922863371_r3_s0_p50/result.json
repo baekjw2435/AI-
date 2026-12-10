@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "77a399aa74a43311b77e84c10a9ae4bf8f8671d8c8759a9f98bafbbc744ffe2e",
+ "seconds": 0.023198,
+ "nodes": 14502,
+ "proof_nodes": 1079,
+ "static": -1,
+ "core_words": 865,
+ "mover": 0,
+ "actual": "죽은나락"
+}

@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "0b315ae6c6cbd0645040879cde866fc929e9b8185da3f4ce56d23f84d3adcc4b",
+ "seconds": 0.000727,
+ "nodes": 2,
+ "proof_nodes": 3,
+ "static": -1,
+ "core_words": 356,
+ "mover": 1,
+ "actual": "깃무늬"
+}

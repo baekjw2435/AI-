@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "b411ce0fc423458ecb5d8c2b85d1552a9427901bc595afda62d1f285a07addb9",
+ "seconds": 0.592705,
+ "nodes": 602333,
+ "proof_nodes": 18873,
+ "static": -1,
+ "core_words": 309,
+ "mover": 1,
+ "actual": "뮈스카댕"
+}

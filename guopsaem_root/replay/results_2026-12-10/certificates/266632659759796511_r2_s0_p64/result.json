@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "a1b64ba937933808e58f12b4b7be66a833d49e89fa0153b0b24bcfe3f0091312",
+ "seconds": 0.000636,
+ "nodes": 2,
+ "proof_nodes": 3,
+ "static": -1,
+ "core_words": 523,
+ "mover": 1,
+ "actual": "잎혀"
+}

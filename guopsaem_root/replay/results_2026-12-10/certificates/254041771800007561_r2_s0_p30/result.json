@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "de17d673092dac009a1d33156edfd571ce855cd415452357950a444c66f5a427",
+ "seconds": 0.696533,
+ "nodes": 703582,
+ "proof_nodes": 7994,
+ "static": -1,
+ "core_words": 530,
+ "mover": 1,
+ "actual": "눅십"
+}

@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "3c04af4ea2f13456edef5d12e00f9c395c2f22a7a8b19c867782a6533e078c5a",
+ "seconds": 1.395881,
+ "nodes": 1178033,
+ "proof_nodes": 30344,
+ "static": -1,
+ "core_words": 553,
+ "mover": 1,
+ "actual": "융융"
+}

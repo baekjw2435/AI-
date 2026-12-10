@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "9a2918ea71934668a1c726dee7a295dc5aea96585a0852213ed91d4e6e2405e1",
+ "seconds": 0.022386,
+ "nodes": 23286,
+ "proof_nodes": 1065,
+ "static": -1,
+ "core_words": 282,
+ "mover": 1,
+ "actual": "척축꼿"
+}
