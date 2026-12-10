@@ -7,8 +7,9 @@ Moves: 'te' events in order; 'turn' is the index into states; input None = that 
 A root segment is a maximal run of consecutive moves whose words are all in DICT and each legally follows the
 previous word under the model's rule (the first word of the run must follow the syllable received before it).
 Rule events inside a round are kept as markers with their move index: 'su' (skill use) and 'bc' (buffs: FLOOD,
-STRONG_FLOOD, LOCK, ...). A segment is cut at any su or LOCK marker (the rules change for the rest of the round);
-other buffs are recorded on the segment as flags.
+STRONG_FLOOD, LOCK, ...). A segment is cut at any su marker (a skill changes the rules); buffs are recorded on the
+segment as flags. LOCK does NOT forbid the syllable: in the records the locked player keeps sending it on the next
+moves (2026-12-10 check on the 93-move game), so it is a penalty, not a change of the legal moves.
 Match-level flags: skill mode on, letter-ban mode on (lb), phrase rule, flood setting.
 """
 import json
@@ -62,7 +63,7 @@ def main():
                 cur['markers'].append({'at_move': len(cur['moves']), 'kind': 'bc', 'what': e.get('buff'), 'args': e.get('args'),
                                        'from': e.get('from'), 'to': e.get('to')})
     for r in rounds:
-        cut = sorted({mk['at_move'] for mk in r['markers'] if mk['kind'] == 'su' or mk['what'] == 'LOCK'})
+        cut = sorted({mk['at_move'] for mk in r['markers'] if mk['kind'] == 'su'})
         segs, i, mv = [], 0, r['moves']
         prev = r['start']
         while i < len(mv):
