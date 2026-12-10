@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "d3050a4aa6a20b93820a3fcab891558fb9cf32731c0c6dd1bbaba0512d4c4785",
+ "seconds": 1.612467,
+ "nodes": 954913,
+ "proof_nodes": 11591,
+ "static": -1,
+ "core_words": 932,
+ "mover": 1,
+ "actual": "탁락"
+}

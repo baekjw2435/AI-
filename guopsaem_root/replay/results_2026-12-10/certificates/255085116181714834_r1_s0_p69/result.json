@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "c5ef73e7ea7923326a80ff4a47c7e2165f85ae7767ab43f7f3b0368c317101cd",
+ "seconds": 0.026141,
+ "nodes": 9589,
+ "proof_nodes": 933,
+ "static": -1,
+ "core_words": 942,
+ "mover": 1,
+ "actual": "급경사면"
+}

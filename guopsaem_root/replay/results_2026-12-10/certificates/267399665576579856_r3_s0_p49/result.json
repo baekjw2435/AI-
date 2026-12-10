@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "c3745cc2b09f3a8a23f7644a655a049a10dcffc0f3eb5c925121726b40bf4d0e",
+ "seconds": 0.25003,
+ "nodes": 184040,
+ "proof_nodes": 4440,
+ "static": -1,
+ "core_words": 508,
+ "mover": 0,
+ "actual": "똑딱머리핀"
+}

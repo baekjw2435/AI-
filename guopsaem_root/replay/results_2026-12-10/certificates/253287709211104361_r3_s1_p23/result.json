@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "bc1a57833aa5a94de9a830aada7cf0ed6e1a332adeb5c3a1e73cb87f94ce54f3",
+ "seconds": 0.024419,
+ "nodes": 20319,
+ "proof_nodes": 1603,
+ "static": -1,
+ "core_words": 556,
+ "mover": 0,
+ "actual": "겅겅"
+}

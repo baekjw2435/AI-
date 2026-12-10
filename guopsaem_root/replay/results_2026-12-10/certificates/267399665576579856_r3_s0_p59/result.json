@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "d8498ec4bab3757f4a59cc115aa4785ed0d4392b07157842e195a221c3fba35a",
+ "seconds": 0.014514,
+ "nodes": 14830,
+ "proof_nodes": 384,
+ "static": -1,
+ "core_words": 489,
+ "mover": 0,
+ "actual": "벅구춤"
+}

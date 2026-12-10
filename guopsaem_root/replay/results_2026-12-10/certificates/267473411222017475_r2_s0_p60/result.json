@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "a91d10675dd2ec1a9dee555aba028697e48dee0f9f524155f25dec13bf41814a",
+ "seconds": 0.0007,
+ "nodes": 10,
+ "proof_nodes": 13,
+ "static": -1,
+ "core_words": 294,
+ "mover": 1,
+ "actual": "긍휼"
+}

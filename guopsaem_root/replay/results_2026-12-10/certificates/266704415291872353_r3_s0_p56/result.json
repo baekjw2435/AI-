@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "82faad217686ebb39aab40c672e3a4bfaa9680f1548626ba97cd4d7222a8c087",
+ "seconds": 0.001123,
+ "nodes": 420,
+ "proof_nodes": 110,
+ "static": -1,
+ "core_words": 356,
+ "mover": 0,
+ "actual": "탁객"
+}

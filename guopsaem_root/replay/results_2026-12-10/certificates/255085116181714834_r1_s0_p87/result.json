@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "951de34233dda902476bfb9fc26e13692b820c4b2b99186a6963e05df1455068",
+ "seconds": 0.001096,
+ "nodes": 248,
+ "proof_nodes": 30,
+ "static": -1,
+ "core_words": 405,
+ "mover": 1,
+ "actual": "낙면"
+}

@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "a025bfb774f3545c585cacce8fba22aa2d1f8480a300afd1a9f4818fd38fca66",
+ "seconds": 0.030767,
+ "nodes": 25094,
+ "proof_nodes": 2072,
+ "static": -1,
+ "core_words": 557,
+ "mover": 1,
+ "actual": "쇄겅"
+}

@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "d99ddf27bdb17aa3e89af06d0af9d3e95bc9fdab334d1edb3f7e1db84b81760c",
+ "seconds": 0.000692,
+ "nodes": 8,
+ "proof_nodes": 9,
+ "static": -1,
+ "core_words": 714,
+ "mover": 0,
+ "actual": "촉스톤"
+}

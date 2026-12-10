@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "5d2f66d43347cb027935136442f25b366ca1d836eef4d8c93ed1fdd0460134d9",
+ "seconds": 0.000997,
+ "nodes": 129,
+ "proof_nodes": 67,
+ "static": -1,
+ "core_words": 414,
+ "mover": 0,
+ "actual": "쩍하면"
+}

@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "546fa9654b15a29cd601fceb340bc499f177ad51bcfe79e66a7955206089be88",
+ "seconds": 0.132022,
+ "nodes": 125287,
+ "proof_nodes": 3996,
+ "static": -1,
+ "core_words": 417,
+ "mover": 1,
+ "actual": "궤틀"
+}

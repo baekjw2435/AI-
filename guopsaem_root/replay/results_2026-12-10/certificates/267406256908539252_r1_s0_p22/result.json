@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "3e71c5f7c73c8942afb4a5dc3c2b39f6d896238ae820daa773cb3a5edc6930b9",
+ "seconds": 0.000623,
+ "nodes": 2,
+ "proof_nodes": 3,
+ "static": -1,
+ "core_words": 554,
+ "mover": 0,
+ "actual": "죽는시늉"
+}

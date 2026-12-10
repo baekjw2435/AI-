@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "cdba9578b7ddcced1b5b5798368abc19541dbbc2338fee22a66bff878483c189",
+ "seconds": 0.177857,
+ "nodes": 172646,
+ "proof_nodes": 5425,
+ "static": -1,
+ "core_words": 310,
+ "mover": 0,
+ "actual": "덕거뮈"
+}

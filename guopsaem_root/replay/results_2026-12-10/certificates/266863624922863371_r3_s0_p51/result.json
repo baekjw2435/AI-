@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "ec8230af18deb6a53ebe882ad63c9537658849b66d3a38586bed26e26c5a3cad",
+ "seconds": 1.131325,
+ "nodes": 799156,
+ "proof_nodes": 10307,
+ "static": -1,
+ "core_words": 864,
+ "mover": 1,
+ "actual": "낙죽"
+}

@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "edc98f9d73ebf074234de9c5f55318ba2e62fc12f56157383e79bf0ed0b7d372",
+ "seconds": 0.00055,
+ "nodes": 4,
+ "proof_nodes": 5,
+ "static": -1,
+ "core_words": 281,
+ "mover": 1,
+ "actual": "면사포구름"
+}

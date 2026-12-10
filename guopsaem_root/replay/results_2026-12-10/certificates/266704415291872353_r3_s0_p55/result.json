@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "90b1521899d18449d3349551cd6f1f97754237bb7735dbf4d6ff03d4ea60a6c0",
+ "seconds": 0.000821,
+ "nodes": 56,
+ "proof_nodes": 23,
+ "static": -1,
+ "core_words": 357,
+ "mover": 1,
+ "actual": "촉탁"
+}

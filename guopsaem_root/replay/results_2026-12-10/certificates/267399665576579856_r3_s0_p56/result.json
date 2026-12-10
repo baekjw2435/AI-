@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "4cd66b4388ebf3df5eb8ac66c25d387ab5d73b93c5ef758047a1a1c23433a86b",
+ "seconds": 0.592147,
+ "nodes": 370275,
+ "proof_nodes": 1766,
+ "static": -1,
+ "core_words": 492,
+ "mover": 1,
+ "actual": "낙타사슴"
+}

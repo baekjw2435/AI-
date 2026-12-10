@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "37c45816e4f2b6cae6e8cce2cb8d75d0a48f36040f661bbf82297da4b6569a00",
+ "seconds": 0.098017,
+ "nodes": 44520,
+ "proof_nodes": 956,
+ "static": -1,
+ "core_words": 941,
+ "mover": 0,
+ "actual": "격세안면"
+}

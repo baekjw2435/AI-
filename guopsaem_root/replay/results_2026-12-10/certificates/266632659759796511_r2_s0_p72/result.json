@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "64967588bcd067c8ffa33f2b5d834099209abe29c3b81557ca2f6081ed4d0c44",
+ "seconds": 0.000777,
+ "nodes": 127,
+ "proof_nodes": 55,
+ "static": -1,
+ "core_words": 525,
+ "mover": 1,
+ "actual": "샬랴핀"
+}

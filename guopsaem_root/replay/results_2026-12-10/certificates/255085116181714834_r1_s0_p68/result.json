@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "f0922f52433500c825d6bcb1a968e591747a3c8d494ad4b903f2841c275cb9f8",
+ "seconds": 0.025902,
+ "nodes": 11352,
+ "proof_nodes": 974,
+ "static": -1,
+ "core_words": 943,
+ "mover": 0,
+ "actual": "급급"
+}

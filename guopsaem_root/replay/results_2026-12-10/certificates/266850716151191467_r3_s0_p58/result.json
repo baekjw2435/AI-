@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "197c52f629e6baa9de34b87e7dcf5f1802855877bfa8594b7be2f14e8d9c2a11",
+ "seconds": 0.123142,
+ "nodes": 85440,
+ "proof_nodes": 3259,
+ "static": -1,
+ "core_words": 488,
+ "mover": 1,
+ "actual": null
+}

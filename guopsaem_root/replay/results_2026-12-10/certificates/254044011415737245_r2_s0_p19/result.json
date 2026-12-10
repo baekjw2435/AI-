@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "a2430cd86493a531b54b771cb173c3833901895915d4fca35323658939da66c3",
+ "seconds": 0.388499,
+ "nodes": 316400,
+ "proof_nodes": 7816,
+ "static": -1,
+ "core_words": 503,
+ "mover": 1,
+ "actual": "곽인쇄"
+}

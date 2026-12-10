@@ -1,0 +1,12 @@
+{
+ "result": "win",
+ "verified": true,
+ "proof_sha256": "16cb9dbc92c5687f93c428a1f5c102ab8fd1e92eec53e773d4e47faa37d212b5",
+ "seconds": 1.957086,
+ "nodes": 1098497,
+ "proof_nodes": 12271,
+ "static": -1,
+ "core_words": 932,
+ "mover": 1,
+ "actual": "낙막"
+}
