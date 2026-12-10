@@ -1,0 +1,31 @@
+{
+ "method": "search",
+ "result": "win",
+ "seconds": 0.000575,
+ "nodes": 1,
+ "verified": true,
+ "proof_sha256": "32f99c4baf6a548b72141cecc06557b6a1edec5a17f9f1e8b1409e132d013765",
+ "proof_nodes": 32686,
+ "winning_words": [
+  "형권형",
+  "형기무형",
+  "형형"
+ ],
+ "rebuilt_after_run": true,
+ "original": {
+  "method": "search",
+  "result": "win",
+  "seconds": 15.799186,
+  "nodes": 3529843,
+  "verified": true,
+  "proof_sha256": "62b704eef11eae424281e78902c2cdcbb7325c1ed7459580adf66266e5c324ad",
+  "proof_nodes": 32676,
+  "winning_words": [
+   "형권형",
+   "형기무형",
+   "형형"
+  ],
+  "mover": 0,
+  "actual": "형틀"
+ }
+}

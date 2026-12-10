@@ -1,0 +1,8 @@
+[
+ {"name": "슨_기본", "initial_syllable": "슨", "history": []},
+ {"name": "잇_기본", "initial_syllable": "잇", "history": []},
+ {"name": "꾼둑둑슨_슨", "initial_syllable": "꾼", "history": ["꾼둑", "둑슨"]},
+ {"name": "몽_기본", "initial_syllable": "몽", "history": []},
+ {"name": "둑_기본", "initial_syllable": "둑", "history": []},
+ {"name": "꾼_기본", "initial_syllable": "꾼", "history": []}
+]

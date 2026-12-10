@@ -1,0 +1,27 @@
+{
+ "method": "search",
+ "result": "win",
+ "seconds": 0.000899,
+ "nodes": 24,
+ "verified": true,
+ "proof_sha256": "5b15ac7abd26851144235c41be98657c4f48abb5246d7971893314f1f5ca5f88",
+ "proof_nodes": 16,
+ "winning_words": [
+  "학뜀"
+ ],
+ "rebuilt_after_run": true,
+ "original": {
+  "method": "search",
+  "result": "win",
+  "seconds": 0.001397,
+  "nodes": 24,
+  "verified": true,
+  "proof_sha256": "5b15ac7abd26851144235c41be98657c4f48abb5246d7971893314f1f5ca5f88",
+  "proof_nodes": 16,
+  "winning_words": [
+   "학뜀"
+  ],
+  "mover": 0,
+  "actual": "학예면"
+ }
+}

@@ -115,8 +115,11 @@ def one(s):
         rec['actual'] = mv[k]['word']
         res[k] = rec
         misses = 0 if rec.get('verified') else misses + 1
-        # the child's certificate is no longer needed unless it is part of a turning point
-        if not (rec.get('verified') and rec['result'] == 'win' and child.get('verified') and child['result'] == 'win'):
+        # the child's certificate is no longer needed unless it is part of a turning point, either with the new
+        # position (k, k+1) or with its own child (k+1, k+2); before 2026-12-10 15:00 the second case was missed
+        def win(x):
+            return bool(x and x.get('verified') and x['result'] == 'win')
+        if not (win(rec) and win(child)) and not (win(child) and win(res.get(k + 2))):
             if k + 1 != k0:
                 (base / f'p{k + 1}' / 'proof.v4.gz').unlink(missing_ok=True)
     tps = []

@@ -1,0 +1,14 @@
+{
+ "method": "search",
+ "result": "win",
+ "seconds": 0.000634,
+ "nodes": 1,
+ "verified": true,
+ "proof_sha256": "76fe3cd723615da5dbceba6615894992e0a139e7eb546ba0b0a1269502d11931",
+ "proof_nodes": 233992,
+ "winning_words": [
+  "낙산균"
+ ],
+ "mover": 0,
+ "actual": "락척"
+}

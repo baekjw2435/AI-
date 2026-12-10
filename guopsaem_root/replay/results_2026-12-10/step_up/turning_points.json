@@ -1,0 +1,142 @@
+[
+ {
+  "match": "253285456299430990",
+  "round": 1,
+  "ply": 17,
+  "player": "둑지꽝",
+  "actual": "벅구춤",
+  "alternatives": [
+   "벅벅"
+  ],
+  "alt_end_sent_before": {
+   "벅": 1
+  },
+  "round_loser": "라이니",
+  "seg_from_ply": 2,
+  "methods": [
+   "search",
+   "merge"
+  ],
+  "keys": [
+   "253285456299430990_r1_s0_p16",
+   "253285456299430990_r1_s0_p17"
+  ]
+ },
+ {
+  "match": "253287709211104361",
+  "round": 3,
+  "ply": 18,
+  "player": "둑지꽝",
+  "actual": "몽꾼",
+  "alternatives": [
+   "몽고주름"
+  ],
+  "alt_end_sent_before": {
+   "름": 3
+  },
+  "round_loser": "라이니",
+  "seg_from_ply": 5,
+  "methods": [
+   "search",
+   "merge"
+  ],
+  "keys": [
+   "253287709211104361_r3_s1_p17",
+   "253287709211104361_r3_s1_p18"
+  ]
+ },
+ {
+  "match": "255026134108869607",
+  "round": 3,
+  "ply": 22,
+  "player": "둑지꽝",
+  "actual": "척수뻬",
+  "alternatives": [
+   "척척"
+  ],
+  "alt_end_sent_before": {
+   "척": 1
+  },
+  "round_loser": "(손님)",
+  "seg_from_ply": 2,
+  "methods": [
+   "search",
+   "search"
+  ],
+  "keys": [
+   "255026134108869607_r3_s0_p21",
+   "255026134108869607_r3_s0_p22"
+  ]
+ },
+ {
+  "match": "255065181225227810",
+  "round": 3,
+  "ply": 11,
+  "player": "2606이엇던것",
+  "actual": "학예면",
+  "alternatives": [
+   "학뜀"
+  ],
+  "alt_end_sent_before": {
+   "뜀": 0
+  },
+  "round_loser": "2606이엇던것",
+  "seg_from_ply": 7,
+  "methods": [
+   "search",
+   "merge"
+  ],
+  "keys": [
+   "255065181225227810_r3_s0_p10",
+   "255065181225227810_r3_s0_p11"
+  ]
+ },
+ {
+  "match": "255119390540831074",
+  "round": 2,
+  "ply": 12,
+  "player": "즈나니에츠키",
+  "actual": "형틀",
+  "alternatives": [
+   "형권형",
+   "형기무형",
+   "형형"
+  ],
+  "alt_end_sent_before": {
+   "형": 1
+  },
+  "round_loser": "갓갓다리",
+  "seg_from_ply": 8,
+  "methods": [
+   "search",
+   "merge"
+  ],
+  "keys": [
+   "255119390540831074_r2_s1_p11",
+   "255119390540831074_r2_s1_p12"
+  ]
+ },
+ {
+  "match": "266939060512104100",
+  "round": 3,
+  "ply": 56,
+  "player": "(손님)",
+  "actual": "낙락",
+  "alternatives": [
+   "낙하립"
+  ],
+  "alt_end_sent_before": {
+   "립": 0
+  },
+  "round_loser": "(손님)",
+  "seg_from_ply": 52,
+  "methods": [
+   "search",
+   "search"
+  ],
+  "keys": [
+   "266939060512104100_r3_s2_p55",
+   "266939060512104100_r3_s2_p56"
+  ]
+ }
+]
