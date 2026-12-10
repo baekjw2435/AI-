@@ -108,7 +108,10 @@ def one(s):
         if child.get('verified') and child['result'] == 'loss':
             rec = merge(d, pos_at(k), base / f'p{k + 1}')
             if not rec.get('verified'):
+                # e.g. the canonical form of P_k drops the actual move's group, so merge_root_v4 refuses it
+                err = rec.get('error') or 'merge not verified'
                 rec = search(d, pos_at(k))
+                rec['merge_error'] = err
         else:
             rec = search(d, pos_at(k))
         rec['mover'] = mover(k)
