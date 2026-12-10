@@ -1,0 +1,27 @@
+{
+ "method": "search",
+ "result": "win",
+ "seconds": 0.001053,
+ "nodes": 3,
+ "verified": true,
+ "proof_sha256": "50bd8e7a0a575c9dff153dd329bb5c84cbed845de88b95eae9dc7e93a1cd5522",
+ "proof_nodes": 3,
+ "winning_words": [
+  "몽고주름"
+ ],
+ "rebuilt_after_run": true,
+ "original": {
+  "method": "search",
+  "result": "win",
+  "seconds": 0.00309,
+  "nodes": 3,
+  "verified": true,
+  "proof_sha256": "50bd8e7a0a575c9dff153dd329bb5c84cbed845de88b95eae9dc7e93a1cd5522",
+  "proof_nodes": 3,
+  "winning_words": [
+   "몽고주름"
+  ],
+  "mover": 0,
+  "actual": "몽꾼"
+ }
+}

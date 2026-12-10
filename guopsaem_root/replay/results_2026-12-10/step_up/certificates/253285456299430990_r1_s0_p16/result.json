@@ -1,0 +1,27 @@
+{
+ "method": "search",
+ "result": "win",
+ "seconds": 0.000658,
+ "nodes": 4,
+ "verified": true,
+ "proof_sha256": "996a1ac84219dccaad3cdd6ccf511187aa76f4a9cb1eeb5e9a0caf845a078097",
+ "proof_nodes": 5,
+ "winning_words": [
+  "벅벅"
+ ],
+ "rebuilt_after_run": true,
+ "original": {
+  "method": "search",
+  "result": "win",
+  "seconds": 0.000723,
+  "nodes": 4,
+  "verified": true,
+  "proof_sha256": "996a1ac84219dccaad3cdd6ccf511187aa76f4a9cb1eeb5e9a0caf845a078097",
+  "proof_nodes": 5,
+  "winning_words": [
+   "벅벅"
+  ],
+  "mover": 0,
+  "actual": "벅구춤"
+ }
+}

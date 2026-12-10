@@ -1,0 +1,57 @@
+{
+ "segments_total": 297,
+ "segments_done": 102,
+ "segments_skipped_deadline": 195,
+ "k0_resolve_failed": 0,
+ "new_positions": {
+  "merge:win": 86,
+  "search:loss": 88,
+  "search:unknown": 186,
+  "search:win": 11
+ },
+ "segments_reached_segment_start": 10,
+ "moves_pushed_up_total": 189,
+ "moves_pushed_up_hist": {
+  "0": 55,
+  "1": 11,
+  "2": 15,
+  "3": 1,
+  "4": 7,
+  "6": 1,
+  "7": 1,
+  "8": 7,
+  "9": 2,
+  "12": 1,
+  "18": 1
+ },
+ "gap_to_segment_start_before_sum": 1502,
+ "gap_to_segment_start_after_sum": 1313,
+ "new_turning_points": 6,
+ "turning_point_certificates_missing": [],
+ "new_turning_points_rounds": 6,
+ "by_player": [
+  [
+   "둑지꽝",
+   3
+  ],
+  [
+   "2606이엇던것",
+   1
+  ],
+  [
+   "즈나니에츠키",
+   1
+  ],
+  [
+   "(손님)",
+   1
+  ]
+ ],
+ "mover_lost_round": 2,
+ "alt_end_sent_ge7": 0,
+ "ply_hist": {
+  "11": 4,
+  "21": 1,
+  "51": 1
+ }
+}

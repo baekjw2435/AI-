@@ -1,0 +1,14 @@
+{
+ "name": "잇_기본",
+ "at": "잇",
+ "static": -1,
+ "core_words": 2273,
+ "result": "win",
+ "seconds": 0.001161,
+ "verified": true,
+ "proof_sha256": "0bf98242992d1c80db8de0a0bf52a145d720b60dbe320c11f5ed4c416cb2a4f8",
+ "proof_nodes": 3,
+ "winning_words": [
+  "잇슨"
+ ]
+}

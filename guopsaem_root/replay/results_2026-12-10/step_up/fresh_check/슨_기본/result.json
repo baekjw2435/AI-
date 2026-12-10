@@ -1,0 +1,11 @@
+{
+ "name": "슨_기본",
+ "at": "슨",
+ "static": -1,
+ "core_words": 2273,
+ "result": "loss",
+ "seconds": 0.000837,
+ "verified": true,
+ "proof_sha256": "bf3c60305135f5959f07775b98b36fd9e637bd1297c75087e8db236142ee9cfc",
+ "proof_nodes": 2
+}

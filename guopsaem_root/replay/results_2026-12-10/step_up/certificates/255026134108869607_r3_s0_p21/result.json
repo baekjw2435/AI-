@@ -1,0 +1,27 @@
+{
+ "method": "search",
+ "result": "win",
+ "seconds": 0.000547,
+ "nodes": 1,
+ "verified": true,
+ "proof_sha256": "25a3960d370752ef3f87b1338f1b195c45fcf1b7c5775875ac57ec3f83dec967",
+ "proof_nodes": 8741,
+ "winning_words": [
+  "척척"
+ ],
+ "rebuilt_after_run": true,
+ "original": {
+  "method": "search",
+  "result": "win",
+  "seconds": 0.524034,
+  "nodes": 245922,
+  "verified": true,
+  "proof_sha256": "f96c2e729ac439ac873031f6df8a24bedc1402f17e2f863f59f14030452515d1",
+  "proof_nodes": 8741,
+  "winning_words": [
+   "척척"
+  ],
+  "mover": 0,
+  "actual": "척수뻬"
+ }
+}

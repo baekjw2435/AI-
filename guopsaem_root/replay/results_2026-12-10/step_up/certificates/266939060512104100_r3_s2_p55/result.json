@@ -1,0 +1,27 @@
+{
+ "method": "search",
+ "result": "win",
+ "seconds": 0.001061,
+ "nodes": 1,
+ "verified": true,
+ "proof_sha256": "b9dcb32e0bad1f5b4cf56f427993e537dc234bfb81ab8449ca584141abe60ae9",
+ "proof_nodes": 211266,
+ "winning_words": [
+  "낙하립"
+ ],
+ "rebuilt_after_run": true,
+ "original": {
+  "method": "search",
+  "result": "win",
+  "seconds": 25.277967,
+  "nodes": 19234201,
+  "verified": true,
+  "proof_sha256": "d4f3c58e6160858763ab8788eba4486ab7c5c8077d74097fe42e042820d61e0b",
+  "proof_nodes": 205851,
+  "winning_words": [
+   "낙하립"
+  ],
+  "mover": 1,
+  "actual": "낙락"
+ }
+}
