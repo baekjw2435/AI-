@@ -162,9 +162,12 @@ class DatasetTests(unittest.TestCase):
         self.assertNotIn("absurd", groups.attacks)
         for word in groups.attacks:
             self.assertEqual(self.index.strategy_tier(word), "GOOD")
-            self.assertGreater(self.index.reply_count(word), 5)
+            self.assertGreater(self.index.follow_count(word), 5)
         for word in groups.lures:
-            self.assertTrue(1 <= self.index.reply_count(word) <= 5)
+            self.assertTrue(1 <= self.index.follow_count(word) <= 5)
+        # 그 단어 자신을 빼고 세므로 adz 는 ·N 5 → 유도 (자신 포함 6)
+        self.assertIn("adz", self.index.attacks("ad").lures)
+        self.assertEqual((self.index.follow_count("adz"), self.index.reply_count("adz")), (5, 6))
         hanbang = bot.build_result(self.index, KKUTU, "!한방", "ab", 1)
         self.assertTrue(all(name.startswith("⚡ 한방") for name, _ in hanbang.groups))
 
@@ -174,6 +177,9 @@ class DatasetTests(unittest.TestCase):
         self.assertEqual(bot.parse_request("!공격 SA12", KKUTU), ("!공격", "sa", 1, 12))
         self.assertEqual(bot.parse_request("!공격 sa12 3", KKUTU), ("!공격", "sa", 3, 12))
         self.assertEqual(bot.parse_request("!한방 abc0", KKUTU), ("!한방", "abc", 1, 0))
+        self.assertEqual(bot.parse_request("!공격 sa012", KKUTU), ("!공격", "sa", 1, 12))
+        with self.assertRaisesRegex(ValueError, "!공격 sa0"):
+            bot.parse_request("!공격 sa 0", KKUTU)
         for content, mode in (("!공격", KKUTU), ("!공격 a", KKUTU), ("!장문 abc", CLASSIC),
                               ("!공격 ab", CLASSIC), ("!장문 n 0", CLASSIC),
                               ("!장문 n 101", CLASSIC), ("!종결 x -1", KKUTU),
@@ -270,6 +276,11 @@ class ShieldDatasetTests(unittest.TestCase):
             expected = [m.word for m in moves if m.tier == "KILL"] if command == "!한방" else [m.word for m in moves]
             self.assertEqual(sorted(seen), sorted(expected), (command, query, shield))
             self.assertEqual(len(seen), len(set(seen)))
+        empty = bot.build_result(self.index, KKUTU, "!한방", "sa", 1, 12)
+        self.assertEqual(empty.groups, ())
+        self.assertNotIn("k/m", empty.summary)
+        self.assertNotIn("ℹ️", empty.summary)
+        self.assertNotRegex(bot.build_result(self.index, KKUTU, "!공격", "sa", 1, 3).summary, r"보호막 \d+을")
         result = bot.build_result(self.index, KKUTU, "!공격", "sa", 1, 12)
         self.assertIn("보호막 12", result.title)
         self.assertIn("962", result.summary)

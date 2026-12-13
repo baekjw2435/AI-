@@ -113,7 +113,7 @@ def parse_request(content, mode):
         if found:                                  # 보호막전: !공격 sa12
             query, digits = found.groups()
             shield = int(digits)
-            if len(digits) > 2 or shield > SHIELD_MAX:
+            if len(digits) > 3 or shield > SHIELD_MAX:
                 raise ValueError(f"보호막은 0~{SHIELD_MAX} 사이로 입력해 주세요. 예: `{command} sa12`")
     if not re.fullmatch(r"[a-z]{1,64}", query):
         raise ValueError("검색 글자는 영문 A~Z로 입력해 주세요. 대소문자는 구분하지 않습니다.")
@@ -124,6 +124,8 @@ def parse_request(content, mode):
             raise ValueError(f"{mode}의 시작 글자는 {expected}로 입력해 주세요. 예: `{command} {example}`")
     number = 30 if command in LONG_COMMANDS else 1
     if len(parts) == 3:
+        if mode == KKUTU and command in SHIELD_COMMANDS and shield is None and re.fullmatch(r"0+", parts[2]):
+            raise ValueError(f"보호막 0이라면 `{command} {query}0` 처럼 글자 뒤에 붙여 써 주세요.")
         if not re.fullmatch(r"[1-9][0-9]{0,4}", parts[2]):
             raise ValueError("표시 개수 또는 페이지는 양의 정수로 입력해 주세요.")
         number = int(parts[2])
@@ -177,11 +179,14 @@ def build_shield_result(dictionary, mode, command, query, shield):
     elif command == "!한방" and not counts["KILL"]:
         summary += "\n이 보호막에서 바로 이기는 💀 즉사 단어는 없습니다."
     non_kill = legal - counts["KILL"]
-    if non_kill >= 5 and (counts["GOOD"] == non_kill or counts["BAD"] == non_kill):
+    listing = command != "!한방" or counts["KILL"]          # 단어 목록을 실제로 보여 줄 때만 정렬·k 안내
+    if listing and non_kill >= 5 and command != "!한방" and (counts["GOOD"] == non_kill or counts["BAD"] == non_kill):
         summary += ("\nℹ️ 이 보호막에서는 사전 기준 승패가 차례 순서만으로 갈려 낼 수 있는 단어가 모두 같은 등급입니다. "
                     "다음 사람이 낼 수 있는 단어(k)가 적은 순서로 보여 줍니다.")
-    summary += ("\n`다음 k/m`: 이 단어를 내면 다음 사람이 이을 수 있는 m개 중 보호막 "
-                f"{nxt}을 지키며 낼 수 있는 k개. 사전 기준이며 경기 중 사용한 단어는 반영하지 않습니다.")
+    if listing:
+        summary += ("\n`다음 k/m`: 이 단어를 내면 다음 사람이 이을 수 있는 m개 중 보호막 "
+                    f"{nxt}에서 실제로 낼 수 있는 k개.")
+    summary += "\n사전 기준이며 경기 중 사용한 단어는 반영하지 않습니다."
     icon = "💀" if command == "!한방" else "🛡"
     return SearchResult(mode, f"{icon} {query}- 보호막 {shield} · {mode}", summary, groups=fields)
 
