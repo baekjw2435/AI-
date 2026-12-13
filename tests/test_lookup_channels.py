@@ -28,7 +28,7 @@ class LookupChannelTests(unittest.IsolatedAsyncioTestCase):
         path = Path(__file__).resolve().parents[1] / "main.py"
         tree = ast.parse(path.read_text(encoding="utf-8"))
         constants = {
-            "ENGLISH_CHANNELS", "HUNMIN_CHANNELS", "EOIN_CHANNELS",
+            "ENGLISH_CHANNELS", "HUNMIN_CHANNELS", "EOIN_CHANNELS", "MEANING_CHANNEL_ID",
             "MODE_STANDARD", "MODE_COMPLEX", "ARENA", "TRAINING", "STUDY", "CHESS", "OMOK", "QUORIDOR",
             "LOOKUP_CHANNELS", "STANDARD_LOOKUP_COMMANDS", "DICTIONARY_LOOKUP_COMMANDS", "LOOKUP_COMMANDS",
             "CHANNEL_ROLES", "LOCK_COMMANDS_ALWAYS", "LOCK_COMMANDS_STANDARD", "LOCK_COMMANDS",
@@ -48,6 +48,7 @@ class LookupChannelTests(unittest.IsolatedAsyncioTestCase):
             "hunmin": SimpleNamespace(handle_message=AsyncMock()),
             "english": SimpleNamespace(handle_message=AsyncMock()),
             "eoin": SimpleNamespace(handle_message=AsyncMock()),
+            "meaning": SimpleNamespace(handle_message=AsyncMock()),
             "GUILD_ID": 0, "CHANNEL_ID": 0, "CHEMISTRY_CHANNEL_ID": 1552593568357548032,
             "DEFAULT_MODE": "복합", "CHANNEL_MODE": {}, "re": re, "random": random, "discord": discord,
             "CHESS_READY": False, "OMOK_READY": False, "QUORIDOR_READY": False,
@@ -315,6 +316,41 @@ class LookupChannelTests(unittest.IsolatedAsyncioTestCase):
         for channel in (*self.TRAINING, *self.ARENAS, self.STANDARD, self.COMPLEX, 1234):
             await self.handle(self.message("!공격 기", channel))
         self.ns["eoin"].handle_message.assert_not_awaited()
+
+    async def test_meaning_channel_has_dedicated_routing(self):
+        self.ns["CHANNEL_ID"] = next(iter(self.TRAINING))
+        self.assertEqual(self.ns["MEANING_CHANNEL_ID"], 1581635061709541498)
+        for content in ("!일반 기차가", "!어인정 기차가", "!뜻", "!공격 기", "!경기", "그냥 대화"):
+            self.ns["meaning"].handle_message.reset_mock()
+            msg = self.message(content, self.ns["MEANING_CHANNEL_ID"])
+            await self.handle(msg)
+            self.ns["meaning"].handle_message.assert_awaited_once_with(msg)
+            msg.channel.send.assert_not_awaited()
+        self.ns["hunmin"].handle_message.assert_not_awaited()
+        self.ns["english"].handle_message.assert_not_awaited()
+        self.ns["embed_analysis"].assert_not_called()
+        self.ns["begin_game"].assert_not_awaited()
+        self.ns["lock_now"].assert_not_called()
+
+    async def test_meaning_guards_import_failure_and_other_channels(self):
+        self.ns["GUILD_ID"] = 1
+        channel = self.ns["MEANING_CHANNEL_ID"]
+        for msg in (self.message("!일반 기차가", channel, guild=2),
+                    self.message("!일반 기차가", channel, guild=None),
+                    self.message("!일반 기차가", channel, bot=True)):
+            await self.handle(msg)
+            msg.channel.send.assert_not_awaited()
+        self.ns["meaning"].handle_message.assert_not_awaited()
+        for other in (*self.TRAINING, self.STANDARD, *self.ns["HUNMIN_CHANNELS"], 1234):
+            await self.handle(self.message("!일반 기차가", other))
+        self.ns["meaning"].handle_message.assert_not_awaited()
+        self.ns["meaning"] = None
+        msg = self.message("!어인정 기차가", channel, guild=1)
+        await self.handle(msg)
+        self.assertIn("뜻 검색 기능", msg.channel.send.await_args.args[0])
+        quiet = self.message("안녕하세요", channel, guild=1)
+        await self.handle(quiet)
+        quiet.channel.send.assert_not_awaited()
 
 
 if __name__ == "__main__":

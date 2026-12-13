@@ -41,6 +41,12 @@ except Exception as _e:
     print(f"[경고] 훈민정음 검색 기능을 끕니다: {_e}")
 
 try:
+    import meaning_bot as meaning
+except Exception as _e:
+    meaning = None
+    print(f"[경고] 뜻 검색 기능을 끕니다: {_e}")
+
+try:
     import english_bot as english
 except Exception as _e:
     english = None
@@ -92,6 +98,7 @@ ENGLISH_CHANNELS = (1553662302371319891, 1553662388752883792)
 HUNMIN_CHANNELS = (1553954061294772335, 1553954129712254976)
 # 어인정 조회 전용: 표준 어인정 · 복합 어인정 (!공격 !장문 !장문종결 !종결)
 EOIN_CHANNELS = (1578693344479936622, 1578693445495824384)
+MEANING_CHANNEL_ID = 1581635061709541498
 # ==========================================
 
 # ===== 사전 모드 =====
@@ -2233,6 +2240,7 @@ HELP_TEXT = (
     "(`!공격` `!장문` `!장문종결` `!종결`)\n"
     "훈련실·경기장에서는 사전 조회 없이 대국 기능을 사용합니다.\n"
     f"`!화학` — <#{CHEMISTRY_CHANNEL_ID}>에서 화학 계산기 사용\n"
+    f"`!일반 <뜻>` · `!어인정 <뜻>` — <#{MEANING_CHANNEL_ID}>에서 뜻으로 단어 찾기 (십자말풀이)\n"
     "`!시작` — 이 채널 배정대로 대국 시작 (훈련실·경기장 채널)\n"
     "`!대결` — 봇과 끝말잇기 대국 (훈련실)\n"
     "`!경기` — 다른 분과 끝말잇기 대국 (경기장)\n"
@@ -2284,6 +2292,15 @@ async def on_message(msg):
             await hunmin.handle_message(msg)
         elif msg.content.strip().startswith("!"):
             await msg.channel.send("훈민정음 검색 기능을 불러오지 못했습니다. 운영자가 배포 로그를 확인해야 합니다.")
+        return
+    # Meaning lookups (십자말풀이) own their channel like Hunmin.
+    if msg.channel.id == MEANING_CHANNEL_ID:
+        if msg.guild is None:
+            return
+        if meaning is not None:
+            await meaning.handle_message(msg)
+        elif msg.content.strip().startswith("!"):
+            await msg.channel.send("뜻 검색 기능을 불러오지 못했습니다. 운영자가 배포 로그를 확인해야 합니다.")
         return
     # English lookups are scoped before Korean command names and CHANNEL_ID.
     if msg.channel.id in ENGLISH_CHANNELS:
@@ -2928,6 +2945,8 @@ load_attack(); load_endcat(); load_words(); load_mid(); load_dollim(); load_doll
 load_standard_words(); load_standard_special(); load_standard_mid(); load_route_learning()
 if hunmin is not None:
     hunmin.load_dictionaries()
+if meaning is not None:
+    meaning.load_dictionaries()
 if english is not None:
     try:
         english.load_dictionary()
