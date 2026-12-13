@@ -346,6 +346,7 @@ class DiscordRoutingTests(unittest.IsolatedAsyncioTestCase):
                      "HUNMIN_CHANNELS": (1553954061294772335, 1553954129712254976),
                      "EOIN_CHANNELS": (1578693344479936622, 1578693445495824384),
                      "MEANING_CHANNEL_ID": 1581635061709541498,
+                     "CUSTOM_DICT_CHANNELS": (1581661670592348280, 1581661958485315604),
                      "CHEMISTRY_CHANNEL_ID": self.CHANNEL, "chemistry": chemistry,
                      "LOOKUP_COMMANDS": ("!루트", "!탐색", "!공격", "!한방", "!장문종결", "!장문", "!종결", "!중간"),
                      "LOOKUP_CHANNELS": {"표준": 1544553748565729381, "복합": 1523328035686846495}}

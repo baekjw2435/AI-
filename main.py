@@ -47,6 +47,12 @@ except Exception as _e:
     print(f"[경고] 뜻 검색 기능을 끕니다: {_e}")
 
 try:
+    import custom_dict_bot as custom_dict
+except Exception as _e:
+    custom_dict = None
+    print(f"[경고] 맞춤사전 기능을 끕니다: {_e}")
+
+try:
     import english_bot as english
 except Exception as _e:
     english = None
@@ -99,6 +105,8 @@ HUNMIN_CHANNELS = (1553954061294772335, 1553954129712254976)
 # 어인정 조회 전용: 표준 어인정 · 복합 어인정 (!공격 !장문 !장문종결 !종결)
 EOIN_CHANNELS = (1578693344479936622, 1578693445495824384)
 MEANING_CHANNEL_ID = 1581635061709541498
+# 맞춤사전 전용: 표준 · 복합 (!제거 <끝 글자>)
+CUSTOM_DICT_CHANNELS = (1581661670592348280, 1581661958485315604)
 # ==========================================
 
 # ===== 사전 모드 =====
@@ -2241,6 +2249,8 @@ HELP_TEXT = (
     "훈련실·경기장에서는 사전 조회 없이 대국 기능을 사용합니다.\n"
     f"`!화학` — <#{CHEMISTRY_CHANNEL_ID}>에서 화학 계산기 사용\n"
     f"`!일반 <뜻>` · `!어인정 <뜻>` — <#{MEANING_CHANNEL_ID}>에서 뜻으로 단어 찾기 (십자말풀이)\n"
+    f"`!제거 <끝 글자>` — 맞춤사전 표준 <#{CUSTOM_DICT_CHANNELS[0]}> · 복합 <#{CUSTOM_DICT_CHANNELS[1]}>"
+    "에서 그 글자로 끝나는 단어를 뺀 사전 파일 받기\n"
     "`!시작` — 이 채널 배정대로 대국 시작 (훈련실·경기장 채널)\n"
     "`!대결` — 봇과 끝말잇기 대국 (훈련실)\n"
     "`!경기` — 다른 분과 끝말잇기 대국 (경기장)\n"
@@ -2301,6 +2311,15 @@ async def on_message(msg):
             await meaning.handle_message(msg)
         elif msg.content.strip().startswith("!"):
             await msg.channel.send("뜻 검색 기능을 불러오지 못했습니다. 운영자가 배포 로그를 확인해야 합니다.")
+        return
+    # 맞춤사전 channels send filtered word lists and nothing else.
+    if msg.channel.id in CUSTOM_DICT_CHANNELS:
+        if msg.guild is None:
+            return
+        if custom_dict is not None:
+            await custom_dict.handle_message(msg)
+        elif msg.content.strip().startswith("!"):
+            await msg.channel.send("맞춤사전 기능을 불러오지 못했습니다. 운영자가 배포 로그를 확인해야 합니다.")
         return
     # English lookups are scoped before Korean command names and CHANNEL_ID.
     if msg.channel.id in ENGLISH_CHANNELS:
