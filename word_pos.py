@@ -1,11 +1,13 @@
-"""품사 정보: which 이끼엔진 parts of speech each word of a game word list has.
+"""품사 정보: which parts of speech each word of a game word list has.
 
 A `pos_data/*.bin` file holds one byte per word, in the same order as the word file. The byte is
 an index into `masks`, and each mask is a bit set over PARTS. Mask 0 means the word is in none of
-the 이끼엔진 lists (OTHER). The header records the word count and the CRC32 of the word file, so a
+the 품사 lists (OTHER). The header records the word count and the CRC32 of the word file, so a
 changed word list is detected instead of giving words the wrong 품사.
 
-Build with scripts/build_word_pos.py from the 이끼엔진 per-품사 exports.
+The first eight parts come from the 이끼엔진 per-품사 exports. 어근 to 품사없음 come from the 끄투
+낱말 사전 (scripts/kkutu_pos_lists.py); 끄투 splits what 이끼엔진 calls 무품사 into these. Build
+with scripts/build_word_pos.py.
 """
 from dataclasses import dataclass
 import json
@@ -14,10 +16,11 @@ import re
 import zlib
 
 
-PARTS = ("명사", "의존명사", "대명사", "수사", "부사", "관형사", "감탄사", "구", "무품사")
+PARTS = ("명사", "의존명사", "대명사", "수사", "부사", "관형사", "감탄사", "구",
+         "어근", "약어", "어미", "접사", "조사", "품사없음")
 OTHER = "기타"
 CATEGORIES = PARTS + (OTHER,)
-FORMAT = "word-pos/1"
+FORMAT = "word-pos/2"
 _NOT_HANGUL = re.compile(r"[^가-힣]")
 
 

@@ -1,12 +1,14 @@
-"""Build pos_data/<mode>_pos.bin from 이끼엔진 per-품사 word lists.
+"""Build pos_data/<mode>_pos.bin from per-품사 word lists.
 
 Each source is PART=FILE, one word per line (UTF-8), PART one of word_pos.PARTS. A word can be in
-several lists. Game words in no list get mask 0 (기타).
+several lists, and a PART can be given more than once (the lists are joined). Game words in no list
+get mask 0 (기타).
 
     python3 scripts/build_word_pos.py standard_words.txt pos_data/standard_pos.bin \
-        명사=표준_명사.txt 의존명사=표준_의존명사.txt ... 무품사=표준_무품사.txt
+        명사=이끼_표준/명사.txt ... 구=이끼_표준/구.txt 어근=pos_kkutu/표준/어근.txt ... 품사없음=pos_kkutu/표준/품사없음.txt
 
-이끼엔진 has no 무품사 export for 우리말샘, so the 복합 build takes 무품사 from the 표준 export.
+명사 to 구 come from the 이끼엔진 exports, 어근 to 품사없음 from the 끄투 낱말 사전 download
+(scripts/kkutu_pos_lists.py). The 복합 build gives each 끄투 part both the 우리말샘 and the 표준 list.
 """
 import argparse
 from collections import Counter
@@ -30,7 +32,7 @@ def main(argv=None):
         part, _, path = item.partition("=")
         if part not in word_pos.PARTS or not path:
             parser.error(f"bad source {item!r}; parts are {', '.join(word_pos.PARTS)}")
-        sources[part] = Path(path).read_text(encoding="utf-8-sig").splitlines()
+        sources.setdefault(part, []).extend(Path(path).read_text(encoding="utf-8-sig").splitlines())
 
     data = word_pos.normalize_words(args.words.read_bytes())
     masks = word_pos.build_masks(data, sources)

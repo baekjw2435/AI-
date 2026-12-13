@@ -144,7 +144,7 @@ class BuildTests(unittest.TestCase):
         for mode in (STANDARD, COMPLEX):
             summary = bot.summarize(mode)
             self.assertTrue(summary.has_pos)
-            for selected in (("명사", "부사"), ("수사",), ("기타", "무품사"), tuple(c for c in CATEGORIES if c != "구")):
+            for selected in (("명사", "부사"), ("수사",), ("기타", "어근"), ("약어", "어미", "접사", "조사", "품사없음"), tuple(c for c in CATEGORIES if c != "구")):
                 with self.subTest(mode=mode, selected=selected):
                     result = bot.build_extract(mode, selected, ("기",))
                     self.assertEqual(result.picked, summary.count(selected))
@@ -194,7 +194,11 @@ class DiscordTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn(f"{mode}사전 맞춤사전", embed.title)
             self.assertIn("뺄 끝 글자: **값 · 릇**", embed.description)
             self.assertEqual(view.endings, ("값", "릇"))
-            self.assertEqual(len(view.children), 14)
+            self.assertEqual(len(view.children), len(CATEGORIES) + 4)
+            rows = [child.row for child in view.children]
+            self.assertTrue(all(rows.count(row) <= 5 for row in set(rows)), rows)
+            self.assertEqual(rows[-4:], [bot.CONTROL_ROW] * 4)
+            self.assertLess(bot.CONTROL_ROW, 5)
             self.assertTrue(all(b.style == discord.ButtonStyle.success for b in view.toggles.values()))
             self.assertIn("명사 ", view.toggles["명사"].label)
             view.stop()

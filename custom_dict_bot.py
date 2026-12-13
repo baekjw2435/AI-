@@ -33,6 +33,7 @@ MAX_ENDING_LENGTH = 10
 TEXT_LIMIT = 9_500_000
 EXAMPLES = 12
 PANEL_TIMEOUT = 900
+CONTROL_ROW = (len(CATEGORIES) - 1) // 5 + 1  # 품사 buttons fill rows of five; the controls go under them
 COLOR = 0xE6A23C
 ENDING_EXAMPLE = "예: 값 릇 늄 · 두 글자 이상 끝도 됩니다 (하다)"
 
@@ -339,7 +340,7 @@ class PanelView(discord.ui.View):
             ("✏️ 끝 글자", discord.ButtonStyle.primary, self.edit_endings),
             ("📥 추출", discord.ButtonStyle.danger, self.extract),
         ):
-            button = discord.ui.Button(label=label, style=style, row=2,
+            button = discord.ui.Button(label=label, style=style, row=CONTROL_ROW,
                                        disabled=not summary.has_pos and label.startswith("전체"))
             button.callback = callback
             self.add_item(button)
@@ -360,7 +361,7 @@ class PanelView(discord.ui.View):
         lines.append(f"뺄 끝 글자: **{endings_text(self.endings)}**")
         lines.append("")
         lines.append("품사 버튼: 초록 = 켜짐, 회색 = 꺼짐. 품사가 여러 개인 단어는 켜진 품사가 하나라도 있으면 들어갑니다. "
-                     "기타 = 이끼엔진 목록에 없는 단어.")
+                     "기타 = 품사 자료에 없는 단어 (끄투에 새로 들어온 단어 등).")
         lines.append("✏️ 끝 글자로 뺄 끝 글자를 적고 📥 추출을 누르면 파일을 보내 드립니다.")
         embed = discord.Embed(title=f"🗂️ {self.mode}사전 맞춤사전", description="\n".join(lines), color=COLOR)
         if self.closed:

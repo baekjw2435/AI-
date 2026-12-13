@@ -41,7 +41,7 @@ class EncodingTests(unittest.TestCase):
         blob = word_pos.encode(data, [0, 1])
         head, _, body = blob.partition(b"\n")
         with self.assertRaises(ValueError):
-            word_pos.decode(head.replace(b"word-pos/1", b"word-pos/9") + b"\n" + body)
+            word_pos.decode(head.replace(word_pos.FORMAT.encode(), b"word-pos/9") + b"\n" + body)
         with self.assertRaises(ValueError):
             word_pos.decode(head + b"\n" + zlib.compress(b"\0"))
         with self.assertRaises(ValueError):
@@ -49,15 +49,17 @@ class EncodingTests(unittest.TestCase):
 
 
 class ShippedFileTests(unittest.TestCase):
-    """The 이끼엔진 cross-check: 수사, the smallest list, must hold exactly what 이끼엔진 exported."""
+    """수사 is the cross-check: 이끼엔진 and the 끄투 낱말 사전 list the same 수사 (표준 138, 우리말샘 408)."""
 
     def load(self, mode):
         data = word_pos.normalize_words((ROOT / WORD_FILES[mode]).read_bytes())
         return data, word_pos.load(ROOT / POS_FILES[mode])
 
     def test_files_match_word_lists(self):
-        expected = {STANDARD: {"수사": 138, "대명사": 302, "기타": 613, "명사": 212_933},
-                    COMPLEX: {"수사": 408, "대명사": 599, "기타": 171, "명사": 433_629}}
+        expected = {STANDARD: {"수사": 138, "대명사": 302, "기타": 614, "명사": 212_933, "어근": 6_350, "약어": 65,
+                               "어미": 76, "접사": 31, "조사": 36, "품사없음": 7},
+                    COMPLEX: {"수사": 408, "대명사": 599, "기타": 170, "명사": 433_629, "어근": 6_353, "약어": 92,
+                              "어미": 248, "접사": 66, "조사": 90, "품사없음": 241}}
         for mode, counts in expected.items():
             with self.subTest(mode=mode):
                 data, pos = self.load(mode)
@@ -68,6 +70,9 @@ class ShippedFileTests(unittest.TestCase):
                 numerals = [word for word, flag in zip(words, pos.flags(("수사",))) if flag]
                 self.assertIn("하나", numerals)
                 self.assertIn("스물", numerals)
+                roots = {word for word, flag in zip(words, pos.flags(("어근",))) if flag}
+                self.assertTrue({"깨끗", "따뜻", "가련"} <= roots)
+                self.assertIn("비아냥", [word for word, flag in zip(words, pos.flags(("기타",))) if flag])
 
 
 if __name__ == "__main__":
