@@ -4,11 +4,12 @@ import re
 
 import discord
 
-from english_engine import CLASSIC, KKUTU, EnglishDictionary, long_first, short_first
+from english_engine import CLASSIC, KKUTU, SHIELD_MAX, EnglishDictionary, long_first, short_first
 
 
 CHANNEL_MODES = {1553662302371319891: CLASSIC, 1553662388752883792: KKUTU}
 COMMANDS = {"!장문", "!돌림", "!종결", "!장문종결", "!공격", "!한방"}
+SHIELD_COMMANDS = {"!공격", "!한방"}
 HELP_COMMANDS = {"!도움", "!help", "!명령어", "!영어", "!모드"}
 LONG_COMMANDS = {"!장문", "!장문종결"}
 DICTIONARY = None
@@ -68,7 +69,8 @@ def help_embed(mode):
         explanation = ("2글자 단어는 끝 **2글자**, 3글자 이상은 끝 **3글자 또는 2글자**로 잇습니다.\n"
                        "예: `crawl → awl` 가능 · `ab → b…` 불가")
         examples = ("`!장문 ad` · `!장문 abc` · `!공격 ab` · `!공격 abc`\n"
-                    "`!돌림 ab` · `!한방 ab` · `!종결 ght` · `!장문종결 ght`")
+                    "`!돌림 ab` · `!한방 ab` · `!종결 ght` · `!장문종결 ght`\n"
+                    "🛡 보호막전: `!공격 sa12` · `!공격 sa12 2` · `!한방 sa2`")
     text = (f"{explanation}\n\n{examples}\n\n"
             "**장문 / 장문종결**: 긴 순서 TOP 30. 뒤에 개수를 붙이면 1~100개 표시합니다.\n"
             "예: `!장문 " + ("n" if mode == CLASSIC else "ad") + " 50`\n"
@@ -77,18 +79,25 @@ def help_embed(mode):
             "이전·다음 버튼으로 넘길 수 있습니다. 종결·돌림·공격·한방 뒤 숫자는 페이지입니다.")
     if mode == KKUTU:
         text += ("\n\n**분류**\n"
-                 "⚡ 한방: 이을 수 있는 단어 0개\n"
+                 "⚡ 한방: 이을 수 있는 단어 0개 (그 단어 자신은 빼고 셈)\n"
                  "🗡️ 공격: 유리한 연결로 판정된 단어 중 유도를 제외한 단어\n"
                  "🎣 유도: 이을 수 있는 단어 1~5개\n"
                  "🔄 돌림: 검색한 글자로 다시 끝나는 단어\n"
                  "이을 수 있는 단어는 끝 2·3글자로 시작하는 단어를 합쳐 찾으며, 사용 이력을 반영하지 않은 사전 기준입니다.\n"
-                 "2글자 단어도 포함합니다. 공격이나 유도에 해당하면서 돌림인 단어는 함께 표시합니다.")
+                 "2글자 단어도 포함합니다. 공격이나 유도에 해당하면서 돌림인 단어는 함께 표시합니다.\n\n"
+                 "**🛡 보호막전** — 글자 뒤에 보호막(0~12)을 붙여 씁니다. 예: `!공격 sa12`\n"
+                 "보호막 H에서는 이을 수 있는 단어가 H개 이상인 단어만 낼 수 있고, 한 수마다 1씩 줄어 0에서 멈춥니다.\n"
+                 "💀 즉사: 다음 사람이 보호막 H-1을 지키며 낼 단어 0개 · 👍 유리: 다음 사람 패 자리 · "
+                 "무 · 👎 불리: 다음 사람 승 자리 · 🚫 미달: 이을 수 있는 단어가 H개보다 적음\n"
+                 "`k/m` = 그 단어를 내면 다음 사람이 이을 수 있는 m개 중 보호막을 지키며 낼 수 있는 k개.\n"
+                 "`!한방 sa2` 는 💀 즉사만 보여 줍니다. 페이지는 `!공격 sa12 2` 처럼 뒤에 붙입니다.")
     embed = discord.Embed(title=f"🔤 {mode} 검색 도움말", description=text, color=0x5AC8FA)
     embed.set_footer(text="대소문자 구분 없음 · 영어 단어 2글자 이상")
     return embed
 
 
 def parse_request(content, mode):
+    """명령을 (명령, 글자, 개수 또는 페이지, 보호막 또는 None) 으로 읽습니다."""
     parts = content.strip().split()
     command = parts[0] if parts else ""
     if command not in COMMANDS:
@@ -98,7 +107,14 @@ def parse_request(content, mode):
     example = "n" if mode == CLASSIC else ("ght" if command in {"!종결", "!장문종결"} else "ab")
     if len(parts) not in (2, 3):
         raise ValueError(f"검색할 글자를 입력해 주세요. 예: `{command} {example}`")
-    query = parts[1].lower()
+    query, shield = parts[1].lower(), None
+    if mode == KKUTU and command in SHIELD_COMMANDS:
+        found = re.fullmatch(r"([a-z]+)([0-9]+)", query)
+        if found:                                  # 보호막전: !공격 sa12
+            query, digits = found.groups()
+            shield = int(digits)
+            if len(digits) > 2 or shield > SHIELD_MAX:
+                raise ValueError(f"보호막은 0~{SHIELD_MAX} 사이로 입력해 주세요. 예: `{command} sa12`")
     if not re.fullmatch(r"[a-z]{1,64}", query):
         raise ValueError("검색 글자는 영문 A~Z로 입력해 주세요. 대소문자는 구분하지 않습니다.")
     if command not in {"!종결", "!장문종결"}:
@@ -113,10 +129,66 @@ def parse_request(content, mode):
         number = int(parts[2])
     if command in LONG_COMMANDS and number > 100:
         raise ValueError("장문 표시 개수는 1~100 사이로 입력해 주세요.")
-    return command, query, number
+    return command, query, number, shield
 
 
-def build_result(dictionary, mode, command, query, number):
+SHIELD_GROUPS = (
+    ("KILL", "💀 즉사 · 다음 사람이 낼 단어 0개"),
+    ("GOOD", "👍 유리 · 다음 사람 패 자리"),
+    ("DRAW", "무 · 무승부"),
+    ("BAD", "👎 불리 · 다음 사람 승 자리"),
+    ("BELOW", "🚫 미달"),
+)
+
+
+def build_shield_result(dictionary, mode, command, query, shield):
+    """보호막전 검색: 보호막 shield 에서 query 로 시작하는 단어 (HTML 보호막전 탭과 같은 계산)."""
+    nxt = max(0, shield - 1)
+    moves = dictionary.shield_moves(query, shield)
+    by_tier = {tier: [] for tier, _ in SHIELD_GROUPS}
+    for move in moves:
+        by_tier[move.tier].append(move)
+    for tier, items in by_tier.items():
+        if tier == "BELOW":
+            items.sort(key=lambda m: (-m.n, len(m.word), m.word))
+        else:
+            items.sort(key=lambda m: (m.k, len(m.word), m.word))
+    counts = {tier: len(items) for tier, items in by_tier.items()}
+    legal = len(moves) - counts["BELOW"]
+
+    def line(move):
+        if not move.legal:
+            return f"`{move.word}` · 이을 수 있는 단어 **{move.n}개** < {shield}"
+        return f"`{move.word}` · 이을 수 있는 단어 {move.n}개 · 다음 **{move.k}**/{move.m}"
+
+    shown = ("KILL",) if command == "!한방" else tuple(tier for tier, _ in SHIELD_GROUPS)
+    labels = dict(SHIELD_GROUPS)
+    labels["BELOW"] = f"🚫 미달 · 이을 수 있는 단어 {shield}개 미만"
+    fields = tuple((f"{labels[tier]} · {counts[tier]:,}개", chunks(map(line, by_tier[tier]), limit=900, size=20))
+                   for tier in shown if by_tier[tier])
+    summary = (f"보호막 **{shield}**에서 낼 수 있는 단어 **{legal:,}개** · 🚫 미달 **{counts['BELOW']:,}개**"
+               f" · 다음 사람 보호막 {nxt}\n"
+               f"💀 즉사 **{counts['KILL']:,}** · 👍 유리 **{counts['GOOD']:,}** · "
+               f"무 **{counts['DRAW']:,}** · 👎 불리 **{counts['BAD']:,}**")
+    if not moves:
+        summary += f"\n{query}로 시작하는 단어가 없습니다."
+    elif legal == 0:
+        summary += f"\n보호막 {shield}에서 낼 수 있는 단어가 없습니다 — 이 글자를 받은 사람의 패배입니다."
+    elif command == "!한방" and not counts["KILL"]:
+        summary += "\n이 보호막에서 바로 이기는 💀 즉사 단어는 없습니다."
+    non_kill = legal - counts["KILL"]
+    if non_kill >= 5 and (counts["GOOD"] == non_kill or counts["BAD"] == non_kill):
+        summary += ("\nℹ️ 이 보호막에서는 사전 기준 승패가 차례 순서만으로 갈려 낼 수 있는 단어가 모두 같은 등급입니다. "
+                    "다음 사람이 낼 수 있는 단어(k)가 적은 순서로 보여 줍니다.")
+    summary += ("\n`다음 k/m`: 이 단어를 내면 다음 사람이 이을 수 있는 m개 중 보호막 "
+                f"{nxt}을 지키며 낼 수 있는 k개. 사전 기준이며 경기 중 사용한 단어는 반영하지 않습니다.")
+    icon = "💀" if command == "!한방" else "🛡"
+    return SearchResult(mode, f"{icon} {query}- 보호막 {shield} · {mode}", summary, groups=fields)
+
+
+def build_result(dictionary, mode, command, query, number, shield=None):
+    if shield is not None:
+        return build_shield_result(dictionary, mode, command, query, shield)
     if command in {"!공격", "!한방"}:
         found = dictionary.attacks(query)
         groups = [("⚡ 한방", found.kills)]
@@ -127,7 +199,7 @@ def build_result(dictionary, mode, command, query, number):
         loop_set = set(found.loops)
 
         def line(word):
-            count = dictionary.reply_count(word)
+            count = dictionary.follow_count(word)
             tag = " · 🔄" if word in loop_set else ""
             return f"`{word}` · 이을 수 있는 단어 **{count}개**{tag}"
 
@@ -137,7 +209,8 @@ def build_result(dictionary, mode, command, query, number):
         if not fields:
             summary += "\n해당하는 단어가 없습니다."
         else:
-            summary += "\n이을 수 있는 단어의 수는 사전을 기준으로 계산하며, 같은 단어는 한 번만 셉니다."
+            summary += ("\n이을 수 있는 단어의 수는 사전을 기준으로 계산하며, 같은 단어는 한 번만 세고 그 단어 자신은 뺍니다."
+                        "\n🛡 보호막전은 `!공격 " + query + "12` 처럼 글자 뒤에 보호막을 붙여 써 주세요.")
         return SearchResult(mode, f"🎯 {query}- 분석 · {mode}", summary, groups=fields)
 
     if command == "!돌림":
@@ -216,13 +289,19 @@ async def handle_message(message):
         await message.channel.send(embed=help_embed(mode))
         return True
     try:
-        command, query, number = parse_request(content, mode)
+        command, query, number, shield = parse_request(content, mode)
         if DICTIONARY is None:
             await message.channel.send("영어 단어 자료를 불러오지 못했습니다. 운영자가 배포 로그를 확인해야 합니다.")
             return True
-        result = build_result(DICTIONARY, mode, command, query, number)
+        result = build_result(DICTIONARY, mode, command, query, number, shield)
         page = 0 if command in LONG_COMMANDS else number - 1
-        embed = result.embed(page)
+        try:
+            embed = result.embed(page)
+        except ValueError as exc:
+            hint = ""
+            if command in SHIELD_COMMANDS and shield is None and number <= SHIELD_MAX:
+                hint = f"\n보호막전이라면 `{command} {query}{number}` 처럼 글자 뒤에 붙여 써 주세요."
+            raise ValueError(f"{exc}{hint}") from None
         if result.page_count > 1:
             view = SearchView(result, message.author.id, message.channel.id, page)
             view.message = await message.channel.send(embed=embed, view=view)

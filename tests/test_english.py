@@ -72,7 +72,9 @@ class ConnectionTests(unittest.TestCase):
         # Even though the HTML calls this GOOD, the 1~5 rule takes priority.
         self.assertIn("abc", even.attacks("ab").lures)
         self.assertNotIn("abc", even.attacks("ab").attacks)
-        self.assertEqual(EnglishDictionary(["xyz"]).strategy_tier("xyz"), "DRAW")
+        # 이을 단어가 그 단어 자신뿐이면(이미 냈으니) 상대가 바로 막힌다 → 즉사.
+        self.assertEqual(EnglishDictionary(["xyz"]).strategy_tier("xyz"), "KILL")
+        self.assertEqual(EnglishDictionary(["xyz"]).follow_count("xyz"), 0)
 
     def test_normalization_keeps_whole_words(self):
         self.assertEqual(normalize_word("ATTACHÉ"), "attache")
@@ -167,14 +169,112 @@ class DatasetTests(unittest.TestCase):
         self.assertTrue(all(name.startswith("⚡ 한방") for name, _ in hanbang.groups))
 
     def test_queries_and_options_are_validated(self):
-        self.assertEqual(bot.parse_request("!장문 AbC 50", KKUTU), ("!장문", "abc", 50))
-        self.assertEqual(bot.parse_request("!종결 ght 2", KKUTU), ("!종결", "ght", 2))
+        self.assertEqual(bot.parse_request("!장문 AbC 50", KKUTU), ("!장문", "abc", 50, None))
+        self.assertEqual(bot.parse_request("!종결 ght 2", KKUTU), ("!종결", "ght", 2, None))
+        self.assertEqual(bot.parse_request("!공격 SA12", KKUTU), ("!공격", "sa", 1, 12))
+        self.assertEqual(bot.parse_request("!공격 sa12 3", KKUTU), ("!공격", "sa", 3, 12))
+        self.assertEqual(bot.parse_request("!한방 abc0", KKUTU), ("!한방", "abc", 1, 0))
         for content, mode in (("!공격", KKUTU), ("!공격 a", KKUTU), ("!장문 abc", CLASSIC),
                               ("!공격 ab", CLASSIC), ("!장문 n 0", CLASSIC),
                               ("!장문 n 101", CLASSIC), ("!종결 x -1", KKUTU),
-                              ("!돌림 n extra", CLASSIC), ("!종결 @everyone", CLASSIC)):
+                              ("!돌림 n extra", CLASSIC), ("!종결 @everyone", CLASSIC),
+                              ("!공격 sa13", KKUTU), ("!공격 sa123", KKUTU), ("!공격 s12", KKUTU),
+                              ("!장문 sa12", KKUTU), ("!돌림 sa12", KKUTU), ("!공격 sa1x", KKUTU)):
             with self.subTest(content=content), self.assertRaises(ValueError):
                 bot.parse_request(content, mode)
+
+
+def brute_shield(index, prefix, shield):
+    """보호막전 정의를 그대로 따라 센 값 (엔진과 독립)."""
+    cache = {}
+
+    def follows(word):                     # 이을 수 있는 단어는 끝 글자(2글자 단어는 그 단어)로만 정해진다
+        key = word if len(word) == 2 else word[-3:]
+        if key not in cache:
+            cache[key] = frozenset(index.replies(word))
+        return cache[key]
+
+    def n_after(word, used):
+        found = follows(word)
+        return len(found) - sum(1 for u in used | {word} if u in found)
+
+    nxt = max(0, shield - 1)
+    out = {}
+    for word in index.starting(prefix):
+        n = n_after(word, set())
+        if n < shield:
+            out[word] = (False, n, 0, "BELOW")
+            continue
+        k = sum(1 for x in follows(word) - {word} if n_after(x, {word}) >= nxt)
+        status = index.position_status(word[-3:], nxt)
+        tier = "KILL" if k == 0 else {"LOSS": "GOOD", "WIN": "BAD"}.get(status, "DRAW")
+        out[word] = (True, n, k, tier)
+    return out
+
+
+class ShieldTests(unittest.TestCase):
+    def test_small_dictionary_threshold_and_corrections(self):
+        # ab… 뒤 bc…/abq… 목적지와 ·N 경계를 손으로 만든 사전
+        words = ["abcd", "cdab", "cdx", "cdy", "abqq", "qqa", "qqb", "aba", "ba", "bab"]
+        index = EnglishDictionary(words)
+        for shield in range(0, 4):
+            got = {m.word: (m.legal, m.n, m.k, m.tier) for m in index.shield_moves("ab", shield)}
+            self.assertEqual(got, brute_shield(index, "ab", shield), shield)
+        self.assertEqual(index.follow_count("abcd"), 3)     # cd… : cdab, cdx, cdy
+        self.assertEqual(index.follow_count("aba"), 2)      # aba…·ba… : aba, ba, bab 중 aba 자신 제외
+        with self.assertRaises(ValueError):
+            index.shield_moves("ab", 13)
+
+
+class ShieldDatasetTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.index = EnglishDictionary.from_file()
+
+    def test_known_values_from_the_research(self):
+        moves = self.index.shield_moves("sa", 12)
+        self.assertEqual(len(moves), 1010)
+        self.assertEqual(sum(m.legal for m in moves), 962)
+        self.assertTrue(all(m.tier == "GOOD" for m in moves if m.legal))
+        kills = sorted(m.word for m in self.index.shield_moves("sa", 0) if m.tier == "KILL")
+        self.assertEqual(kills, ["safelight", "salesgirl", "salpinx", "saltchuck"])
+        self.assertEqual(self.index.dead_positions, 169)
+        self.assertEqual(self.index.loop_fixes, 65)
+        for shield in (7, 9, 11):
+            self.assertTrue(all(self.index.position_status(p, shield) == "LOSS" for p in ("lly", "ing", "ven", "en")))
+        self.assertEqual(self.index.position_status("lly", 2), "WIN")
+        self.assertEqual(self.index.strategy_tier("hawaii"), "BAD")   # aii 뒤 ii 는 자기만 이어지는 단어
+        self.assertEqual(self.index.strategy_tier("ft"), "KILL")
+        self.assertEqual(self.index.follow_count("seven"), 822)
+
+    def test_engine_matches_brute_force_definition(self):
+        for prefix, shield in (("sa", 12), ("sa", 2), ("ft", 0), ("ft", 1), ("aa", 3),
+                               ("ly", 2), ("zy", 5), ("in", 1), ("xi", 6)):
+            got = {m.word: (m.legal, m.n, m.k, m.tier) for m in self.index.shield_moves(prefix, shield)}
+            self.assertEqual(got, brute_shield(self.index, prefix, shield), (prefix, shield))
+
+    def test_shield_pages_fit_discord_and_list_every_word_once(self):
+        for command, query, shield in (("!공격", "sa", 12), ("!공격", "co", 12), ("!공격", "sa", 0),
+                                       ("!공격", "ing", 6), ("!공격", "zz", 3), ("!한방", "sa", 0),
+                                       ("!한방", "sa", 2), ("!공격", "qqq", 5)):
+            result = bot.build_result(self.index, KKUTU, command, query, 1, shield)
+            seen = []
+            for page in range(result.page_count):
+                embed = result.embed(page)
+                self.assertLessEqual(len(embed), 6000)
+                self.assertLessEqual(len(embed.description), 4096)
+                self.assertTrue(all(len(field.value) <= 1024 for field in embed.fields))
+            for _, pages in result.groups:
+                seen.extend(re.findall(r"`([a-z]+)`", "\n".join(pages)))
+            moves = self.index.shield_moves(query, shield)
+            expected = [m.word for m in moves if m.tier == "KILL"] if command == "!한방" else [m.word for m in moves]
+            self.assertEqual(sorted(seen), sorted(expected), (command, query, shield))
+            self.assertEqual(len(seen), len(set(seen)))
+        result = bot.build_result(self.index, KKUTU, "!공격", "sa", 1, 12)
+        self.assertIn("보호막 12", result.title)
+        self.assertIn("962", result.summary)
+        good = [name for name, _ in result.groups if name.startswith("👍")][0]
+        self.assertIn("962", good)
 
 
 class DiscordTests(unittest.IsolatedAsyncioTestCase):
@@ -191,7 +291,7 @@ class DiscordTests(unittest.IsolatedAsyncioTestCase):
                                channel=SimpleNamespace(id=channel, send=AsyncMock()))
 
     async def test_commands_emit_embeds_only_in_english_channels(self):
-        for content in ("!장문 ad", "!공격 ab", "!종결 on", "!장문종결 on", "!도움"):
+        for content in ("!장문 ad", "!공격 ab", "!종결 on", "!장문종결 on", "!도움", "!공격 ab3", "!한방 ab0"):
             msg = self.message(content)
             self.assertTrue(await bot.handle_message(msg))
             self.assertIn("embed", msg.channel.send.await_args.kwargs)
@@ -210,6 +310,12 @@ class DiscordTests(unittest.IsolatedAsyncioTestCase):
             await bot.handle_message(msg)
             self.assertTrue(msg.channel.send.await_args.args)
             self.assertNotIn("embed", msg.channel.send.await_args.kwargs)
+
+    async def test_page_overflow_suggests_shield_syntax(self):
+        msg = self.message("!공격 ab 12")
+        await bot.handle_message(msg)
+        text = msg.channel.send.await_args.args[0]
+        self.assertIn("!공격 ab12", text)
 
     async def test_bots_dms_and_plain_chat_are_ignored(self):
         for kind in ("bot", "dm", "chat"):
