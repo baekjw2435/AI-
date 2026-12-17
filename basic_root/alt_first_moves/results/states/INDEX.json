@@ -3382,6 +3382,26 @@
    },
    "position_sha256": "837681c66fba2f08a0abdabc4c22682250a00d822d21277e8b54d5958811f3d5",
    "input_sha256": "e0cd669deaf8c6c0d560956f750db35d7c8cb526677ae200fc32cab42f68c177"
+  },
+  {
+   "release_tag": "guop2280-states-2026-12-17-w949-men-2h",
+   "asset": "86bd36ac7b74ef38b7ffe936a0a6a75ca11ad2eb41686b0e6dc274b0f2f1df51.tt.gz",
+   "url": "https://github.com/baekjw2435/AI-/releases/download/guop2280-states-2026-12-17-w949-men-2h/86bd36ac7b74ef38b7ffe936a0a6a75ca11ad2eb41686b0e6dc274b0f2f1df51.tt.gz",
+   "gz_sha256": "86bd36ac7b74ef38b7ffe936a0a6a75ca11ad2eb41686b0e6dc274b0f2f1df51",
+   "gz_bytes": 194198626,
+   "state_sha256": "a57a514b12ea29803200bee0cd08917114c97b0dbd472eec281153462686f59b",
+   "state_bytes": 256000096,
+   "carried_search_seconds": 7800.0,
+   "work_path": "men949/면/state.tt",
+   "note": "949단어 목록(드문 음절 135개 제거판) 기본 면 누적 7,800초(600초+2시간) 탐색 상태(미확정). 사전 words_949 sha256 476789b67e6532e1…, source/list_2026-12-17_rare135_removed.txt로 다시 만들 수 있음",
+   "staged": "2026-12-17 10:53:54",
+   "uploaded_verified": "2026-12-17 10:55:19",
+   "position": {
+    "initial_syllable": "면",
+    "history": []
+   },
+   "position_sha256": "837681c66fba2f08a0abdabc4c22682250a00d822d21277e8b54d5958811f3d5",
+   "input_sha256": "e0cd669deaf8c6c0d560956f750db35d7c8cb526677ae200fc32cab42f68c177"
   }
  ]
 }
