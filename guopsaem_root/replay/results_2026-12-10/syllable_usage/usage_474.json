@@ -1,0 +1,4752 @@
+{
+"meta": {
+"rounds": 970,
+"clean_rounds": 585,
+"moves": 32359,
+"source_sha256": null,
+"syllables": "syllables_474.txt",
+"words": "words_3683.txt"
+},
+"rows": [
+{
+"syllable": "객",
+"dueum": null,
+"sent_all": 314,
+"sent_clean": 229,
+"rounds": 172,
+"list_words_ending": 33,
+"list_words_starting_incl_dueum": 17,
+"played_words_starting": 307
+},
+{
+"syllable": "갬",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 1,
+"rounds": 1,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 1
+},
+{
+"syllable": "갭",
+"dueum": null,
+"sent_all": 5,
+"sent_clean": 3,
+"rounds": 5,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 5
+},
+{
+"syllable": "갱",
+"dueum": null,
+"sent_all": 16,
+"sent_clean": 11,
+"rounds": 15,
+"list_words_ending": 12,
+"list_words_starting_incl_dueum": 15,
+"played_words_starting": 16
+},
+{
+"syllable": "겅",
+"dueum": null,
+"sent_all": 631,
+"sent_clean": 440,
+"rounds": 274,
+"list_words_ending": 13,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 628
+},
+{
+"syllable": "겐",
+"dueum": null,
+"sent_all": 6,
+"sent_clean": 3,
+"rounds": 5,
+"list_words_ending": 7,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 6
+},
+{
+"syllable": "겔",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 4,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 0
+},
+{
+"syllable": "겜",
+"dueum": null,
+"sent_all": 7,
+"sent_clean": 5,
+"rounds": 7,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 7
+},
+{
+"syllable": "격",
+"dueum": null,
+"sent_all": 54,
+"sent_clean": 38,
+"rounds": 41,
+"list_words_ending": 35,
+"list_words_starting_incl_dueum": 27,
+"played_words_starting": 56
+},
+{
+"syllable": "견",
+"dueum": null,
+"sent_all": 53,
+"sent_clean": 44,
+"rounds": 31,
+"list_words_ending": 36,
+"list_words_starting_incl_dueum": 33,
+"played_words_starting": 52
+},
+{
+"syllable": "겸",
+"dueum": null,
+"sent_all": 32,
+"sent_clean": 17,
+"rounds": 25,
+"list_words_ending": 7,
+"list_words_starting_incl_dueum": 19,
+"played_words_starting": 32
+},
+{
+"syllable": "곤",
+"dueum": null,
+"sent_all": 12,
+"sent_clean": 10,
+"rounds": 10,
+"list_words_ending": 10,
+"list_words_starting_incl_dueum": 32,
+"played_words_starting": 13
+},
+{
+"syllable": "곶",
+"dueum": null,
+"sent_all": 8,
+"sent_clean": 6,
+"rounds": 7,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 8
+},
+{
+"syllable": "곽",
+"dueum": null,
+"sent_all": 97,
+"sent_clean": 67,
+"rounds": 95,
+"list_words_ending": 7,
+"list_words_starting_incl_dueum": 6,
+"played_words_starting": 96
+},
+{
+"syllable": "괄",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "괘",
+"dueum": null,
+"sent_all": 68,
+"sent_clean": 27,
+"rounds": 57,
+"list_words_ending": 12,
+"list_words_starting_incl_dueum": 12,
+"played_words_starting": 67
+},
+{
+"syllable": "굉",
+"dueum": null,
+"sent_all": 59,
+"sent_clean": 26,
+"rounds": 31,
+"list_words_ending": 5,
+"list_words_starting_incl_dueum": 7,
+"played_words_starting": 59
+},
+{
+"syllable": "굽",
+"dueum": null,
+"sent_all": 25,
+"sent_clean": 13,
+"rounds": 20,
+"list_words_ending": 8,
+"list_words_starting_incl_dueum": 9,
+"played_words_starting": 24
+},
+{
+"syllable": "굿",
+"dueum": null,
+"sent_all": 58,
+"sent_clean": 36,
+"rounds": 50,
+"list_words_ending": 15,
+"list_words_starting_incl_dueum": 6,
+"played_words_starting": 56
+},
+{
+"syllable": "궐",
+"dueum": null,
+"sent_all": 25,
+"sent_clean": 15,
+"rounds": 25,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 25
+},
+{
+"syllable": "궤",
+"dueum": null,
+"sent_all": 222,
+"sent_clean": 158,
+"rounds": 152,
+"list_words_ending": 13,
+"list_words_starting_incl_dueum": 21,
+"played_words_starting": 218
+},
+{
+"syllable": "규",
+"dueum": null,
+"sent_all": 8,
+"sent_clean": 6,
+"rounds": 8,
+"list_words_ending": 19,
+"list_words_starting_incl_dueum": 33,
+"played_words_starting": 8
+},
+{
+"syllable": "균",
+"dueum": null,
+"sent_all": 809,
+"sent_clean": 490,
+"rounds": 385,
+"list_words_ending": 20,
+"list_words_starting_incl_dueum": 14,
+"played_words_starting": 802
+},
+{
+"syllable": "귤",
+"dueum": null,
+"sent_all": 5,
+"sent_clean": 4,
+"rounds": 5,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 9,
+"played_words_starting": 5
+},
+{
+"syllable": "급",
+"dueum": null,
+"sent_all": 481,
+"sent_clean": 339,
+"rounds": 262,
+"list_words_ending": 52,
+"list_words_starting_incl_dueum": 27,
+"played_words_starting": 470
+},
+{
+"syllable": "긍",
+"dueum": null,
+"sent_all": 100,
+"sent_clean": 64,
+"rounds": 70,
+"list_words_ending": 5,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 100
+},
+{
+"syllable": "긴",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 1,
+"rounds": 1,
+"list_words_ending": 5,
+"list_words_starting_incl_dueum": 29,
+"played_words_starting": 1
+},
+{
+"syllable": "깃",
+"dueum": null,
+"sent_all": 121,
+"sent_clean": 85,
+"rounds": 98,
+"list_words_ending": 25,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 119
+},
+{
+"syllable": "깝",
+"dueum": null,
+"sent_all": 3,
+"sent_clean": 2,
+"rounds": 3,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 3
+},
+{
+"syllable": "껑",
+"dueum": null,
+"sent_all": 11,
+"sent_clean": 6,
+"rounds": 6,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 7,
+"played_words_starting": 10
+},
+{
+"syllable": "꼽",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 1,
+"rounds": 1,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 8,
+"played_words_starting": 1
+},
+{
+"syllable": "꼿",
+"dueum": null,
+"sent_all": 14,
+"sent_clean": 6,
+"rounds": 7,
+"list_words_ending": 9,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 14
+},
+{
+"syllable": "꽁",
+"dueum": null,
+"sent_all": 8,
+"sent_clean": 1,
+"rounds": 7,
+"list_words_ending": 8,
+"list_words_starting_incl_dueum": 9,
+"played_words_starting": 8
+},
+{
+"syllable": "꽂",
+"dueum": null,
+"sent_all": 55,
+"sent_clean": 41,
+"rounds": 55,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 53
+},
+{
+"syllable": "꽈",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 1,
+"rounds": 1,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 1
+},
+{
+"syllable": "꽝",
+"dueum": null,
+"sent_all": 901,
+"sent_clean": 568,
+"rounds": 438,
+"list_words_ending": 11,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 885
+},
+{
+"syllable": "꽤",
+"dueum": null,
+"sent_all": 2,
+"sent_clean": 2,
+"rounds": 2,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 2
+},
+{
+"syllable": "꾼",
+"dueum": null,
+"sent_all": 1179,
+"sent_clean": 730,
+"rounds": 666,
+"list_words_ending": 68,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 1133
+},
+{
+"syllable": "꿍",
+"dueum": null,
+"sent_all": 26,
+"sent_clean": 12,
+"rounds": 15,
+"list_words_ending": 8,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 26
+},
+{
+"syllable": "꿩",
+"dueum": null,
+"sent_all": 4,
+"sent_clean": 4,
+"rounds": 2,
+"list_words_ending": 4,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 4
+},
+{
+"syllable": "뀌",
+"dueum": null,
+"sent_all": 4,
+"sent_clean": 3,
+"rounds": 3,
+"list_words_ending": 4,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 4
+},
+{
+"syllable": "끔",
+"dueum": null,
+"sent_all": 42,
+"sent_clean": 29,
+"rounds": 41,
+"list_words_ending": 10,
+"list_words_starting_incl_dueum": 9,
+"played_words_starting": 41
+},
+{
+"syllable": "끗",
+"dueum": null,
+"sent_all": 43,
+"sent_clean": 24,
+"rounds": 42,
+"list_words_ending": 25,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 40
+},
+{
+"syllable": "끽",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 0
+},
+{
+"syllable": "낄",
+"dueum": null,
+"sent_all": 2,
+"sent_clean": 2,
+"rounds": 1,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 2
+},
+{
+"syllable": "낙",
+"dueum": null,
+"sent_all": 50,
+"sent_clean": 32,
+"rounds": 45,
+"list_words_ending": 9,
+"list_words_starting_incl_dueum": 38,
+"played_words_starting": 910
+},
+{
+"syllable": "낚",
+"dueum": null,
+"sent_all": 4,
+"sent_clean": 2,
+"rounds": 4,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 4
+},
+{
+"syllable": "냐",
+"dueum": null,
+"sent_all": 49,
+"sent_clean": 31,
+"rounds": 47,
+"list_words_ending": 5,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 48
+},
+{
+"syllable": "넬",
+"dueum": null,
+"sent_all": 8,
+"sent_clean": 5,
+"rounds": 8,
+"list_words_ending": 6,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 8
+},
+{
+"syllable": "넷",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 7,
+"played_words_starting": 0
+},
+{
+"syllable": "녓",
+"dueum": "엿",
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 10,
+"played_words_starting": 0
+},
+{
+"syllable": "눅",
+"dueum": null,
+"sent_all": 86,
+"sent_clean": 67,
+"rounds": 86,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 178
+},
+{
+"syllable": "눙",
+"dueum": null,
+"sent_all": 12,
+"sent_clean": 9,
+"rounds": 12,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 11
+},
+{
+"syllable": "뉘",
+"dueum": null,
+"sent_all": 23,
+"sent_clean": 16,
+"rounds": 18,
+"list_words_ending": 6,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 23
+},
+{
+"syllable": "늉",
+"dueum": "융",
+"sent_all": 12,
+"sent_clean": 10,
+"rounds": 12,
+"list_words_ending": 4,
+"list_words_starting_incl_dueum": 18,
+"played_words_starting": 0
+},
+{
+"syllable": "늬",
+"dueum": null,
+"sent_all": 83,
+"sent_clean": 45,
+"rounds": 76,
+"list_words_ending": 8,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 82
+},
+{
+"syllable": "닢",
+"dueum": "잎",
+"sent_all": 77,
+"sent_clean": 48,
+"rounds": 74,
+"list_words_ending": 5,
+"list_words_starting_incl_dueum": 8,
+"played_words_starting": 0
+},
+{
+"syllable": "댕",
+"dueum": null,
+"sent_all": 71,
+"sent_clean": 46,
+"rounds": 42,
+"list_words_ending": 5,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 71
+},
+{
+"syllable": "덕",
+"dueum": null,
+"sent_all": 210,
+"sent_clean": 148,
+"rounds": 177,
+"list_words_ending": 55,
+"list_words_starting_incl_dueum": 30,
+"played_words_starting": 206
+},
+{
+"syllable": "뎐",
+"dueum": null,
+"sent_all": 6,
+"sent_clean": 6,
+"rounds": 6,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 6
+},
+{
+"syllable": "돔",
+"dueum": null,
+"sent_all": 59,
+"sent_clean": 35,
+"rounds": 59,
+"list_words_ending": 9,
+"list_words_starting_incl_dueum": 6,
+"played_words_starting": 53
+},
+{
+"syllable": "돗",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 1,
+"rounds": 1,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 8,
+"played_words_starting": 1
+},
+{
+"syllable": "둑",
+"dueum": null,
+"sent_all": 1156,
+"sent_clean": 729,
+"rounds": 649,
+"list_words_ending": 25,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 1124
+},
+{
+"syllable": "둔",
+"dueum": null,
+"sent_all": 7,
+"sent_clean": 5,
+"rounds": 5,
+"list_words_ending": 8,
+"list_words_starting_incl_dueum": 17,
+"played_words_starting": 8
+},
+{
+"syllable": "득",
+"dueum": null,
+"sent_all": 36,
+"sent_clean": 16,
+"rounds": 30,
+"list_words_ending": 45,
+"list_words_starting_incl_dueum": 14,
+"played_words_starting": 34
+},
+{
+"syllable": "듬",
+"dueum": null,
+"sent_all": 5,
+"sent_clean": 2,
+"rounds": 5,
+"list_words_ending": 5,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 5
+},
+{
+"syllable": "듯",
+"dueum": null,
+"sent_all": 20,
+"sent_clean": 14,
+"rounds": 19,
+"list_words_ending": 4,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 20
+},
+{
+"syllable": "딩",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 7,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 0
+},
+{
+"syllable": "딱",
+"dueum": null,
+"sent_all": 17,
+"sent_clean": 9,
+"rounds": 13,
+"list_words_ending": 25,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 17
+},
+{
+"syllable": "딴",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 11,
+"played_words_starting": 0
+},
+{
+"syllable": "땜",
+"dueum": null,
+"sent_all": 119,
+"sent_clean": 96,
+"rounds": 108,
+"list_words_ending": 5,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 118
+},
+{
+"syllable": "떵",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "또",
+"dueum": null,
+"sent_all": 6,
+"sent_clean": 6,
+"rounds": 4,
+"list_words_ending": 6,
+"list_words_starting_incl_dueum": 17,
+"played_words_starting": 6
+},
+{
+"syllable": "똑",
+"dueum": null,
+"sent_all": 24,
+"sent_clean": 13,
+"rounds": 15,
+"list_words_ending": 9,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 23
+},
+{
+"syllable": "똘",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 4,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 0
+},
+{
+"syllable": "뚝",
+"dueum": null,
+"sent_all": 8,
+"sent_clean": 6,
+"rounds": 7,
+"list_words_ending": 27,
+"list_words_starting_incl_dueum": 6,
+"played_words_starting": 8
+},
+{
+"syllable": "뚬",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "뚱",
+"dueum": null,
+"sent_all": 347,
+"sent_clean": 222,
+"rounds": 178,
+"list_words_ending": 11,
+"list_words_starting_incl_dueum": 6,
+"played_words_starting": 345
+},
+{
+"syllable": "뜀",
+"dueum": null,
+"sent_all": 2,
+"sent_clean": 0,
+"rounds": 2,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 2
+},
+{
+"syllable": "뜩",
+"dueum": null,
+"sent_all": 2,
+"sent_clean": 2,
+"rounds": 1,
+"list_words_ending": 9,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 2
+},
+{
+"syllable": "뜰",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 0,
+"rounds": 1,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 11,
+"played_words_starting": 0
+},
+{
+"syllable": "뜻",
+"dueum": null,
+"sent_all": 22,
+"sent_clean": 17,
+"rounds": 22,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 22
+},
+{
+"syllable": "락",
+"dueum": "낙",
+"sent_all": 1100,
+"sent_clean": 732,
+"rounds": 444,
+"list_words_ending": 139,
+"list_words_starting_incl_dueum": 51,
+"played_words_starting": 225
+},
+{
+"syllable": "럼",
+"dueum": null,
+"sent_all": 197,
+"sent_clean": 130,
+"rounds": 186,
+"list_words_ending": 11,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 187
+},
+{
+"syllable": "럽",
+"dueum": null,
+"sent_all": 16,
+"sent_clean": 8,
+"rounds": 15,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 13
+},
+{
+"syllable": "렌",
+"dueum": null,
+"sent_all": 3,
+"sent_clean": 2,
+"rounds": 3,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 6,
+"played_words_starting": 3
+},
+{
+"syllable": "렘",
+"dueum": null,
+"sent_all": 3,
+"sent_clean": 2,
+"rounds": 3,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 3
+},
+{
+"syllable": "렷",
+"dueum": "엿",
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 9,
+"played_words_starting": 0
+},
+{
+"syllable": "롕",
+"dueum": "옝",
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "룩",
+"dueum": "눅",
+"sent_all": 94,
+"sent_clean": 72,
+"rounds": 93,
+"list_words_ending": 36,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 1
+},
+{
+"syllable": "룸",
+"dueum": "눔",
+"sent_all": 3,
+"sent_clean": 3,
+"rounds": 3,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 3
+},
+{
+"syllable": "륜",
+"dueum": "윤",
+"sent_all": 62,
+"sent_clean": 41,
+"rounds": 60,
+"list_words_ending": 11,
+"list_words_starting_incl_dueum": 37,
+"played_words_starting": 11
+},
+{
+"syllable": "륭",
+"dueum": "융",
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 18,
+"played_words_starting": 0
+},
+{
+"syllable": "름",
+"dueum": "늠",
+"sent_all": 1279,
+"sent_clean": 815,
+"rounds": 412,
+"list_words_ending": 120,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 2
+},
+{
+"syllable": "릊",
+"dueum": "늦",
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 15,
+"played_words_starting": 0
+},
+{
+"syllable": "릿",
+"dueum": "잇",
+"sent_all": 5,
+"sent_clean": 4,
+"rounds": 5,
+"list_words_ending": 16,
+"list_words_starting_incl_dueum": 7,
+"played_words_starting": 0
+},
+{
+"syllable": "맛",
+"dueum": null,
+"sent_all": 87,
+"sent_clean": 65,
+"rounds": 82,
+"list_words_ending": 9,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 86
+},
+{
+"syllable": "맹",
+"dueum": null,
+"sent_all": 9,
+"sent_clean": 7,
+"rounds": 9,
+"list_words_ending": 18,
+"list_words_starting_incl_dueum": 39,
+"played_words_starting": 9
+},
+{
+"syllable": "멩",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 4,
+"list_words_starting_incl_dueum": 14,
+"played_words_starting": 0
+},
+{
+"syllable": "면",
+"dueum": null,
+"sent_all": 1692,
+"sent_clean": 1129,
+"rounds": 542,
+"list_words_ending": 188,
+"list_words_starting_incl_dueum": 49,
+"played_words_starting": 1658
+},
+{
+"syllable": "멸",
+"dueum": null,
+"sent_all": 15,
+"sent_clean": 13,
+"rounds": 15,
+"list_words_ending": 8,
+"list_words_starting_incl_dueum": 6,
+"played_words_starting": 14
+},
+{
+"syllable": "못",
+"dueum": null,
+"sent_all": 215,
+"sent_clean": 142,
+"rounds": 210,
+"list_words_ending": 12,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 215
+},
+{
+"syllable": "몽",
+"dueum": null,
+"sent_all": 627,
+"sent_clean": 411,
+"rounds": 606,
+"list_words_ending": 18,
+"list_words_starting_incl_dueum": 38,
+"played_words_starting": 622
+},
+{
+"syllable": "뭉",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 21,
+"played_words_starting": 0
+},
+{
+"syllable": "뮈",
+"dueum": null,
+"sent_all": 97,
+"sent_clean": 63,
+"rounds": 97,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 96
+},
+{
+"syllable": "믄",
+"dueum": null,
+"sent_all": 10,
+"sent_clean": 7,
+"rounds": 10,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 10
+},
+{
+"syllable": "밑",
+"dueum": null,
+"sent_all": 26,
+"sent_clean": 20,
+"rounds": 25,
+"list_words_ending": 6,
+"list_words_starting_incl_dueum": 18,
+"played_words_starting": 26
+},
+{
+"syllable": "밖",
+"dueum": null,
+"sent_all": 25,
+"sent_clean": 18,
+"rounds": 25,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 25
+},
+{
+"syllable": "뱀",
+"dueum": null,
+"sent_all": 32,
+"sent_clean": 17,
+"rounds": 23,
+"list_words_ending": 6,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 32
+},
+{
+"syllable": "벅",
+"dueum": null,
+"sent_all": 281,
+"sent_clean": 185,
+"rounds": 184,
+"list_words_ending": 16,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 280
+},
+{
+"syllable": "벙",
+"dueum": null,
+"sent_all": 11,
+"sent_clean": 6,
+"rounds": 8,
+"list_words_ending": 13,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 12
+},
+{
+"syllable": "벚",
+"dueum": null,
+"sent_all": 219,
+"sent_clean": 127,
+"rounds": 219,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 218
+},
+{
+"syllable": "벡",
+"dueum": null,
+"sent_all": 2,
+"sent_clean": 0,
+"rounds": 2,
+"list_words_ending": 7,
+"list_words_starting_incl_dueum": 9,
+"played_words_starting": 2
+},
+{
+"syllable": "벳",
+"dueum": null,
+"sent_all": 66,
+"sent_clean": 45,
+"rounds": 66,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 66
+},
+{
+"syllable": "벽",
+"dueum": null,
+"sent_all": 311,
+"sent_clean": 185,
+"rounds": 171,
+"list_words_ending": 51,
+"list_words_starting_incl_dueum": 22,
+"played_words_starting": 296
+},
+{
+"syllable": "볕",
+"dueum": null,
+"sent_all": 8,
+"sent_clean": 7,
+"rounds": 8,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 8
+},
+{
+"syllable": "붕",
+"dueum": null,
+"sent_all": 50,
+"sent_clean": 41,
+"rounds": 47,
+"list_words_ending": 11,
+"list_words_starting_incl_dueum": 18,
+"played_words_starting": 50
+},
+{
+"syllable": "뷰",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 1,
+"rounds": 1,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 6,
+"played_words_starting": 1
+},
+{
+"syllable": "빅",
+"dueum": null,
+"sent_all": 2,
+"sent_clean": 0,
+"rounds": 2,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 2
+},
+{
+"syllable": "빔",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 1,
+"rounds": 1,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "빙",
+"dueum": null,
+"sent_all": 14,
+"sent_clean": 9,
+"rounds": 11,
+"list_words_ending": 18,
+"list_words_starting_incl_dueum": 25,
+"played_words_starting": 14
+},
+{
+"syllable": "빛",
+"dueum": null,
+"sent_all": 41,
+"sent_clean": 20,
+"rounds": 40,
+"list_words_ending": 20,
+"list_words_starting_incl_dueum": 11,
+"played_words_starting": 39
+},
+{
+"syllable": "빠",
+"dueum": null,
+"sent_all": 8,
+"sent_clean": 6,
+"rounds": 8,
+"list_words_ending": 8,
+"list_words_starting_incl_dueum": 32,
+"played_words_starting": 8
+},
+{
+"syllable": "빡",
+"dueum": null,
+"sent_all": 10,
+"sent_clean": 10,
+"rounds": 5,
+"list_words_ending": 5,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 10
+},
+{
+"syllable": "빨",
+"dueum": null,
+"sent_all": 17,
+"sent_clean": 9,
+"rounds": 15,
+"list_words_ending": 5,
+"list_words_starting_incl_dueum": 15,
+"played_words_starting": 16
+},
+{
+"syllable": "뻑",
+"dueum": null,
+"sent_all": 328,
+"sent_clean": 227,
+"rounds": 215,
+"list_words_ending": 9,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 322
+},
+{
+"syllable": "뻬",
+"dueum": null,
+"sent_all": 141,
+"sent_clean": 98,
+"rounds": 125,
+"list_words_ending": 15,
+"list_words_starting_incl_dueum": 7,
+"played_words_starting": 134
+},
+{
+"syllable": "뽈",
+"dueum": null,
+"sent_all": 92,
+"sent_clean": 55,
+"rounds": 49,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 10,
+"played_words_starting": 92
+},
+{
+"syllable": "뽕",
+"dueum": null,
+"sent_all": 4,
+"sent_clean": 2,
+"rounds": 4,
+"list_words_ending": 6,
+"list_words_starting_incl_dueum": 9,
+"played_words_starting": 4
+},
+{
+"syllable": "뿍",
+"dueum": null,
+"sent_all": 103,
+"sent_clean": 87,
+"rounds": 52,
+"list_words_ending": 5,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 103
+},
+{
+"syllable": "뿔",
+"dueum": null,
+"sent_all": 2,
+"sent_clean": 1,
+"rounds": 2,
+"list_words_ending": 11,
+"list_words_starting_incl_dueum": 22,
+"played_words_starting": 2
+},
+{
+"syllable": "삭",
+"dueum": null,
+"sent_all": 32,
+"sent_clean": 20,
+"rounds": 31,
+"list_words_ending": 45,
+"list_words_starting_incl_dueum": 18,
+"played_words_starting": 32
+},
+{
+"syllable": "삽",
+"dueum": null,
+"sent_all": 8,
+"sent_clean": 5,
+"rounds": 7,
+"list_words_ending": 9,
+"list_words_starting_incl_dueum": 13,
+"played_words_starting": 8
+},
+{
+"syllable": "샅",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "샬",
+"dueum": null,
+"sent_all": 51,
+"sent_clean": 35,
+"rounds": 51,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 50
+},
+{
+"syllable": "샷",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "섀",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "섭",
+"dueum": null,
+"sent_all": 199,
+"sent_clean": 134,
+"rounds": 112,
+"list_words_ending": 6,
+"list_words_starting_incl_dueum": 10,
+"played_words_starting": 199
+},
+{
+"syllable": "섶",
+"dueum": null,
+"sent_all": 11,
+"sent_clean": 7,
+"rounds": 10,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 9
+},
+{
+"syllable": "셔",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "셸",
+"dueum": null,
+"sent_all": 56,
+"sent_clean": 24,
+"rounds": 56,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 55
+},
+{
+"syllable": "쇄",
+"dueum": null,
+"sent_all": 896,
+"sent_clean": 564,
+"rounds": 444,
+"list_words_ending": 15,
+"list_words_starting_incl_dueum": 17,
+"played_words_starting": 893
+},
+{
+"syllable": "슥",
+"dueum": null,
+"sent_all": 2,
+"sent_clean": 2,
+"rounds": 2,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 2
+},
+{
+"syllable": "슨",
+"dueum": null,
+"sent_all": 665,
+"sent_clean": 429,
+"rounds": 624,
+"list_words_ending": 18,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 660
+},
+{
+"syllable": "슴",
+"dueum": null,
+"sent_all": 394,
+"sent_clean": 266,
+"rounds": 378,
+"list_words_ending": 16,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 393
+},
+{
+"syllable": "십",
+"dueum": null,
+"sent_all": 115,
+"sent_clean": 80,
+"rounds": 110,
+"list_words_ending": 4,
+"list_words_starting_incl_dueum": 38,
+"played_words_starting": 114
+},
+{
+"syllable": "싹",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 0,
+"rounds": 1,
+"list_words_ending": 7,
+"list_words_starting_incl_dueum": 8,
+"played_words_starting": 1
+},
+{
+"syllable": "쌈",
+"dueum": null,
+"sent_all": 94,
+"sent_clean": 64,
+"rounds": 88,
+"list_words_ending": 6,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 93
+},
+{
+"syllable": "쌔",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 15,
+"played_words_starting": 0
+},
+{
+"syllable": "썽",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 1,
+"rounds": 1,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 1
+},
+{
+"syllable": "앗",
+"dueum": null,
+"sent_all": 15,
+"sent_clean": 7,
+"rounds": 15,
+"list_words_ending": 4,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 15
+},
+{
+"syllable": "앙",
+"dueum": null,
+"sent_all": 3,
+"sent_clean": 3,
+"rounds": 2,
+"list_words_ending": 6,
+"list_words_starting_incl_dueum": 22,
+"played_words_starting": 3
+},
+{
+"syllable": "얄",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 16,
+"played_words_starting": 0
+},
+{
+"syllable": "억",
+"dueum": null,
+"sent_all": 42,
+"sent_clean": 36,
+"rounds": 41,
+"list_words_ending": 7,
+"list_words_starting_incl_dueum": 15,
+"played_words_starting": 42
+},
+{
+"syllable": "엠",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 19,
+"list_words_starting_incl_dueum": 20,
+"played_words_starting": 0
+},
+{
+"syllable": "엿",
+"dueum": null,
+"sent_all": 8,
+"sent_clean": 5,
+"rounds": 8,
+"list_words_ending": 8,
+"list_words_starting_incl_dueum": 9,
+"played_words_starting": 8
+},
+{
+"syllable": "욱",
+"dueum": null,
+"sent_all": 63,
+"sent_clean": 53,
+"rounds": 33,
+"list_words_ending": 4,
+"list_words_starting_incl_dueum": 6,
+"played_words_starting": 62
+},
+{
+"syllable": "운",
+"dueum": null,
+"sent_all": 66,
+"sent_clean": 54,
+"rounds": 53,
+"list_words_ending": 49,
+"list_words_starting_incl_dueum": 60,
+"played_words_starting": 66
+},
+{
+"syllable": "웅",
+"dueum": null,
+"sent_all": 84,
+"sent_clean": 71,
+"rounds": 59,
+"list_words_ending": 6,
+"list_words_starting_incl_dueum": 25,
+"played_words_starting": 83
+},
+{
+"syllable": "웰",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 6,
+"played_words_starting": 0
+},
+{
+"syllable": "윤",
+"dueum": null,
+"sent_all": 4,
+"sent_clean": 2,
+"rounds": 4,
+"list_words_ending": 11,
+"list_words_starting_incl_dueum": 27,
+"played_words_starting": 54
+},
+{
+"syllable": "융",
+"dueum": null,
+"sent_all": 20,
+"sent_clean": 18,
+"rounds": 17,
+"list_words_ending": 5,
+"list_words_starting_incl_dueum": 18,
+"played_words_starting": 32
+},
+{
+"syllable": "윷",
+"dueum": null,
+"sent_all": 3,
+"sent_clean": 2,
+"rounds": 3,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 3
+},
+{
+"syllable": "읍",
+"dueum": null,
+"sent_all": 96,
+"sent_clean": 65,
+"rounds": 54,
+"list_words_ending": 37,
+"list_words_starting_incl_dueum": 10,
+"played_words_starting": 93
+},
+{
+"syllable": "읏",
+"dueum": null,
+"sent_all": 2,
+"sent_clean": 1,
+"rounds": 2,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 2
+},
+{
+"syllable": "응",
+"dueum": null,
+"sent_all": 10,
+"sent_clean": 8,
+"rounds": 8,
+"list_words_ending": 12,
+"list_words_starting_incl_dueum": 32,
+"played_words_starting": 10
+},
+{
+"syllable": "잎",
+"dueum": null,
+"sent_all": 307,
+"sent_clean": 192,
+"rounds": 270,
+"list_words_ending": 19,
+"list_words_starting_incl_dueum": 8,
+"played_words_starting": 384
+},
+{
+"syllable": "잣",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 1,
+"rounds": 1,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 11,
+"played_words_starting": 1
+},
+{
+"syllable": "쟁",
+"dueum": null,
+"sent_all": 59,
+"sent_clean": 52,
+"rounds": 53,
+"list_words_ending": 15,
+"list_words_starting_incl_dueum": 13,
+"played_words_starting": 59
+},
+{
+"syllable": "쟝",
+"dueum": null,
+"sent_all": 3,
+"sent_clean": 0,
+"rounds": 3,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 3
+},
+{
+"syllable": "접",
+"dueum": null,
+"sent_all": 18,
+"sent_clean": 13,
+"rounds": 16,
+"list_words_ending": 36,
+"list_words_starting_incl_dueum": 50,
+"played_words_starting": 18
+},
+{
+"syllable": "젖",
+"dueum": null,
+"sent_all": 5,
+"sent_clean": 4,
+"rounds": 5,
+"list_words_ending": 4,
+"list_words_starting_incl_dueum": 10,
+"played_words_starting": 4
+},
+{
+"syllable": "젤",
+"dueum": null,
+"sent_all": 33,
+"sent_clean": 25,
+"rounds": 33,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 33
+},
+{
+"syllable": "죽",
+"dueum": null,
+"sent_all": 304,
+"sent_clean": 182,
+"rounds": 156,
+"list_words_ending": 87,
+"list_words_starting_incl_dueum": 34,
+"played_words_starting": 301
+},
+{
+"syllable": "즉",
+"dueum": null,
+"sent_all": 19,
+"sent_clean": 16,
+"rounds": 11,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 14,
+"played_words_starting": 18
+},
+{
+"syllable": "즌",
+"dueum": null,
+"sent_all": 20,
+"sent_clean": 18,
+"rounds": 20,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 19
+},
+{
+"syllable": "즐",
+"dueum": null,
+"sent_all": 60,
+"sent_clean": 28,
+"rounds": 59,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 61
+},
+{
+"syllable": "즙",
+"dueum": null,
+"sent_all": 130,
+"sent_clean": 85,
+"rounds": 119,
+"list_words_ending": 9,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 130
+},
+{
+"syllable": "즛",
+"dueum": null,
+"sent_all": 7,
+"sent_clean": 4,
+"rounds": 7,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 7
+},
+{
+"syllable": "짐",
+"dueum": null,
+"sent_all": 43,
+"sent_clean": 33,
+"rounds": 40,
+"list_words_ending": 34,
+"list_words_starting_incl_dueum": 17,
+"played_words_starting": 42
+},
+{
+"syllable": "짚",
+"dueum": null,
+"sent_all": 71,
+"sent_clean": 50,
+"rounds": 71,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 70
+},
+{
+"syllable": "짱",
+"dueum": null,
+"sent_all": 87,
+"sent_clean": 53,
+"rounds": 48,
+"list_words_ending": 7,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 88
+},
+{
+"syllable": "쩍",
+"dueum": null,
+"sent_all": 244,
+"sent_clean": 167,
+"rounds": 132,
+"list_words_ending": 10,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 239
+},
+{
+"syllable": "쭉",
+"dueum": null,
+"sent_all": 36,
+"sent_clean": 19,
+"rounds": 22,
+"list_words_ending": 15,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 37
+},
+{
+"syllable": "쭝",
+"dueum": null,
+"sent_all": 43,
+"sent_clean": 25,
+"rounds": 26,
+"list_words_ending": 5,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 41
+},
+{
+"syllable": "찍",
+"dueum": null,
+"sent_all": 9,
+"sent_clean": 4,
+"rounds": 8,
+"list_words_ending": 5,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 9
+},
+{
+"syllable": "찟",
+"dueum": null,
+"sent_all": 8,
+"sent_clean": 6,
+"rounds": 8,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 7
+},
+{
+"syllable": "착",
+"dueum": null,
+"sent_all": 37,
+"sent_clean": 26,
+"rounds": 35,
+"list_words_ending": 27,
+"list_words_starting_incl_dueum": 19,
+"played_words_starting": 37
+},
+{
+"syllable": "창",
+"dueum": null,
+"sent_all": 122,
+"sent_clean": 84,
+"rounds": 106,
+"list_words_ending": 84,
+"list_words_starting_incl_dueum": 62,
+"played_words_starting": 122
+},
+{
+"syllable": "찾",
+"dueum": null,
+"sent_all": 54,
+"sent_clean": 26,
+"rounds": 54,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 54
+},
+{
+"syllable": "척",
+"dueum": null,
+"sent_all": 220,
+"sent_clean": 132,
+"rounds": 128,
+"list_words_ending": 26,
+"list_words_starting_incl_dueum": 26,
+"played_words_starting": 219
+},
+{
+"syllable": "첩",
+"dueum": null,
+"sent_all": 438,
+"sent_clean": 339,
+"rounds": 166,
+"list_words_ending": 22,
+"list_words_starting_incl_dueum": 8,
+"played_words_starting": 433
+},
+{
+"syllable": "청",
+"dueum": null,
+"sent_all": 118,
+"sent_clean": 76,
+"rounds": 112,
+"list_words_ending": 83,
+"list_words_starting_incl_dueum": 134,
+"played_words_starting": 118
+},
+{
+"syllable": "촉",
+"dueum": null,
+"sent_all": 88,
+"sent_clean": 45,
+"rounds": 58,
+"list_words_ending": 19,
+"list_words_starting_incl_dueum": 8,
+"played_words_starting": 85
+},
+{
+"syllable": "춘",
+"dueum": null,
+"sent_all": 20,
+"sent_clean": 20,
+"rounds": 17,
+"list_words_ending": 17,
+"list_words_starting_incl_dueum": 27,
+"played_words_starting": 21
+},
+{
+"syllable": "춤",
+"dueum": null,
+"sent_all": 644,
+"sent_clean": 430,
+"rounds": 449,
+"list_words_ending": 28,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 636
+},
+{
+"syllable": "칙",
+"dueum": null,
+"sent_all": 7,
+"sent_clean": 4,
+"rounds": 4,
+"list_words_ending": 11,
+"list_words_starting_incl_dueum": 6,
+"played_words_starting": 7
+},
+{
+"syllable": "칭",
+"dueum": null,
+"sent_all": 241,
+"sent_clean": 177,
+"rounds": 127,
+"list_words_ending": 10,
+"list_words_starting_incl_dueum": 7,
+"played_words_starting": 241
+},
+{
+"syllable": "캉",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 7,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "캠",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 6,
+"played_words_starting": 0
+},
+{
+"syllable": "컵",
+"dueum": null,
+"sent_all": 5,
+"sent_clean": 4,
+"rounds": 5,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 4
+},
+{
+"syllable": "켄",
+"dueum": null,
+"sent_all": 2,
+"sent_clean": 1,
+"rounds": 2,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 2
+},
+{
+"syllable": "쾌",
+"dueum": null,
+"sent_all": 5,
+"sent_clean": 4,
+"rounds": 5,
+"list_words_ending": 4,
+"list_words_starting_incl_dueum": 12,
+"played_words_starting": 6
+},
+{
+"syllable": "킬",
+"dueum": null,
+"sent_all": 16,
+"sent_clean": 8,
+"rounds": 15,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 16
+},
+{
+"syllable": "탁",
+"dueum": null,
+"sent_all": 424,
+"sent_clean": 309,
+"rounds": 183,
+"list_words_ending": 39,
+"list_words_starting_incl_dueum": 24,
+"played_words_starting": 424
+},
+{
+"syllable": "탐",
+"dueum": null,
+"sent_all": 5,
+"sent_clean": 4,
+"rounds": 5,
+"list_words_ending": 5,
+"list_words_starting_incl_dueum": 27,
+"played_words_starting": 5
+},
+{
+"syllable": "탱",
+"dueum": null,
+"sent_all": 8,
+"sent_clean": 4,
+"rounds": 4,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 8
+},
+{
+"syllable": "턴",
+"dueum": null,
+"sent_all": 4,
+"sent_clean": 3,
+"rounds": 4,
+"list_words_ending": 10,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 4
+},
+{
+"syllable": "템",
+"dueum": null,
+"sent_all": 36,
+"sent_clean": 27,
+"rounds": 36,
+"list_words_ending": 12,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 36
+},
+{
+"syllable": "톄",
+"dueum": null,
+"sent_all": 6,
+"sent_clean": 6,
+"rounds": 6,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 6
+},
+{
+"syllable": "톡",
+"dueum": null,
+"sent_all": 25,
+"sent_clean": 10,
+"rounds": 12,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 25
+},
+{
+"syllable": "톤",
+"dueum": null,
+"sent_all": 199,
+"sent_clean": 125,
+"rounds": 181,
+"list_words_ending": 9,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 194
+},
+{
+"syllable": "톱",
+"dueum": null,
+"sent_all": 193,
+"sent_clean": 147,
+"rounds": 103,
+"list_words_ending": 11,
+"list_words_starting_incl_dueum": 6,
+"played_words_starting": 191
+},
+{
+"syllable": "툭",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 0
+},
+{
+"syllable": "툼",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "퉁",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 6,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "틀",
+"dueum": null,
+"sent_all": 559,
+"sent_clean": 360,
+"rounds": 272,
+"list_words_ending": 33,
+"list_words_starting_incl_dueum": 7,
+"played_words_starting": 560
+},
+{
+"syllable": "틈",
+"dueum": null,
+"sent_all": 7,
+"sent_clean": 4,
+"rounds": 7,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 6
+},
+{
+"syllable": "틱",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "틴",
+"dueum": null,
+"sent_all": 13,
+"sent_clean": 12,
+"rounds": 7,
+"list_words_ending": 14,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 13
+},
+{
+"syllable": "틸",
+"dueum": null,
+"sent_all": 2,
+"sent_clean": 2,
+"rounds": 1,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 2
+},
+{
+"syllable": "팍",
+"dueum": null,
+"sent_all": 3,
+"sent_clean": 0,
+"rounds": 2,
+"list_words_ending": 5,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 3
+},
+{
+"syllable": "팡",
+"dueum": null,
+"sent_all": 303,
+"sent_clean": 201,
+"rounds": 156,
+"list_words_ending": 7,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 302
+},
+{
+"syllable": "팥",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 1,
+"rounds": 1,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 7,
+"played_words_starting": 1
+},
+{
+"syllable": "펙",
+"dueum": null,
+"sent_all": 6,
+"sent_clean": 5,
+"rounds": 6,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 5
+},
+{
+"syllable": "폄",
+"dueum": null,
+"sent_all": 84,
+"sent_clean": 69,
+"rounds": 84,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 84
+},
+{
+"syllable": "폐",
+"dueum": null,
+"sent_all": 9,
+"sent_clean": 7,
+"rounds": 9,
+"list_words_ending": 16,
+"list_words_starting_incl_dueum": 31,
+"played_words_starting": 8
+},
+{
+"syllable": "푀",
+"dueum": null,
+"sent_all": 3,
+"sent_clean": 2,
+"rounds": 3,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 3
+},
+{
+"syllable": "푼",
+"dueum": null,
+"sent_all": 192,
+"sent_clean": 124,
+"rounds": 171,
+"list_words_ending": 5,
+"list_words_starting_incl_dueum": 7,
+"played_words_starting": 193
+},
+{
+"syllable": "퓌",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 1,
+"rounds": 1,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 1
+},
+{
+"syllable": "핀",
+"dueum": null,
+"sent_all": 98,
+"sent_clean": 67,
+"rounds": 98,
+"list_words_ending": 15,
+"list_words_starting_incl_dueum": 7,
+"played_words_starting": 97
+},
+{
+"syllable": "핍",
+"dueum": null,
+"sent_all": 51,
+"sent_clean": 37,
+"rounds": 49,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 49
+},
+{
+"syllable": "학",
+"dueum": null,
+"sent_all": 44,
+"sent_clean": 17,
+"rounds": 34,
+"list_words_ending": 112,
+"list_words_starting_incl_dueum": 58,
+"played_words_starting": 43
+},
+{
+"syllable": "핵",
+"dueum": null,
+"sent_all": 27,
+"sent_clean": 14,
+"rounds": 27,
+"list_words_ending": 26,
+"list_words_starting_incl_dueum": 26,
+"played_words_starting": 27
+},
+{
+"syllable": "행",
+"dueum": null,
+"sent_all": 16,
+"sent_clean": 14,
+"rounds": 14,
+"list_words_ending": 48,
+"list_words_starting_incl_dueum": 56,
+"played_words_starting": 16
+},
+{
+"syllable": "향",
+"dueum": null,
+"sent_all": 49,
+"sent_clean": 35,
+"rounds": 32,
+"list_words_ending": 37,
+"list_words_starting_incl_dueum": 42,
+"played_words_starting": 48
+},
+{
+"syllable": "험",
+"dueum": null,
+"sent_all": 78,
+"sent_clean": 63,
+"rounds": 70,
+"list_words_ending": 13,
+"list_words_starting_incl_dueum": 12,
+"played_words_starting": 78
+},
+{
+"syllable": "혀",
+"dueum": null,
+"sent_all": 145,
+"sent_clean": 94,
+"rounds": 130,
+"list_words_ending": 7,
+"list_words_starting_incl_dueum": 6,
+"played_words_starting": 143
+},
+{
+"syllable": "혁",
+"dueum": null,
+"sent_all": 14,
+"sent_clean": 13,
+"rounds": 9,
+"list_words_ending": 4,
+"list_words_starting_incl_dueum": 11,
+"played_words_starting": 14
+},
+{
+"syllable": "현",
+"dueum": null,
+"sent_all": 311,
+"sent_clean": 207,
+"rounds": 191,
+"list_words_ending": 40,
+"list_words_starting_incl_dueum": 61,
+"played_words_starting": 306
+},
+{
+"syllable": "형",
+"dueum": null,
+"sent_all": 847,
+"sent_clean": 495,
+"rounds": 267,
+"list_words_ending": 152,
+"list_words_starting_incl_dueum": 40,
+"played_words_starting": 822
+},
+{
+"syllable": "혜",
+"dueum": null,
+"sent_all": 18,
+"sent_clean": 14,
+"rounds": 17,
+"list_words_ending": 14,
+"list_words_starting_incl_dueum": 11,
+"played_words_starting": 18
+},
+{
+"syllable": "혹",
+"dueum": null,
+"sent_all": 2,
+"sent_clean": 2,
+"rounds": 2,
+"list_words_ending": 9,
+"list_words_starting_incl_dueum": 6,
+"played_words_starting": 2
+},
+{
+"syllable": "홍",
+"dueum": null,
+"sent_all": 9,
+"sent_clean": 8,
+"rounds": 8,
+"list_words_ending": 16,
+"list_words_starting_incl_dueum": 64,
+"played_words_starting": 9
+},
+{
+"syllable": "확",
+"dueum": null,
+"sent_all": 52,
+"sent_clean": 23,
+"rounds": 31,
+"list_words_ending": 7,
+"list_words_starting_incl_dueum": 11,
+"played_words_starting": 52
+},
+{
+"syllable": "홰",
+"dueum": null,
+"sent_all": 27,
+"sent_clean": 22,
+"rounds": 22,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 27
+},
+{
+"syllable": "회",
+"dueum": null,
+"sent_all": 14,
+"sent_clean": 9,
+"rounds": 13,
+"list_words_ending": 97,
+"list_words_starting_incl_dueum": 79,
+"played_words_starting": 14
+},
+{
+"syllable": "획",
+"dueum": null,
+"sent_all": 44,
+"sent_clean": 23,
+"rounds": 24,
+"list_words_ending": 10,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 44
+},
+{
+"syllable": "횡",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 30,
+"played_words_starting": 0
+},
+{
+"syllable": "효",
+"dueum": null,
+"sent_all": 15,
+"sent_clean": 10,
+"rounds": 14,
+"list_words_ending": 12,
+"list_words_starting_incl_dueum": 23,
+"played_words_starting": 14
+},
+{
+"syllable": "훤",
+"dueum": null,
+"sent_all": 18,
+"sent_clean": 16,
+"rounds": 10,
+"list_words_ending": 5,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 18
+},
+{
+"syllable": "휴",
+"dueum": null,
+"sent_all": 3,
+"sent_clean": 1,
+"rounds": 3,
+"list_words_ending": 7,
+"list_words_starting_incl_dueum": 22,
+"played_words_starting": 3
+},
+{
+"syllable": "휼",
+"dueum": null,
+"sent_all": 110,
+"sent_clean": 70,
+"rounds": 102,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 108
+},
+{
+"syllable": "흉",
+"dueum": null,
+"sent_all": 159,
+"sent_clean": 106,
+"rounds": 109,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 21,
+"played_words_starting": 159
+},
+{
+"syllable": "흡",
+"dueum": null,
+"sent_all": 21,
+"sent_clean": 7,
+"rounds": 14,
+"list_words_ending": 4,
+"list_words_starting_incl_dueum": 11,
+"played_words_starting": 21
+},
+{
+"syllable": "갇",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "갉",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "갖",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 1
+},
+{
+"syllable": "같",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 1,
+"rounds": 1,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 1
+},
+{
+"syllable": "갠",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 7,
+"played_words_starting": 0
+},
+{
+"syllable": "갸",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 10,
+"played_words_starting": 0
+},
+{
+"syllable": "곁",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 1,
+"rounds": 1,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 12,
+"played_words_starting": 1
+},
+{
+"syllable": "곧",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 0
+},
+{
+"syllable": "곬",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 0,
+"rounds": 1,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 1
+},
+{
+"syllable": "괭",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "궈",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "깁",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "깅",
+"dueum": null,
+"sent_all": 4,
+"sent_clean": 3,
+"rounds": 4,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 4
+},
+{
+"syllable": "깰",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "꺄",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 0,
+"rounds": 1,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 8,
+"played_words_starting": 1
+},
+{
+"syllable": "꺌",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "꺽",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 7,
+"played_words_starting": 0
+},
+{
+"syllable": "껀",
+"dueum": null,
+"sent_all": 2,
+"sent_clean": 2,
+"rounds": 2,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 2
+},
+{
+"syllable": "꼭",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 11,
+"played_words_starting": 0
+},
+{
+"syllable": "꽹",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "뀀",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "낯",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 1,
+"rounds": 1,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 1
+},
+{
+"syllable": "낼",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 0
+},
+{
+"syllable": "냄",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 0
+},
+{
+"syllable": "넉",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 0,
+"rounds": 1,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 6,
+"played_words_starting": 1
+},
+{
+"syllable": "넛",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "넥",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "녜",
+"dueum": null,
+"sent_all": 6,
+"sent_clean": 1,
+"rounds": 6,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 5
+},
+{
+"syllable": "늄",
+"dueum": "윰",
+"sent_all": 12,
+"sent_clean": 7,
+"rounds": 11,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 5
+},
+{
+"syllable": "늙",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "늠",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 1,
+"rounds": 1,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 1252
+},
+{
+"syllable": "늡",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "늦",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 15,
+"played_words_starting": 0
+},
+{
+"syllable": "닻",
+"dueum": null,
+"sent_all": 24,
+"sent_clean": 15,
+"rounds": 24,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 24
+},
+{
+"syllable": "댐",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 0
+},
+{
+"syllable": "덫",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "뎃",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 1,
+"rounds": 1,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 1
+},
+{
+"syllable": "듁",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "듕",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "딧",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 11,
+"played_words_starting": 0
+},
+{
+"syllable": "땍",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "땔",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 0
+},
+{
+"syllable": "똠",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 0
+},
+{
+"syllable": "뛸",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "뜬",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 8,
+"played_words_starting": 0
+},
+{
+"syllable": "띤",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "띰",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "랓",
+"dueum": "낯",
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 0
+},
+{
+"syllable": "랜",
+"dueum": "낸",
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 6,
+"played_words_starting": 0
+},
+{
+"syllable": "렉",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 1,
+"rounds": 1,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 1
+},
+{
+"syllable": "렙",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 1,
+"rounds": 1,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 0
+},
+{
+"syllable": "렛",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 0,
+"rounds": 1,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 6
+},
+{
+"syllable": "렫",
+"dueum": "엳",
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "롶",
+"dueum": "높",
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 15,
+"played_words_starting": 0
+},
+{
+"syllable": "룽",
+"dueum": "눙",
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 0
+},
+{
+"syllable": "뤄",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "릅",
+"dueum": "늡",
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "맏",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 7,
+"played_words_starting": 0
+},
+{
+"syllable": "맑",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "맴",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "맵",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "멕",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 0
+},
+{
+"syllable": "멤",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "멱",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 0
+},
+{
+"syllable": "몹",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "뫼",
+"dueum": null,
+"sent_all": 3,
+"sent_clean": 0,
+"rounds": 3,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 3
+},
+{
+"syllable": "뭍",
+"dueum": null,
+"sent_all": 2,
+"sent_clean": 0,
+"rounds": 2,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 2
+},
+{
+"syllable": "뮌",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "믹",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "밍",
+"dueum": null,
+"sent_all": 16,
+"sent_clean": 12,
+"rounds": 9,
+"list_words_ending": 4,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 16
+},
+{
+"syllable": "밴",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 11,
+"played_words_starting": 0
+},
+{
+"syllable": "뱁",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 0,
+"rounds": 1,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 1
+},
+{
+"syllable": "뱐",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 0
+},
+{
+"syllable": "봇",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 0,
+"rounds": 1,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 0
+},
+{
+"syllable": "붙",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 0
+},
+{
+"syllable": "뷔",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "빤",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 6,
+"played_words_starting": 0
+},
+{
+"syllable": "빼",
+"dueum": null,
+"sent_all": 2,
+"sent_clean": 0,
+"rounds": 1,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 29,
+"played_words_starting": 2
+},
+{
+"syllable": "뺀",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "뺌",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "뺑",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 0
+},
+{
+"syllable": "뺨",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "뻔",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 13,
+"played_words_starting": 0
+},
+{
+"syllable": "뻥",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "뼘",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 0,
+"rounds": 1,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 1
+},
+{
+"syllable": "뿜",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "삔",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "삘",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "삥",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "샌",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "샥",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "샨",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "섞",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 6,
+"played_words_starting": 0
+},
+{
+"syllable": "셧",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "셴",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "쇡",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "쇵",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "숑",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "숩",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "숯",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 1,
+"rounds": 1,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 1
+},
+{
+"syllable": "숲",
+"dueum": null,
+"sent_all": 4,
+"sent_clean": 4,
+"rounds": 4,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 4
+},
+{
+"syllable": "쉰",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "쉼",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 0,
+"rounds": 1,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 1
+},
+{
+"syllable": "쉽",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "슌",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "슐",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "싀",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "썸",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 0
+},
+{
+"syllable": "쏘",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 9,
+"played_words_starting": 0
+},
+{
+"syllable": "쏜",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "쏠",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 7,
+"played_words_starting": 0
+},
+{
+"syllable": "쏴",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "쐐",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 0,
+"rounds": 1,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 7,
+"played_words_starting": 1
+},
+{
+"syllable": "쐬",
+"dueum": null,
+"sent_all": 3,
+"sent_clean": 1,
+"rounds": 3,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 3
+},
+{
+"syllable": "쑤",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 10,
+"played_words_starting": 0
+},
+{
+"syllable": "쑨",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "쑹",
+"dueum": null,
+"sent_all": 27,
+"sent_clean": 20,
+"rounds": 27,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 26
+},
+{
+"syllable": "쓱",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 0
+},
+{
+"syllable": "쓴",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "쓸",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 0
+},
+{
+"syllable": "씁",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "씩",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 0,
+"rounds": 1,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 1
+},
+{
+"syllable": "씽",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 0
+},
+{
+"syllable": "앍",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "앨",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "얌",
+"dueum": null,
+"sent_all": 25,
+"sent_clean": 12,
+"rounds": 23,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 24
+},
+{
+"syllable": "얍",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "얭",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "엡",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "엣",
+"dueum": null,
+"sent_all": 6,
+"sent_clean": 5,
+"rounds": 6,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 6
+},
+{
+"syllable": "옆",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 11,
+"played_words_starting": 0
+},
+{
+"syllable": "옘",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "옝",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "왝",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "욧",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "웜",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "웬",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "윌",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 0
+},
+{
+"syllable": "윳",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "잇",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 7,
+"played_words_starting": 9
+},
+{
+"syllable": "잭",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 0,
+"rounds": 1,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 1
+},
+{
+"syllable": "잴",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 0,
+"rounds": 1,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 9,
+"played_words_starting": 1
+},
+{
+"syllable": "젬",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "젯",
+"dueum": null,
+"sent_all": 2,
+"sent_clean": 2,
+"rounds": 2,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 8,
+"played_words_starting": 2
+},
+{
+"syllable": "졋",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "졔",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "좔",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "죔",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "죤",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "줍",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 1,
+"rounds": 1,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 1
+},
+{
+"syllable": "짠",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 0
+},
+{
+"syllable": "짤",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 23,
+"played_words_starting": 0
+},
+{
+"syllable": "짭",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 0
+},
+{
+"syllable": "짯",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "쨀",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 7,
+"played_words_starting": 0
+},
+{
+"syllable": "쨈",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "쨍",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 0
+},
+{
+"syllable": "쩜",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "쩟",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "쫀",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "쫄",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 11,
+"played_words_starting": 0
+},
+{
+"syllable": "쫠",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "쭌",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "찡",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "찹",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "챔",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "첸",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 0,
+"rounds": 1,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 1
+},
+{
+"syllable": "첼",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "췌",
+"dueum": null,
+"sent_all": 2,
+"sent_clean": 0,
+"rounds": 2,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 2
+},
+{
+"syllable": "츤",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "츳",
+"dueum": null,
+"sent_all": 3,
+"sent_clean": 0,
+"rounds": 3,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 3
+},
+{
+"syllable": "칡",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 7,
+"played_words_starting": 0
+},
+{
+"syllable": "칵",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 3,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "캄",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 0
+},
+{
+"syllable": "캣",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 1,
+"rounds": 1,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 1
+},
+{
+"syllable": "캥",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "켠",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "콥",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "콱",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "콴",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "쿤",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "퀘",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 0,
+"rounds": 1,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 1
+},
+{
+"syllable": "탯",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "텀",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "텃",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 0
+},
+{
+"syllable": "텡",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "톰",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 0
+},
+{
+"syllable": "튀",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 7,
+"played_words_starting": 0
+},
+{
+"syllable": "튐",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 0
+},
+{
+"syllable": "튜",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "팜",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "팝",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "팟",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 0
+},
+{
+"syllable": "팰",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "팸",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "펀",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 10,
+"played_words_starting": 0
+},
+{
+"syllable": "펌",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "펴",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 0,
+"rounds": 1,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 1
+},
+{
+"syllable": "폼",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "폿",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "퐁",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "퐅",
+"dueum": null,
+"sent_all": 1,
+"sent_clean": 0,
+"rounds": 1,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 1
+},
+{
+"syllable": "핫",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "햄",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "헙",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "헥",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 6,
+"played_words_starting": 0
+},
+{
+"syllable": "헨",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 2,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "헷",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 4,
+"played_words_starting": 0
+},
+{
+"syllable": "헹",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "혐",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 5,
+"played_words_starting": 0
+},
+{
+"syllable": "홉",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 1,
+"played_words_starting": 0
+},
+{
+"syllable": "홧",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "횃",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "훅",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "훔",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "훨",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+},
+{
+"syllable": "훼",
+"dueum": null,
+"sent_all": 2,
+"sent_clean": 2,
+"rounds": 1,
+"list_words_ending": 1,
+"list_words_starting_incl_dueum": 10,
+"played_words_starting": 2
+},
+{
+"syllable": "휠",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 2,
+"played_words_starting": 0
+},
+{
+"syllable": "힌",
+"dueum": null,
+"sent_all": 0,
+"sent_clean": 0,
+"rounds": 0,
+"list_words_ending": 0,
+"list_words_starting_incl_dueum": 3,
+"played_words_starting": 0
+}
+]
+}
