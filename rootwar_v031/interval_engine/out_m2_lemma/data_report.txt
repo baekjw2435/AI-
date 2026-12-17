@@ -1,0 +1,7 @@
+입력: interval_engine/dict_m2.txt
+고유 단어: 5  SHA-256: 81ec3f59df12075e2c5fc5ef3a8cce984dd0f2eba0079c2c6effa8bc50cf32ed
+제시 음절 두음 적용: 예
+노드: 3  그룹(첫,끝음절): 3  클래스(첫음절,끝노드): 3
+순수 루프 단어: 0
+합쳐진 음절(선택지 동일):
+경고 수: 0

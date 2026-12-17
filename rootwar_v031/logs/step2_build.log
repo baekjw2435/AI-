@@ -1,0 +1,5 @@
+$ g++ -O2 -std=c++17 rootwar/kkroot/kkroot.cpp -o kkroot
+
+real	0m7.055s
+user	0m6.513s
+sys	0m0.327s

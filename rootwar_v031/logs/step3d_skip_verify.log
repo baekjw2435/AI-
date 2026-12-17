@@ -1,0 +1,4 @@
+$ python3 -I -B rootwar/kkroot/verify.py roots.txt run-skip-demo/proofs
+OK	넬	WIN	상태 6	U+B12C.proof
+검증 통과 1 / 실패 0
+[wrapper] exit=0 wall=0.065s user=0.041s sys=0.007s maxrss=16600 KiB

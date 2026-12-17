@@ -1,0 +1,2 @@
+# 빌드 산출물 (g++ -O2 -std=c++17 rootwar/kkroot/kkroot.cpp -o kkroot)
+/kkroot

@@ -1,0 +1,12 @@
+words 2280 merged classes 1739 max capacity 21 classes >= 3 94
+mask widths 22 bits max, all classes packed 4019 bits = 503 bytes; 32-bit dense 6956 bytes
+capacity distribution [(1, 1421), (2, 224), (3, 47), (4, 23), (5, 13), (7, 1), (8, 4), (9, 1), (10, 2), (11, 1), (13, 1), (21, 1)]
+synthetic loops plies [0, 1, 2, 3] winner at remaining counts [1, 3]
+seven-word subset plies [0, 3, 6, 7] winner at remaining counts [1, 3]
+child losses at 급 [0, 2] lifted parent wins at 학 [1, 3]
+two-class joint loss counts [(0, 0), (0, 1), (1, 1)]
+intersection checks PASS, one-class mask lifts PASS 2044
+
+real	0m0.066s
+user	0m0.041s
+sys	0m0.015s

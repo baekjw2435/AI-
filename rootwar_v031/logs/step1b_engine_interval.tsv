@@ -1,0 +1,25 @@
+subset	count	mode	result	first	len	nodes	verify
+{}	0	default	LOSS	-	0	0	검증 통과 1 / 실패 0
+{}	0	lemma	LOSS	-	0	0	검증 통과 1 / 실패 0
+{}	0	plain	LOSS	-	0	0	검증 통과 1 / 실패 0
+{학교급}	1	default	WIN	학교급	3	1	검증 통과 1 / 실패 0
+{학교급}	1	lemma	WIN	학교급	3	1	검증 통과 1 / 실패 0
+{학교급}	1	plain	WIN	학교급	3	3	검증 통과 1 / 실패 0
+{학급}	1	default	WIN	학급	3	1	검증 통과 1 / 실패 0
+{학급}	1	lemma	WIN	학급	3	1	검증 통과 1 / 실패 0
+{학급}	1	plain	WIN	학급	3	3	검증 통과 1 / 실패 0
+{학교급,학급}	2	default	LOSS	-	6	4	검증 통과 1 / 실패 0
+{학교급,학급}	2	lemma	LOSS	-	6	4	검증 통과 1 / 실패 0
+{학교급,학급}	2	plain	LOSS	-	6	6	검증 통과 1 / 실패 0
+{학력급}	1	default	WIN	학력급	3	1	검증 통과 1 / 실패 0
+{학력급}	1	lemma	WIN	학력급	3	1	검증 통과 1 / 실패 0
+{학력급}	1	plain	WIN	학력급	3	3	검증 통과 1 / 실패 0
+{학교급,학력급}	2	default	LOSS	-	6	4	검증 통과 1 / 실패 0
+{학교급,학력급}	2	lemma	LOSS	-	6	4	검증 통과 1 / 실패 0
+{학교급,학력급}	2	plain	LOSS	-	6	6	검증 통과 1 / 실패 0
+{학급,학력급}	2	default	LOSS	-	6	4	검증 통과 1 / 실패 0
+{학급,학력급}	2	lemma	LOSS	-	6	4	검증 통과 1 / 실패 0
+{학급,학력급}	2	plain	LOSS	-	6	6	검증 통과 1 / 실패 0
+{학교급,학급,학력급}	3	default	WIN	학교급	7	5	검증 통과 1 / 실패 0
+{학교급,학급,학력급}	3	lemma	WIN	학교급	7	5	검증 통과 1 / 실패 0
+{학교급,학급,학력급}	3	plain	WIN	학교급	7	7	검증 통과 1 / 실패 0
