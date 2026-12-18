@@ -1,0 +1,152 @@
+[
+{
+"key": "60c27b33d779f3b0de742ec64eff692e1d7441266b02b83df6f8fafe388f7817",
+"at": "넬",
+"result": "win",
+"verified": true,
+"best": 327,
+"history": [
+"면플란넬"
+],
+"source": "2026-12-04_2280_면/confirmed/면플란넬.result.json"
+},
+{
+"key": "92d3fc79f57b22065ca9fb91451298fdec08682b43edc9a73b84bb6765c17420",
+"at": "형",
+"result": "win",
+"verified": true,
+"best": -1,
+"history": [
+"면겅",
+"겅겅",
+"겅뚱",
+"뚱뚱",
+"뚱그스름",
+"늠름",
+"늠균",
+"균핵균",
+"균형형"
+],
+"source": "2026-12-04_2280_면/geong_line/_X/result.json"
+},
+{
+"key": "09c0b10b9c6578fb46f0d453e53e8907dbdaaf8188945e5e036befcd229571f4",
+"at": "삭",
+"result": "win",
+"verified": true,
+"best": 781,
+"history": [
+"면겅",
+"겅겅",
+"겅뚱",
+"뚱뚱",
+"뚱그스름",
+"늠름",
+"늠균",
+"균핵균",
+"균형형",
+"형개이삭"
+],
+"source": "2026-12-04_2280_면/geong_line/형개이삭/result.json"
+},
+{
+"key": "48198de6842c14594bc125487bb3cb75023371219fdc8c6689456c892753fbdd",
+"at": "빛",
+"result": "win",
+"verified": true,
+"best": 706,
+"history": [
+"면겅",
+"겅겅",
+"겅뚱",
+"뚱뚱",
+"뚱그스름",
+"늠름",
+"늠균",
+"균핵균",
+"균형형",
+"형광빛"
+],
+"source": "2026-12-04_2280_면/geong_line/형광빛/result.json"
+},
+{
+"key": "48be631bd2bfbc57c7231d5a981d0e6cc552d56370923a40436d02c37ed5053b",
+"at": "면",
+"result": "win",
+"verified": true,
+"best": 561,
+"history": [
+"면겅",
+"겅겅",
+"겅뚱",
+"뚱뚱",
+"뚱그스름",
+"늠름",
+"늠균",
+"균핵균",
+"균형형",
+"형성면"
+],
+"source": "2026-12-04_2280_면/geong_line/형성면/result.json"
+},
+{
+"key": "199b14318d4fe1f691dec945452d0b06070354941a860dd07d1784006c28c0c9",
+"at": "학",
+"result": "win",
+"verified": true,
+"best": 1436,
+"history": [
+"면겅",
+"겅겅",
+"겅뚱",
+"뚱뚱",
+"뚱그스름",
+"늠름",
+"늠균",
+"균핵균",
+"균형형",
+"형식학"
+],
+"source": "2026-12-04_2280_면/geong_line/형식학/result.json"
+},
+{
+"key": "4dbbd6106957eb805a0282c81d3f865db5f70b5d09090bc446de743a042d04a7",
+"at": "틀",
+"result": "win",
+"verified": true,
+"best": 1366,
+"history": [
+"면겅",
+"겅겅",
+"겅뚱",
+"뚱뚱",
+"뚱그스름",
+"늠름",
+"늠균",
+"균핵균",
+"균형형",
+"형틀"
+],
+"source": "2026-12-04_2280_면/geong_line/형틀/result.json"
+},
+{
+"key": "4e3b088adaf94d5fe7d73b016ec277c8a415f2714ccf744a5f68bfdbc66d24a1",
+"at": "형",
+"result": "loss",
+"verified": true,
+"best": -1,
+"history": [
+"면겅",
+"겅겅",
+"겅뚱",
+"뚱뚱",
+"뚱그스름",
+"늠름",
+"늠균",
+"균핵균",
+"균형형",
+"형형"
+],
+"source": "2026-12-04_2280_면/geong_line/형형/result.json"
+}
+]

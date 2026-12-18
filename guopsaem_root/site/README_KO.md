@@ -11,6 +11,11 @@
 3. 제거할 단어: 이미 쓴 단어(initial_used_words)로 계산합니다. 목록에 없는 단어는 무시하고 알려 줍니다.
 4. **확정**은 계산기가 만든 v4 증명서를 verify_v4가 `tools/solve_common.py`의 verify()와 같은 조건(종료 코드 0, verified true, 결과 일치, deflate-exact, 사전·국면·입력·증명서 sha256 일치)으로 통과시킨 경우만입니다.
 
+## 2026-12-18 2판
+- **확정 기록**(`book.json`): 저장소에서 verify_v4 수락 조건을 모두 통과한 2,280 목록 결과 8개(면→면플란넬, 면겅 수순 뒤 형 자리와 그 수 6개). 계산기 입력(numeric_input)의 sha256이 같은 국면에서만 '확정·기록'으로 바로 표시.
+- **빠른 첫 계산**: 모든 수를 먼저 0.1초씩 풀어 결과를 한꺼번에 띄우고, 미정인 수만 고른 시간으로 다시 풂. '확정'의 기준은 그대로(증명서 검증 통과).
+- 고친 것: 수를 빠르게 연달아 누르면 교체 중인 워커에 일이 넘어가 그 칸이 '계산 중'에서 멈추던 문제. `tests/pw_book.js`(형 수순: 첫 결과 0.37초, 끝 2.6초), `pw_test.js`(쇄 국면) 통과.
+
 ## 구성
 - `model.js`: `verifier_v3/verify_v3.py`의 ModelV3를 옮긴 것. `tests/test_model.js`로 무작위 300국면(gen_cases.py)에서 현재 꼭짓점, 계산기 입력 바이트, 정적 판정, 정규형이 파이썬과 모두 같음을 확인.
 - `solver.js/.wasm`, `verifier.js/.wasm`: `solver_v5/solver_v5.cpp`, `verifier_v4/verify_v4.cpp`를 소스 수정 없이 Emscripten 7.0.5로 컴파일. `tests/test_wasm.js`: 노드 수 제한 실행에서 네이티브와 mid_calls·pn·dn·best_group·저장표 항목이 모두 같음, 쇄 국면 11칸의 증명서를 WebAssembly 검증기와 네이티브 verify_v4가 모두 통과.

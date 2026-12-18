@@ -104,6 +104,8 @@ details>summary::-webkit-details-marker{display:none}
     <li>승패는 모두 <b>그 수를 두는 쪽</b> 기준입니다. 이기는 수가 맨 위, 미정인 수는 pn·dn 추천 순서, 지는 수가 맨 아래입니다.</li>
     <li><b>확정</b>(진한 색)은 계산기가 만든 증명서를 검증기 verify_v4가 모든 조건으로 통과시킨 결과입니다. 연한 색에 물음표가 붙은 것은 탐색 결과만 있고 증명서 확인을 못 한 경우입니다.</li>
     <li>pn·dn은 두는 쪽 기준입니다(pn이 작을수록 이 수로 이기는 증명에 가깝다고 계산기가 보는 수). 순서를 정하는 참고값일 뿐, 남은 시간을 알려 주지 않습니다.</li>
+    <li>모든 수를 먼저 0.1초씩 훑어 빨리 나오는 결과를 한꺼번에 보여 주고, 미정인 수만 고른 시간만큼 다시 풉니다.</li>
+    <li><b>확정·기록</b>은 저장소에 있는, 예전에 길게 풀어 verify_v4를 통과한 결과입니다(같은 국면일 때만, 지금은 면플란넬과 면겅 수순의 형 자리 등 8개).</li>
     <li>제거할 단어는 이미 쓴 단어로 계산합니다. 같은 칸에 묶인 단어들은 시작·끝 음절이 같아서 결과가 같습니다.</li>
   </ul>
 </div></div>
@@ -119,8 +121,13 @@ const BASE = new URL('.', document.baseURI).href;
 const store = { get(k, d) { try { const v = localStorage.getItem('guop2280.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('guop2280.' + k, JSON.stringify(v)); } catch (e) { /* not kept */ } } };
 
-let M = null, SYL = [];
-const st = { init: null, hist: [], removed: [], gen: 0, rows: [] };
+let M = null, SYL = [], BOOK = new Map();
+const st = { init: null, hist: [], removed: [], gen: 0, rows: [], curBook: null };
+const QUICK = 0.1;   // first pass for every move, so quick results come out together
+async function sha(text) {
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
 const cache = new Map();   // solver input text -> result
 
 // ---------------------------------------------------------------- engine pool
@@ -160,7 +167,7 @@ const pool = {
   add(job) { this.queue.push(job); this.pump(); },
   pump() {
     for (const s of this.slots) {
-      if (s.job || !this.queue.length) continue;
+      if (s.job || s.down || !this.queue.length) continue;
       const j = this.queue.shift(); s.job = j; j.row.state = 'run'; render();
       const msg = { type: 'job', id: j.id, input: j.row.input, pos: j.row.pos, seconds: j.seconds, ttmb: +$('tt').value };
       if (s.w) s.w.postMessage(msg);
@@ -172,7 +179,10 @@ const pool = {
     if (!j || d.id !== j.id) return;   // a result for a job that was cancelled
     slot.job = null;
     {
-      if (d.type === 'done') { const r = { ...d.res, asked: j.seconds }; cache.set(j.row.input, r); j.row.res = r; j.row.state = 'done'; }
+      if (d.type === 'done') {
+        const r = { ...d.res, asked: j.seconds }; cache.set(j.row.input, r); j.row.res = r; j.row.state = 'done';
+        if (r.result === 'unknown' && j.full > j.seconds) { j.row.state = 'wait'; this.queue.push({ id: Math.random(), row: j.row, seconds: j.full, full: j.full }); }
+      }
       else { j.row.state = 'err'; j.row.err = d.error; }
     }
     render(); this.pump();
@@ -183,7 +193,13 @@ const pool = {
     if (!busy.length) return;
     busy.forEach(s => { s.job.row.state = s.job.row.res ? 'done' : 'wait'; s.job = null; });
     if (this.mode === 'inline') return;   // an inline run cannot be interrupted; its result is dropped
-    for (const s of busy) { s.w.terminate(); const fresh = await this.spawn(); if (fresh) { s.w = fresh.w; s.w.onmessage = e => this.done(s, e.data); } }
+    // a slot whose worker is being replaced takes no job until the new worker is ready
+    await Promise.all(busy.map(async s => {
+      s.down = true; s.w.terminate();
+      const fresh = await this.spawn();
+      if (fresh) { s.w = fresh.w; s.w.onmessage = e => this.done(s, e.data); s.down = false; }
+    }));
+    this.pump();
   },
 };
 
@@ -191,25 +207,36 @@ const pool = {
 function base() { return { initial_syllable: st.init, history: st.hist.slice(), initial_used_words: st.removed.slice() }; }
 
 function analyze(mode) {
-  st.gen++;
-  pool.cancel().then(() => {
+  const g = ++st.gen;
+  pool.cancel().then(async () => {
+    if (g !== st.gen) return;
+    st.curBook = null;
     if (!st.init) { st.rows = []; render(); return; }
     const p = M.position(base());
     const secs = +$('sec').value;
-    st.rows = M.moves(p.cur, p.counts, p.used).map(mv => {
+    const rows = M.moves(p.cur, p.counts, p.used).map(mv => {
       const pos = { initial_syllable: st.init, history: [...st.hist, mv.words[0]], initial_used_words: st.removed.slice() };
       const c = M.position(pos);
-      const row = { mv, pos: JSON.stringify(pos), input: M.numericInput(c.cur, c.counts), used: c.used, state: 'wait', res: null };
-      const old = cache.get(row.input);
-      if (old) { row.res = old; row.state = 'done'; }
-      return row;
+      return { mv, pos: JSON.stringify(pos), input: M.numericInput(c.cur, c.counts), used: c.used, state: 'wait', res: null };
     });
-    for (const row of st.rows) {
+    const [curKey, ...keys] = await Promise.all([sha(M.numericInput(p.cur, p.counts)), ...rows.map(r => sha(r.input))]);
+    if (g !== st.gen) return;
+    st.curBook = BOOK.get(curKey) || null;
+    rows.forEach((row, i) => {
+      const b = BOOK.get(keys[i]);
+      const old = b ? { result: b.result, verified: true, book: b.source, best: b.best, seconds: 0, asked: Infinity } : cache.get(row.input);
+      if (old) { row.res = old; row.state = 'done'; }
+    });
+    st.rows = rows;
+    const later = [];
+    for (const row of rows) {
       const r = row.res, decided = r && (r.result === 'win' || r.result === 'loss');
-      const need = mode === 'go' ? !decided : (!r || (!decided && r.asked < secs));
-      if (need) pool.add({ id: Math.random(), row, seconds: secs });
+      if (decided) continue;
+      if (mode === 'go' || (r && r.asked >= QUICK)) { if (mode === 'go' || r.asked < secs) later.push({ id: Math.random(), row, seconds: secs, full: secs }); }
+      else pool.queue.push({ id: Math.random(), row, seconds: Math.min(QUICK, secs), full: secs });
     }
-    render();
+    later.forEach(j => pool.queue.push(j));
+    pool.pump(); render();
   });
 }
 
@@ -219,8 +246,8 @@ function verdict(row) {
   if (row.state === 'run') return { k: 3, cls: '', t: '계산', s: '중' };
   if (row.state === 'err') return { k: 4, cls: '', t: '오류', s: '' };
   if (!r) return { k: 3, cls: '', t: '대기', s: '' };
-  if (r.result === 'loss') return r.verified ? { k: 0, cls: 'w', t: '승', s: '확정' } : { k: 1, cls: 'wq', t: '승?', s: '검증 못 함' };
-  if (r.result === 'win') return r.verified ? { k: 6, cls: 'l', t: '패', s: '확정' } : { k: 5, cls: 'lq', t: '패?', s: '검증 못 함' };
+  if (r.result === 'loss') return r.verified ? { k: 0, cls: 'w', t: '승', s: r.book ? '확정·기록' : '확정' } : { k: 1, cls: 'wq', t: '승?', s: '검증 못 함' };
+  if (r.result === 'win') return r.verified ? { k: 6, cls: 'l', t: '패', s: r.book ? '확정·기록' : '확정' } : { k: 5, cls: 'lq', t: '패?', s: '검증 못 함' };
   return { k: 2, cls: '', t: '미정', s: fmt(r.asked) + '초' };
 }
 const pnOf = r => (r && r.result === 'unknown') ? r.dn : INF;   // mover's pn = child's dn
@@ -258,6 +285,7 @@ function render() {
   else if (nL === n) vd = ['l', '두는 쪽 패 (확정) · 모든 수가 집니다'];
   else if (nWq) vd = ['w', '두는 쪽 승 (탐색 결과, 증명서 확인 못 함)'];
   else if (nL + nLq === n) vd = ['l', '두는 쪽 패 (탐색 결과, 일부 증명서 확인 못 함)'];
+  else if (st.curBook) vd = st.curBook.result === 'win' ? ['w', '두는 쪽 승 (확정·기록)'] : ['l', '두는 쪽 패 (확정·기록)'];
   else if (nDone === n) vd = ['', `아직 미정입니다 · 미정인 수 ${rows.filter(x => x.v.k === 2).length}칸 (시간을 늘려 '미정 다시 계산')`];
   const words = rows.reduce((a, x) => a + x.r.mv.words.length, 0);
   $('board').innerHTML = `
@@ -275,7 +303,8 @@ function moveRow(row, v) {
     const reply = M.groupWords[r.best].filter(w => !row.used.has(w));
     if (reply.length) info = `상대가 이기는 응수: ${reply.slice(0, 8).map(esc).join(', ')}${reply.length > 8 ? ' 외' : ''}`;
   } else if (r && r.result === 'unknown') info = `pn ${fmt(r.dn)} · dn ${fmt(r.pn)} (두는 쪽 기준)`;
-  if (r && r.result !== 'unknown') info += `${info ? ' · ' : ''}${Number(r.seconds).toFixed(3)}초${r.verified ? ' · 증명서 확인' : r.proofError ? ' · 증명서 실패: ' + esc(r.proofError) : ''}`;
+  if (r && r.book) info += `${info ? ' · ' : ''}저장소 확정 기록`;
+  else if (r && r.result !== 'unknown') info += `${info ? ' · ' : ''}${Number(r.seconds).toFixed(3)}초${r.verified ? ' · 증명서 확인' : r.proofError ? ' · 증명서 실패: ' + esc(r.proofError) : ''}`;
   if (row.state === 'err') info = '오류: ' + esc(row.err || '');
   return `<div class="mv"><div class="badge ${v.cls}">${esc(v.t)}<small>${esc(v.s)}</small></div><div>
     <div class="words">${row.mv.words.map(w => `<button data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>
@@ -301,7 +330,9 @@ function applyRemoved(text, quiet) {
 async function boot() {
   try {
     if (typeof WebAssembly !== 'object') throw new Error('이 브라우저는 WebAssembly를 지원하지 않습니다.');
-    const [dict, syl] = await Promise.all([fetch(BASE + 'words_2280.txt').then(r => r.text()), fetch(BASE + 'syllables_255.txt').then(r => r.text())]);
+    const [dict, syl, book] = await Promise.all([fetch(BASE + 'words_2280.txt').then(r => r.text()), fetch(BASE + 'syllables_255.txt').then(r => r.text()),
+      fetch(BASE + 'book.json').then(r => r.ok ? r.json() : []).catch(() => [])]);
+    BOOK = new Map(book.filter(e => e.verified).map(e => [e.key, e]));
     M = new Model(dict); SYL = syl.split(/\s+/).filter(Boolean);
     const hc = Math.max(1, Math.min(8, navigator.hardwareConcurrency || 2));
     $('sec').innerHTML = [0.5, 1, 2, 3, 5, 10, 30, 60].map(s => `<option value="${s}">${s}초</option>`).join('');
