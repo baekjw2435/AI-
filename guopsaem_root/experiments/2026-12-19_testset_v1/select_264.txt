@@ -1,0 +1,16 @@
+per phase 5 positions 15 children 264
+E01 25328770 ply 0 행 core 2273 legal 34 np
+E02 25326975 ply 0 격 core 2273 legal 22 np
+E03 25404633 ply 4 면 core 2270 legal 37 np
+E04 25512933 ply 3 균 core 2273 legal 10 np
+E05 26742309 ply 0 흉 core 2273 legal 19 cp_with_additional_restrictions
+M01 25542064 ply 13 잎 core 2020 legal 8 np
+M02 26804118 ply 13 면 core 2261 legal 36 cp_with_additional_restrictions
+M03 26687777 ply 10 뮈 core 2269 legal 2 cp_with_additional_restrictions
+M04 25406753 ply 7 몽 core 2196 legal 27 np
+M05 26692211 ply 15 춤 core 595 legal 3 cp_with_additional_restrictions
+L01 26742066 ply 26 톤 core 988 legal 2 cp_with_additional_restrictions
+L02 26663086 ply 20 형 core 2218 legal 24 cp_with_additional_restrictions
+L03 25403995 ply 27 면 core 1490 legal 36 np
+L04 26684833 ply 22 춤 core 2189 legal 2 cp_with_additional_restrictions
+L05 26702692 ply 23 휼 core 2158 legal 2 cp_with_additional_restrictions

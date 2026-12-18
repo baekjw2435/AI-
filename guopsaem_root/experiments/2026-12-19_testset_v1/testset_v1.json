@@ -1,0 +1,2446 @@
+[
+ {
+  "input_sha256": "d92fc1ebf2f566df1ed80d90128d7ce3503804e52558995b916dea7b722592b7",
+  "match_id": "253287709211104361",
+  "round": 3,
+  "ply": 0,
+  "syllable": "행",
+  "position": {
+   "initial_syllable": "행",
+   "history": [],
+   "initial_used_words": []
+  },
+  "core_words": 2273,
+  "core_groups": 1733,
+  "legal_groups": 34,
+  "legal_words": 56,
+  "phrase_rule": "np",
+  "flood": null,
+  "buffs_before": [],
+  "used_list_words": 0,
+  "phase": "early",
+  "id": "E01",
+  "children": [
+   {
+    "group": 1834,
+    "words": [
+     "행객",
+     "행락객"
+    ],
+    "target": "객"
+   },
+   {
+    "group": 1835,
+    "words": [
+     "행위자격",
+     "행위주격"
+    ],
+    "target": "격"
+   },
+   {
+    "group": 1836,
+    "words": [
+     "행견"
+    ],
+    "target": "견"
+   },
+   {
+    "group": 1837,
+    "words": [
+     "행성급",
+     "행정관급"
+    ],
+    "target": "급"
+   },
+   {
+    "group": 1838,
+    "words": [
+     "행깃"
+    ],
+    "target": "깃"
+   },
+   {
+    "group": 1839,
+    "words": [
+     "행꾼",
+     "행상꾼",
+     "행세꾼"
+    ],
+    "target": "꾼"
+   },
+   {
+    "group": 1840,
+    "words": [
+     "행락"
+    ],
+    "target": "낙/락"
+   },
+   {
+    "group": 1841,
+    "words": [
+     "행성별구름"
+    ],
+    "target": "늠"
+   },
+   {
+    "group": 1842,
+    "words": [
+     "행덕"
+    ],
+    "target": "덕"
+   },
+   {
+    "group": 1843,
+    "words": [
+     "행글라이딩"
+    ],
+    "target": "딩"
+   },
+   {
+    "group": 1844,
+    "words": [
+     "행사란"
+    ],
+    "target": "란"
+   },
+   {
+    "group": 1845,
+    "words": [
+     "행량"
+    ],
+    "target": "량"
+   },
+   {
+    "group": 1846,
+    "words": [
+     "행려"
+    ],
+    "target": "려"
+   },
+   {
+    "group": 1847,
+    "words": [
+     "행동력"
+    ],
+    "target": "력"
+   },
+   {
+    "group": 1848,
+    "words": [
+     "행렬"
+    ],
+    "target": "렬"
+   },
+   {
+    "group": 1849,
+    "words": [
+     "행면",
+     "행안면",
+     "행이득면",
+     "행정면"
+    ],
+    "target": "면"
+   },
+   {
+    "group": 1850,
+    "words": [
+     "행삭"
+    ],
+    "target": "삭"
+   },
+   {
+    "group": 1851,
+    "words": [
+     "행머리운",
+     "행운"
+    ],
+    "target": "운"
+   },
+   {
+    "group": 1852,
+    "words": [
+     "행읍"
+    ],
+    "target": "읍"
+   },
+   {
+    "group": 1853,
+    "words": [
+     "행도죽",
+     "행인죽"
+    ],
+    "target": "죽"
+   },
+   {
+    "group": 1854,
+    "words": [
+     "행즌"
+    ],
+    "target": "즌"
+   },
+   {
+    "group": 1855,
+    "words": [
+     "행창"
+    ],
+    "target": "창"
+   },
+   {
+    "group": 1856,
+    "words": [
+     "행문이첩"
+    ],
+    "target": "첩"
+   },
+   {
+    "group": 1857,
+    "words": [
+     "행복청",
+     "행정청"
+    ],
+    "target": "청"
+   },
+   {
+    "group": 1858,
+    "words": [
+     "행동준칙"
+    ],
+    "target": "칙"
+   },
+   {
+    "group": 1859,
+    "words": [
+     "행탁"
+    ],
+    "target": "탁"
+   },
+   {
+    "group": 1860,
+    "words": [
+     "행정법학",
+     "행정학",
+     "행태학",
+     "행학",
+     "행형학"
+    ],
+    "target": "학"
+   },
+   {
+    "group": 1861,
+    "words": [
+     "행불행",
+     "행정대행",
+     "행행"
+    ],
+    "target": "행"
+   },
+   {
+    "group": 1862,
+    "words": [
+     "행향"
+    ],
+    "target": "향"
+   },
+   {
+    "group": 1863,
+    "words": [
+     "행혀"
+    ],
+    "target": "혀"
+   },
+   {
+    "group": 1864,
+    "words": [
+     "행현"
+    ],
+    "target": "현"
+   },
+   {
+    "group": 1865,
+    "words": [
+     "행동가형",
+     "행동형",
+     "행사형",
+     "행정형",
+     "행주형",
+     "행형"
+    ],
+    "target": "형"
+   },
+   {
+    "group": 1866,
+    "words": [
+     "행회"
+    ],
+    "target": "회"
+   },
+   {
+    "group": 1867,
+    "words": [
+     "행흉"
+    ],
+    "target": "흉"
+   }
+  ]
+ },
+ {
+  "input_sha256": "70545b9b54832a62d9f188da5d544243eee0ad4829b611015a141cbd19ca0ff9",
+  "match_id": "253269754880463715",
+  "round": 3,
+  "ply": 0,
+  "syllable": "격",
+  "position": {
+   "initial_syllable": "격",
+   "history": [],
+   "initial_used_words": []
+  },
+  "core_words": 2273,
+  "core_groups": 1733,
+  "legal_groups": 22,
+  "legal_words": 27,
+  "phrase_rule": "np",
+  "flood": null,
+  "buffs_before": [],
+  "used_list_words": 0,
+  "phase": "early",
+  "id": "E02",
+  "children": [
+   {
+    "group": 45,
+    "words": [
+     "격격"
+    ],
+    "target": "격"
+   },
+   {
+    "group": 46,
+    "words": [
+     "격지급"
+    ],
+    "target": "급"
+   },
+   {
+    "group": 47,
+    "words": [
+     "격검꾼"
+    ],
+    "target": "꾼"
+   },
+   {
+    "group": 48,
+    "words": [
+     "격락"
+    ],
+    "target": "낙/락"
+   },
+   {
+    "group": 49,
+    "words": [
+     "격자무늬"
+    ],
+    "target": "늬"
+   },
+   {
+    "group": 50,
+    "words": [
+     "격례"
+    ],
+    "target": "례"
+   },
+   {
+    "group": 51,
+    "words": [
+     "격면",
+     "격세안면",
+     "격자면"
+    ],
+    "target": "면"
+   },
+   {
+    "group": 52,
+    "words": [
+     "격멸"
+    ],
+    "target": "멸"
+   },
+   {
+    "group": 53,
+    "words": [
+     "격리검역못"
+    ],
+    "target": "못"
+   },
+   {
+    "group": 54,
+    "words": [
+     "격몽"
+    ],
+    "target": "몽"
+   },
+   {
+    "group": 55,
+    "words": [
+     "격리벽",
+     "격벽",
+     "격수벽"
+    ],
+    "target": "벽"
+   },
+   {
+    "group": 56,
+    "words": [
+     "격쇄"
+    ],
+    "target": "쇄"
+   },
+   {
+    "group": 57,
+    "words": [
+     "격앙"
+    ],
+    "target": "앙"
+   },
+   {
+    "group": 58,
+    "words": [
+     "격구운"
+    ],
+    "target": "운"
+   },
+   {
+    "group": 59,
+    "words": [
+     "격쟁"
+    ],
+    "target": "쟁"
+   },
+   {
+    "group": 60,
+    "words": [
+     "격자창"
+    ],
+    "target": "창"
+   },
+   {
+    "group": 61,
+    "words": [
+     "격탁양청"
+    ],
+    "target": "청"
+   },
+   {
+    "group": 62,
+    "words": [
+     "격탁"
+    ],
+    "target": "탁"
+   },
+   {
+    "group": 63,
+    "words": [
+     "격파틀"
+    ],
+    "target": "틀"
+   },
+   {
+    "group": 64,
+    "words": [
+     "격폐"
+    ],
+    "target": "폐"
+   },
+   {
+    "group": 65,
+    "words": [
+     "격려형",
+     "격자형"
+    ],
+    "target": "형"
+   },
+   {
+    "group": 66,
+    "words": [
+     "격회"
+    ],
+    "target": "회"
+   }
+  ]
+ },
+ {
+  "input_sha256": "58f05247950bd7e760cb222a0da38189927814de5bdafa9826f463d76b5df6b5",
+  "match_id": "254046333223047989",
+  "round": 1,
+  "ply": 4,
+  "syllable": "면",
+  "position": {
+   "initial_syllable": "면",
+   "history": [],
+   "initial_used_words": [
+    "곶닢",
+    "잎삭",
+    "삭마면"
+   ]
+  },
+  "core_words": 2270,
+  "core_groups": 1731,
+  "legal_groups": 37,
+  "legal_words": 49,
+  "phrase_rule": "np",
+  "flood": null,
+  "buffs_before": [],
+  "used_list_words": 3,
+  "phase": "early",
+  "id": "E03",
+  "children": [
+   {
+    "group": 734,
+    "words": [
+     "면회객"
+    ],
+    "target": "객"
+   },
+   {
+    "group": 735,
+    "words": [
+     "면겅"
+    ],
+    "target": "겅"
+   },
+   {
+    "group": 736,
+    "words": [
+     "면견",
+     "면유차견"
+    ],
+    "target": "견"
+   },
+   {
+    "group": 737,
+    "words": [
+     "면겸"
+    ],
+    "target": "겸"
+   },
+   {
+    "group": 738,
+    "words": [
+     "면규"
+    ],
+    "target": "규"
+   },
+   {
+    "group": 739,
+    "words": [
+     "면급"
+    ],
+    "target": "급"
+   },
+   {
+    "group": 740,
+    "words": [
+     "면긍"
+    ],
+    "target": "긍"
+   },
+   {
+    "group": 741,
+    "words": [
+     "면플란넬",
+     "면후란넬"
+    ],
+    "target": "넬"
+   },
+   {
+    "group": 742,
+    "words": [
+     "면사포구름"
+    ],
+    "target": "늠"
+   },
+   {
+    "group": 743,
+    "words": [
+     "면부득"
+    ],
+    "target": "득"
+   },
+   {
+    "group": 744,
+    "words": [
+     "면역량"
+    ],
+    "target": "량"
+   },
+   {
+    "group": 745,
+    "words": [
+     "면려"
+    ],
+    "target": "려"
+   },
+   {
+    "group": 746,
+    "words": [
+     "면면",
+     "면천면"
+    ],
+    "target": "면"
+   },
+   {
+    "group": 747,
+    "words": [
+     "면벚"
+    ],
+    "target": "벚"
+   },
+   {
+    "group": 748,
+    "words": [
+     "면벨벳"
+    ],
+    "target": "벳"
+   },
+   {
+    "group": 749,
+    "words": [
+     "면벽"
+    ],
+    "target": "벽"
+   },
+   {
+    "group": 750,
+    "words": [
+     "면붕"
+    ],
+    "target": "붕"
+   },
+   {
+    "group": 751,
+    "words": [
+     "면앙"
+    ],
+    "target": "앙"
+   },
+   {
+    "group": 752,
+    "words": [
+     "면억"
+    ],
+    "target": "억"
+   },
+   {
+    "group": 753,
+    "words": [
+     "면융"
+    ],
+    "target": "융"
+   },
+   {
+    "group": 754,
+    "words": [
+     "면인정쟁",
+     "면쟁",
+     "면절정쟁"
+    ],
+    "target": "쟁"
+   },
+   {
+    "group": 755,
+    "words": [
+     "면접"
+    ],
+    "target": "접"
+   },
+   {
+    "group": 756,
+    "words": [
+     "면접착",
+     "면착"
+    ],
+    "target": "착"
+   },
+   {
+    "group": 757,
+    "words": [
+     "면실립방살창",
+     "면창",
+     "면화창"
+    ],
+    "target": "창"
+   },
+   {
+    "group": 758,
+    "words": [
+     "면척"
+    ],
+    "target": "척"
+   },
+   {
+    "group": 759,
+    "words": [
+     "면역첩"
+    ],
+    "target": "첩"
+   },
+   {
+    "group": 760,
+    "words": [
+     "면청"
+    ],
+    "target": "청"
+   },
+   {
+    "group": 761,
+    "words": [
+     "면대칭"
+    ],
+    "target": "칭"
+   },
+   {
+    "group": 762,
+    "words": [
+     "면탁"
+    ],
+    "target": "탁"
+   },
+   {
+    "group": 763,
+    "words": [
+     "면유폐",
+     "면폐"
+    ],
+    "target": "폐"
+   },
+   {
+    "group": 764,
+    "words": [
+     "면역학",
+     "면학"
+    ],
+    "target": "학"
+   },
+   {
+    "group": 765,
+    "words": [
+     "면행"
+    ],
+    "target": "행"
+   },
+   {
+    "group": 766,
+    "words": [
+     "면접시험"
+    ],
+    "target": "험"
+   },
+   {
+    "group": 767,
+    "words": [
+     "면형"
+    ],
+    "target": "형"
+   },
+   {
+    "group": 768,
+    "words": [
+     "면혜"
+    ],
+    "target": "혜"
+   },
+   {
+    "group": 769,
+    "words": [
+     "면려회",
+     "면민회",
+     "면회"
+    ],
+    "target": "회"
+   },
+   {
+    "group": 770,
+    "words": [
+     "면흉"
+    ],
+    "target": "흉"
+   }
+  ]
+ },
+ {
+  "input_sha256": "6a33dacb10ec81bbf8fcc8d03e6ebe76e1f0ab924f1f1ccfe5127d257f34fcdb",
+  "match_id": "255129336430991769",
+  "round": 1,
+  "ply": 3,
+  "syllable": "균",
+  "position": {
+   "initial_syllable": "균",
+   "history": [],
+   "initial_used_words": []
+  },
+  "core_words": 2273,
+  "core_groups": 1733,
+  "legal_groups": 10,
+  "legal_words": 14,
+  "phrase_rule": "np",
+  "flood": null,
+  "buffs_before": [],
+  "used_list_words": 0,
+  "phase": "early",
+  "id": "E04",
+  "children": [
+   {
+    "group": 224,
+    "words": [
+     "균핵균"
+    ],
+    "target": "균"
+   },
+   {
+    "group": 225,
+    "words": [
+     "균락"
+    ],
+    "target": "낙/락"
+   },
+   {
+    "group": 226,
+    "words": [
+     "균륜"
+    ],
+    "target": "륜/윤"
+   },
+   {
+    "group": 227,
+    "words": [
+     "균질빛"
+    ],
+    "target": "빛"
+   },
+   {
+    "group": 228,
+    "words": [
+     "균역절목청",
+     "균역청",
+     "균청"
+    ],
+    "target": "청"
+   },
+   {
+    "group": 229,
+    "words": [
+     "균탁"
+    ],
+    "target": "탁"
+   },
+   {
+    "group": 230,
+    "words": [
+     "균류학",
+     "균학"
+    ],
+    "target": "학"
+   },
+   {
+    "group": 231,
+    "words": [
+     "균핵"
+    ],
+    "target": "핵"
+   },
+   {
+    "group": 232,
+    "words": [
+     "균현"
+    ],
+    "target": "현"
+   },
+   {
+    "group": 233,
+    "words": [
+     "균형",
+     "균형형"
+    ],
+    "target": "형"
+   }
+  ]
+ },
+ {
+  "input_sha256": "a1b94cbb7b28054fdd216be9f5025fdd0fdf6389749a6cc217cd43675805f401",
+  "match_id": "267423098918147651",
+  "round": 1,
+  "ply": 0,
+  "syllable": "흉",
+  "position": {
+   "initial_syllable": "흉",
+   "history": [],
+   "initial_used_words": []
+  },
+  "core_words": 2273,
+  "core_groups": 1733,
+  "legal_groups": 19,
+  "legal_words": 21,
+  "phrase_rule": "cp_with_additional_restrictions",
+  "flood": 7,
+  "buffs_before": [],
+  "used_list_words": 0,
+  "phase": "early",
+  "id": "E05",
+  "children": [
+   {
+    "group": 2183,
+    "words": [
+     "흉격"
+    ],
+    "target": "격"
+   },
+   {
+    "group": 2184,
+    "words": [
+     "흉겸"
+    ],
+    "target": "겸"
+   },
+   {
+    "group": 2185,
+    "words": [
+     "흉곽"
+    ],
+    "target": "곽"
+   },
+   {
+    "group": 2186,
+    "words": [
+     "흉괘"
+    ],
+    "target": "괘"
+   },
+   {
+    "group": 2187,
+    "words": [
+     "흉급"
+    ],
+    "target": "급"
+   },
+   {
+    "group": 2188,
+    "words": [
+     "흉덕"
+    ],
+    "target": "덕"
+   },
+   {
+    "group": 2189,
+    "words": [
+     "흉맹"
+    ],
+    "target": "맹"
+   },
+   {
+    "group": 2190,
+    "words": [
+     "흉몽"
+    ],
+    "target": "몽"
+   },
+   {
+    "group": 2191,
+    "words": [
+     "흉벽"
+    ],
+    "target": "벽"
+   },
+   {
+    "group": 2192,
+    "words": [
+     "흉억"
+    ],
+    "target": "억"
+   },
+   {
+    "group": 2193,
+    "words": [
+     "흉중성죽"
+    ],
+    "target": "죽"
+   },
+   {
+    "group": 2194,
+    "words": [
+     "흉칙"
+    ],
+    "target": "칙"
+   },
+   {
+    "group": 2195,
+    "words": [
+     "흉부외과학",
+     "흉학"
+    ],
+    "target": "학"
+   },
+   {
+    "group": 2196,
+    "words": [
+     "흉행"
+    ],
+    "target": "행"
+   },
+   {
+    "group": 2197,
+    "words": [
+     "흉험"
+    ],
+    "target": "험"
+   },
+   {
+    "group": 2198,
+    "words": [
+     "흉형"
+    ],
+    "target": "형"
+   },
+   {
+    "group": 2199,
+    "words": [
+     "흉부외과학회",
+     "흉회"
+    ],
+    "target": "회"
+   },
+   {
+    "group": 2200,
+    "words": [
+     "흉흉"
+    ],
+    "target": "흉"
+   },
+   {
+    "group": 2201,
+    "words": [
+     "흉호흡"
+    ],
+    "target": "흡"
+   }
+  ]
+ },
+ {
+  "input_sha256": "94437b87f24dbda6d06c2cd558515b45c93d58936ab761f0f908ac7dce22b8a5",
+  "match_id": "255420640830429546",
+  "round": 1,
+  "ply": 13,
+  "syllable": "잎",
+  "position": {
+   "initial_syllable": "잎",
+   "history": [],
+   "initial_used_words": [
+    "홍동면",
+    "즙청",
+    "청철땜",
+    "앗쭝",
+    "쭝쭝",
+    "쭝깃쭝깃",
+    "깃꼴잎"
+   ]
+  },
+  "core_words": 2020,
+  "core_groups": 1544,
+  "legal_groups": 8,
+  "legal_words": 8,
+  "phrase_rule": "np",
+  "flood": null,
+  "buffs_before": [],
+  "used_list_words": 7,
+  "phase": "mid",
+  "id": "M01",
+  "children": [
+   {
+    "group": 1281,
+    "words": [
+     "잎숟가락"
+    ],
+    "target": "낙/락"
+   },
+   {
+    "group": 1282,
+    "words": [
+     "잎덧거름"
+    ],
+    "target": "늠"
+   },
+   {
+    "group": 1283,
+    "words": [
+     "잎점무늬"
+    ],
+    "target": "늬"
+   },
+   {
+    "group": 1284,
+    "words": [
+     "잎밑"
+    ],
+    "target": "밑"
+   },
+   {
+    "group": 1285,
+    "words": [
+     "잎뽕"
+    ],
+    "target": "뽕"
+   },
+   {
+    "group": 1286,
+    "words": [
+     "잎삭"
+    ],
+    "target": "삭"
+   },
+   {
+    "group": 1287,
+    "words": [
+     "잎자욱"
+    ],
+    "target": "욱"
+   },
+   {
+    "group": 1288,
+    "words": [
+     "잎혀"
+    ],
+    "target": "혀"
+   }
+  ]
+ },
+ {
+  "input_sha256": "a364d30aca0bc579ea0fe116469d5e794548cb0e1b0f5790e93ffb264d44ed78",
+  "match_id": "268041188156641779",
+  "round": 1,
+  "ply": 13,
+  "syllable": "면",
+  "position": {
+   "initial_syllable": "면",
+   "history": [],
+   "initial_used_words": [
+    "끔뻑끔뻑",
+    "뻑하면",
+    "면벚",
+    "벚꽃잎",
+    "잎혀",
+    "혀면"
+   ]
+  },
+  "core_words": 2261,
+  "core_groups": 1723,
+  "legal_groups": 36,
+  "legal_words": 48,
+  "phrase_rule": "cp_with_additional_restrictions",
+  "flood": 0,
+  "buffs_before": [],
+  "used_list_words": 6,
+  "phase": "mid",
+  "id": "M02",
+  "children": [
+   {
+    "group": 734,
+    "words": [
+     "면회객"
+    ],
+    "target": "객"
+   },
+   {
+    "group": 735,
+    "words": [
+     "면겅"
+    ],
+    "target": "겅"
+   },
+   {
+    "group": 736,
+    "words": [
+     "면견",
+     "면유차견"
+    ],
+    "target": "견"
+   },
+   {
+    "group": 737,
+    "words": [
+     "면겸"
+    ],
+    "target": "겸"
+   },
+   {
+    "group": 738,
+    "words": [
+     "면규"
+    ],
+    "target": "규"
+   },
+   {
+    "group": 739,
+    "words": [
+     "면급"
+    ],
+    "target": "급"
+   },
+   {
+    "group": 740,
+    "words": [
+     "면긍"
+    ],
+    "target": "긍"
+   },
+   {
+    "group": 741,
+    "words": [
+     "면플란넬",
+     "면후란넬"
+    ],
+    "target": "넬"
+   },
+   {
+    "group": 742,
+    "words": [
+     "면사포구름"
+    ],
+    "target": "늠"
+   },
+   {
+    "group": 743,
+    "words": [
+     "면부득"
+    ],
+    "target": "득"
+   },
+   {
+    "group": 744,
+    "words": [
+     "면역량"
+    ],
+    "target": "량"
+   },
+   {
+    "group": 745,
+    "words": [
+     "면려"
+    ],
+    "target": "려"
+   },
+   {
+    "group": 746,
+    "words": [
+     "면면",
+     "면천면"
+    ],
+    "target": "면"
+   },
+   {
+    "group": 748,
+    "words": [
+     "면벨벳"
+    ],
+    "target": "벳"
+   },
+   {
+    "group": 749,
+    "words": [
+     "면벽"
+    ],
+    "target": "벽"
+   },
+   {
+    "group": 750,
+    "words": [
+     "면붕"
+    ],
+    "target": "붕"
+   },
+   {
+    "group": 751,
+    "words": [
+     "면앙"
+    ],
+    "target": "앙"
+   },
+   {
+    "group": 752,
+    "words": [
+     "면억"
+    ],
+    "target": "억"
+   },
+   {
+    "group": 753,
+    "words": [
+     "면융"
+    ],
+    "target": "융"
+   },
+   {
+    "group": 754,
+    "words": [
+     "면인정쟁",
+     "면쟁",
+     "면절정쟁"
+    ],
+    "target": "쟁"
+   },
+   {
+    "group": 755,
+    "words": [
+     "면접"
+    ],
+    "target": "접"
+   },
+   {
+    "group": 756,
+    "words": [
+     "면접착",
+     "면착"
+    ],
+    "target": "착"
+   },
+   {
+    "group": 757,
+    "words": [
+     "면실립방살창",
+     "면창",
+     "면화창"
+    ],
+    "target": "창"
+   },
+   {
+    "group": 758,
+    "words": [
+     "면척"
+    ],
+    "target": "척"
+   },
+   {
+    "group": 759,
+    "words": [
+     "면역첩"
+    ],
+    "target": "첩"
+   },
+   {
+    "group": 760,
+    "words": [
+     "면청"
+    ],
+    "target": "청"
+   },
+   {
+    "group": 761,
+    "words": [
+     "면대칭"
+    ],
+    "target": "칭"
+   },
+   {
+    "group": 762,
+    "words": [
+     "면탁"
+    ],
+    "target": "탁"
+   },
+   {
+    "group": 763,
+    "words": [
+     "면유폐",
+     "면폐"
+    ],
+    "target": "폐"
+   },
+   {
+    "group": 764,
+    "words": [
+     "면역학",
+     "면학"
+    ],
+    "target": "학"
+   },
+   {
+    "group": 765,
+    "words": [
+     "면행"
+    ],
+    "target": "행"
+   },
+   {
+    "group": 766,
+    "words": [
+     "면접시험"
+    ],
+    "target": "험"
+   },
+   {
+    "group": 767,
+    "words": [
+     "면형"
+    ],
+    "target": "형"
+   },
+   {
+    "group": 768,
+    "words": [
+     "면혜"
+    ],
+    "target": "혜"
+   },
+   {
+    "group": 769,
+    "words": [
+     "면려회",
+     "면민회",
+     "면회"
+    ],
+    "target": "회"
+   },
+   {
+    "group": 770,
+    "words": [
+     "면흉"
+    ],
+    "target": "흉"
+   }
+  ]
+ },
+ {
+  "input_sha256": "62dd6bf70ecc3121b8a133b7369a215a1356e4285795f8b59194009866db4dea",
+  "match_id": "266877773102979415",
+  "round": 1,
+  "ply": 10,
+  "syllable": "뮈",
+  "position": {
+   "initial_syllable": "뮈",
+   "history": [],
+   "initial_used_words": [
+    "늠름",
+    "늠균",
+    "균핵균",
+    "균현",
+    "현덕",
+    "덕거뮈"
+   ]
+  },
+  "core_words": 2269,
+  "core_groups": 1728,
+  "legal_groups": 2,
+  "legal_words": 2,
+  "phrase_rule": "cp_with_additional_restrictions",
+  "flood": 7,
+  "buffs_before": [],
+  "used_list_words": 6,
+  "phase": "mid",
+  "id": "M03",
+  "children": [
+   {
+    "group": 819,
+    "words": [
+     "뮈스카댕"
+    ],
+    "target": "댕"
+   },
+   {
+    "group": 820,
+    "words": [
+     "뮈쌈"
+    ],
+    "target": "쌈"
+   }
+  ]
+ },
+ {
+  "input_sha256": "94c9ff0d6dee6a553cdf2ac315d0dd101ca1131c312fac73d341696c9b5fabf4",
+  "match_id": "254067530123973656",
+  "round": 1,
+  "ply": 7,
+  "syllable": "몽",
+  "position": {
+   "initial_syllable": "몽",
+   "history": [],
+   "initial_used_words": [
+    "견취견",
+    "견격",
+    "격검꾼",
+    "꾼둑꾼둑",
+    "둑슨",
+    "슨몽"
+   ]
+  },
+  "core_words": 2196,
+  "core_groups": 1664,
+  "legal_groups": 27,
+  "legal_words": 38,
+  "phrase_rule": "np",
+  "flood": null,
+  "buffs_before": [],
+  "used_list_words": 6,
+  "phase": "mid",
+  "id": "M04",
+  "children": [
+   {
+    "group": 780,
+    "words": [
+     "몽괘"
+    ],
+    "target": "괘"
+   },
+   {
+    "group": 781,
+    "words": [
+     "몽깃몽깃"
+    ],
+    "target": "깃"
+   },
+   {
+    "group": 782,
+    "words": [
+     "몽꾼"
+    ],
+    "target": "꾼"
+   },
+   {
+    "group": 783,
+    "words": [
+     "몽글락",
+     "몽글락몽글락",
+     "몽당숟가락",
+     "몽땅숟가락"
+    ],
+    "target": "낙/락"
+   },
+   {
+    "group": 784,
+    "words": [
+     "몽고주름"
+    ],
+    "target": "늠"
+   },
+   {
+    "group": 785,
+    "words": [
+     "몽딱",
+     "몽딱몽딱"
+    ],
+    "target": "딱"
+   },
+   {
+    "group": 786,
+    "words": [
+     "몽똑",
+     "몽똑몽똑"
+    ],
+    "target": "똑"
+   },
+   {
+    "group": 787,
+    "words": [
+     "몽뚝"
+    ],
+    "target": "뚝"
+   },
+   {
+    "group": 788,
+    "words": [
+     "몽둥이맛",
+     "몽디이맛"
+    ],
+    "target": "맛"
+   },
+   {
+    "group": 789,
+    "words": [
+     "몽탄면"
+    ],
+    "target": "면"
+   },
+   {
+    "group": 790,
+    "words": [
+     "몽몽",
+     "몽중몽",
+     "몽중설몽"
+    ],
+    "target": "몽"
+   },
+   {
+    "group": 791,
+    "words": [
+     "몽생미셸"
+    ],
+    "target": "셸"
+   },
+   {
+    "group": 792,
+    "words": [
+     "몽운"
+    ],
+    "target": "운"
+   },
+   {
+    "group": 793,
+    "words": [
+     "몽윤"
+    ],
+    "target": "윤"
+   },
+   {
+    "group": 794,
+    "words": [
+     "몽융"
+    ],
+    "target": "융"
+   },
+   {
+    "group": 795,
+    "words": [
+     "몽근짐"
+    ],
+    "target": "짐"
+   },
+   {
+    "group": 796,
+    "words": [
+     "몽창",
+     "몽창몽창"
+    ],
+    "target": "창"
+   },
+   {
+    "group": 797,
+    "words": [
+     "몽금척"
+    ],
+    "target": "척"
+   },
+   {
+    "group": 798,
+    "words": [
+     "몽둥이춤"
+    ],
+    "target": "춤"
+   },
+   {
+    "group": 799,
+    "words": [
+     "몽탁",
+     "몽탁몽탁"
+    ],
+    "target": "탁"
+   },
+   {
+    "group": 800,
+    "words": [
+     "몽톡",
+     "몽톡몽톡"
+    ],
+    "target": "톡"
+   },
+   {
+    "group": 801,
+    "words": [
+     "몽틀몽틀"
+    ],
+    "target": "틀"
+   },
+   {
+    "group": 802,
+    "words": [
+     "몽폐"
+    ],
+    "target": "폐"
+   },
+   {
+    "group": 803,
+    "words": [
+     "몽학"
+    ],
+    "target": "학"
+   },
+   {
+    "group": 804,
+    "words": [
+     "몽유십이행"
+    ],
+    "target": "행"
+   },
+   {
+    "group": 805,
+    "words": [
+     "몽고형"
+    ],
+    "target": "형"
+   },
+   {
+    "group": 806,
+    "words": [
+     "몽혜"
+    ],
+    "target": "혜"
+   }
+  ]
+ },
+ {
+  "input_sha256": "890784f65538d38cdbd10fbc8d2879fd59e52a54759148a5bfe0c7a2da6e6c40",
+  "match_id": "266922112759897277",
+  "round": 2,
+  "ply": 15,
+  "syllable": "춤",
+  "position": {
+   "initial_syllable": "춤",
+   "history": [],
+   "initial_used_words": [
+    "춤꾼",
+    "낙타사슴",
+    "슴뻑슴뻑",
+    "뻑뻑",
+    "뻑하면",
+    "면면",
+    "면천면",
+    "면플란넬",
+    "넬슨",
+    "슨몽",
+    "몽둥이춤"
+   ]
+  },
+  "core_words": 595,
+  "core_groups": 468,
+  "legal_groups": 3,
+  "legal_words": 3,
+  "phrase_rule": "cp_with_additional_restrictions",
+  "flood": 7,
+  "buffs_before": [
+   "FLOOD"
+  ],
+  "used_list_words": 11,
+  "phase": "mid",
+  "id": "M05",
+  "children": [
+   {
+    "group": 1607,
+    "words": [
+     "춤굿"
+    ],
+    "target": "굿"
+   },
+   {
+    "group": 1609,
+    "words": [
+     "춤가락"
+    ],
+    "target": "낙/락"
+   },
+   {
+    "group": 1610,
+    "words": [
+     "춤알못"
+    ],
+    "target": "못"
+   }
+  ]
+ },
+ {
+  "input_sha256": "b9b9005044f9000fba68fad106d4dfd7479f2348798496c713b32da5c79623c9",
+  "match_id": "267420661641647129",
+  "round": 2,
+  "ply": 26,
+  "syllable": "톤",
+  "position": {
+   "initial_syllable": "톤",
+   "history": [],
+   "initial_used_words": [
+    "럼푼",
+    "푼꾼",
+    "꾼둑",
+    "둑슨",
+    "슨몽",
+    "몽둥이춤",
+    "춤알못",
+    "못둑",
+    "둑지꽝",
+    "꽝꽝",
+    "꽝쇄",
+    "쇄쇄",
+    "쇄겅",
+    "겅겅",
+    "겅뚱겅뚱",
+    "뚱뚱",
+    "뚱깃뚱깃",
+    "깃대춤",
+    "춤가락",
+    "락톤"
+   ]
+  },
+  "core_words": 988,
+  "core_groups": 769,
+  "legal_groups": 2,
+  "legal_words": 2,
+  "phrase_rule": "cp_with_additional_restrictions",
+  "flood": 7,
+  "buffs_before": [],
+  "used_list_words": 20,
+  "phase": "late",
+  "id": "L01",
+  "children": [
+   {
+    "group": 1697,
+    "words": [
+     "톤망진창"
+    ],
+    "target": "창"
+   },
+   {
+    "group": 1698,
+    "words": [
+     "톤팡질팡"
+    ],
+    "target": "팡"
+   }
+  ]
+ },
+ {
+  "input_sha256": "deaee97391ed697919b26d1641524d1fac7a22675a896b35b933a14bf94a1bf5",
+  "match_id": "266630868422890077",
+  "round": 2,
+  "ply": 20,
+  "syllable": "형",
+  "position": {
+   "initial_syllable": "형",
+   "history": [],
+   "initial_used_words": [
+    "땜뿍",
+    "뿍뿍",
+    "뿍덕",
+    "덕틀",
+    "틀라솔테오틀",
+    "틀틀",
+    "틀기름",
+    "늠름",
+    "늠균",
+    "균핵균",
+    "균형",
+    "형광균",
+    "균형형",
+    "형형",
+    "형틀",
+    "틀톱",
+    "톱니형"
+   ]
+  },
+  "core_words": 2218,
+  "core_groups": 1681,
+  "legal_groups": 24,
+  "legal_words": 37,
+  "phrase_rule": "cp_with_additional_restrictions",
+  "flood": 7,
+  "buffs_before": [
+   "FLOOD"
+  ],
+  "used_list_words": 17,
+  "phase": "late",
+  "id": "L02",
+  "children": [
+   {
+    "group": 1964,
+    "words": [
+     "형격"
+    ],
+    "target": "격"
+   },
+   {
+    "group": 1966,
+    "words": [
+     "형망제급",
+     "형상급"
+    ],
+    "target": "급"
+   },
+   {
+    "group": 1967,
+    "words": [
+     "형애긍"
+    ],
+    "target": "긍"
+   },
+   {
+    "group": 1968,
+    "words": [
+     "형덕"
+    ],
+    "target": "덕"
+   },
+   {
+    "group": 1969,
+    "words": [
+     "형상적뜻"
+    ],
+    "target": "뜻"
+   },
+   {
+    "group": 1970,
+    "words": [
+     "형상령"
+    ],
+    "target": "령"
+   },
+   {
+    "group": 1971,
+    "words": [
+     "형륙"
+    ],
+    "target": "륙"
+   },
+   {
+    "group": 1972,
+    "words": [
+     "형권선륜"
+    ],
+    "target": "륜/윤"
+   },
+   {
+    "group": 1973,
+    "words": [
+     "형삼릉"
+    ],
+    "target": "릉"
+   },
+   {
+    "group": 1974,
+    "words": [
+     "형광면",
+     "형성면"
+    ],
+    "target": "면"
+   },
+   {
+    "group": 1975,
+    "words": [
+     "형벽"
+    ],
+    "target": "벽"
+   },
+   {
+    "group": 1976,
+    "words": [
+     "형광빛"
+    ],
+    "target": "빛"
+   },
+   {
+    "group": 1977,
+    "words": [
+     "형개이삭",
+     "형삭"
+    ],
+    "target": "삭"
+   },
+   {
+    "group": 1978,
+    "words": [
+     "형착"
+    ],
+    "target": "착"
+   },
+   {
+    "group": 1979,
+    "words": [
+     "형창"
+    ],
+    "target": "창"
+   },
+   {
+    "group": 1980,
+    "words": [
+     "형단영척"
+    ],
+    "target": "척"
+   },
+   {
+    "group": 1981,
+    "words": [
+     "형촉"
+    ],
+    "target": "촉"
+   },
+   {
+    "group": 1982,
+    "words": [
+     "형탐"
+    ],
+    "target": "탐"
+   },
+   {
+    "group": 1984,
+    "words": [
+     "형명학",
+     "형법학",
+     "형사학",
+     "형상학",
+     "형성학",
+     "형식학",
+     "형이상학",
+     "형이하학",
+     "형태학",
+     "형학"
+    ],
+    "target": "학"
+   },
+   {
+    "group": 1985,
+    "words": [
+     "형행"
+    ],
+    "target": "행"
+   },
+   {
+    "group": 1986,
+    "words": [
+     "형향"
+    ],
+    "target": "향"
+   },
+   {
+    "group": 1987,
+    "words": [
+     "형식시험"
+    ],
+    "target": "험"
+   },
+   {
+    "group": 1988,
+    "words": [
+     "형권형",
+     "형기무형"
+    ],
+    "target": "형"
+   },
+   {
+    "group": 1989,
+    "words": [
+     "형사소추시효"
+    ],
+    "target": "효"
+   }
+  ]
+ },
+ {
+  "input_sha256": "ca40b60383b0397de9ad0a5be4eafdbd0fd3572176909159bb78ca867b06ea88",
+  "match_id": "254039956433933058",
+  "round": 1,
+  "ply": 27,
+  "syllable": "면",
+  "position": {
+   "initial_syllable": "면",
+   "history": [],
+   "initial_used_words": [
+    "꾼둑꾼둑",
+    "둑지꽝",
+    "꽝꽝",
+    "꽝쇄",
+    "쇄쇄",
+    "쇄수룩",
+    "눅눅",
+    "눅십",
+    "십칠첩",
+    "첩첩",
+    "첩시꽂",
+    "꽂을땜",
+    "땜벽",
+    "벽사가면",
+    "면긍",
+    "긍휼",
+    "휼형",
+    "형광면"
+   ]
+  },
+  "core_words": 1490,
+  "core_groups": 1161,
+  "legal_groups": 36,
+  "legal_words": 48,
+  "phrase_rule": "np",
+  "flood": null,
+  "buffs_before": [],
+  "used_list_words": 18,
+  "phase": "late",
+  "id": "L03",
+  "children": [
+   {
+    "group": 734,
+    "words": [
+     "면회객"
+    ],
+    "target": "객"
+   },
+   {
+    "group": 735,
+    "words": [
+     "면겅"
+    ],
+    "target": "겅"
+   },
+   {
+    "group": 736,
+    "words": [
+     "면견",
+     "면유차견"
+    ],
+    "target": "견"
+   },
+   {
+    "group": 737,
+    "words": [
+     "면겸"
+    ],
+    "target": "겸"
+   },
+   {
+    "group": 738,
+    "words": [
+     "면규"
+    ],
+    "target": "규"
+   },
+   {
+    "group": 739,
+    "words": [
+     "면급"
+    ],
+    "target": "급"
+   },
+   {
+    "group": 741,
+    "words": [
+     "면플란넬",
+     "면후란넬"
+    ],
+    "target": "넬"
+   },
+   {
+    "group": 742,
+    "words": [
+     "면사포구름"
+    ],
+    "target": "늠"
+   },
+   {
+    "group": 743,
+    "words": [
+     "면부득"
+    ],
+    "target": "득"
+   },
+   {
+    "group": 744,
+    "words": [
+     "면역량"
+    ],
+    "target": "량"
+   },
+   {
+    "group": 745,
+    "words": [
+     "면려"
+    ],
+    "target": "려"
+   },
+   {
+    "group": 746,
+    "words": [
+     "면면",
+     "면천면"
+    ],
+    "target": "면"
+   },
+   {
+    "group": 747,
+    "words": [
+     "면벚"
+    ],
+    "target": "벚"
+   },
+   {
+    "group": 748,
+    "words": [
+     "면벨벳"
+    ],
+    "target": "벳"
+   },
+   {
+    "group": 749,
+    "words": [
+     "면벽"
+    ],
+    "target": "벽"
+   },
+   {
+    "group": 750,
+    "words": [
+     "면붕"
+    ],
+    "target": "붕"
+   },
+   {
+    "group": 751,
+    "words": [
+     "면앙"
+    ],
+    "target": "앙"
+   },
+   {
+    "group": 752,
+    "words": [
+     "면억"
+    ],
+    "target": "억"
+   },
+   {
+    "group": 753,
+    "words": [
+     "면융"
+    ],
+    "target": "융"
+   },
+   {
+    "group": 754,
+    "words": [
+     "면인정쟁",
+     "면쟁",
+     "면절정쟁"
+    ],
+    "target": "쟁"
+   },
+   {
+    "group": 755,
+    "words": [
+     "면접"
+    ],
+    "target": "접"
+   },
+   {
+    "group": 756,
+    "words": [
+     "면접착",
+     "면착"
+    ],
+    "target": "착"
+   },
+   {
+    "group": 757,
+    "words": [
+     "면실립방살창",
+     "면창",
+     "면화창"
+    ],
+    "target": "창"
+   },
+   {
+    "group": 758,
+    "words": [
+     "면척"
+    ],
+    "target": "척"
+   },
+   {
+    "group": 759,
+    "words": [
+     "면역첩"
+    ],
+    "target": "첩"
+   },
+   {
+    "group": 760,
+    "words": [
+     "면청"
+    ],
+    "target": "청"
+   },
+   {
+    "group": 761,
+    "words": [
+     "면대칭"
+    ],
+    "target": "칭"
+   },
+   {
+    "group": 762,
+    "words": [
+     "면탁"
+    ],
+    "target": "탁"
+   },
+   {
+    "group": 763,
+    "words": [
+     "면유폐",
+     "면폐"
+    ],
+    "target": "폐"
+   },
+   {
+    "group": 764,
+    "words": [
+     "면역학",
+     "면학"
+    ],
+    "target": "학"
+   },
+   {
+    "group": 765,
+    "words": [
+     "면행"
+    ],
+    "target": "행"
+   },
+   {
+    "group": 766,
+    "words": [
+     "면접시험"
+    ],
+    "target": "험"
+   },
+   {
+    "group": 767,
+    "words": [
+     "면형"
+    ],
+    "target": "형"
+   },
+   {
+    "group": 768,
+    "words": [
+     "면혜"
+    ],
+    "target": "혜"
+   },
+   {
+    "group": 769,
+    "words": [
+     "면려회",
+     "면민회",
+     "면회"
+    ],
+    "target": "회"
+   },
+   {
+    "group": 770,
+    "words": [
+     "면흉"
+    ],
+    "target": "흉"
+   }
+  ]
+ },
+ {
+  "input_sha256": "4a8b07367a6a622f0f4a29172bb6b5641033b0b173ff38c8dbcb4d0373383242",
+  "match_id": "266848338530276944",
+  "round": 3,
+  "ply": 22,
+  "syllable": "춤",
+  "position": {
+   "initial_syllable": "춤",
+   "history": [],
+   "initial_used_words": [
+    "낙타사슴",
+    "슴벅슴벅",
+    "뉘우춤",
+    "춤꾼",
+    "꾼둑",
+    "둑슨",
+    "슨몽",
+    "몽둥이춤",
+    "춤가락",
+    "낙락",
+    "낙낙",
+    "낙성굿",
+    "굿춤"
+   ]
+  },
+  "core_words": 2189,
+  "core_groups": 1658,
+  "legal_groups": 2,
+  "legal_words": 2,
+  "phrase_rule": "cp_with_additional_restrictions",
+  "flood": 7,
+  "buffs_before": [
+   "FLOOD"
+  ],
+  "used_list_words": 13,
+  "phase": "late",
+  "id": "L04",
+  "children": [
+   {
+    "group": 1607,
+    "words": [
+     "춤굿"
+    ],
+    "target": "굿"
+   },
+   {
+    "group": 1610,
+    "words": [
+     "춤알못"
+    ],
+    "target": "못"
+   }
+  ]
+ },
+ {
+  "input_sha256": "44dddcc1840983a8d894cf3c4a7d75f807857acceb17927cc9cbfc8afda7f747",
+  "match_id": "267026925942215582",
+  "round": 2,
+  "ply": 23,
+  "syllable": "휼",
+  "position": {
+   "initial_syllable": "휼",
+   "history": [],
+   "initial_used_words": [
+    "낙타사슴",
+    "슴뻑슴뻑",
+    "뻑뻑",
+    "뻑하면",
+    "면천면",
+    "면면",
+    "면흉",
+    "흉괘",
+    "괘면",
+    "면겅",
+    "겅겅",
+    "겅궤",
+    "궤도면",
+    "면긍",
+    "긍휼",
+    "휼궤",
+    "궤휼"
+   ]
+  },
+  "core_words": 2158,
+  "core_groups": 1642,
+  "legal_groups": 2,
+  "legal_words": 2,
+  "phrase_rule": "cp_with_additional_restrictions",
+  "flood": 7,
+  "buffs_before": [
+   "FLOOD"
+  ],
+  "used_list_words": 17,
+  "phase": "late",
+  "id": "L05",
+  "children": [
+   {
+    "group": 2181,
+    "words": [
+     "휼방지쟁"
+    ],
+    "target": "쟁"
+   },
+   {
+    "group": 2182,
+    "words": [
+     "휼형"
+    ],
+    "target": "형"
+   }
+  ]
+ }
+]
