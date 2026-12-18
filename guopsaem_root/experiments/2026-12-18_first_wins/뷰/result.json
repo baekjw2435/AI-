@@ -1,0 +1,11 @@
+{
+ "name": "뷰",
+ "at": "뷰",
+ "static": 1,
+ "core_words": 0,
+ "result": "win",
+ "seconds": 0.000519,
+ "verified": true,
+ "proof_sha256": "eade08ebe1d3a09d221bead0c587b456179adfd87536a5afabd4d88c00e35feb",
+ "proof_nodes": 1
+}

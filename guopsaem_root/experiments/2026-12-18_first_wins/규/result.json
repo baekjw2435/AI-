@@ -1,0 +1,14 @@
+{
+ "name": "규",
+ "at": "규",
+ "static": -1,
+ "core_words": 2261,
+ "result": "win",
+ "seconds": 0.001339,
+ "verified": true,
+ "proof_sha256": "21bd30e4ac6a4bcd57ba1fda8f9d538aa141d46329b4cb6d219ec697097d32f0",
+ "proof_nodes": 3,
+ "winning_words": [
+  "규슨"
+ ]
+}

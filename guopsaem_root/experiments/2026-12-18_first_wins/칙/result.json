@@ -1,0 +1,14 @@
+{
+ "name": "칙",
+ "at": "칙",
+ "static": -1,
+ "core_words": 2261,
+ "result": "win",
+ "seconds": 0.000635,
+ "verified": true,
+ "proof_sha256": "3f0150ee704528a6673ad85c1d3174dff5c4047eb5fd1c03e1892b3c4594ca14",
+ "proof_nodes": 5,
+ "winning_words": [
+  "칙칙"
+ ]
+}

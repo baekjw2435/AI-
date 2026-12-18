@@ -1,0 +1,14 @@
+{
+ "name": "갬",
+ "at": "갬",
+ "static": -1,
+ "core_words": 2261,
+ "result": "win",
+ "seconds": 0.000812,
+ "verified": true,
+ "proof_sha256": "340250f93dd2749b0a6735c4c6ab6a6c15cfd3fa2bdb698803cab7b3bfcace34",
+ "proof_nodes": 3,
+ "winning_words": [
+  "갬비슨"
+ ]
+}
