@@ -16,6 +16,10 @@
 - **빠른 첫 계산**: 모든 수를 먼저 0.1초씩 풀어 결과를 한꺼번에 띄우고, 미정인 수만 고른 시간으로 다시 풂. '확정'의 기준은 그대로(증명서 검증 통과).
 - 고친 것: 수를 빠르게 연달아 누르면 교체 중인 워커에 일이 넘어가 그 칸이 '계산 중'에서 멈추던 문제. `tests/pw_book.js`(형 수순: 첫 결과 0.37초, 끝 2.6초), `pw_test.js`(쇄 국면) 통과.
 
+## 2026-12-18 3판: 전체 시간
+- 계산 시간에 '전체 N초'(기본 전체 2초)를 추가: 미정인 수 n칸, 계산기 w개일 때 수마다 N/⌈n/w⌉ − 0.08초(최소 0.02초). `tests/pw_total.js`: 면 15칸 2.08초, 락 28칸 1.90초, 형 10칸 2.01초 만에 모든 칸 표시.
+- '수마다 N초'는 2판과 같음(0.1초 첫 계산 뒤 미정만 N초).
+
 ## 구성
 - `model.js`: `verifier_v3/verify_v3.py`의 ModelV3를 옮긴 것. `tests/test_model.js`로 무작위 300국면(gen_cases.py)에서 현재 꼭짓점, 계산기 입력 바이트, 정적 판정, 정규형이 파이썬과 모두 같음을 확인.
 - `solver.js/.wasm`, `verifier.js/.wasm`: `solver_v5/solver_v5.cpp`, `verifier_v4/verify_v4.cpp`를 소스 수정 없이 Emscripten 7.0.5로 컴파일. `tests/test_wasm.js`: 노드 수 제한 실행에서 네이티브와 mid_calls·pn·dn·best_group·저장표 항목이 모두 같음, 쇄 국면 11칸의 증명서를 WebAssembly 검증기와 네이티브 verify_v4가 모두 통과.
