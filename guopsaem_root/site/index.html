@@ -89,7 +89,7 @@ details>summary::-webkit-details-marker{display:none}
   <section class="card" id="game">
     <h2>2. 수순</h2>
     <div class="row ctl">
-      <label>계산 시간<select id="sec"></select></label>
+      <label>수마다 계산 시간<select id="sec"></select></label>
       <label>동시 계산<select id="wk"></select></label>
       <label>저장표<select id="tt"><option value="64">64MB</option><option value="128">128MB</option><option value="256">256MB</option></select></label>
       <div class="row" style="align-self:flex-end"><button id="go" class="primary">미정 다시 계산</button><button id="stop">멈춤</button></div>
@@ -104,7 +104,7 @@ details>summary::-webkit-details-marker{display:none}
     <li>승패는 모두 <b>그 수를 두는 쪽</b> 기준입니다. 이기는 수가 맨 위, 미정인 수는 pn·dn 추천 순서, 지는 수가 맨 아래입니다.</li>
     <li><b>확정</b>(진한 색)은 계산기가 만든 증명서를 검증기 verify_v4가 모든 조건으로 통과시킨 결과입니다. 연한 색에 물음표가 붙은 것은 탐색 결과만 있고 증명서 확인을 못 한 경우입니다.</li>
     <li>pn·dn은 두는 쪽 기준입니다(pn이 작을수록 이 수로 이기는 증명에 가깝다고 계산기가 보는 수). 순서를 정하는 참고값일 뿐, 남은 시간을 알려 주지 않습니다.</li>
-    <li><b>전체 N초</b>: 모든 수를 합쳐 약 N초 안에 끝나도록 시간을 나눠 풉니다(수가 많을수록 수마다 시간이 짧아져 미정이 늘고 pn·dn은 거칠어집니다). <b>수마다 N초</b>: 먼저 모든 수를 0.1초씩 훑어 한꺼번에 보여 주고, 미정인 수만 N초씩 다시 풉니다.</li>
+    <li>모든 수를 먼저 0.1초씩 훑어 빨리 나오는 결과를 한꺼번에 보여 주고, 미정인 수만 고른 시간만큼 다시 풉니다.</li>
     <li><b>확정·기록</b>은 저장소에 있는, 예전에 길게 풀어 verify_v4를 통과한 결과입니다(같은 국면일 때만, 지금은 면플란넬과 면겅 수순의 형 자리 등 8개).</li>
     <li>제거할 단어는 이미 쓴 단어로 계산합니다. 같은 칸에 묶인 단어들은 시작·끝 음절이 같아서 결과가 같습니다.</li>
   </ul>
@@ -213,7 +213,7 @@ function analyze(mode) {
     st.curBook = null;
     if (!st.init) { st.rows = []; render(); return; }
     const p = M.position(base());
-    const tv = $('sec').value, total = tv.startsWith('t') ? +tv.slice(1) : 0, secs = total ? 0 : +tv;
+    const secs = +$('sec').value;
     const rows = M.moves(p.cur, p.counts, p.used).map(mv => {
       const pos = { initial_syllable: st.init, history: [...st.hist, mv.words[0]], initial_used_words: st.removed.slice() };
       const c = M.position(pos);
@@ -229,14 +229,6 @@ function analyze(mode) {
     });
     st.rows = rows;
     const later = [];
-    if (total) {
-      // one budget for the whole list: the busiest engine runs ceil(moves / engines) jobs within the total, less ~0.08 s set-up
-      const todo = rows.filter(row => !(row.res && (row.res.result === 'win' || row.res.result === 'loss')));
-      const w = pool.slots.filter(x => !x.down).length || 1;
-      const per = Math.min(total, Math.max(0.02, Math.floor(100 * (total / Math.max(1, Math.ceil(todo.length / w)) - 0.08)) / 100));
-      for (const row of todo) if (mode === 'go' || !row.res || row.res.asked < per) pool.queue.push({ id: Math.random(), row, seconds: per, full: per });
-      pool.pump(); render(); return;
-    }
     for (const row of rows) {
       const r = row.res, decided = r && (r.result === 'win' || r.result === 'loss');
       if (decided) continue;
@@ -256,7 +248,7 @@ function verdict(row) {
   if (!r) return { k: 3, cls: '', t: '대기', s: '' };
   if (r.result === 'loss') return r.verified ? { k: 0, cls: 'w', t: '승', s: r.book ? '확정·기록' : '확정' } : { k: 1, cls: 'wq', t: '승?', s: '검증 못 함' };
   if (r.result === 'win') return r.verified ? { k: 6, cls: 'l', t: '패', s: r.book ? '확정·기록' : '확정' } : { k: 5, cls: 'lq', t: '패?', s: '검증 못 함' };
-  return { k: 2, cls: '', t: '미정', s: Number(r.asked.toFixed(2)) + '초' };
+  return { k: 2, cls: '', t: '미정', s: fmt(r.asked) + '초' };
 }
 const pnOf = r => (r && r.result === 'unknown') ? r.dn : INF;   // mover's pn = child's dn
 const dnOf = r => (r && r.result === 'unknown') ? r.pn : 0;     // mover's dn = child's pn
@@ -343,10 +335,9 @@ async function boot() {
     BOOK = new Map(book.filter(e => e.verified).map(e => [e.key, e]));
     M = new Model(dict); SYL = syl.split(/\s+/).filter(Boolean);
     const hc = Math.max(1, Math.min(8, navigator.hardwareConcurrency || 2));
-    $('sec').innerHTML = '<optgroup label="모든 수를 합쳐서">' + [1, 2, 5, 10, 30].map(s => `<option value="t${s}">전체 ${s}초</option>`).join('') + '</optgroup>'
-      + '<optgroup label="수마다">' + [0.5, 1, 2, 3, 5, 10, 30, 60].map(s => `<option value="${s}">수마다 ${s}초</option>`).join('') + '</optgroup>';
+    $('sec').innerHTML = [0.5, 1, 2, 3, 5, 10, 30, 60].map(s => `<option value="${s}">${s}초</option>`).join('');
     $('wk').innerHTML = Array.from({ length: hc }, (_, i) => `<option value="${i + 1}">${i + 1}개</option>`).join('');
-    $('sec').value = String(store.get('time', 't2')); if (!$('sec').value) $('sec').value = 't2';
+    $('sec').value = String(store.get('sec', 1)); if (!$('sec').value) $('sec').value = '1';
     $('wk').value = String(Math.min(hc, store.get('wk', Math.min(3, Math.max(1, hc - 1)))));
     $('tt').value = String(store.get('tt', 64)); if (!$('tt').value) $('tt').value = '64';
     $('rm').value = store.get('removed', '');
@@ -369,7 +360,7 @@ $('game').addEventListener('click', e => {
 });
 $('go').onclick = () => analyze('go');
 $('stop').onclick = () => { st.gen++; pool.cancel().then(render); };
-$('sec').onchange = () => { store.set('time', $('sec').value); analyze(); };
+$('sec').onchange = () => store.set('sec', +$('sec').value);
 $('tt').onchange = () => store.set('tt', +$('tt').value);
 $('wk').onchange = async () => { store.set('wk', +$('wk').value); await pool.cancel(); await pool.start(+$('wk').value); analyze(); };
 $('rmok').onclick = () => applyRemoved($('rm').value);
