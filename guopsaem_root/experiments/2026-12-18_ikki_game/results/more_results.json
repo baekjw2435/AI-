@@ -1,0 +1,104 @@
+[
+ {
+  "name": "m24_면_면겅",
+  "at": "겅",
+  "static": -1,
+  "core_words": 2175,
+  "result": "win",
+  "seconds": 29.561917,
+  "verified": true,
+  "proof_sha256": "3fe301165e1369c7136dda1a0faab9260eb2f4ba5d4357d9b8af189a4f71c50d",
+  "proof_nodes": 34674,
+  "winning_words": [
+   "겅겅"
+  ]
+ },
+ {
+  "name": "m22_쩍_쩍쩍",
+  "at": "쩍",
+  "static": -1,
+  "core_words": 2239,
+  "result": "unknown",
+  "seconds": 120.001741
+ },
+ {
+  "name": "m22_쩍_쩍하면",
+  "at": "면",
+  "static": -1,
+  "core_words": 2234,
+  "result": "unknown",
+  "seconds": 120.005037
+ },
+ {
+  "name": "m24_면_면벨벳",
+  "at": "벳",
+  "static": -1,
+  "core_words": 2175,
+  "result": "unknown",
+  "seconds": 120.002243
+ },
+ {
+  "name": "m24_면_면쟁",
+  "at": "쟁",
+  "static": -1,
+  "core_words": 2175,
+  "result": "win",
+  "seconds": 42.80835,
+  "verified": true,
+  "proof_sha256": "cb23c42df6de68fb2e88bfba67299a4cc35670b179f40f7372fe2a0f1f9bfdbb",
+  "proof_nodes": 44916,
+  "winning_words": [
+   "쟁형"
+  ]
+ },
+ {
+  "name": "m24_면_면접시험",
+  "at": "험",
+  "static": -1,
+  "core_words": 2175,
+  "result": "win",
+  "seconds": 51.83837,
+  "verified": true,
+  "proof_sha256": "567450a662e91212f4bfcbd224932787f99136123959e5e4314198eb60e7e47e",
+  "proof_nodes": 37101,
+  "winning_words": [
+   "험담꾼"
+  ]
+ },
+ {
+  "name": "m24_면_면억",
+  "at": "억",
+  "static": -1,
+  "core_words": 2175,
+  "result": "win",
+  "seconds": 90.9636,
+  "verified": true,
+  "proof_sha256": "da659a72c57f9ffd3c8454ebf11f0d3f2f4429cc30eea178b72a04383f7c994c",
+  "proof_nodes": 82031,
+  "winning_words": [
+   "억샛잎"
+  ]
+ },
+ {
+  "name": "m24_면_면혜",
+  "at": "혜",
+  "static": -1,
+  "core_words": 2175,
+  "result": "win",
+  "seconds": 30.456805,
+  "verified": true,
+  "proof_sha256": "31359c0a56949c9e4f78a40f2e872a3ba1887d24c6d8ca9dec1d1ef86c3cf4bc",
+  "proof_nodes": 33118,
+  "winning_words": [
+   "혜휼"
+  ]
+ },
+ {
+  "name": "m24_면_면형",
+  "at": "형",
+  "static": -1,
+  "core_words": 2177,
+  "result": "unknown",
+  "seconds": 120.001834
+ }
+]

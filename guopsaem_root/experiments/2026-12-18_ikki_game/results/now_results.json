@@ -1,0 +1,198 @@
+[
+ {
+  "name": "after_면겅",
+  "at": "겅",
+  "static": -1,
+  "core_words": 2169,
+  "result": "win",
+  "seconds": 0.432434,
+  "verified": true,
+  "proof_sha256": "990b22c39599e54ef6d7a0154ac031841fed7175a3ea94d24132d0f82f542294",
+  "proof_nodes": 3189,
+  "winning_words": [
+   "겅겅"
+  ]
+ },
+ {
+  "name": "after_면긍",
+  "at": "긍",
+  "static": -1,
+  "core_words": 2169,
+  "result": "win",
+  "seconds": 0.74255,
+  "verified": true,
+  "proof_sha256": "0dda47d9840952b31a0f72c4c5e0b43845685952947d6327025b9b1199980ba9",
+  "proof_nodes": 4804,
+  "winning_words": [
+   "긍긍"
+  ]
+ },
+ {
+  "name": "after_면벨벳",
+  "at": "벳",
+  "static": -1,
+  "core_words": 2169,
+  "result": "win",
+  "seconds": 1.252181,
+  "verified": true,
+  "proof_sha256": "985d00c570b1bd0ccef3231a35808b998bb148bc75ec6661ac8111247262e474",
+  "proof_nodes": 3165,
+  "winning_words": [
+   "벳짚"
+  ]
+ },
+ {
+  "name": "after_면억",
+  "at": "억",
+  "static": -1,
+  "core_words": 2169,
+  "result": "win",
+  "seconds": 1.5213,
+  "verified": true,
+  "proof_sha256": "5c4bc9bf36870dabe947efe3b604870a22a09e46b5d180f948b38bf3d0344f01",
+  "proof_nodes": 4249,
+  "winning_words": [
+   "억샛잎"
+  ]
+ },
+ {
+  "name": "at_면",
+  "at": "면",
+  "static": -1,
+  "core_words": 2170,
+  "result": "loss",
+  "seconds": 3.916346,
+  "verified": true,
+  "proof_sha256": "92fd6ea38dc1aa9d1f252562f30206984051936e890ce533eb4d3d91735a34c0",
+  "proof_nodes": 16399
+ },
+ {
+  "name": "after_면쟁",
+  "at": "쟁",
+  "static": -1,
+  "core_words": 2169,
+  "result": "win",
+  "seconds": 1.120652,
+  "verified": true,
+  "proof_sha256": "602f35e8b8b4dad4c627e5fee6657ed10daff8586c38438b4b52e29dcdb29d4b",
+  "proof_nodes": 3574,
+  "winning_words": [
+   "쟁형"
+  ]
+ },
+ {
+  "name": "after_면접시험",
+  "at": "험",
+  "static": -1,
+  "core_words": 2169,
+  "result": "win",
+  "seconds": 1.074864,
+  "verified": true,
+  "proof_sha256": "0ef5383749bc84ecacf1b71753da2682246a161b3d7ad8849e6132b2047bf46d",
+  "proof_nodes": 2617,
+  "winning_words": [
+   "험담꾼"
+  ]
+ },
+ {
+  "name": "after_면착",
+  "at": "착",
+  "static": -1,
+  "core_words": 2169,
+  "result": "win",
+  "seconds": 0.000861,
+  "verified": true,
+  "proof_sha256": "7f01416ef4af5febf37f6b3374a85dfe0a33c4220101df7faaa6229344856ac5",
+  "proof_nodes": 7,
+  "winning_words": [
+   "착샷"
+  ]
+ },
+ {
+  "name": "after_면플란넬",
+  "at": "넬",
+  "static": -1,
+  "core_words": 2169,
+  "result": "win",
+  "seconds": 0.000624,
+  "verified": true,
+  "proof_sha256": "7fe61b26c46e9e35cd3717490d9f9015eda38657d49dae8b29d6623aa1d6dfcd",
+  "proof_nodes": 3,
+  "winning_words": [
+   "넬슨"
+  ]
+ },
+ {
+  "name": "after_면벽",
+  "at": "벽",
+  "static": -1,
+  "core_words": 2171,
+  "result": "win",
+  "seconds": 4.83269,
+  "verified": true,
+  "proof_sha256": "726ca8913aa59cd6322a4bc8d740aad26f7486e1d3dcbf44b2179c99142229a2",
+  "proof_nodes": 17411,
+  "winning_words": [
+   "벽면",
+   "벽사가면",
+   "벽정면",
+   "벽진면"
+  ]
+ },
+ {
+  "name": "after_면혜",
+  "at": "혜",
+  "static": -1,
+  "core_words": 2169,
+  "result": "win",
+  "seconds": 1.163188,
+  "verified": true,
+  "proof_sha256": "9666961eaaefbd8da27e7403cd8a599397541dde429586c7ca3df284ae43d712",
+  "proof_nodes": 3057,
+  "winning_words": [
+   "혜휼"
+  ]
+ },
+ {
+  "name": "after_면회객",
+  "at": "객",
+  "static": -1,
+  "core_words": 2169,
+  "result": "win",
+  "seconds": 0.924436,
+  "verified": true,
+  "proof_sha256": "5979194c4cb308022926d30dd2074f3c5701362a1dd4d09f7e5a1bc4b4c2993b",
+  "proof_nodes": 3184,
+  "winning_words": [
+   "객체형"
+  ]
+ },
+ {
+  "name": "after_면흉",
+  "at": "흉",
+  "static": -1,
+  "core_words": 2169,
+  "result": "win",
+  "seconds": 0.299862,
+  "verified": true,
+  "proof_sha256": "eab2790a312a632cd5da05f826bbbcda1d0f101ea166ca4ac053d40d0907a6be",
+  "proof_nodes": 2604,
+  "winning_words": [
+   "흉형"
+  ]
+ },
+ {
+  "name": "after_면형",
+  "at": "형",
+  "static": -1,
+  "core_words": 2171,
+  "result": "win",
+  "seconds": 2.951838,
+  "verified": true,
+  "proof_sha256": "ae53b580aa918191fd6db2d2f5251dc0f7bd54e3a89d536391b070f587ea2428",
+  "proof_nodes": 16658,
+  "winning_words": [
+   "형성면"
+  ]
+ }
+]
