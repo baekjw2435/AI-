@@ -1,0 +1,14 @@
+{
+ "name": "넬",
+ "at": "넬",
+ "static": -1,
+ "core_words": 2261,
+ "result": "win",
+ "seconds": 0.000457,
+ "verified": true,
+ "proof_sha256": "d3c9dd5e920e36aa22514745c87a979d10e83e48de9ef34688f37a17a9854f82",
+ "proof_nodes": 3,
+ "winning_words": [
+  "넬슨"
+ ]
+}

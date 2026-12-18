@@ -1,0 +1,14 @@
+{
+ "name": "엠",
+ "at": "엠",
+ "static": -1,
+ "core_words": 2261,
+ "result": "win",
+ "seconds": 0.000674,
+ "verified": true,
+ "proof_sha256": "634563eec04a632e1df3a82be74864f13eee572ffcef93f67915229deac084f8",
+ "proof_nodes": 3,
+ "winning_words": [
+  "엠프슨"
+ ]
+}

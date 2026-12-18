@@ -1,0 +1,97 @@
+[
+ {
+  "name": "넬",
+  "at": "넬",
+  "static": -1,
+  "core_words": 2261,
+  "result": "win",
+  "seconds": 0.000457,
+  "verified": true,
+  "proof_sha256": "d3c9dd5e920e36aa22514745c87a979d10e83e48de9ef34688f37a17a9854f82",
+  "proof_nodes": 3,
+  "winning_words": [
+   "넬슨"
+  ]
+ },
+ {
+  "name": "갬",
+  "at": "갬",
+  "static": -1,
+  "core_words": 2261,
+  "result": "win",
+  "seconds": 0.000812,
+  "verified": true,
+  "proof_sha256": "340250f93dd2749b0a6735c4c6ab6a6c15cfd3fa2bdb698803cab7b3bfcace34",
+  "proof_nodes": 3,
+  "winning_words": [
+   "갬비슨"
+  ]
+ },
+ {
+  "name": "규",
+  "at": "규",
+  "static": -1,
+  "core_words": 2261,
+  "result": "win",
+  "seconds": 0.001339,
+  "verified": true,
+  "proof_sha256": "21bd30e4ac6a4bcd57ba1fda8f9d538aa141d46329b4cb6d219ec697097d32f0",
+  "proof_nodes": 3,
+  "winning_words": [
+   "규슨"
+  ]
+ },
+ {
+  "name": "엠",
+  "at": "엠",
+  "static": -1,
+  "core_words": 2261,
+  "result": "win",
+  "seconds": 0.000674,
+  "verified": true,
+  "proof_sha256": "634563eec04a632e1df3a82be74864f13eee572ffcef93f67915229deac084f8",
+  "proof_nodes": 3,
+  "winning_words": [
+   "엠프슨"
+  ]
+ },
+ {
+  "name": "뷰",
+  "at": "뷰",
+  "static": 1,
+  "core_words": 0,
+  "result": "win",
+  "seconds": 0.000519,
+  "verified": true,
+  "proof_sha256": "eade08ebe1d3a09d221bead0c587b456179adfd87536a5afabd4d88c00e35feb",
+  "proof_nodes": 1
+ },
+ {
+  "name": "잇",
+  "at": "잇",
+  "static": -1,
+  "core_words": 2261,
+  "result": "win",
+  "seconds": 0.00067,
+  "verified": true,
+  "proof_sha256": "aee3c3f8c5947d9dd32c3be75f3d52383e3915d57a7c737725333a8ab7f62d6e",
+  "proof_nodes": 3,
+  "winning_words": [
+   "잇슨"
+  ]
+ },
+ {
+  "name": "칙",
+  "at": "칙",
+  "static": -1,
+  "core_words": 2261,
+  "result": "win",
+  "seconds": 0.000635,
+  "verified": true,
+  "proof_sha256": "3f0150ee704528a6673ad85c1d3174dff5c4047eb5fd1c03e1892b3c4594ca14",
+  "proof_nodes": 5,
+  "winning_words": [
+   "칙칙"
+  ]
+ }
+]
