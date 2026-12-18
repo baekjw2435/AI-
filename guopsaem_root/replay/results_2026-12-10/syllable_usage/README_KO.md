@@ -96,3 +96,10 @@
 - 빈 줄 없음, 받을 줄이 없는 끝 음절 없음. `tools/build_lines.py` 점검 통과(words_949 sha256 `476789b67e6532e1…`). 단어가 하나만 남은 줄 11개: 끗 냐 뜻 럼 벚 셸 슨 즙 짱 템 핍.
 - 목록: `../../../source/list_2026-12-17_rare135_removed.txt`(줄 형식), `..._words_only.txt`(띄어쓰기만). 제거 내역: `removed_words_rare69_second_KO.txt`, `rare69_second_removed.json`.
 - 연구용 사전은 여전히 2,280단어입니다.
+
+## 3차: 면부터 휼까지만 남김 (2026-12-18)
+
+- 949단어 목록에서 순위표(`remaining189_rank_KO.tsv`, 적게 보내진 순)의 춘(67위)부터 뿍(140위)까지 남아 있던 71음절을 뺐습니다. 휼(141위, 110번)부터 면(189위, 1,692번)까지 49음절만 남습니다.
+- 그 음절로 시작하거나 끝나는 단어를 모두 뺐습니다: 949 → **311단어** (638개 제거). 빈 줄 없음, 막다른 끝 없음, `tools/build_lines.py` 통과(words_311 sha256 `d5a80dd45526397b…`).
+- 단어가 하나뿐인 줄: 땜 럼 못 벚 슨 즙 휼.
+- 파일: `../../../source/list_2026-12-18_men_to_hyul_49.txt`(줄 형식), `..._words_only.txt`(띄어쓰기), `third_cut_men_to_hyul_kept.json`(뺀 음절·단어).
