@@ -1,0 +1,339 @@
+<title>구없샘 엔진</title>
+<meta name="claude:search" content="구없샘 끝말잇기 엔진: 2,280단어 목록으로 시작 음절을 고르고 수순을 눌러 가며, 각 수를 두면 이기는지 지는지 계산합니다. 음절 표, 수마다 승·패·미정 표시, pn·dn 추천 순서, 제거할 단어 목록이 있습니다. 끝말잇기 분석기, 승패 계산기와 비슷한 도구입니다.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#141414,#ecedef);--mute:light-dark(#5d6168,#9aa0a8);
+--line:light-dark(#dcdde0,#2c3036);--panel:light-dark(#f3f3f1,#1b1e22);--tile:light-dark(#ffffff,#181b1f);
+--win:light-dark(#1849b8,#7fa6ff);--winbg:light-dark(#e6edfc,#1a2747);--loss:light-dark(#c42d22,#ff8a80);--lossbg:light-dark(#fbe9e7,#3a1d1b);
+--sel:light-dark(#141414,#ecedef);--selink:light-dark(#ffffff,#121417)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans KR',system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:19px;margin:0 0 10px;font-weight:700}
+.sub{color:var(--mute);margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border-radius:14px;padding:16px}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--tile);border-radius:10px;min-height:44px;padding:0 14px}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--win);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.primary{background:var(--sel);color:var(--selink);border-color:var(--sel);font-weight:700}
+select,input[type=search]{min-height:44px;border:1px solid var(--line);background:var(--tile);border-radius:10px;padding:0 10px;font-size:16px}
+#syl{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;max-height:520px;overflow-y:auto;padding:2px}
+#syl button{padding:4px 0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+#syl button b{font-size:20px;font-weight:500}
+#syl button small{font-size:11px;color:var(--mute)}
+#syl button.on{background:var(--sel);color:var(--selink);border-color:var(--sel)}
+#syl button.on small{color:inherit}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:2px}
+#hist{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#hist button{min-height:36px;padding:0 10px;font-size:15px}
+#hist .arr{color:var(--mute);align-self:center}
+.now{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:6px 0 4px}
+.now .big{font-size:56px;line-height:1;font-weight:700}
+.verdict{font-size:18px;font-weight:700;padding:10px 14px;border-radius:10px;background:var(--tile);border:1px solid var(--line);margin:10px 0}
+.verdict.w{background:var(--winbg);color:var(--win);border-color:transparent}
+.verdict.l{background:var(--lossbg);color:var(--loss);border-color:transparent}
+#moves{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.mv{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;background:var(--tile);border:1px solid var(--line);border-radius:12px;padding:10px}
+.badge{border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:20px;min-height:56px;background:var(--panel);color:var(--mute);text-align:center}
+.badge small{font-size:11px;font-weight:500}
+.badge.w{background:var(--win);color:#fff}.badge.l{background:var(--loss);color:#fff}
+.badge.wq{background:var(--winbg);color:var(--win)}.badge.lq{background:var(--lossbg);color:var(--loss)}
+.words{display:flex;flex-wrap:wrap;gap:6px}
+.words button{min-height:38px;padding:0 10px;font-size:16px;font-weight:500}
+.info{font-size:13px;color:var(--mute);margin-top:6px}
+.empty{color:var(--mute);padding:28px 8px;text-align:center}
+textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:10px;background:var(--tile);padding:10px;font-size:16px}
+.notes{font-size:14px;color:var(--mute)}
+.notes li{margin:4px 0}
+.status{font-size:14px;color:var(--mute);min-height:1.5em}
+details>summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center}
+details>summary::-webkit-details-marker{display:none}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--ink);width:0}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .2s}}
+</style>
+
+<div class="band"><div class="wrap">
+  <h1>구없샘 엔진</h1>
+  <p class="sub">2,280단어 목록(돌림단어 제거판)으로 각 수의 승패를 계산합니다. 계산은 이 브라우저 안에서 합니다.</p>
+  <p class="status" id="boot">계산기를 불러오는 중…</p>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap grid">
+  <section>
+    <details id="sylbox" open class="card">
+      <summary><h2 style="margin:0">1. 음절 표</h2></summary>
+      <div class="row" style="margin:8px 0 10px"><input type="search" id="sylq" placeholder="음절 찾기" aria-label="음절 찾기" style="flex:1"></div>
+      <div id="syl"></div>
+      <p class="info">아래 숫자는 그 음절을 받았을 때 낼 수 있는 단어 수입니다.</p>
+    </details>
+    <div class="card" style="margin-top:16px">
+      <h2>3. 제거할 단어</h2>
+      <textarea id="rm" placeholder="예: 쇄빙 빙끗 끗창 (띄어쓰기, 쉼표, 줄바꿈으로 구분)" aria-label="제거할 단어"></textarea>
+      <div class="row" style="margin-top:8px"><button id="rmok" class="primary">적용</button><button id="rmclr">비우기</button></div>
+      <p class="status" id="rmst"></p>
+    </div>
+  </section>
+
+  <section class="card" id="game">
+    <h2>2. 수순</h2>
+    <div class="row ctl">
+      <label>수마다 계산 시간<select id="sec"></select></label>
+      <label>동시 계산<select id="wk"></select></label>
+      <label>저장표<select id="tt"><option value="64">64MB</option><option value="128">128MB</option><option value="256">256MB</option></select></label>
+      <div class="row" style="align-self:flex-end"><button id="go" class="primary">미정 다시 계산</button><button id="stop">멈춤</button></div>
+    </div>
+    <div id="hist"></div>
+    <div id="board"><p class="empty">음절 표에서 시작 음절을 고르세요.</p></div>
+  </section>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <ul class="notes">
+    <li>승패는 모두 <b>그 수를 두는 쪽</b> 기준입니다. 이기는 수가 맨 위, 미정인 수는 pn·dn 추천 순서, 지는 수가 맨 아래입니다.</li>
+    <li><b>확정</b>(진한 색)은 계산기가 만든 증명서를 검증기 verify_v4가 모든 조건으로 통과시킨 결과입니다. 연한 색에 물음표가 붙은 것은 탐색 결과만 있고 증명서 확인을 못 한 경우입니다.</li>
+    <li>pn·dn은 두는 쪽 기준입니다(pn이 작을수록 이 수로 이기는 증명에 가깝다고 계산기가 보는 수). 순서를 정하는 참고값일 뿐, 남은 시간을 알려 주지 않습니다.</li>
+    <li>제거할 단어는 이미 쓴 단어로 계산합니다. 같은 칸에 묶인 단어들은 시작·끝 음절이 같아서 결과가 같습니다.</li>
+  </ul>
+</div></div>
+
+<script src="model.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = n => Number(n).toLocaleString('ko-KR');
+const INF = 4294967295;
+const BASE = new URL('.', document.baseURI).href;
+const store = { get(k, d) { try { const v = localStorage.getItem('guop2280.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('guop2280.' + k, JSON.stringify(v)); } catch (e) { /* not kept */ } } };
+
+let M = null, SYL = [];
+const st = { init: null, hist: [], removed: [], gen: 0, rows: [] };
+const cache = new Map();   // solver input text -> result
+
+// ---------------------------------------------------------------- engine pool
+const pool = {
+  n: 0, mode: '', slots: [], queue: [], busy: 0,
+  async start(n) {
+    this.n = n; this.slots.forEach(s => s.w && s.w.terminate()); this.slots = [];
+    if (this.mode === 'inline') return;
+    for (let i = 0; i < n; i++) this.slots.push(await this.spawn());
+    if (this.slots.some(s => !s)) { this.slots.forEach(s => s && s.w.terminate()); await this.inline(); }
+  },
+  async spawn() {
+    const make = async () => {
+      try { return new Worker(BASE + 'engine.js'); } catch (e) { /* try a blob worker */ }
+      const src = await (await fetch(BASE + 'engine.js')).text();
+      return new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+    };
+    try {
+      const w = await make();
+      const slot = { w, job: null };
+      await new Promise((ok, bad) => {
+        const t = setTimeout(() => bad(new Error('timeout')), 20000);
+        w.onmessage = e => { if (e.data.type === 'ready') { clearTimeout(t); ok(); } else if (e.data.type === 'error') { clearTimeout(t); bad(new Error(e.data.error)); } };
+        w.onerror = e => { clearTimeout(t); bad(e); };
+        w.postMessage({ type: 'init', base: BASE });
+      });
+      w.onmessage = e => this.done(slot, e.data);
+      return slot;
+    } catch (e) { return null; }
+  },
+  async inline() {
+    this.mode = 'inline';
+    for (const f of ['solver.js', 'verifier.js', 'engine.js']) await new Promise((ok, bad) => { const s = document.createElement('script'); s.src = BASE + f; s.onload = ok; s.onerror = bad; document.head.appendChild(s); });
+    await self.Engine.init(BASE);
+    this.slots = [{ w: null, job: null }];
+  },
+  add(job) { this.queue.push(job); this.pump(); },
+  pump() {
+    for (const s of this.slots) {
+      if (s.job || !this.queue.length) continue;
+      const j = this.queue.shift(); s.job = j; j.row.state = 'run'; render();
+      const msg = { type: 'job', id: j.id, input: j.row.input, pos: j.row.pos, seconds: j.seconds, ttmb: +$('tt').value };
+      if (s.w) s.w.postMessage(msg);
+      else setTimeout(async () => { let d; try { d = { type: 'done', id: j.id, res: await self.Engine.job(msg) }; } catch (e) { d = { type: 'error', id: j.id, error: String(e.message || e) }; } this.done(s, d); }, 30);
+    }
+  },
+  done(slot, d) {
+    const j = slot.job;
+    if (!j || d.id !== j.id) return;   // a result for a job that was cancelled
+    slot.job = null;
+    {
+      if (d.type === 'done') { const r = { ...d.res, asked: j.seconds }; cache.set(j.row.input, r); j.row.res = r; j.row.state = 'done'; }
+      else { j.row.state = 'err'; j.row.err = d.error; }
+    }
+    render(); this.pump();
+  },
+  async cancel() {
+    this.queue = [];
+    const busy = this.slots.filter(s => s.job);
+    if (!busy.length) return;
+    busy.forEach(s => { s.job.row.state = s.job.row.res ? 'done' : 'wait'; s.job = null; });
+    if (this.mode === 'inline') return;   // an inline run cannot be interrupted; its result is dropped
+    for (const s of busy) { s.w.terminate(); const fresh = await this.spawn(); if (fresh) { s.w = fresh.w; s.w.onmessage = e => this.done(s, e.data); } }
+  },
+};
+
+// ---------------------------------------------------------------- position and analysis
+function base() { return { initial_syllable: st.init, history: st.hist.slice(), initial_used_words: st.removed.slice() }; }
+
+function analyze(mode) {
+  st.gen++;
+  pool.cancel().then(() => {
+    if (!st.init) { st.rows = []; render(); return; }
+    const p = M.position(base());
+    const secs = +$('sec').value;
+    st.rows = M.moves(p.cur, p.counts, p.used).map(mv => {
+      const pos = { initial_syllable: st.init, history: [...st.hist, mv.words[0]], initial_used_words: st.removed.slice() };
+      const c = M.position(pos);
+      const row = { mv, pos: JSON.stringify(pos), input: M.numericInput(c.cur, c.counts), used: c.used, state: 'wait', res: null };
+      const old = cache.get(row.input);
+      if (old) { row.res = old; row.state = 'done'; }
+      return row;
+    });
+    for (const row of st.rows) {
+      const r = row.res, decided = r && (r.result === 'win' || r.result === 'loss');
+      const need = mode === 'go' ? !decided : (!r || (!decided && r.asked < secs));
+      if (need) pool.add({ id: Math.random(), row, seconds: secs });
+    }
+    render();
+  });
+}
+
+// result of playing this move, for the player who plays it
+function verdict(row) {
+  const r = row.res;
+  if (row.state === 'run') return { k: 3, cls: '', t: '계산', s: '중' };
+  if (row.state === 'err') return { k: 4, cls: '', t: '오류', s: '' };
+  if (!r) return { k: 3, cls: '', t: '대기', s: '' };
+  if (r.result === 'loss') return r.verified ? { k: 0, cls: 'w', t: '승', s: '확정' } : { k: 1, cls: 'wq', t: '승?', s: '검증 못 함' };
+  if (r.result === 'win') return r.verified ? { k: 6, cls: 'l', t: '패', s: '확정' } : { k: 5, cls: 'lq', t: '패?', s: '검증 못 함' };
+  return { k: 2, cls: '', t: '미정', s: fmt(r.asked) + '초' };
+}
+const pnOf = r => (r && r.result === 'unknown') ? r.dn : INF;   // mover's pn = child's dn
+const dnOf = r => (r && r.result === 'unknown') ? r.pn : 0;     // mover's dn = child's pn
+
+function play(w) { st.hist.push(w); analyze(); }
+
+// ---------------------------------------------------------------- rendering
+function renderSyl() {
+  const q = $('sylq').value.trim();
+  const used = new Set(st.removed);
+  const counts = Uint8Array.from(M.fullCounts); for (const w of st.removed) counts[M.wordGroup(w)]--;
+  $('syl').innerHTML = SYL.filter(s => !q || q.includes(s) || s.includes(q)).map(s => {
+    let n = 0, v = -1; try { v = M.vertexOf(s); } catch (e) { /* outside the model */ }
+    if (v >= 0) for (const mv of M.moves(v, counts, used)) n += mv.words.length;
+    return `<button data-s="${esc(s)}" class="${s === st.init ? 'on' : ''}" ${n ? '' : 'disabled'} aria-label="${esc(s)} ${n}단어"><b>${esc(s)}</b><small>${n}</small></button>`;
+  }).join('');
+}
+
+function render() {
+  const h = $('hist');
+  if (!st.init) { h.innerHTML = ''; $('board').innerHTML = '<p class="empty">음절 표에서 시작 음절을 고르세요.</p>'; return; }
+  h.innerHTML = `<button data-ply="0">시작 ${esc(st.init)}</button>` + st.hist.map((w, i) => `<span class="arr">→</span><button data-ply="${i + 1}">${esc(w)}</button>`).join('')
+    + (st.hist.length ? '<button id="undo">한 수 무르기</button>' : '');
+  const p = M.position(base());
+  const name = M.names[p.cur];
+  const rows = st.rows.map(r => ({ r, v: verdict(r) }));
+  rows.sort((a, b) => a.v.k - b.v.k || (a.v.k === 2 ? pnOf(a.r.res) - pnOf(b.r.res) || dnOf(b.r.res) - dnOf(a.r.res) : 0) || a.r.mv.words[0].localeCompare(b.r.mv.words[0], 'ko'));
+  const n = rows.length, nW = rows.filter(x => x.v.k === 0).length, nWq = rows.filter(x => x.v.k === 1).length;
+  const nL = rows.filter(x => x.v.k === 6).length, nLq = rows.filter(x => x.v.k === 5).length;
+  const nDone = rows.filter(x => x.r.state === 'done' || x.r.state === 'err').length;
+  let vd = ['', '아직 미정입니다.'];
+  if (!n) vd = ['l', '받을 단어가 없습니다. 두는 쪽이 집니다.'];
+  else if (nW) vd = ['w', `두는 쪽 승 (확정) · 이기는 수 ${nW}칸`];
+  else if (nL === n) vd = ['l', '두는 쪽 패 (확정) · 모든 수가 집니다'];
+  else if (nWq) vd = ['w', '두는 쪽 승 (탐색 결과, 증명서 확인 못 함)'];
+  else if (nL + nLq === n) vd = ['l', '두는 쪽 패 (탐색 결과, 일부 증명서 확인 못 함)'];
+  else if (nDone === n) vd = ['', `아직 미정입니다 · 미정인 수 ${rows.filter(x => x.v.k === 2).length}칸 (시간을 늘려 '미정 다시 계산')`];
+  const words = rows.reduce((a, x) => a + x.r.mv.words.length, 0);
+  $('board').innerHTML = `
+    <div class="now"><span class="big">${esc(name)}</span><span>선수 ${st.hist.length % 2 + 1} 차례 · 낼 수 있는 단어 ${words}개 (${n}칸)</span></div>
+    <div class="verdict ${vd[0]}">${esc(vd[1])}</div>
+    <div class="bar" aria-hidden="true"><i style="width:${n ? Math.round(100 * nDone / n) : 100}%"></i></div>
+    <p class="status">${n ? `계산 ${nDone}/${n}` : ''}</p>
+    <div id="moves">${rows.map(({ r, v }) => moveRow(r, v)).join('')}</div>`;
+}
+
+function moveRow(row, v) {
+  const r = row.res;
+  let info = '';
+  if (r && r.result === 'win' && r.best >= 0) {
+    const reply = M.groupWords[r.best].filter(w => !row.used.has(w));
+    if (reply.length) info = `상대가 이기는 응수: ${reply.slice(0, 8).map(esc).join(', ')}${reply.length > 8 ? ' 외' : ''}`;
+  } else if (r && r.result === 'unknown') info = `pn ${fmt(r.dn)} · dn ${fmt(r.pn)} (두는 쪽 기준)`;
+  if (r && r.result !== 'unknown') info += `${info ? ' · ' : ''}${Number(r.seconds).toFixed(3)}초${r.verified ? ' · 증명서 확인' : r.proofError ? ' · 증명서 실패: ' + esc(r.proofError) : ''}`;
+  if (row.state === 'err') info = '오류: ' + esc(row.err || '');
+  return `<div class="mv"><div class="badge ${v.cls}">${esc(v.t)}<small>${esc(v.s)}</small></div><div>
+    <div class="words">${row.mv.words.map(w => `<button data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>
+    ${info ? `<div class="info">${info}</div>` : ''}</div></div>`;
+}
+
+// ---------------------------------------------------------------- removed words
+function applyRemoved(text, quiet) {
+  const toks = [...new Set(text.split(/[\s,，、]+/).filter(Boolean))];
+  const ok = toks.filter(w => M.has(w)), bad = toks.filter(w => !M.has(w));
+  st.removed = ok;
+  const cut = st.hist.findIndex(w => ok.includes(w)), cutWord = cut >= 0 ? st.hist[cut] : '';
+  let msg = `적용: 목록에 있는 단어 ${ok.length}개를 쓴 단어로 계산합니다.`;
+  if (bad.length) msg += ` 목록에 없는 단어 ${bad.length}개는 무시: ${bad.slice(0, 12).join(' ')}${bad.length > 12 ? ' …' : ''}`;
+  if (cut >= 0) { st.hist = st.hist.slice(0, cut); msg += ` 수순의 '${cutWord}'부터는 지웠습니다.`; }
+  if (st.init) { const v = (() => { try { return M.vertexOf(st.init); } catch (e) { return -1; } })(); if (v < 0) st.init = null; }
+  $('rmst').textContent = quiet && !ok.length && !bad.length ? '' : msg;
+  store.set('removed', text);
+  renderSyl(); analyze();
+}
+
+// ---------------------------------------------------------------- start
+async function boot() {
+  try {
+    if (typeof WebAssembly !== 'object') throw new Error('이 브라우저는 WebAssembly를 지원하지 않습니다.');
+    const [dict, syl] = await Promise.all([fetch(BASE + 'words_2280.txt').then(r => r.text()), fetch(BASE + 'syllables_255.txt').then(r => r.text())]);
+    M = new Model(dict); SYL = syl.split(/\s+/).filter(Boolean);
+    const hc = Math.max(1, Math.min(8, navigator.hardwareConcurrency || 2));
+    $('sec').innerHTML = [0.5, 1, 2, 3, 5, 10, 30, 60].map(s => `<option value="${s}">${s}초</option>`).join('');
+    $('wk').innerHTML = Array.from({ length: hc }, (_, i) => `<option value="${i + 1}">${i + 1}개</option>`).join('');
+    $('sec').value = String(store.get('sec', 1)); if (!$('sec').value) $('sec').value = '1';
+    $('wk').value = String(Math.min(hc, store.get('wk', Math.min(3, Math.max(1, hc - 1)))));
+    $('tt').value = String(store.get('tt', 64)); if (!$('tt').value) $('tt').value = '64';
+    $('rm').value = store.get('removed', '');
+    renderSyl();
+    $('boot').textContent = '계산기 준비 중…';
+    await pool.start(+$('wk').value);
+    $('boot').textContent = `준비됨 · 단어 ${fmt(M.words.length)}개, 음절 ${SYL.length}개 · 계산기 ${pool.mode === 'inline' ? '1개 (이 화면에서 직접 실행, 계산하는 동안 화면이 멈출 수 있음)' : pool.slots.length + '개'}`;
+    if ($('rm').value.trim()) applyRemoved($('rm').value, true);
+  } catch (e) {
+    $('boot').textContent = '계산기를 불러오지 못했습니다: ' + (e && e.message || e);
+  }
+}
+
+$('syl').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b) return; st.init = b.dataset.s; st.hist = []; renderSyl(); analyze(); if (matchMedia('(max-width:900px)').matches) $('game').scrollIntoView({ behavior: 'smooth' }); });
+$('sylq').addEventListener('input', renderSyl);
+$('game').addEventListener('click', e => {
+  const w = e.target.closest('button[data-w]'); if (w) return play(w.dataset.w);
+  const p = e.target.closest('button[data-ply]'); if (p) { st.hist = st.hist.slice(0, +p.dataset.ply); return analyze(); }
+  if (e.target.closest('#undo')) { st.hist.pop(); analyze(); }
+});
+$('go').onclick = () => analyze('go');
+$('stop').onclick = () => { st.gen++; pool.cancel().then(render); };
+$('sec').onchange = () => store.set('sec', +$('sec').value);
+$('tt').onchange = () => store.set('tt', +$('tt').value);
+$('wk').onchange = async () => { store.set('wk', +$('wk').value); await pool.cancel(); await pool.start(+$('wk').value); analyze(); };
+$('rmok').onclick = () => applyRemoved($('rm').value);
+$('rmclr').onclick = () => { $('rm').value = ''; applyRemoved(''); };
+boot();
+}
+</script>
