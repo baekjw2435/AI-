@@ -1,0 +1,485 @@
+[
+ {
+  "name": "m20_면_면벨벳",
+  "at": "벳",
+  "static": -1,
+  "core_words": 2241,
+  "result": "unknown",
+  "seconds": 30.000236
+ },
+ {
+  "name": "m20_면_면긍",
+  "at": "긍",
+  "static": -1,
+  "core_words": 2241,
+  "result": "unknown",
+  "seconds": 30.00202
+ },
+ {
+  "name": "m20_면_면겅",
+  "at": "겅",
+  "static": -1,
+  "core_words": 2241,
+  "result": "unknown",
+  "seconds": 30.001349
+ },
+ {
+  "name": "m20_면_면억",
+  "at": "억",
+  "static": -1,
+  "core_words": 2241,
+  "result": "unknown",
+  "seconds": 30.002285
+ },
+ {
+  "name": "m20_면_면사포구름",
+  "at": "늠",
+  "static": -1,
+  "core_words": 2241,
+  "result": "unknown",
+  "seconds": 30.001397
+ },
+ {
+  "name": "m20_면_면역첩",
+  "at": "첩",
+  "static": -1,
+  "core_words": 2241,
+  "result": "unknown",
+  "seconds": 30.005558
+ },
+ {
+  "name": "m20_면_면착",
+  "at": "착",
+  "static": -1,
+  "core_words": 2241,
+  "result": "win",
+  "seconds": 0.001009,
+  "verified": true,
+  "proof_sha256": "1fe30b403990c9f54acdde7cb981a8cab5be333d41d1457860aa1a56f942ef59",
+  "proof_nodes": 16,
+  "winning_words": [
+   "착즙"
+  ]
+ },
+ {
+  "name": "m20_면_면플란넬",
+  "at": "넬",
+  "static": -1,
+  "core_words": 2241,
+  "result": "win",
+  "seconds": 0.00044,
+  "verified": true,
+  "proof_sha256": "a790f4fe4489206e637d343419d4370071591be7c7f4f152aa4fc18566667b9a",
+  "proof_nodes": 3,
+  "winning_words": [
+   "넬슨"
+  ]
+ },
+ {
+  "name": "m20_면_면접시험",
+  "at": "험",
+  "static": -1,
+  "core_words": 2241,
+  "result": "unknown",
+  "seconds": 30.001233
+ },
+ {
+  "name": "m20_면_면쟁",
+  "at": "쟁",
+  "static": -1,
+  "core_words": 2241,
+  "result": "unknown",
+  "seconds": 30.006574
+ },
+ {
+  "name": "m20_면_면형",
+  "at": "형",
+  "static": -1,
+  "core_words": 2243,
+  "result": "unknown",
+  "seconds": 30.000224
+ },
+ {
+  "name": "m20_면_면흉",
+  "at": "흉",
+  "static": -1,
+  "core_words": 2241,
+  "result": "win",
+  "seconds": 19.382072,
+  "verified": true,
+  "proof_sha256": "ff701f6089b139f78a24a86e6d7e6867bdcee5a51762ed2fa3a3c37173e45a34",
+  "proof_nodes": 42837,
+  "winning_words": [
+   "흉형"
+  ]
+ },
+ {
+  "name": "m20_면_면회객",
+  "at": "객",
+  "static": -1,
+  "core_words": 2241,
+  "result": "unknown",
+  "seconds": 30.001623
+ },
+ {
+  "name": "m20_면_면혜",
+  "at": "혜",
+  "static": -1,
+  "core_words": 2241,
+  "result": "unknown",
+  "seconds": 30.001956
+ },
+ {
+  "name": "m22_쩍_쩍쩍",
+  "at": "쩍",
+  "static": -1,
+  "core_words": 2239,
+  "result": "unknown",
+  "seconds": 30.00401
+ },
+ {
+  "name": "m22_쩍_쩍하면",
+  "at": "면",
+  "static": -1,
+  "core_words": 2234,
+  "result": "unknown",
+  "seconds": 30.002879
+ },
+ {
+  "name": "m24_면_면겅",
+  "at": "겅",
+  "static": -1,
+  "core_words": 2175,
+  "result": "unknown",
+  "seconds": 30.000193
+ },
+ {
+  "name": "m24_면_면긍",
+  "at": "긍",
+  "static": -1,
+  "core_words": 2175,
+  "result": "win",
+  "seconds": 18.969103,
+  "verified": true,
+  "proof_sha256": "9d0f22608373c0cd30b2d5cb0c4cf5794edc14373a5b53ce2f92ad5cfbfdbc26",
+  "proof_nodes": 41837,
+  "winning_words": [
+   "긍긍"
+  ]
+ },
+ {
+  "name": "m24_면_면벨벳",
+  "at": "벳",
+  "static": -1,
+  "core_words": 2175,
+  "result": "unknown",
+  "seconds": 30.001615
+ },
+ {
+  "name": "m24_면_면억",
+  "at": "억",
+  "static": -1,
+  "core_words": 2175,
+  "result": "unknown",
+  "seconds": 30.001036
+ },
+ {
+  "name": "m24_면_면역첩",
+  "at": "첩",
+  "static": -1,
+  "core_words": 2175,
+  "result": "win",
+  "seconds": 23.244264,
+  "verified": true,
+  "proof_sha256": "3d25076697d9963fa0b81e75559e1a043e46532f19270bb4d366d79e6e45728c",
+  "proof_nodes": 56242,
+  "winning_words": [
+   "첩첩"
+  ]
+ },
+ {
+  "name": "m24_면_면착",
+  "at": "착",
+  "static": -1,
+  "core_words": 2175,
+  "result": "win",
+  "seconds": 0.001648,
+  "verified": true,
+  "proof_sha256": "2cf05a48e6b93949ce52b750bd0655044db827955117e04e8f794f87ba01714c",
+  "proof_nodes": 7,
+  "winning_words": [
+   "착샷"
+  ]
+ },
+ {
+  "name": "m24_면_면플란넬",
+  "at": "넬",
+  "static": -1,
+  "core_words": 2175,
+  "result": "win",
+  "seconds": 0.000512,
+  "verified": true,
+  "proof_sha256": "a790f4fe4489206e637d343419d4370071591be7c7f4f152aa4fc18566667b9a",
+  "proof_nodes": 3,
+  "winning_words": [
+   "넬슨"
+  ]
+ },
+ {
+  "name": "m24_면_면쟁",
+  "at": "쟁",
+  "static": -1,
+  "core_words": 2175,
+  "result": "unknown",
+  "seconds": 30.000812
+ },
+ {
+  "name": "m24_면_면접시험",
+  "at": "험",
+  "static": -1,
+  "core_words": 2175,
+  "result": "unknown",
+  "seconds": 30.000941
+ },
+ {
+  "name": "m24_면_면회객",
+  "at": "객",
+  "static": -1,
+  "core_words": 2175,
+  "result": "win",
+  "seconds": 18.334745,
+  "verified": true,
+  "proof_sha256": "aed689098de84b95eeef208d03f26ce0aba232a7480a729c4157bc5cfc7a29a2",
+  "proof_nodes": 26361,
+  "winning_words": [
+   "객체형"
+  ]
+ },
+ {
+  "name": "m24_면_면형",
+  "at": "형",
+  "static": -1,
+  "core_words": 2177,
+  "result": "unknown",
+  "seconds": 30.005767
+ },
+ {
+  "name": "m24_면_면혜",
+  "at": "혜",
+  "static": -1,
+  "core_words": 2175,
+  "result": "unknown",
+  "seconds": 30.000312
+ },
+ {
+  "name": "m26_첩_첩섭",
+  "at": "섭",
+  "static": -1,
+  "core_words": 2173,
+  "result": "win",
+  "seconds": 7.652657,
+  "verified": true,
+  "proof_sha256": "8e55fa348ed1f7e6647b10c9354b825cbe4c0a71b30901769ba9fa6647d628be",
+  "proof_nodes": 28995,
+  "winning_words": [
+   "섭섭"
+  ]
+ },
+ {
+  "name": "m26_첩_첩운",
+  "at": "운",
+  "static": -1,
+  "core_words": 2173,
+  "result": "win",
+  "seconds": 0.001209,
+  "verified": true,
+  "proof_sha256": "8c52826973a37c8062216db08bbaaa61972e7d992f20cc5907737c93db1e3dff",
+  "proof_nodes": 8,
+  "winning_words": [
+   "운동템"
+  ]
+ },
+ {
+  "name": "m24_면_면흉",
+  "at": "흉",
+  "static": -1,
+  "core_words": 2175,
+  "result": "win",
+  "seconds": 10.760313,
+  "verified": true,
+  "proof_sha256": "a832422d1d6df2b375d86713ae3e8933ed29b6fa0e594b2b4dc38703d9bb50e1",
+  "proof_nodes": 23911,
+  "winning_words": [
+   "흉형"
+  ]
+ },
+ {
+  "name": "m26_첩_첩혈쌍웅",
+  "at": "웅",
+  "static": -1,
+  "core_words": 2173,
+  "result": "win",
+  "seconds": 0.001308,
+  "verified": true,
+  "proof_sha256": "47bab7852f67e39486e09ac29248e77a088fd8cdf81a6b13a49b5a9e65e17707",
+  "proof_nodes": 21,
+  "winning_words": [
+   "웅굉"
+  ]
+ },
+ {
+  "name": "m28_섭_섭몽득",
+  "at": "득",
+  "static": -1,
+  "core_words": 2171,
+  "result": "win",
+  "seconds": 0.001512,
+  "verified": true,
+  "proof_sha256": "c42281e6192e6a0bd0e47eec6c5d16f7fba90dd370afa268418be7b038081008",
+  "proof_nodes": 8,
+  "winning_words": [
+   "득템"
+  ]
+ },
+ {
+  "name": "m28_섭_섭벅",
+  "at": "벅",
+  "static": -1,
+  "core_words": 2171,
+  "result": "win",
+  "seconds": 0.061439,
+  "verified": true,
+  "proof_sha256": "3ed06258c7e0ab310143bf3c1745e8e8ed236aad9798ea4fb07594c52b9a2fcc",
+  "proof_nodes": 695,
+  "winning_words": [
+   "벅벅"
+  ]
+ },
+ {
+  "name": "m28_섭_섭급",
+  "at": "급",
+  "static": -1,
+  "core_words": 2171,
+  "result": "win",
+  "seconds": 1.267677,
+  "verified": true,
+  "proof_sha256": "4b6b3ad69354877f63162e6ba43ab2a25b2cc1982361de61e51a96086fac61c3",
+  "proof_nodes": 3468,
+  "winning_words": [
+   "급수꾼"
+  ]
+ },
+ {
+  "name": "m28_섭_섭육십",
+  "at": "십",
+  "static": -1,
+  "core_words": 2171,
+  "result": "win",
+  "seconds": 0.678474,
+  "verified": true,
+  "proof_sha256": "602b13f37f160f666e20a59a988535e56ee1ba6f606f3bf928c92df2aa6040e4",
+  "proof_nodes": 3106,
+  "winning_words": [
+   "십각형",
+   "십구각형",
+   "십사각형",
+   "십삼각형",
+   "십수형",
+   "십오각형",
+   "십육각형",
+   "십이각형",
+   "십일각형",
+   "십자가형",
+   "십자형",
+   "십칠각형",
+   "십팔각형"
+  ]
+ },
+ {
+  "name": "m28_섭_섭제격",
+  "at": "격",
+  "static": -1,
+  "core_words": 2171,
+  "result": "win",
+  "seconds": 1.176329,
+  "verified": true,
+  "proof_sha256": "638b847d6fec95a9c330156ba519afcbc341da6f71c5ca739b75d3bc1e015a75",
+  "proof_nodes": 3066,
+  "winning_words": [
+   "격자형"
+  ]
+ },
+ {
+  "name": "m28_섭_섭죽",
+  "at": "죽",
+  "static": -1,
+  "core_words": 2171,
+  "result": "win",
+  "seconds": 0.000404,
+  "verified": true,
+  "proof_sha256": "30021509b11b8d84983e307cb7958d928f9f2ba12b65942e9725bacdf86faa35",
+  "proof_nodes": 3,
+  "winning_words": [
+   "죽제지름"
+  ]
+ },
+ {
+  "name": "m28_섭_섭행",
+  "at": "행",
+  "static": -1,
+  "core_words": 2171,
+  "result": "win",
+  "seconds": 0.000707,
+  "verified": true,
+  "proof_sha256": "e1e0701b34d9bedec7a2ca46a995693f015465457e4f1ed706aadc1e562ce39a",
+  "proof_nodes": 3,
+  "winning_words": [
+   "행성별구름"
+  ]
+ },
+ {
+  "name": "m28_섭_섭벽",
+  "at": "벽",
+  "static": -1,
+  "core_words": 2171,
+  "result": "win",
+  "seconds": 4.34965,
+  "verified": true,
+  "proof_sha256": "73507a29fe6a18660fbf6cb2ca0f4e4a6a578803f69d5533a322efa3f8ecad34",
+  "proof_nodes": 17411,
+  "winning_words": [
+   "벽면",
+   "벽사가면",
+   "벽정면",
+   "벽진면"
+  ]
+ },
+ {
+  "name": "m26_첩_첩시꽂",
+  "at": "꽂",
+  "static": -1,
+  "core_words": 2173,
+  "result": "win",
+  "seconds": 10.236544,
+  "verified": true,
+  "proof_sha256": "eba0a612a4a19bf2301acf11d6afb2385dd32b60c3c72a2b02e5dbb38cd29ecd",
+  "proof_nodes": 28885,
+  "winning_words": [
+   "꽂을땜"
+  ]
+ },
+ {
+  "name": "m28_섭_섭험",
+  "at": "험",
+  "static": -1,
+  "core_words": 2171,
+  "result": "win",
+  "seconds": 2.483283,
+  "verified": true,
+  "proof_sha256": "e50042d30a268857053182e7ffef7a5fb3bee81e99b32a9225e07e4c26f789b6",
+  "proof_nodes": 3799,
+  "winning_words": [
+   "험담꾼"
+  ]
+ }
+]

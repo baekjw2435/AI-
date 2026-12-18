@@ -1,0 +1,608 @@
+[
+ {
+  "name": "m02_칭_칭겅",
+  "at": "겅",
+  "static": -1,
+  "core_words": 2259,
+  "result": "unknown",
+  "seconds": 10.000069
+ },
+ {
+  "name": "m02_칭_칭격",
+  "at": "격",
+  "static": -1,
+  "core_words": 2259,
+  "result": "unknown",
+  "seconds": 10.003152
+ },
+ {
+  "name": "m02_칭_칭굉",
+  "at": "굉",
+  "static": -1,
+  "core_words": 2259,
+  "result": "unknown",
+  "seconds": 10.002124
+ },
+ {
+  "name": "m02_칭_칭덕",
+  "at": "덕",
+  "static": -1,
+  "core_words": 2259,
+  "result": "unknown",
+  "seconds": 10.003135
+ },
+ {
+  "name": "m02_칭_칭웅",
+  "at": "웅",
+  "static": -1,
+  "core_words": 2259,
+  "result": "unknown",
+  "seconds": 10.000516
+ },
+ {
+  "name": "m02_칭_칭칭",
+  "at": "칭",
+  "static": -1,
+  "core_words": 2259,
+  "result": "unknown",
+  "seconds": 10.003606
+ },
+ {
+  "name": "m04_굉_굉규",
+  "at": "규",
+  "static": -1,
+  "core_words": 2257,
+  "result": "win",
+  "seconds": 0.000464,
+  "verified": true,
+  "proof_sha256": "21bd30e4ac6a4bcd57ba1fda8f9d538aa141d46329b4cb6d219ec697097d32f0",
+  "proof_nodes": 3,
+  "winning_words": [
+   "규슨"
+  ]
+ },
+ {
+  "name": "m04_굉_굉굉",
+  "at": "굉",
+  "static": -1,
+  "core_words": 2257,
+  "result": "unknown",
+  "seconds": 10.000145
+ },
+ {
+  "name": "m02_칭_칭탁",
+  "at": "탁",
+  "static": -1,
+  "core_words": 2259,
+  "result": "unknown",
+  "seconds": 10.001063
+ },
+ {
+  "name": "m04_굉_굉젖",
+  "at": "젖",
+  "static": -1,
+  "core_words": 2257,
+  "result": "unknown",
+  "seconds": 10.003674
+ },
+ {
+  "name": "m04_굉_굉창",
+  "at": "창",
+  "static": -1,
+  "core_words": 2257,
+  "result": "unknown",
+  "seconds": 10.000104
+ },
+ {
+  "name": "m04_굉_굉주교착",
+  "at": "착",
+  "static": -1,
+  "core_words": 2257,
+  "result": "unknown",
+  "seconds": 10.003176
+ },
+ {
+  "name": "m04_굉_굉홍",
+  "at": "홍",
+  "static": -1,
+  "core_words": 2257,
+  "result": "unknown",
+  "seconds": 10.001841
+ },
+ {
+  "name": "m04_굉_굉확",
+  "at": "확",
+  "static": -1,
+  "core_words": 2257,
+  "result": "unknown",
+  "seconds": 10.003147
+ },
+ {
+  "name": "m06_확_확락",
+  "at": "낙/락",
+  "static": -1,
+  "core_words": 2255,
+  "result": "unknown",
+  "seconds": 10.002141
+ },
+ {
+  "name": "m06_확_확삭",
+  "at": "삭",
+  "static": -1,
+  "core_words": 2255,
+  "result": "unknown",
+  "seconds": 10.000877
+ },
+ {
+  "name": "m06_확_확산면",
+  "at": "면",
+  "static": -1,
+  "core_words": 2255,
+  "result": "unknown",
+  "seconds": 10.000901
+ },
+ {
+  "name": "m06_확_확장형",
+  "at": "형",
+  "static": -1,
+  "core_words": 2255,
+  "result": "unknown",
+  "seconds": 10.003938
+ },
+ {
+  "name": "m06_확_확청",
+  "at": "청",
+  "static": -1,
+  "core_words": 2255,
+  "result": "unknown",
+  "seconds": 10.002286
+ },
+ {
+  "name": "m06_확_확행",
+  "at": "행",
+  "static": -1,
+  "core_words": 2255,
+  "result": "unknown",
+  "seconds": 10.000874
+ },
+ {
+  "name": "m06_확_확확",
+  "at": "확",
+  "static": -1,
+  "core_words": 2255,
+  "result": "unknown",
+  "seconds": 10.000512
+ },
+ {
+  "name": "m06_확_확효",
+  "at": "효",
+  "static": -1,
+  "core_words": 2255,
+  "result": "unknown",
+  "seconds": 10.001441
+ },
+ {
+  "name": "m08_면_면겅",
+  "at": "겅",
+  "static": -1,
+  "core_words": 2253,
+  "result": "unknown",
+  "seconds": 10.000293
+ },
+ {
+  "name": "m08_면_면긍",
+  "at": "긍",
+  "static": -1,
+  "core_words": 2253,
+  "result": "unknown",
+  "seconds": 10.002335
+ },
+ {
+  "name": "m08_면_면벚",
+  "at": "벚",
+  "static": -1,
+  "core_words": 2253,
+  "result": "unknown",
+  "seconds": 10.002988
+ },
+ {
+  "name": "m08_면_면벨벳",
+  "at": "벳",
+  "static": -1,
+  "core_words": 2253,
+  "result": "unknown",
+  "seconds": 10.002207
+ },
+ {
+  "name": "m08_면_면사포구름",
+  "at": "늠",
+  "static": -1,
+  "core_words": 2253,
+  "result": "unknown",
+  "seconds": 10.002716
+ },
+ {
+  "name": "m08_면_면억",
+  "at": "억",
+  "static": -1,
+  "core_words": 2253,
+  "result": "unknown",
+  "seconds": 10.001575
+ },
+ {
+  "name": "m08_면_면역첩",
+  "at": "첩",
+  "static": -1,
+  "core_words": 2253,
+  "result": "unknown",
+  "seconds": 10.000563
+ },
+ {
+  "name": "m08_면_면쟁",
+  "at": "쟁",
+  "static": -1,
+  "core_words": 2253,
+  "result": "unknown",
+  "seconds": 10.003162
+ },
+ {
+  "name": "m08_면_면접시험",
+  "at": "험",
+  "static": -1,
+  "core_words": 2253,
+  "result": "unknown",
+  "seconds": 10.000754
+ },
+ {
+  "name": "m08_면_면플란넬",
+  "at": "넬",
+  "static": -1,
+  "core_words": 2253,
+  "result": "win",
+  "seconds": 0.000469,
+  "verified": true,
+  "proof_sha256": "d3c9dd5e920e36aa22514745c87a979d10e83e48de9ef34688f37a17a9854f82",
+  "proof_nodes": 3,
+  "winning_words": [
+   "넬슨"
+  ]
+ },
+ {
+  "name": "m08_면_면착",
+  "at": "착",
+  "static": -1,
+  "core_words": 2253,
+  "result": "unknown",
+  "seconds": 10.002336
+ },
+ {
+  "name": "m08_면_면혜",
+  "at": "혜",
+  "static": -1,
+  "core_words": 2253,
+  "result": "unknown",
+  "seconds": 10.002237
+ },
+ {
+  "name": "m08_면_면회객",
+  "at": "객",
+  "static": -1,
+  "core_words": 2253,
+  "result": "unknown",
+  "seconds": 10.00197
+ },
+ {
+  "name": "m08_면_면흉",
+  "at": "흉",
+  "static": -1,
+  "core_words": 2253,
+  "result": "unknown",
+  "seconds": 10.000755
+ },
+ {
+  "name": "m10_잎_잎덧거름",
+  "at": "늠",
+  "static": -1,
+  "core_words": 2251,
+  "result": "unknown",
+  "seconds": 10.003576
+ },
+ {
+  "name": "m10_잎_잎밑",
+  "at": "밑",
+  "static": -1,
+  "core_words": 2251,
+  "result": "unknown",
+  "seconds": 10.002448
+ },
+ {
+  "name": "m10_잎_잎삭",
+  "at": "삭",
+  "static": -1,
+  "core_words": 2251,
+  "result": "unknown",
+  "seconds": 10.003153
+ },
+ {
+  "name": "m10_잎_잎숟가락",
+  "at": "낙/락",
+  "static": -1,
+  "core_words": 2251,
+  "result": "unknown",
+  "seconds": 10.002423
+ },
+ {
+  "name": "m10_잎_잎자욱",
+  "at": "욱",
+  "static": -1,
+  "core_words": 2251,
+  "result": "unknown",
+  "seconds": 10.003051
+ },
+ {
+  "name": "m10_잎_잎점무늬",
+  "at": "늬",
+  "static": -1,
+  "core_words": 2251,
+  "result": "unknown",
+  "seconds": 10.000965
+ },
+ {
+  "name": "m10_잎_잎혀",
+  "at": "혀",
+  "static": -1,
+  "core_words": 2251,
+  "result": "unknown",
+  "seconds": 10.003936
+ },
+ {
+  "name": "m12_늠_늠균",
+  "at": "균",
+  "static": -1,
+  "core_words": 2249,
+  "result": "unknown",
+  "seconds": 10.000378
+ },
+ {
+  "name": "m12_늠_늠급",
+  "at": "급",
+  "static": -1,
+  "core_words": 2249,
+  "result": "unknown",
+  "seconds": 10.004672
+ },
+ {
+  "name": "m12_늠_늠쩍",
+  "at": "쩍",
+  "static": -1,
+  "core_words": 2249,
+  "result": "unknown",
+  "seconds": 10.001287
+ },
+ {
+  "name": "m14_균_균류학",
+  "at": "학",
+  "static": -1,
+  "core_words": 2247,
+  "result": "win",
+  "seconds": 0.001207,
+  "verified": true,
+  "proof_sha256": "cb9fd96bb0763b2ac8614c51bcb469afccbf796495dffb3a9ed029fd4f82bfe0",
+  "proof_nodes": 16,
+  "winning_words": [
+   "학뜀"
+  ]
+ },
+ {
+  "name": "m14_균_균락",
+  "at": "낙/락",
+  "static": -1,
+  "core_words": 2247,
+  "result": "unknown",
+  "seconds": 10.000713
+ },
+ {
+  "name": "m14_균_균역청",
+  "at": "청",
+  "static": -1,
+  "core_words": 2247,
+  "result": "win",
+  "seconds": 0.000948,
+  "verified": true,
+  "proof_sha256": "4a04814ee60b8382deb76241a14c48a92e3323d1d374f5bc474350df3a03fa6e",
+  "proof_nodes": 14,
+  "winning_words": [
+   "청비름"
+  ]
+ },
+ {
+  "name": "m14_균_균질빛",
+  "at": "빛",
+  "static": -1,
+  "core_words": 2247,
+  "result": "win",
+  "seconds": 0.000751,
+  "verified": true,
+  "proof_sha256": "51f681297d7cc65352ae40bae4dcfb7a502de931ebde208281eaf6886c4a76c0",
+  "proof_nodes": 14,
+  "winning_words": [
+   "빛꺾임기름",
+   "빛흐름"
+  ]
+ },
+ {
+  "name": "m14_균_균핵",
+  "at": "핵",
+  "static": -1,
+  "core_words": 2247,
+  "result": "win",
+  "seconds": 0.001582,
+  "verified": true,
+  "proof_sha256": "c621de119963ccc4c0a4d9e7e3d6cc3356ea223df9a76aec51edc5e907eca9bc",
+  "proof_nodes": 14,
+  "winning_words": [
+   "핵소름"
+  ]
+ },
+ {
+  "name": "m14_균_균륜",
+  "at": "륜/윤",
+  "static": -1,
+  "core_words": 2247,
+  "result": "unknown",
+  "seconds": 10.002074
+ },
+ {
+  "name": "m14_균_균탁",
+  "at": "탁",
+  "static": -1,
+  "core_words": 2247,
+  "result": "unknown",
+  "seconds": 10.003272
+ },
+ {
+  "name": "m14_균_균현",
+  "at": "현",
+  "static": -1,
+  "core_words": 2247,
+  "result": "unknown",
+  "seconds": 10.000762
+ },
+ {
+  "name": "m14_균_균형형",
+  "at": "형",
+  "static": -1,
+  "core_words": 2247,
+  "result": "unknown",
+  "seconds": 10.003079
+ },
+ {
+  "name": "m16_긍_긍긍",
+  "at": "긍",
+  "static": -1,
+  "core_words": 2245,
+  "result": "unknown",
+  "seconds": 10.001477
+ },
+ {
+  "name": "m16_긍_긍낙",
+  "at": "낙",
+  "static": -1,
+  "core_words": 2245,
+  "result": "unknown",
+  "seconds": 10.003898
+ },
+ {
+  "name": "m18_형_형개이삭",
+  "at": "삭",
+  "static": -1,
+  "core_words": 2243,
+  "result": "win",
+  "seconds": 0.000597,
+  "verified": true,
+  "proof_sha256": "70cd091cdff841d653a0b5403e1982db0d009fe5f8ab66adb83ce7768d5f6962",
+  "proof_nodes": 14,
+  "winning_words": [
+   "삭름"
+  ]
+ },
+ {
+  "name": "m18_형_형광빛",
+  "at": "빛",
+  "static": -1,
+  "core_words": 2243,
+  "result": "win",
+  "seconds": 0.000956,
+  "verified": true,
+  "proof_sha256": "51f681297d7cc65352ae40bae4dcfb7a502de931ebde208281eaf6886c4a76c0",
+  "proof_nodes": 14,
+  "winning_words": [
+   "빛꺾임기름",
+   "빛흐름"
+  ]
+ },
+ {
+  "name": "m16_긍_긍척",
+  "at": "척",
+  "static": -1,
+  "core_words": 2245,
+  "result": "unknown",
+  "seconds": 10.000191
+ },
+ {
+  "name": "m16_긍_긍휼",
+  "at": "휼",
+  "static": -1,
+  "core_words": 2245,
+  "result": "unknown",
+  "seconds": 10.001016
+ },
+ {
+  "name": "m18_형_형상적뜻",
+  "at": "뜻",
+  "static": -1,
+  "core_words": 2243,
+  "result": "unknown",
+  "seconds": 10.000577
+ },
+ {
+  "name": "m18_형_형식학",
+  "at": "학",
+  "static": -1,
+  "core_words": 2243,
+  "result": "win",
+  "seconds": 0.000683,
+  "verified": true,
+  "proof_sha256": "cb9fd96bb0763b2ac8614c51bcb469afccbf796495dffb3a9ed029fd4f82bfe0",
+  "proof_nodes": 16,
+  "winning_words": [
+   "학뜀"
+  ]
+ },
+ {
+  "name": "m18_형_형성면",
+  "at": "면",
+  "static": -1,
+  "core_words": 2243,
+  "result": "unknown",
+  "seconds": 10.001882
+ },
+ {
+  "name": "m18_형_형틀",
+  "at": "틀",
+  "static": -1,
+  "core_words": 2243,
+  "result": "win",
+  "seconds": 0.00104,
+  "verified": true,
+  "proof_sha256": "6ef82e322e0b628e08a53491f54d6d6c6f362d409f84c8dac0ac08112126197d",
+  "proof_nodes": 14,
+  "winning_words": [
+   "틀기름"
+  ]
+ },
+ {
+  "name": "m18_형_형식시험",
+  "at": "험",
+  "static": -1,
+  "core_words": 2243,
+  "result": "unknown",
+  "seconds": 10.003993
+ },
+ {
+  "name": "m18_형_형촉",
+  "at": "촉",
+  "static": -1,
+  "core_words": 2243,
+  "result": "unknown",
+  "seconds": 10.002138
+ },
+ {
+  "name": "m18_형_형형",
+  "at": "형",
+  "static": -1,
+  "core_words": 2243,
+  "result": "unknown",
+  "seconds": 10.003407
+ }
+]
