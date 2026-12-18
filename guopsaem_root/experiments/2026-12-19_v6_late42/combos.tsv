@@ -1,0 +1,40 @@
+첩섭	--wpn 1 --init 3	win	1.37	795488
+첩섭	--wpn 1 --init 3 --eps 0.5	win	0.48	235098
+첩섭	--wpn 1 --init 3 --eps 1	win	20.93	17242305
+첩섭	--init 3 --eps 1	win	1.56	707035
+첩섭	--init 4	win	3.56	1455788
+첩섭	--wpn 1 --init 4	win	0.79	391498
+첩섭	--init 3 --init-div 8	win	2.15	849522
+첩섭	--init 3 --init-div 4	win	1.93	790529
+섭벽	--wpn 1 --init 3	win	0.41	206337
+섭벽	--wpn 1 --init 3 --eps 0.5	win	0.3	144707
+섭벽	--wpn 1 --init 3 --eps 1	unknown	30.0	25418752
+섭벽	--init 3 --eps 1	win	0.74	309208
+섭벽	--init 4	win	1.22	499563
+섭벽	--wpn 1 --init 4	win	0.48	231887
+섭벽	--init 3 --init-div 8	win	0.66	270936
+섭벽	--init 3 --init-div 4	win	0.79	314042
+면역첩	--wpn 1 --init 3	unknown	30.0	21681152
+면역첩	--wpn 1 --init 3 --eps 0.5	win	14.57	12701732
+면역첩	--wpn 1 --init 3 --eps 1	unknown	30.0	23283712
+면역첩	--init 3 --eps 1	win	9.18	3933824
+면역첩	--init 4	win	13.26	5161044
+면역첩	--wpn 1 --init 4	win	6.19	2833197
+면역첩	--init 3 --init-div 8	win	10.0	3597788
+면역첩	--init 3 --init-div 4	win	8.99	3319718
+면흉	--wpn 1 --init 3	unknown	30.0	24118272
+면흉	--wpn 1 --init 3 --eps 0.5	unknown	30.0	19094528
+면흉	--wpn 1 --init 3 --eps 1	unknown	30.0	19043328
+면흉	--init 3 --eps 1	win	4.86	1921728
+면흉	--init 4	win	4.53	1640500
+면흉	--wpn 1 --init 4	win	6.78	3623588
+면흉	--init 3 --init-div 8	win	2.92	968341
+면흉	--init 3 --init-div 4	win	3.54	1257226
+면회객	--wpn 1 --init 3	unknown	30.0	20628480
+면회객	--wpn 1 --init 3 --eps 0.5	unknown	30.0	20424704
+면회객	--wpn 1 --init 3 --eps 1	unknown	30.0	18549760
+면회객	--init 3 --eps 1	win	3.29	1320582
+면회객	--init 4	win	10.85	4185439
+면회객	--wpn 1 --init 4	unknown	30.0	14997504
+면회객	--init 3 --init-div 8	win	6.74	2474842
+면회객	--init 3 --init-div 4	win	6.04	2294480
