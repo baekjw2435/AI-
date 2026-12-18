@@ -3422,6 +3422,26 @@
    },
    "position_sha256": "837681c66fba2f08a0abdabc4c22682250a00d822d21277e8b54d5958811f3d5",
    "input_sha256": "ff59039dc7c10eb8512017d6a8812943f97d23ccc2973089afc982e05ba5e0ec"
+  },
+  {
+   "release_tag": "guop2280-states-2026-12-18-w606-men-3h",
+   "asset": "b3dfc2f6e114c494ad8244c7c0591f4ecbebf7f64f5d47c0bc4d949cedbf80a1.tt.gz",
+   "url": "https://github.com/baekjw2435/AI-/releases/download/guop2280-states-2026-12-18-w606-men-3h/b3dfc2f6e114c494ad8244c7c0591f4ecbebf7f64f5d47c0bc4d949cedbf80a1.tt.gz",
+   "gz_sha256": "b3dfc2f6e114c494ad8244c7c0591f4ecbebf7f64f5d47c0bc4d949cedbf80a1",
+   "gz_bytes": 195326560,
+   "state_sha256": "a21e133d2495850041babc745625ced9bd8a04b3cb131dea0c37e9ad0a8866b9",
+   "state_bytes": 256000096,
+   "carried_search_seconds": 11400.0,
+   "work_path": "men606/면/state.tt",
+   "note": "606단어 목록(949단어에서 면~낙 순위만 남김) 기본 면 누적 11,400초(600초+3시간) 탐색 상태(미확정). 사전 words_606 sha256 af84d0cfd0af94d8…, source/list_2026-12-18_men_to_nak_88.txt로 다시 만들 수 있음",
+   "staged": "2026-12-18 07:16:16",
+   "uploaded_verified": "2026-12-18 07:18:07",
+   "position": {
+    "initial_syllable": "면",
+    "history": []
+   },
+   "position_sha256": "837681c66fba2f08a0abdabc4c22682250a00d822d21277e8b54d5958811f3d5",
+   "input_sha256": "ff59039dc7c10eb8512017d6a8812943f97d23ccc2973089afc982e05ba5e0ec"
   }
  ]
 }
