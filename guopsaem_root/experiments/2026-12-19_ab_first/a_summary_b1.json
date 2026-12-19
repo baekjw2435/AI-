@@ -1,0 +1,299 @@
+{
+ "V0": {
+  "counts": {
+   "exit_nonzero": 0,
+   "extra_solver_groups": 0,
+   "moves": 562,
+   "gt_?": 423,
+   "gt_L": 137,
+   "solved_search": 41,
+   "verified_search": 41,
+   "verify_failed": 0,
+   "known_recovered": 123,
+   "known_recovered_search_verified": 41,
+   "solved_static": 82,
+   "verified_static": 82,
+   "gt_W": 2,
+   "pos_value_W": 1,
+   "pos_fully_classified": 1
+  },
+  "time_per_position": {
+   "search_seconds": {
+    "sum": 40.556,
+    "median": 1.001,
+    "max": 1.004
+   },
+   "tt_alloc_seconds": {
+    "sum": 0.677,
+    "median": 0.017,
+    "max": 0.022
+   },
+   "emit_seconds": {
+    "sum": 2.872,
+    "median": 0.022,
+    "max": 0.459
+   },
+   "verify_seconds": {
+    "sum": 1.739,
+    "median": 0.011,
+    "max": 0.375
+   },
+   "solver_wall": {
+    "sum": 45.075,
+    "median": 1.057,
+    "max": 1.548
+   },
+   "total_wall": {
+    "sum": 46.814,
+    "median": 1.07,
+    "max": 1.77
+   }
+  },
+  "positions": 42
+ },
+ "V1": {
+  "counts": {
+   "exit_nonzero": 0,
+   "extra_solver_groups": 0,
+   "moves": 562,
+   "gt_?": 423,
+   "gt_L": 137,
+   "solved_search": 42,
+   "verified_search": 42,
+   "verify_failed": 0,
+   "known_recovered": 124,
+   "known_recovered_search_verified": 42,
+   "solved_static": 82,
+   "verified_static": 82,
+   "pos_value_L": 1,
+   "pos_fully_classified": 2,
+   "gt_W": 2,
+   "pos_value_W": 1
+  },
+  "time_per_position": {
+   "search_seconds": {
+    "sum": 40.399,
+    "median": 1.001,
+    "max": 1.003
+   },
+   "tt_alloc_seconds": {
+    "sum": 0.679,
+    "median": 0.016,
+    "max": 0.023
+   },
+   "emit_seconds": {
+    "sum": 3.17,
+    "median": 0.023,
+    "max": 0.532
+   },
+   "verify_seconds": {
+    "sum": 2.103,
+    "median": 0.012,
+    "max": 0.731
+   },
+   "solver_wall": {
+    "sum": 45.222,
+    "median": 1.058,
+    "max": 1.556
+   },
+   "total_wall": {
+    "sum": 47.325,
+    "median": 1.07,
+    "max": 1.794
+   }
+  },
+  "positions": 42
+ },
+ "V2": {
+  "counts": {
+   "exit_nonzero": 0,
+   "extra_solver_groups": 0,
+   "moves": 562,
+   "gt_?": 423,
+   "gt_L": 137,
+   "solved_search": 42,
+   "verified_search": 42,
+   "verify_failed": 0,
+   "known_recovered": 124,
+   "known_recovered_search_verified": 42,
+   "solved_static": 82,
+   "verified_static": 82,
+   "pos_value_L": 1,
+   "pos_fully_classified": 2,
+   "gt_W": 2,
+   "pos_value_W": 1
+  },
+  "time_per_position": {
+   "search_seconds": {
+    "sum": 40.538,
+    "median": 1.001,
+    "max": 1.003
+   },
+   "tt_alloc_seconds": {
+    "sum": 0.681,
+    "median": 0.016,
+    "max": 0.025
+   },
+   "emit_seconds": {
+    "sum": 3.063,
+    "median": 0.023,
+    "max": 0.526
+   },
+   "verify_seconds": {
+    "sum": 2.143,
+    "median": 0.011,
+    "max": 0.78
+   },
+   "solver_wall": {
+    "sum": 45.229,
+    "median": 1.058,
+    "max": 1.566
+   },
+   "total_wall": {
+    "sum": 47.372,
+    "median": 1.072,
+    "max": 1.831
+   }
+  },
+  "positions": 42
+ },
+ "V3": {
+  "counts": {
+   "exit_nonzero": 0,
+   "extra_solver_groups": 0,
+   "moves": 562,
+   "gt_?": 423,
+   "gt_L": 137,
+   "solved_search": 42,
+   "verified_search": 42,
+   "verify_failed": 0,
+   "known_recovered": 124,
+   "known_recovered_search_verified": 42,
+   "solved_static": 82,
+   "verified_static": 82,
+   "pos_value_L": 1,
+   "pos_fully_classified": 2,
+   "gt_W": 2,
+   "pos_value_W": 1
+  },
+  "time_per_position": {
+   "search_seconds": {
+    "sum": 40.239,
+    "median": 1.001,
+    "max": 1.003
+   },
+   "tt_alloc_seconds": {
+    "sum": 0.0,
+    "median": 0.0,
+    "max": 0.0
+   },
+   "emit_seconds": {
+    "sum": 3.132,
+    "median": 0.023,
+    "max": 0.548
+   },
+   "verify_seconds": {
+    "sum": 2.052,
+    "median": 0.011,
+    "max": 0.693
+   },
+   "solver_wall": {
+    "sum": 45.186,
+    "median": 1.058,
+    "max": 1.517
+   },
+   "total_wall": {
+    "sum": 47.238,
+    "median": 1.071,
+    "max": 1.756
+   }
+  },
+  "positions": 42
+ },
+ "V4": {
+  "counts": {
+   "exit_nonzero": 0,
+   "extra_solver_groups": 0,
+   "moves": 562,
+   "gt_?": 423,
+   "gt_L": 137,
+   "solved_search": 42,
+   "verified_search": 42,
+   "verify_failed": 0,
+   "known_recovered": 124,
+   "known_recovered_search_verified": 42,
+   "solved_static": 82,
+   "verified_static": 82,
+   "pos_value_L": 1,
+   "pos_fully_classified": 2,
+   "gt_W": 2,
+   "pos_value_W": 1
+  },
+  "time_per_position": {
+   "search_seconds": {
+    "sum": 40.409,
+    "median": 1.001,
+    "max": 1.004
+   },
+   "tt_alloc_seconds": {
+    "sum": 0.0,
+    "median": 0.0,
+    "max": 0.0
+   },
+   "emit_seconds": {
+    "sum": 3.23,
+    "median": 0.023,
+    "max": 0.611
+   },
+   "verify_seconds": {
+    "sum": 2.13,
+    "median": 0.011,
+    "max": 0.772
+   },
+   "solver_wall": {
+    "sum": 45.471,
+    "median": 1.057,
+    "max": 1.564
+   },
+   "total_wall": {
+    "sum": 47.601,
+    "median": 1.07,
+    "max": 1.801
+   }
+  },
+  "positions": 42
+ },
+ "_by_source": {
+  "V0": {
+   "v1_search_verified": 28,
+   "v1_static_verified": 8,
+   "supp_static_verified": 74,
+   "supp_search_verified": 13
+  },
+  "V1": {
+   "v1_search_verified": 28,
+   "v1_static_verified": 8,
+   "supp_static_verified": 74,
+   "supp_search_verified": 14
+  },
+  "V2": {
+   "v1_search_verified": 28,
+   "v1_static_verified": 8,
+   "supp_static_verified": 74,
+   "supp_search_verified": 14
+  },
+  "V3": {
+   "v1_search_verified": 28,
+   "v1_static_verified": 8,
+   "supp_static_verified": 74,
+   "supp_search_verified": 14
+  },
+  "V4": {
+   "v1_search_verified": 28,
+   "v1_static_verified": 8,
+   "supp_static_verified": 74,
+   "supp_search_verified": 14
+  }
+ },
+ "_newly_confirmed": []
+}
