@@ -40,4 +40,7 @@
 - `level1.jsonl`, `level1_supp.jsonl`: 1단계 결과. 수마다 값, 증명 방법(subproof, static, position_certificate_L), 검증 결과를 적었습니다.
 - `level2.jsonl`, `level2_supp.jsonl`: 2단계 결과. 국면, 값, 깊이, 검증 결과, 수마다 값을 적었습니다.
 - `common.py`, `extract1.py`, `extract1s.py`, `extract2.py`, `extract2g.py`: 만든 과정. 경로는 실행할 때 쓴 작업 폴더 기준입니다.
-- 단독 증명서 묶음(1단계·2단계 전부, 약 51MB)은 GitHub 릴리스 `guop2942-proof-labels-2026-12-19`에 `proof_labels_certs_2026-12-19.tar.gz`로 올렸습니다(SHA-256 `9b56b7b30a96272ee51ad66974dcd004938a5cb62b4b16c85fbe7c50a1e52de5`). 같은 스크립트를 다시 돌리면 내용이 같은 증명서가 다시 만들어집니다(압축 파일의 시각 정보만 다릅니다).
+- 단독 증명서 묶음: `certs/proof_labels_certs_2026-12-19.tar.gz` (46MB, SHA-256 `456918769ef7609ea7c685ba880312a5adc82734e1d0b25984114fc566a2a693`). 1단계·2단계 증명서 4,527개와 국면 파일이 들어 있습니다.
+  - 입력 파일(`in.txt`)은 크기 때문에 뺐습니다. `certs/make_inputs.py`로 국면 파일에서 똑같이 다시 만들 수 있습니다. 다시 만든 입력 4,527개가 원래 입력과 모두 같은 것을 확인했습니다.
+  - 압축을 푼 묶음에서 증명서 2개(가장 큰 것, 가장 작은 것)를 `verify_v4`로 다시 검증해 통과했습니다.
+  - GitHub 릴리스는 이 세션에서 만들 수 없어서 저장소에 넣었습니다.
