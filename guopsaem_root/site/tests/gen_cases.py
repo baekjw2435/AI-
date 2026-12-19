@@ -1,7 +1,7 @@
 import json, random, hashlib, sys
-sys.path.insert(0, '/home/user/AI-/guopsaem_root/verifier_v3')
+sys.path.insert(0, '/home/user/AI-/.work/research/guopsaem_root/verifier_v3')
 from verify_v3 import ModelV3
-m = ModelV3(open('/home/user/AI-/guopsaem_root/words_2280.txt','rb').read(), 2280)
+m = ModelV3(open('/home/user/AI-/.work/research/guopsaem_root/site/words_2942.txt','rb').read(), 2942)
 rnd = random.Random(7); cases = []
 syls = sorted(m.starts)
 for i in range(300):
@@ -18,4 +18,3 @@ for i in range(300):
     cases.append({'pos': pos, 'cur': cur, 'inp': hashlib.sha256(m.numeric_input(cur, cnt)).hexdigest(),
                   'stat': st, 'core': hashlib.sha256(core).hexdigest(), 'nv': len(m.keys), 'ng': len(m.edges)})
 json.dump(cases, open('cases.json', 'w'), ensure_ascii=False)
-print(len(cases), sum(c['stat'] == -1 for c in cases), 'undecided', len(m.keys), len(m.edges))

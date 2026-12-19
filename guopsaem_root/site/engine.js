@@ -10,7 +10,7 @@ self.Engine = (() => {
   async function init(base) {
     if (typeof createSolver === 'undefined') importScripts(base + 'solver.js', base + 'verifier.js');
     const get = p => fetch(base + p).then(r => { if (!r.ok) throw new Error(p + ' ' + r.status); return r.arrayBuffer(); });
-    const [s, v, d] = await Promise.all([get('solver.wasm'), get('verifier.wasm'), get('words_2280.txt')]);
+    const [s, v, d] = await Promise.all([get('solver.wasm'), get('verifier.wasm'), get('words_2942.txt')]);
     mods = { s: await WebAssembly.compile(s), v: await WebAssembly.compile(v) };
     dict = new Uint8Array(d);
     wordCount = new TextDecoder().decode(dict).split(/\s+/).filter(Boolean).length;
