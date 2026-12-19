@@ -584,8 +584,16 @@ struct Opt {
   u64 proven_load_max = 0;     // 0: load every record; N: load only the N records with the most work
   double proven_load_fraction = 0;  // > 0: cap = this fraction of the actual table slots (combined with the above)
   bool tt_save_loaded = false;  // also write records that came from --proven-load into --tt-save files
+  // v6 (2026-12-19): one position, all moves (--multi-out DIR)
+  string multi_out;          // directory for per-move proofs; enables the mode
+  double budget = 2;         // total search seconds for all moves together
+  int alloc_iter = 0;        // 0: one pass, remaining budget / remaining moves; 1: passes with doubling slices
+  int share = 1;             // 1: one table for all moves; 0: a table of tt_mb / n per move
+  double slice0 = 0.02;      // first slice of the doubling passes
+  double emit_each = 10;     // proof-writing cap per solved move
 } opt;
 static TT tt;
+struct TTView { Entry* tab; u64 nb, mask; size_t bytes; };
 
 // ---------------------------------------------------------------- TT persistence (--tt-save / --tt-load)
 // The file is bound to the game graph (group numbering, endpoints, Zobrist keys), the canonical root
@@ -1335,6 +1343,141 @@ struct Emitter {
 
 static string jnum(double x) { char b[64]; snprintf(b, sizeof b, "%.6f", x); return b; }
 
+// ---------------------------------------------------------------- v6: all moves of one position (--multi-out)
+// Every legal raw move g of the input position: the next position is built exactly as a solver input for that
+// position would be (raw counts minus one word of g, canonicalized from raw), solved as its own root.
+// Search time of all moves together is limited by --budget. Proofs are written after the search, per solved move,
+// to DIR/g<G>.v4.gz (the same format as a single run), and timed separately.
+static int multi_run(int maxdepth) {
+  struct Kid { int g, stat; State st; u32 pn = 1, dn = 1; double secs = 0; u64 mids = 0; int runs = 0; TTView view{}; };
+  vector<Kid> kids;
+  for (int g : avail[ROOTV]) {
+    if (!rawcnt[g]) continue;
+    Kid k; k.g = g;
+    vector<u8> c = rawcnt; c[g]--;
+    k.stat = ref_canon(dst_[g], c, true);
+    if (k.stat == -1) build_state(dst_[g], c, k.st);
+    else { k.st.init(); k.st.cur = dst_[g]; k.st.cnt = c; full_hash(dst_[g], c.data(), k.st.h0, k.st.h1); }
+    if (k.stat != -1) { k.pn = k.stat ? 0 : INF; k.dn = k.stat ? INF : 0; }
+    kids.push_back(std::move(k));
+  }
+  const int n = (int)kids.size();
+  int open = 0; for (auto& k : kids) if (k.stat == -1) open++;
+  auto ta = chrono::steady_clock::now();
+  TTView shared{tt.tab, tt.nb, tt.mask, tt.bytes};
+  if (!opt.share && open > 0) {
+    size_t mb = max<size_t>(1, opt.tt_mb / (size_t)open);
+    for (auto& k : kids) if (k.stat == -1) { TT t; t.alloc(mb); k.view = TTView{t.tab, t.nb, t.mask, t.bytes}; t.tab = nullptr; }
+  }
+  double alloc_s = chrono::duration<double>(chrono::steady_clock::now() - ta).count();
+  auto use = [&](const TTView& v) { tt.tab = v.tab; tt.nb = v.nb; tt.mask = v.mask; tt.bytes = v.bytes; };
+  Searcher s; s.init(maxdepth, 0);
+  double used = 0;
+  const double budget = opt.budget;
+  auto run_kid = [&](Kid& k, double sec) {
+    if (!opt.share) use(k.view);
+    s.S = k.st;
+    stop_flag = false; stop_reason = "none";
+    opt.seconds = sec;
+    t_start = chrono::steady_clock::now();
+    u64 before = s.mid_calls;
+    u32 p = 1, q = 1; u64 w;
+    while (!stop_flag.load()) {
+      s.mid(0, INF, INF, p, q, w);
+      if (p == 0 || q == 0) break;
+    }
+    double el = chrono::duration<double>(chrono::steady_clock::now() - t_start).count();
+    k.pn = p; k.dn = q; k.secs += el; k.mids += s.mid_calls - before; k.runs++;
+    used += el;
+  };
+  auto solved = [](const Kid& k) { return k.pn == 0 || k.dn == 0; };
+  auto tw = chrono::steady_clock::now();
+  if (!opt.alloc_iter) {
+    int left = open;
+    for (auto& k : kids) {
+      if (k.stat != -1) continue;
+      double rem = budget - used;
+      if (rem <= 0) break;
+      run_kid(k, rem / left);
+      left--;
+    }
+  } else {
+    double slice = opt.slice0;
+    for (int pass = 0; used < budget; pass++, slice *= 2) {
+      bool any = false;
+      for (auto& k : kids) {
+        if (k.stat != -1 || solved(k)) continue;
+        double rem = budget - used;
+        if (rem <= 0) break;
+        any = true;
+        run_kid(k, min(slice, rem));
+      }
+      if (!any) break;
+    }
+  }
+  double search_wall = chrono::duration<double>(chrono::steady_clock::now() - tw).count();
+  // proofs
+  double emit_total = 0;
+  int nsolved = 0;
+  for (auto& k : kids) {
+    string result = k.pn == 0 ? "win" : k.dn == 0 ? "loss" : "unknown";
+    u64 proof_nodes = 0; double emit_s = 0; string proof_error;
+    string path = opt.multi_out + "/g" + to_string(k.g) + ".v4.gz";
+    if (result != "unknown") {
+      nsolved++;
+      if (!opt.share && k.stat == -1) use(k.view);
+      if (opt.share) use(shared);
+      auto t0 = chrono::steady_clock::now();
+      emit_deadline = t0 + chrono::duration_cast<chrono::steady_clock::duration>(chrono::duration<double>(opt.emit_each));
+      emit_deadline_on = true;
+      const string tmp = path + ".body.tmp", out = path + ".tmp";
+      Emitter em;
+      double save_seconds = opt.seconds;
+      try {
+        stop_flag = false;
+        opt.seconds = 1e18;
+        em.S = &s; em.t0 = t0;
+        em.es.resize(maxdepth + 2);
+        for (auto& e : em.es) e.init();
+        em.gz = gzopen(tmp.c_str(), "wb6"); if (!em.gz) throw runtime_error("cannot create proof body");
+        em.es[0] = k.st;
+        t_start = t0;
+        bool win;
+        u32 rid = em.emit(0, k.stat, win);
+        if (win != (result == "win")) throw runtime_error("emission result differs from search result");
+        gzclose(em.gz); em.gz = nullptr;
+        string head = string("{\"format\":\"route-proof-v4\",\"groups\":") + to_string(G) + ",\"vertices\":" + to_string(N) + ",\"root\":" + to_string(rid) + "}\n";
+        gzFile h = gzopen(out.c_str(), "wb6"); gzwrite(h, head.data(), (unsigned)head.size()); gzclose(h);
+        FILE* o = fopen(out.c_str(), "ab"); FILE* in = fopen(tmp.c_str(), "rb");
+        char buf[1 << 16]; size_t nn;
+        while ((nn = fread(buf, 1, sizeof buf, in)) > 0) if (fwrite(buf, 1, nn, o) != nn) { fclose(in); fclose(o); throw runtime_error("proof finalize failure"); }
+        fclose(in); if (fclose(o)) throw runtime_error("proof finalize failure");
+        if (emit_expired()) throw runtime_error("emission time limit while finalizing the proof file");
+        remove(tmp.c_str());
+        if (rename(out.c_str(), path.c_str())) throw runtime_error("proof rename failure");
+        proof_nodes = em.count;
+      } catch (const exception& e) {
+        if (em.gz) { gzclose(em.gz); em.gz = nullptr; }
+        remove(tmp.c_str()); remove(out.c_str());
+        proof_error = e.what(); proof_nodes = 0;
+      }
+      opt.seconds = save_seconds;
+      emit_deadline_on = false;
+      emit_s = chrono::duration<double>(chrono::steady_clock::now() - t0).count();
+      emit_total += emit_s;
+    }
+    printf("{\"g\":%d,\"stat\":%d,\"result\":\"%s\",\"pn\":%u,\"dn\":%u,\"search_seconds\":%s,\"mid_calls\":%llu,\"runs\":%d,"
+           "\"proof\":\"%s\",\"proof_nodes\":%llu,\"emit_seconds\":%s,\"proof_error\":\"%s\"}\n",
+           k.g, k.stat, result.c_str(), k.pn, k.dn, jnum(k.secs).c_str(), (unsigned long long)k.mids, k.runs,
+           result != "unknown" && proof_error.empty() ? path.c_str() : "", (unsigned long long)proof_nodes, jnum(emit_s).c_str(), proof_error.c_str());
+  }
+  printf("{\"summary\":1,\"moves\":%d,\"open\":%d,\"solved\":%d,\"budget\":%s,\"search_seconds\":%s,\"search_wall\":%s,\"alloc_iter\":%d,"
+         "\"share\":%d,\"slice0\":%s,\"tt_mb\":%zu,\"tt_alloc_seconds\":%s,\"emit_seconds\":%s,\"eps\":%g,\"init\":%d,\"mid_calls\":%llu}\n",
+         n, open, nsolved, jnum(budget).c_str(), jnum(used).c_str(), jnum(search_wall).c_str(), opt.alloc_iter, opt.share,
+         jnum(opt.slice0).c_str(), opt.tt_mb, jnum(alloc_s).c_str(), jnum(emit_total).c_str(), opt.eps, opt.init, (unsigned long long)s.mid_calls);
+  return 0;
+}
+
 int main(int argc, char** argv) {
   try {
     if (argc < 2) throw runtime_error("usage: solver_v3 INPUT [--seconds S] [--nodes MAXMID] [--proof OUT[.gz]] [--proof-format v3|v4] [--tt-mb MB] [--threads T] [--eps E] [--init 0|1|2] [--wpn 0|1] [--selfcheck 0|1] [--emit-seconds S] [--tt-load FILE] [--tt-save FILE] [--tt-save-max N] [--checkpoint-seconds S] [--proven-load FILE]... [--proven-load-max N] [--proven-load-fraction F] [--proven-save FILE] [--tt-save-loaded 0|1] [--proven-min-work W] [--proven-save-loaded 0|1]");
@@ -1372,13 +1515,22 @@ int main(int argc, char** argv) {
       else if (x == "--proven-load-max") opt.proven_load_max = stoull(v);
       else if (x == "--proven-load-fraction") opt.proven_load_fraction = stod(v);
       else if (x == "--tt-save-loaded") opt.tt_save_loaded = stoi(v) != 0;
+      else if (x == "--multi-out") opt.multi_out = v;
+      else if (x == "--budget") opt.budget = stod(v);
+      else if (x == "--alloc") { if (v == "equal") opt.alloc_iter = 0; else if (v == "iter") opt.alloc_iter = 1; else throw runtime_error("--alloc must be equal or iter"); }
+      else if (x == "--share") opt.share = stoi(v) != 0;
+      else if (x == "--slice0") opt.slice0 = stod(v);
+      else if (x == "--emit-each") opt.emit_each = stod(v);
       else throw runtime_error("unknown option: " + x);
     }
     if (!isfinite(opt.seconds) || opt.seconds < 0 || opt.threads < 1 || opt.threads > 64 || opt.tt_mb < 1 || opt.eps < 0 ||
         !isfinite(opt.checkpoint) || opt.checkpoint < 0 || (opt.checkpoint > 0 && opt.tt_save.empty()))
       throw runtime_error("invalid option value");
     read_input(argv[1]);
-    tt.alloc(opt.tt_mb, opt.tt_buckets);
+    if (!opt.multi_out.empty() && !opt.share) {
+      // per-move tables are made in multi_run; the global table is only a placeholder
+      tt.alloc(1, 0);
+    } else tt.alloc(opt.tt_mb, opt.tt_buckets);
     if (!(opt.proven_load_fraction >= 0 && opt.proven_load_fraction <= 1)) throw runtime_error("--proven-load-fraction must be in [0, 1]");
     if (opt.proven_load_fraction > 0) {
       u64 n = (u64)(opt.proven_load_fraction * (double)(tt.nb * 4));
@@ -1393,6 +1545,7 @@ int main(int argc, char** argv) {
     if (rstat == -1) build_state(ROOTV, rk, root);
     else { root.init(); root.cur = ROOTV; root.cnt = rk; full_hash(ROOTV, rk.data(), root.h0, root.h1); }
     int maxdepth = totalwords + 2;
+    if (!opt.multi_out.empty()) return multi_run(maxdepth);
     u64 tt_loaded = 0, tt_saves = 0, tt_saved = 0;
     double tt_load_s = 0, tt_save_s = 0;
     string tt_save_error;
