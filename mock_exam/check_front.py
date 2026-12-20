@@ -4,7 +4,7 @@
 assigned dictionary; every distractor is in the dictionary, absent from the attack list at every depth, and the
 example reply in the explanation really follows it.
 한방아님 problem ("다음 중 한방단어가 아닌 것은?"): the answer is in the dictionary, its smallest depth in the attack
-list is 2 or more (a 공격단어, not 한방), and the example reply really follows it; every distractor is a depth-1 word
+list is not 1 (a 공격단어, or absent from the list), and the example reply really follows it; every distractor is a depth-1 word
 of the attack list AND has no reply in the dictionary."""
 import re, sys, collections
 from pathlib import Path
@@ -46,7 +46,7 @@ PROBLEMS = [
     (1, '표준', '한방', '가', '가뿐', {'가방': '방석', '가수': '수박', '가족': '족발', '가위': '위로'}),
     (2, '복합', '한방', '사', '사이드스텝', {'사과': '과자', '사자': '자동차', '사진': '진주', '사탕': '탕수육'}),
     (3, '표준', '한방아님', None, ('명백', '백조'), ['썰렁', '애틋', '느슨', '마뜩']),
-    (4, '복합', '한방아님', None, ('나무주걱', '걱정'), ['말해줘', '한번쯤', '등아픔', '빅세븐']),
+    (4, '복합', '한방아님', None, ('바껕', '껕모습'), ['말해줘', '한번쯤', '등아픔', '빅세븐']),
 ]
 allok = True
 for no, dic, kind, syl, ans, wrong in PROBLEMS:
@@ -64,7 +64,7 @@ for no, dic, kind, syl, ans, wrong in PROBLEMS:
               f'distractor replies {min(counts)}-{max(counts)}')
     else:
         ans, r = ans
-        ok = ans in DS and mind.get(ans, 99) >= 2 and r in replies(ans)
+        ok = ans in DS and mind.get(ans) != 1 and r in replies(ans)
         for w in wrong:
             ok &= w in DS and mind.get(w) == 1 and not replies(w)
         print(f'problem {no} ({dic} 한방 아님) {"OK" if ok else "FAILED"}: {ans} [depth {mind.get(ans)}, '
