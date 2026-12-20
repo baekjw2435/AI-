@@ -1,0 +1,16 @@
+{
+ "source_sha256": "0304b34080db979b9b36699a54f8b8f95c2641d3368eb749a08032a572e389a0",
+ "lines": 380,
+ "entries": 7706,
+ "words": 6738,
+ "dict_sha256": "0c8ce888f897c2e80272ecf7751b9a75b1b61ecc063002eaf55de56a3d2f1c13",
+ "vertices": 374,
+ "groups": 4548,
+ "max_group_population": 39,
+ "line_rule_mismatches": [],
+ "end_syllables_outside_lines": [],
+ "substituted": {
+  "듕ㅅ돗": "듕시돗",
+  "몸ㅅ공": "몸시공"
+ }
+}
