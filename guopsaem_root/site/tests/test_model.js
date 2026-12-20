@@ -1,6 +1,6 @@
 const fs = require('fs'), crypto = require('crypto');
 const { Model } = require('./model.js');
-const m = new Model(fs.readFileSync('/home/user/AI-/.work/research/guopsaem_root/site/words_2942.txt', 'utf8'));
+const m = new Model(fs.readFileSync('/home/user/AI-/.work/research/guopsaem_root/site/words_2948.txt', 'utf8'));
 const cases = JSON.parse(fs.readFileSync('cases.json', 'utf8'));
 let bad = 0;
 const h = b => crypto.createHash('sha256').update(b).digest('hex');
