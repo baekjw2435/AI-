@@ -1,0 +1,23 @@
+{"group": 4084, "words": ["학경칭"], "end": "칭", "site_loss": false, "budget": "60", "result_opponent": "unknown", "seconds": 60.005225, "nodes": null, "wall": 60.71, "proof_nodes": 0}
+{"group": 4080, "words": ["학교설치기준"], "end": "준", "site_loss": false, "budget": "60", "result_opponent": "unknown", "seconds": 60.00192, "nodes": null, "wall": 60.76, "proof_nodes": 0}
+{"group": 4069, "words": ["학눌"], "end": "눌", "site_loss": true, "budget": "60", "result_opponent": "win", "seconds": 0.004362, "nodes": null, "wall": 0.77, "proof_nodes": 9, "verified": true, "move": "패"}
+{"group": 4074, "words": ["학구소붕"], "end": "붕", "site_loss": false, "budget": "60", "result_opponent": "win", "seconds": 36.467724, "nodes": null, "wall": 47.7, "proof_nodes": 213255, "verified": true, "move": "패"}
+{"group": 4086, "words": ["학기말시험", "학년말시험", "학대시험", "학습경험", "학자보험"], "end": "험", "site_loss": false, "budget": "60", "result_opponent": "unknown", "seconds": 60.003324, "nodes": null, "wall": 60.49, "proof_nodes": 0}
+{"group": 4081, "words": ["학대성욕도착증", "학대음란증", "학생증"], "end": "증", "site_loss": false, "budget": "60", "result_opponent": "unknown", "seconds": 60.001526, "nodes": null, "wall": 60.45, "proof_nodes": 0}
+{"group": 4070, "words": ["학덕"], "end": "덕", "site_loss": false, "budget": "60", "result_opponent": "unknown", "seconds": 60.00656, "nodes": null, "wall": 60.52, "proof_nodes": 0}
+{"group": 4072, "words": ["학뜀"], "end": "뜀", "site_loss": false, "budget": "60", "result_opponent": "unknown", "seconds": 60.001233, "nodes": null, "wall": 60.49, "proof_nodes": 0}
+{"group": 4073, "words": ["학력연령", "학령", "학습강령", "학습지도요령"], "end": "령/영", "site_loss": true, "budget": "60", "result_opponent": "win", "seconds": 0.001886, "nodes": null, "wall": 0.58, "proof_nodes": 3, "verified": true, "move": "패"}
+{"group": 4068, "words": ["학랑"], "end": "낭/랑", "site_loss": false, "budget": "60", "result_opponent": "unknown", "seconds": 60.000615, "nodes": null, "wall": 60.49, "proof_nodes": 0}
+{"group": 4067, "words": ["학력급"], "end": "급", "site_loss": false, "budget": "60", "result_opponent": "unknown", "seconds": 60.00155, "nodes": null, "wall": 60.56, "proof_nodes": 0}
+{"group": 4077, "words": ["학버섯"], "end": "섯", "site_loss": false, "budget": "60", "result_opponent": "unknown", "seconds": 60.001573, "nodes": null, "wall": 60.48, "proof_nodes": 0}
+{"group": 4071, "words": ["학부득"], "end": "득", "site_loss": false, "budget": "60", "result_opponent": "unknown", "seconds": 60.000888, "nodes": null, "wall": 60.48, "proof_nodes": 0}
+{"group": 4078, "words": ["학상앵"], "end": "앵", "site_loss": true, "budget": "60", "result_opponent": "win", "seconds": 0.001334, "nodes": null, "wall": 0.57, "proof_nodes": 5, "verified": true, "move": "패"}
+{"group": 4066, "words": ["학생연극"], "end": "극", "site_loss": true, "budget": "60", "result_opponent": "win", "seconds": 0.001387, "nodes": null, "wall": 0.59, "proof_nodes": 3, "verified": true, "move": "패"}
+{"group": 4085, "words": ["학용품"], "end": "품", "site_loss": true, "budget": "60", "result_opponent": "win", "seconds": 0.001566, "nodes": null, "wall": 0.59, "proof_nodes": 3, "verified": true, "move": "패"}
+{"group": 4075, "words": ["학사니뻬", "학슬뻬"], "end": "뻬", "site_loss": false, "budget": "60", "result_opponent": "unknown", "seconds": 60.0027, "nodes": null, "wall": 60.55, "proof_nodes": 0}
+{"group": 4083, "words": ["학질병원충", "학질원충"], "end": "충", "site_loss": true, "budget": "60", "result_opponent": "win", "seconds": 0.001314, "nodes": null, "wall": 0.56, "proof_nodes": 3, "verified": true, "move": "패"}
+{"group": 4088, "words": ["학예부흥"], "end": "흥", "site_loss": true, "budget": "60", "result_opponent": "win", "seconds": 2.283269, "nodes": null, "wall": 4.28, "proof_nodes": 21563, "verified": true, "move": "패"}
+{"group": 4079, "words": ["학익"], "end": "익", "site_loss": false, "budget": "60", "result_opponent": "unknown", "seconds": 60.001904, "nodes": null, "wall": 60.48, "proof_nodes": 0}
+{"group": 4082, "words": ["학춤"], "end": "춤", "site_loss": false, "budget": "60", "result_opponent": "unknown", "seconds": 60.001292, "nodes": null, "wall": 60.52, "proof_nodes": 0}
+{"group": 4076, "words": ["학치뼈"], "end": "뼈", "site_loss": false, "budget": "60", "result_opponent": "unknown", "seconds": 60.00018, "nodes": null, "wall": 60.55, "proof_nodes": 0}
+{"group": 4087, "words": ["학협"], "end": "협", "site_loss": false, "budget": "60", "result_opponent": "unknown", "seconds": 60.000403, "nodes": null, "wall": 60.45, "proof_nodes": 0}

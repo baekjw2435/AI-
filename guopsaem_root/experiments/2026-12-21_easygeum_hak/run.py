@@ -1,5 +1,5 @@
 """Solve every first move from '학' in the 이지금룰 list: position {initial '학', history [w]} (opponent to move),
-one solver_v6 process per word group (--init 3 --eps 0.5, 1 thread), SECONDS each, 3 at a time.
+one solver_v6 process per word group (--init 3 --eps 0.5, 1 thread, table TT_MB [1024] MB), SECONDS each, 3 at a time.
 Every certificate is checked by verify_v4 with all acceptance conditions (solve_common.verify).
 usage: run.py SECONDS OUT.jsonl [group ...]"""
 import json, sys, subprocess, time, os, collections
@@ -27,7 +27,7 @@ def job(a):
     (d / 'in.txt').write_bytes(M.numeric_input(v, cnt))
     proof = d / 'proof.v4.gz'
     if proof.exists(): proof.unlink()
-    cmd = [SOLVER, str(d / 'in.txt'), '--seconds', str(sec), '--tt-mb', '1024', '--threads', '1', '--init', '3', '--eps', '0.5',
+    cmd = [SOLVER, str(d / 'in.txt'), '--seconds', str(sec), '--tt-mb', os.environ.get('TT_MB', '1024'), '--threads', '1', '--init', '3', '--eps', '0.5',
            '--proof', str(proof), '--proof-format', 'v4']
     t0 = time.time(); r = subprocess.run(cmd, capture_output=True, text=True); wall = time.time() - t0
     lines = [l for l in r.stdout.splitlines() if l.startswith('{"result')]
