@@ -1,0 +1,53 @@
+{
+ "statement": "d",
+ "words_original": [
+  "혼궐",
+  "혼혼"
+ ],
+ "want_for_player_to_move": "W",
+ "proof_from": "apmal_root/results/roots_split/proof/R008_U015.v4.gz",
+ "accepted": true,
+ "wall_verify_seconds": 268.6,
+ "verify": {
+  "verified": true,
+  "format": "route-proof-v4",
+  "rule": "engine-standard-dueum (ㄹ:ㅑㅕㅖㅛㅠㅣ→ㅇ, ㅏㅐㅗㅚㅜㅡ→ㄴ; ㄴ:ㅕㅛㅠㅣ→ㅇ; one-way)",
+  "result_for_player_to_move": "W",
+  "initial_syllable": "궐",
+  "current_vertex": "혼",
+  "history": [
+   "궐혼",
+   "혼혼"
+  ],
+  "initial_used_words": [],
+  "dictionary_words": 534,
+  "used_words": 2,
+  "model_vertices": 121,
+  "model_groups": 458,
+  "shared_groups": 0,
+  "checked_certificate_states": 14453888,
+  "checked_certificate_moves": 16222380,
+  "checked_static_leaves": 1116215,
+  "reduced_root_word_count": 314,
+  "certificate_nodes": 14453888,
+  "unreached_nodes": 0,
+  "state_storage": "deflate-exact",
+  "dictionary_sha256": "1271450c11a0b20e793f4f74c3bd90039f3d2d0643fcd451ecc3ad5a9434b62b",
+  "position_sha256": "29ce6dcc38e80e7a729ae76edb7377cbb59a5dec91894293fa888532dbd29fc3",
+  "proof_sha256": "b733181ed6de1f453486ab9037ebac79b50396c6173a217e9f4778eb42f3a438",
+  "input_sha256": "0cfd354b8641a8061561d2cc80a413ab4e84da2e0a258eb32137733131f0b32f",
+  "elapsed_seconds": 268.465,
+  "exit_code": 0,
+  "verifier": "verify_v4 (C++)",
+  "acceptance": {
+   "exit_code_0": true,
+   "verified_true": true,
+   "result": true,
+   "state_storage": true,
+   "dictionary_sha256": true,
+   "position_sha256": true,
+   "input_sha256": true,
+   "proof_sha256": true
+  }
+ }
+}
