@@ -1,6 +1,6 @@
 # 구없샘 엔진 사이트 (2026-12-18)
 
-지금(5판부터)은 2,942단어 목록(`words_2942.txt` = 2,280단어 + 돌림단어 662개, sha256 `84b3fbec…`)을 씁니다. 처음에는 2,280단어 목록(`../words_2280.txt`, sha256 `07722e5c24a50fab…`)으로 시작 음절과 수순을 골라 각 수의 승패를 브라우저 안에서 계산하는 페이지입니다. claude.ai 아티팩트로 올려 두었습니다(비공개).
+지금(6판부터)은 2,948단어 목록(`words_2948.txt` = 2026-12-20 새 사전 기준 본 목록 2,276단어 + 돌림단어 672개, sha256 `e83a1454…`)을 씁니다. 처음에는 2,280단어 목록(`../words_2280.txt`, sha256 `07722e5c24a50fab…`)으로 시작 음절과 수순을 골라 각 수의 승패를 브라우저 안에서 계산하는 페이지입니다. claude.ai 아티팩트로 올려 두었습니다(비공개).
 
 ## 무엇을 하나
 1. 음절 표(`syllables_255.txt`, 원본 목록의 줄 255개). 숫자는 그 음절을 받았을 때 낼 수 있는 단어 수.
@@ -37,6 +37,11 @@ F="-O3 -std=c++17 -fwasm-exceptions -Izlib -include cstdlib -sMODULARIZE=1 -sENV
 em++ $F -sEXPORT_NAME=createSolver -o solver.js ../solver_v5/solver_v5.cpp libz.a
 em++ $F -sEXPORT_NAME=createVerifier -o verifier.js ../verifier_v4/verify_v4.cpp libz.a
 ```
+
+## 2026-12-20 6판: 새 사전 기준 2,948단어
+- 사전을 `words_2948.txt`로 바꿈(`../experiments/2026-12-19_dict_465170/words_2948.txt`와 같은 파일, 사용자 목록 `../source/list_2026-12-20_*` 기준). 꼭짓점 276, 묶음 2,205.
+- 음절 표 `syllables_280.txt`: 본 목록 254음절(융·늉·륭 빠짐, 룽·큼 들어옴) + 돌림단어가 시작하는 음절 26개(5판과 같은 26개).
+- `tests/test_model.js`: 2,948단어 무작위 300국면에서 파이썬 ModelV3와 불일치 0. `tests/pw_game.js`(이끼 대국 수순) 끝까지 통과, 화면 오류 없음.
 
 ## 2026-12-19 5판: 돌림단어 662개 추가 (2,942단어)
 - 사전을 `words_2942.txt`로 바꿈(`../experiments/2026-12-19_testset_v1/words_2942.txt`와 같은 파일). 꼭짓점 251→275, 묶음 1,739→2,210.

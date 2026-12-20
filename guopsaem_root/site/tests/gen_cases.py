@@ -1,7 +1,7 @@
 import json, random, hashlib, sys
 sys.path.insert(0, '/home/user/AI-/.work/research/guopsaem_root/verifier_v3')
 from verify_v3 import ModelV3
-m = ModelV3(open('/home/user/AI-/.work/research/guopsaem_root/site/words_2942.txt','rb').read(), 2942)
+m = ModelV3(open('/home/user/AI-/.work/research/guopsaem_root/site/words_2948.txt','rb').read(), 2948)
 rnd = random.Random(7); cases = []
 syls = sorted(m.starts)
 for i in range(300):
