@@ -3,6 +3,8 @@ from collections import defaultdict
 from pathlib import Path
 import unicodedata
 
+import eoin_books
+
 
 INITIALS = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"
 STANDARD = "표준"
@@ -55,7 +57,7 @@ class HunminDictionary:
             if pair is not None:
                 groups[pair].add(word)
         self.groups = {
-            pair: tuple(sorted(entries, key=lambda word: (-len(word), word)))
+            pair: tuple(sorted(entries, key=run_order))
             for pair, entries in groups.items()
         }
         self.word_count = sum(map(len, self.groups.values()))
@@ -67,3 +69,49 @@ class HunminDictionary:
 
     def search(self, pair):
         return self.groups.get(normalize_pair(pair), ())
+
+
+def run_order(word):
+    return -len(word), word
+
+
+def merge_words(base, extra):
+    """`base` plus the words of `extra` it lacks, in result order, and how many were added."""
+    have = set(base)
+    new = [word for word in extra if word not in have]
+    if not new:
+        return tuple(base), 0
+    return tuple(sorted((*base, *new), key=run_order)), len(new)
+
+
+class HunminBooks:
+    """낱말집 words that fit an A+B+ pair, each with the books it is in (shared by 표준 and 복합)."""
+
+    def __init__(self, names, rows):
+        groups = defaultdict(list)
+        counts, total, shared = [0] * len(names), 0, {}
+        for word, ids in rows:
+            word = unicodedata.normalize("NFC", word.decode() if isinstance(word, bytes) else word)
+            ids = shared.setdefault(frozenset(ids), frozenset(ids))
+            total += 1
+            for number in ids:
+                counts[number] += 1
+            pair = initial_pair(word)
+            if pair is not None:
+                groups[pair].append((word, ids))
+        self.catalog = eoin_books.Catalog(tuple(names), tuple(counts), total)
+        self.groups = {pair: tuple(sorted(entries, key=lambda entry: run_order(entry[0])))
+                       for pair, entries in groups.items()}
+        self.word_count = sum(map(len, self.groups.values()))
+
+    @classmethod
+    def from_file(cls, path):
+        names, body = eoin_books.open_rows(path)
+        return cls(names, eoin_books.word_rows(body, len(names)))
+
+    def search(self, pair, books=None):
+        """Words for `pair`; only those in one of `books` when it is given."""
+        entries = self.groups.get(normalize_pair(pair), ())
+        if books is None:
+            return tuple(word for word, _ in entries)
+        return tuple(word for word, ids in entries if not ids.isdisjoint(books))

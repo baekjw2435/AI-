@@ -6,8 +6,17 @@ import unicodedata
 import unittest
 from unittest.mock import AsyncMock, patch
 
+import eoin_books
 import hunmin_bot as bot
-from hunmin_engine import COMPLEX, INITIALS, STANDARD, WORD_FILES, HunminDictionary
+from hunmin_engine import COMPLEX, INITIALS, STANDARD, WORD_FILES, HunminBooks, HunminDictionary, merge_words
+
+# 낱말집 fixture: 0 = 포켓몬스터, 1 = 속담 (하하수수 is in both)
+BOOK_NAMES = ("포켓몬스터", "속담")
+
+
+def sample_books():
+    rows = [("하하수수", {0, 1}), ("호수", {1}), ("하수", {0}), ("피카츄", {0}), ("훈수", {0})]
+    return HunminBooks(BOOK_NAMES, ((word.encode(), frozenset(ids)) for word, ids in rows))
 
 
 class RuleTests(unittest.TestCase):
@@ -39,6 +48,31 @@ class RuleTests(unittest.TestCase):
                         "ㅎㅅ", "!ㅎㅅ 0", "!ㅎㅅ -1", "!ㅎㅅ 1.5", "!ㅎㅅ 2 extra"):
             with self.subTest(content=content), self.assertRaises(ValueError):
                 bot.parse_request(content)
+
+    def test_commands_with_books(self):
+        self.assertEqual(bot.parse_command("!ㅎㅅ 2"), ("base", "ㅎㅅ", 2))
+        self.assertEqual(bot.parse_command("!어인정 ㅎㅅ"), ("eoin", "ㅎㅅ", 1))
+        self.assertEqual(bot.parse_command("!어인정ㅎㅅ 3"), ("eoin", "ㅎㅅ", 3))
+        self.assertEqual(bot.parse_command("!낱말집 ㅎㅅ"), ("books", "ㅎㅅ", ""))
+        self.assertEqual(bot.parse_command("!낱말집 ㅎㅅ  한국  대중음악 "), ("books", "ㅎㅅ", "한국 대중음악"))
+        for content in ("!어인정", "!어인정 ㅎ", "!어인정 ㅎㅅ 0", "!어인정 ㅎㅅ 2 3", "!낱말집", "!낱말집 하수"):
+            with self.subTest(content=content), self.assertRaises(ValueError):
+                bot.parse_command(content)
+
+    def test_books_index_and_merge(self):
+        books = sample_books()
+        self.assertEqual(books.search("ㅎㅅ"), ("하하수수", "하수", "호수", "훈수"))
+        self.assertEqual(books.search("ㅎㅅ", {1}), ("하하수수", "호수"))
+        self.assertEqual(books.search("ㅎㅅ", set()), ())
+        self.assertEqual((books.catalog.counts, books.catalog.words, books.word_count), ((4, 2), 5, 4))
+        self.assertEqual(merge_words(("하하하수", "하수"), ("하하수수", "하수", "호수")),
+                         (("하하수수", "하하하수", "하수", "호수"), 2))
+        result = bot.build_eoin_result(HunminDictionary(["하수", "허허실실"]), books, COMPLEX, "ㅎㅅ")
+        self.assertEqual(result.pages[0].splitlines(), ["하하수수4", "허허실실4", "하수2", "호수2", "훈수2"])
+        embed = result.embed()
+        self.assertIn("복합사전 + 어인정", embed.title)
+        self.assertIn("사전 **2**개 + 어인정 **3**개", embed.description)
+        self.assertIn("!어인정 ㅎㅅ <페이지>", embed.footer.text)
 
     def test_large_lists_paginate_without_loss_and_fit_discord(self):
         words = ["하" * count + "수" for count in range(2, 180)]
@@ -86,6 +120,21 @@ class DatasetTests(unittest.TestCase):
         self.assertNotIn("현수선상수", standard.search("ㅎㅅ"))
         self.assertIn("현수선상수", complex_.search("ㅎㅅ"))
         self.assertEqual(standard.search("ㅎㅅ")[:2], ("황화수소수", "횡혈식석실"))
+
+    def test_real_books_add_to_both_dictionaries(self):
+        books = HunminBooks.from_file(eoin_books.book_path())
+        self.assertEqual((len(books.catalog), books.catalog.words), (180, 206288))
+        for mode in (STANDARD, COMPLEX):
+            base = self.dictionaries[mode].search("ㅎㅅ")
+            result = bot.build_eoin_result(self.dictionaries[mode], books, mode, "ㅎㅅ")
+            words = [line.rstrip("0123456789") for page in result.pages for line in page.splitlines()]
+            self.assertEqual(len(words), len(set(words)))
+            self.assertTrue(set(base) <= set(words))
+            self.assertEqual(result.added, len(set(words) - set(base)))
+            self.assertGreater(result.added, 0)
+            self.assertEqual(words, sorted(words, key=lambda w: (-len(w), w)))
+        music = books.catalog.names.index("한국 대중음악")
+        self.assertTrue(set(books.search("ㅎㅅ", {music})) <= set(books.search("ㅎㅅ")))
 
     def test_real_results_agree_with_independent_hangul_range_regex(self):
         # Check completeness against the full source, not an already truncated list.
@@ -137,6 +186,66 @@ class DiscordTests(unittest.IsolatedAsyncioTestCase):
             message = self.message("!ㅎㅅ 2")
             await bot.handle_message(message)
             self.assertIn("1~1", message.channel.send.await_args.args[0])
+
+    async def test_eoin_and_book_commands(self):
+        dictionaries = {COMPLEX: HunminDictionary(["하수", "허허실실"])}
+        with patch.dict(bot.DICTIONARIES, dictionaries, clear=True), patch.dict(bot.BOOKS, {"index": sample_books()}, clear=True):
+            message = self.message("!어인정 ㅎㅅ")
+            await bot.handle_message(message)
+            self.assertIn("훈수2", message.channel.send.await_args.kwargs["embed"].description)
+
+            bot._last_books.clear()
+            bot._open_views.clear()
+            message = self.message("!낱말집 ㅎㅅ 속담")
+            message.channel.send.return_value = SimpleNamespace(edit=AsyncMock())
+            await bot.handle_message(message)
+            kwargs = message.channel.send.await_args.kwargs
+            view = kwargs["view"]
+            self.assertIsInstance(view, bot.BookView)
+            self.assertEqual(view.picker.selected, {1})  # one match, so it is on
+            self.assertIn("낱말집: **속담 (1권 · 2단어)**", kwargs["embed"].description)
+            self.assertIn("하하수수4", kwargs["embed"].description)
+            self.assertNotIn("훈수", kwargs["embed"].description)
+            rows = [child.row for child in view.children]
+            self.assertTrue(all(rows.count(row) <= 5 for row in set(rows)) and max(rows) < 5, rows)
+
+            hit = SimpleNamespace(channel_id=message.channel.id, user=SimpleNamespace(id=10),
+                                  response=SimpleNamespace(send_message=AsyncMock(), edit_message=AsyncMock(), send_modal=AsyncMock()))
+            await view.picker.previous(hit)  # leave the search, back to the full list
+            self.assertIsNone(view.picker.matches)
+            view.picker.select._values = ["0"]  # 포켓몬스터 on, 속담 off
+            await view.picker.picked(hit)
+            description = hit.response.edit_message.await_args.kwargs["embed"].description
+            self.assertIn("훈수2", description)
+            self.assertNotIn("호수", description)
+            self.assertEqual(bot._last_books[(message.channel.id, 10)], {0})
+
+            await view.picker.clear(hit)
+            self.assertIn("고른 낱말집이 없어", hit.response.edit_message.await_args.kwargs["embed"].description)
+            self.assertTrue(await view.interaction_check(hit))
+            hit.user.id = 11
+            self.assertFalse(await view.interaction_check(hit))
+
+            # A new search starts from the last choice and closes the old panel.
+            view.picker.selected = {0}
+            view.rebuild()
+            again = self.message("!낱말집 ㅎㅅ")
+            again.channel.send.return_value = SimpleNamespace(edit=AsyncMock())
+            await bot.handle_message(again)
+            self.assertTrue(view.closed)
+            newer = again.channel.send.await_args.kwargs["view"]
+            self.assertEqual(newer.picker.selected, {0})
+            await newer.on_timeout()
+            self.assertTrue(all(item.disabled for item in newer.children))
+
+        with patch.dict(bot.DICTIONARIES, dictionaries, clear=True), patch.dict(bot.BOOKS, {}, clear=True):
+            for content in ("!어인정 ㅎㅅ", "!낱말집 ㅎㅅ"):
+                message = self.message(content)
+                await bot.handle_message(message)
+                self.assertIn("낱말집 자료를 불러오지 못했습니다", message.channel.send.await_args.args[0])
+            message = self.message("!ㅎㅅ")
+            await bot.handle_message(message)
+            self.assertIn("허허실실4", message.channel.send.await_args.kwargs["embed"].description)
 
     async def test_pagination_owner_channel_bounds_and_timeout(self):
         dictionary = HunminDictionary(["하" * count + "수" for count in range(1, 70)])

@@ -10,6 +10,7 @@ import zipfile
 import discord
 
 import custom_dict_bot as bot
+import eoin_books
 import word_pos
 from hunmin_engine import COMPLEX, STANDARD, WORD_FILES
 from word_pos import CATEGORIES
@@ -32,6 +33,20 @@ def file_words(result):
             data = archive.read(names[0])
     assert data.endswith(b"\n")
     return data.decode().split("\n")[:-1]
+
+
+# 낱말집 fixture: book 0 = 포켓몬스터, book 1 = 속담. 고와값 is in both and on two rows.
+BOOKS = ("포켓몬스터", "속담")
+BOOK_ROWS = ("가가\t1\t맨 앞", "고와값\t0,1\t뜻 하나", "고와값\t1\t뜻 둘", "나무\t0\t사전에도 있음",
+             "피카츄\t0\t전기 쥐", "힣힣\t1\t맨 뒤")
+
+
+def write_books(folder, names=BOOKS, rows=BOOK_ROWS):
+    path = eoin_books.book_path(folder)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    import gzip, json
+    path.write_bytes(gzip.compress((json.dumps(list(names), ensure_ascii=False) + "\n" + "\n".join(rows) + "\n").encode()))
+    return path
 
 
 def write_sample(folder, sample=SAMPLE, newline=False, pos=True):
@@ -61,6 +76,8 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(bot.parse_command("!제거 값"), ("panel", ("값",)))
         self.assertEqual(bot.parse_command("!제거값"), ("panel", ("값",)))
         self.assertEqual(bot.parse_command("!제거"), ("panel", ()))
+        self.assertEqual(bot.parse_command("!밴 값 릇"), ("panel", ("값", "릇")))
+        self.assertEqual(bot.parse_command("!음절밴 늄"), ("panel", ("늄",)))
         self.assertEqual(bot.parse_command("!도움"), ("help", ()))
         self.assertIsNone(bot.parse_command("!공격 기"))
         with self.assertRaises(ValueError):
@@ -96,6 +113,67 @@ class BuildTests(unittest.TestCase):
 
             longest = bot.build_extract(STANDARD, CATEGORIES, ("값", "격값"), folder)
             self.assertEqual((longest.counts, longest.removed), ((("값", 2), ("격값", 1)), 2))
+
+    def test_books_are_added_and_banned_too(self):
+        with tempfile.TemporaryDirectory() as folder:
+            write_sample(folder)
+            write_books(folder)
+            # 부사 (빨리) + 포켓몬스터 (고와값 나무 피카츄); 나무 is a 명사 so it comes from the book; 값 is banned.
+            result = bot.build_extract(STANDARD, ("부사",), ("값",), folder, books=(0,))
+            self.assertEqual(file_words(result), ["나무", "빨리", "피카츄"])
+            self.assertEqual((result.picked, result.added, result.removed, result.kept, result.book_words), (1, 3, 1, 3, 3))
+            self.assertEqual(result.books, ("포켓몬스터",))
+            self.assertEqual(result.filename, "표준_부사_포켓몬스터더함_값제거.txt")
+            self.assertEqual(result.examples, ("고와값",))
+
+            # Every 품사 + both books: book words before the first and after the last dictionary word,
+            # and words already in the dictionary are not doubled.
+            both = bot.build_extract(COMPLEX, CATEGORIES, (), folder, books=(1, 0, 1))
+            self.assertEqual(file_words(both), sorted(set(SAMPLE) | {"가가", "고와값", "피카츄", "힣힣"}))
+            self.assertEqual((both.picked, both.added, both.kept, both.book_words), (10, 4, 14, 5))
+            self.assertEqual(both.books, BOOKS)
+            self.assertEqual(both.filename, "복합_낱말집2권더함.txt")
+
+            only = bot.build_extract(STANDARD, (), ("힣",), folder, books=(1,))
+            self.assertEqual(file_words(only), ["가가", "고와값"])
+            self.assertEqual((only.picked, only.added, only.removed), (0, 3, 1))
+            self.assertEqual(only.filename, "표준_낱말집만_속담_힣제거.txt")
+            embed = bot.result_embed(only).description
+            self.assertIn("품사: **없음** · 음절 밴: **힣**", embed)
+            self.assertIn("낱말집: **속담** (1권 · 단어 3개", embed)
+            self.assertIn("낱말집 더함 **+3**개 → 음절 밴 제거 **1**개 → 남은 단어 **2**개", embed)
+
+            # No 품사 file is needed when no 품사 is on.
+            (Path(folder) / bot.POS_FILES[STANDARD]).unlink()
+            self.assertEqual(file_words(bot.build_extract(STANDARD, (), (), folder, books=(0,))), ["고와값", "나무", "피카츄"])
+
+    def test_book_file_helpers(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = write_books(folder)
+            catalog = eoin_books.load_catalog(path)
+            self.assertEqual((catalog.names, catalog.counts, catalog.words), (BOOKS, (3, 3), 5))
+            self.assertEqual(eoin_books.words_of({0}, path), (BOOKS, ["고와값".encode(), "나무".encode(), "피카츄".encode()]))
+            write_books(folder, rows=("가\t2\t번호가 목록 밖",))
+            with self.assertRaises(ValueError):
+                eoin_books.load_catalog(path)
+        names = ("한국 대중음악", "대중음악 가수", "포켓몬스터", "포켓몬 기술", "음악")
+        self.assertEqual(eoin_books.find_books(names, "대중 음악"), [1, 0])  # 대중음악으로 시작하는 이름이 먼저
+        self.assertEqual(eoin_books.find_books(names, "포켓몬"), [2, 3])
+        self.assertEqual(eoin_books.find_books(names, "음악"), [4, 0, 1])
+        self.assertEqual(eoin_books.find_books(names, "  "), [])
+        self.assertEqual(eoin_books.books_label(names, {4, 0, 2, 3}), "한국 대중음악 · 포켓몬스터 · 포켓몬 기술 외 1권")
+
+    def test_real_books(self):
+        catalog = eoin_books.load_catalog(eoin_books.book_path())
+        self.assertEqual((len(catalog), catalog.words), (180, 206288))
+        pokemon = catalog.names.index("포켓몬스터")
+        result = bot.build_extract(STANDARD, ("명사",), ("값",), books=(pokemon,))
+        words = file_words(result)
+        self.assertEqual(result.book_words, catalog.counts[pokemon])
+        self.assertEqual(len(words), result.kept)
+        self.assertEqual(words, sorted(set(words)))
+        self.assertIn("피카츄", words)
+        self.assertFalse(any(word.endswith("값") for word in words))
 
     def test_zip_and_long_names(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -153,12 +231,12 @@ class BuildTests(unittest.TestCase):
     def test_embed(self):
         result = bot.build_extract(STANDARD, ("명사", "부사"), ("값", "릇", "늄"))
         embed = bot.result_embed(result)
-        self.assertIn("품사: **명사·부사** · 뺀 끝 글자: **값 · 릇 · 늄**", embed.description)
-        self.assertIn("전체 **291,652**개 → 품사 고르기 **223,280**개 → 끝 글자 제거 **", embed.description)
+        self.assertIn("품사: **명사·부사** · 음절 밴: **값 · 릇 · 늄**", embed.description)
+        self.assertIn("전체 **291,652**개 → 품사 고르기 **223,280**개 → 음절 밴 제거 **", embed.description)
         self.assertIn("`표준_명사부사_값릇늄제거.txt`", embed.description)
         self.assertLessEqual(len(embed.description), 4096)
         every = bot.result_embed(bot.build_extract(STANDARD, CATEGORIES, ("값",)))
-        self.assertIn("전체 **291,652**개 → 끝 글자 제거 **158**개 → 남은 단어 **291,494**개", every.description)
+        self.assertIn("전체 **291,652**개 → 음절 밴 제거 **158**개 → 남은 단어 **291,494**개", every.description)
         self.assertNotIn("품사 고르기", every.description)
 
 
@@ -173,6 +251,7 @@ def interaction(user=OWNER, channel=STANDARD_CHANNEL):
 class DiscordTests(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
         bot._open_panels.clear()
+        bot._last_books.clear()
 
     def message(self, content, channel=STANDARD_CHANNEL, *, bot_author=False, guild=True, author=OWNER):
         sent = SimpleNamespace(edit=AsyncMock())
@@ -192,12 +271,15 @@ class DiscordTests(unittest.IsolatedAsyncioTestCase):
             message, view = await self.open("!제거 값 릇", channel)
             embed = message.channel.send.await_args.kwargs["embed"]
             self.assertIn(f"{mode}사전 맞춤사전", embed.title)
-            self.assertIn("뺄 끝 글자: **값 · 릇**", embed.description)
+            self.assertIn("음절 밴: **값 · 릇**", embed.description)
+            self.assertIn("낱말집: **없음**", embed.description)
             self.assertEqual(view.endings, ("값", "릇"))
-            self.assertEqual(len(view.children), len(CATEGORIES) + 4)
+            self.assertEqual(len(view.children), len(CATEGORIES) + 5)
             rows = [child.row for child in view.children]
             self.assertTrue(all(rows.count(row) <= 5 for row in set(rows)), rows)
-            self.assertEqual(rows[-4:], [bot.CONTROL_ROW] * 4)
+            self.assertEqual(rows[-5:], [bot.CONTROL_ROW] * 5)
+            self.assertEqual([child.label for child in view.children[-5:]],
+                             ["전체 켜기", "전체 끄기", "✏️ 음절 밴", "📚 낱말집", "📥 추출"])
             self.assertLess(bot.CONTROL_ROW, 5)
             self.assertTrue(all(b.style == discord.ButtonStyle.success for b in view.toggles.values()))
             self.assertIn("명사 ", view.toggles["명사"].label)
@@ -235,12 +317,68 @@ class DiscordTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("남은 단어", kwargs["embed"].description)
         view.stop()
 
+    async def test_book_mode_pick_search_and_extract(self):
+        message, view = await self.open()
+        await view.show_books(interaction())
+        self.assertTrue(view.book_mode)
+        kinds = [type(child).__name__ for child in view.children]
+        self.assertEqual(kinds, ["Select"] + ["Button"] * 7)
+        rows = [child.row for child in view.children]
+        self.assertTrue(all(rows.count(row) <= 5 for row in set(rows)) and max(rows) < 5, rows)
+        picker = view.picker
+        self.assertEqual(len(picker.select.options), 25)
+        self.assertTrue(picker.previous_button.disabled)
+
+        hit = interaction()
+        await picker.next(hit)
+        self.assertEqual(picker.page, 1)
+        self.assertIn("2/8쪽", picker.select.placeholder)
+
+        hit = interaction()
+        await picker.find(hit)
+        modal = hit.response.send_modal.await_args.args[0]
+        modal.text._value = "포켓몬"
+        await modal.on_submit(hit)
+        pokemon = picker.catalog.names.index("포켓몬스터")
+        self.assertEqual([option.value for option in picker.select.options], [str(pokemon)])
+        picker.select._values = [str(pokemon)]
+        hit = interaction()
+        await picker.picked(hit)
+        self.assertEqual(view.books, {pokemon})
+        embed = hit.response.edit_message.await_args.kwargs["embed"]
+        self.assertIn("낱말집: **포켓몬스터 (1권 · ", embed.description)
+        self.assertTrue(picker.select.options[0].default)
+
+        modal.text._value = "없는낱말집이름"
+        hit = interaction()
+        await modal.on_submit(hit)
+        self.assertIsNone(picker.matches)
+        self.assertIn("맞는 낱말집이 없습니다", hit.response.edit_message.await_args.kwargs["embed"].description)
+
+        await view.all_off(interaction())
+        hit = interaction()
+        await view.extract(hit)
+        kwargs = hit.followup.send.await_args.kwargs
+        self.assertEqual(kwargs["file"].filename, "표준_낱말집만_포켓몬스터.txt")
+        self.assertIn("낱말집 더함", kwargs["embed"].description)
+
+        await view.show_parts(interaction())
+        self.assertFalse(view.book_mode)
+        self.assertEqual(len(view.children), len(CATEGORIES) + 5)
+        # The choice carries over to the next panel of the same person.
+        _, newer = await self.open()
+        self.assertEqual(newer.books, {pokemon})
+        hit = interaction()
+        await newer.picker.clear(hit)
+        self.assertEqual(newer.books, set())
+        newer.stop()
+
     async def test_extract_guards(self):
         _, view = await self.open()
         await view.all_off(interaction())
         hit = interaction()
         await view.extract(hit)
-        self.assertIn("하나 이상", hit.response.send_message.await_args.args[0])
+        self.assertIn("낱말집을 골라", hit.response.send_message.await_args.args[0])
         view.selected = {"구"}
         with patch.object(bot, "build_extract", return_value=SimpleNamespace(kept=0)):
             hit = interaction()
@@ -291,13 +429,16 @@ class DiscordTests(unittest.IsolatedAsyncioTestCase):
             self.assertFalse(await bot.handle_message(message))
             message.channel.send.assert_not_awaited()
 
-    async def test_without_pos_file(self):
+    async def test_without_pos_or_book_file(self):
         with tempfile.TemporaryDirectory() as folder, patch.object(bot, "DATA_DIR", Path(folder)), \
-                patch.dict(bot._summaries, clear=True):
+                patch.dict(bot._summaries, clear=True), patch.dict(bot._catalogs, clear=True):
             write_sample(folder, pos=False)
             message, view = await self.open()
             self.assertIn("품사 정보를 불러오지 못해", message.channel.send.await_args.kwargs["embed"].description)
             self.assertTrue(all(button.disabled for button in view.toggles.values()))
+            self.assertIsNone(view.picker)
+            self.assertIn("낱말집: 자료를 불러오지 못해", message.channel.send.await_args.kwargs["embed"].description)
+            self.assertTrue(next(c for c in view.children if c.label == "📚 낱말집").disabled)
             hit = interaction()
             await view.extract(hit)
             self.assertEqual(hit.followup.send.await_args.kwargs["file"].filename, "표준_전체.txt")
@@ -305,7 +446,7 @@ class DiscordTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_missing_word_file(self):
         with tempfile.TemporaryDirectory() as folder, patch.object(bot, "DATA_DIR", Path(folder)), \
-                patch.dict(bot._summaries, clear=True):
+                patch.dict(bot._summaries, clear=True), patch.dict(bot._catalogs, clear=True):
             message = self.message("!맞춤")
             await bot.handle_message(message)
             self.assertIn("단어 파일을 읽지 못했습니다", message.channel.send.await_args.args[0])
