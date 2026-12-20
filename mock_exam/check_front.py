@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Check front-page problems 1-4.
 한방 problem: the answer is a depth-1 word of [syllable] in the assigned attack list AND has no reply in the
-assigned dictionary. 공격 problem: the answer's smallest depth in the attack list is 2 or more.
-Every distractor: in the dictionary, absent from the attack list at every depth, and the example reply in the
-explanation really follows it."""
+assigned dictionary; every distractor is in the dictionary, absent from the attack list at every depth, and the
+example reply in the explanation really follows it.
+한방아님 problem ("다음 중 한방단어가 아닌 것은?"): the answer is in the dictionary, its smallest depth in the attack
+list is 2 or more (a 공격단어, not 한방), and the example reply really follows it; every distractor is a depth-1 word
+of the attack list AND has no reply in the dictionary."""
 import re, sys, collections
 from pathlib import Path
 H = Path(__file__).resolve().parent
@@ -38,12 +40,13 @@ def load(dic):
         _cache[dic] = (A, mind, set(D), st)
     return _cache[dic]
 
-# (no, dictionary, kind, syllable, answer, {distractor: example reply})
+# 한방: (no, dictionary, '한방', syllable, answer, {distractor: example reply})
+# 한방아님: (no, dictionary, '한방아님', None, (answer, example reply), [distractors])
 PROBLEMS = [
     (1, '표준', '한방', '가', '가뿐', {'가방': '방석', '가수': '수박', '가족': '족발', '가위': '위로'}),
     (2, '복합', '한방', '사', '사이드스텝', {'사과': '과자', '사자': '자동차', '사진': '진주', '사탕': '탕수육'}),
-    (3, '표준', '공격', '고', '고지식', {'고기': '기차', '고양이': '이불', '고향': '향기', '고추': '추석'}),
-    (4, '복합', '공격', '나', '나무주걱', {'나무': '무지개', '나비': '비행기', '나팔': '팔찌', '나그네': '네모'}),
+    (3, '표준', '한방아님', None, ('명백', '백조'), ['썰렁', '애틋', '느슨', '마뜩']),
+    (4, '복합', '한방아님', None, ('나무주걱', '걱정'), ['말해줘', '한번쯤', '등아픔', '빅세븐']),
 ]
 allok = True
 for no, dic, kind, syl, ans, wrong in PROBLEMS:
@@ -52,15 +55,19 @@ for no, dic, kind, syl, ans, wrong in PROBLEMS:
         t = w[-1]; c = conv(t)
         return st[t] | (st[c] if c and c != t else set())
     if kind == '한방':
-        ok = ans in A[syl].get(1, []) and ans in DS and not replies(ans)
+        ok = ans in A[syl].get(1, []) and ans in DS and not replies(ans) and ans.startswith(syl)
+        counts = []
+        for w, r in wrong.items():
+            ok &= w.startswith(syl) and w in DS and w not in mind and r in replies(w)
+            counts.append(len(replies(w)))
+        print(f'problem {no} ({dic} 한방) {"OK" if ok else "FAILED"}: {ans} [depth {mind.get(ans)}, replies 0]; '
+              f'distractor replies {min(counts)}-{max(counts)}')
     else:
-        ok = ans in DS and mind.get(ans, 99) >= 2 and any(ans in ws for d, ws in A[syl].items() if d == mind[ans])
-    ok &= ans.startswith(syl)
-    counts = []
-    for w, r in wrong.items():
-        ok &= w.startswith(syl) and w in DS and w not in mind and r in replies(w)
-        counts.append(len(replies(w)))
-    extra = f'depth {mind.get(ans)}' + (f', replies {len(replies(ans))}' if kind == '공격' else ', replies 0')
-    print(f'problem {no} ({dic} {kind}) {"OK" if ok else "FAILED"}: {ans} [{extra}]; distractor replies {min(counts)}-{max(counts)}')
+        ans, r = ans
+        ok = ans in DS and mind.get(ans, 99) >= 2 and r in replies(ans)
+        for w in wrong:
+            ok &= w in DS and mind.get(w) == 1 and not replies(w)
+        print(f'problem {no} ({dic} 한방 아님) {"OK" if ok else "FAILED"}: {ans} [depth {mind.get(ans)}, '
+              f'replies {len(replies(ans))}, e.g. {r}]; distractors {", ".join(wrong)} are depth 1 with 0 replies')
     allok &= ok
 sys.exit(0 if allok else 1)
