@@ -2,36 +2,38 @@
 <meta name="claude:search" content="끝말잇기 모의고사의 앞면, 1번부터 4번까지 5지선다 문제 네 개가 실린 시험지입니다. 보기를 눌러 답을 고르고, 채점하거나 정답과 해설을 펼쳐 볼 수 있습니다. 흰 종이에 검은 명조체 글씨, 두 단으로 나뉜 시험지 모양입니다. 끝말잇기 시험, 단어 퀴즈, 모의 시험지.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#141416);--ink:light-dark(#111111,#ecebe6);--mute:light-dark(#5c5c5c,#a3a29c);--rule:light-dark(#111111,#d8d6cf);--soft:light-dark(#f3f2ee,#1f1f22);--red:light-dark(#d1251b,#ff6a5c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.75 "Nanum Myeongjo","Noto Serif KR",serif;overflow-x:clip;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.8 "Tinos","Noto Serif KR","Nanum Myeongjo",serif;overflow-x:clip;margin:0}
 .band{padding-block:clamp(20px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .sheet{max-width:1040px;margin:0 auto}
 .sans{font-family:"Noto Sans KR",system-ui,sans-serif}
 header{text-align:center;border-bottom:3px double var(--rule);padding-bottom:14px}
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font:500 14px/1.4 "Noto Sans KR",system-ui,sans-serif;color:var(--mute)}
 .top b{color:var(--ink);font-weight:700}
-h1{font-size:clamp(32px,6vw,50px);line-height:1.05;font-weight:800;margin:14px 0 12px;letter-spacing:-.01em}
-.area{display:inline-block;border:1.5px solid var(--rule);border-radius:999px;padding:4px 22px;font:700 17px/1.5 "Noto Sans KR",system-ui,sans-serif}
+h1{font:800 clamp(32px,6vw,50px)/1.05 "Noto Sans KR",system-ui,sans-serif;margin:14px 0 12px;letter-spacing:.02em}
+.area{display:inline-block;border:1.5px solid var(--rule);border-radius:999px;padding:4px 22px;font:700 18px/1.5 "Tinos","Noto Serif KR",serif;letter-spacing:.04em}
+.kind{display:inline-block;margin:24px 0 0;border:1.5px solid var(--rule);padding:2px 22px;font:500 15px/1.6 "Noto Sans KR",system-ui,sans-serif;letter-spacing:.25em}
 .meta{margin:10px 0 0;font:400 14px/1.5 "Noto Sans KR",system-ui,sans-serif;color:var(--mute)}
 .cols{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
 @media(min-width:760px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.col+.col{border-left:1px solid var(--rule);padding-left:28px}.col:first-child{padding-right:28px}}
 .q{padding:26px 0 22px;border-bottom:1px solid light-dark(#d9d8d2,#34343a)}
 .col .q:last-child{border-bottom:0}
 @media(max-width:759px){.col:first-child .q:last-child{border-bottom:1px solid light-dark(#d9d8d2,#34343a)}}
+.stem,.ch{letter-spacing:.03em}
 .stem{margin:0 0 16px}
-.stem .no{font-weight:800;margin-right:.35em}
+.stem .no{font:700 1.06em/1 "Tinos",serif;margin-right:.45em}
 .stem .pt{white-space:nowrap}
-.stem strong{font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.stem strong{font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .mark{display:inline-block;margin-left:.4em;font:700 15px/1 "Noto Sans KR",system-ui,sans-serif;color:var(--red)}
 .ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
 .ch button{display:flex;align-items:center;gap:9px;min-height:46px;padding:6px 10px;border:1px solid transparent;border-radius:10px;background:none;color:inherit;font:inherit;font-size:17px;text-align:left;cursor:pointer}
 .ch button:hover{background:var(--soft)}
 .ch button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.n{flex:none;display:grid;place-items:center;width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;font:700 13px/1 "Noto Sans KR",system-ui,sans-serif}
+.n{flex:none;display:grid;place-items:center;width:23px;height:23px;border:1px solid var(--ink);border-radius:50%;font:400 14px/1 "Tinos",serif;letter-spacing:0}
 .ch button[aria-pressed=true] .n{background:var(--ink);color:var(--bg)}
 .ch button.right{border-color:var(--red)}
 .ch button.right .n{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
@@ -55,7 +57,7 @@ h1{font-size:clamp(32px,6vw,50px);line-height:1.05;font-weight:800;margin:14px 0
 <div class="band">
   <div class="sheet">
     <header>
-      <div class="top"><span><b>앞면</b> · 1–4번</span><span>공통 · <b>5지선다형</b></span></div>
+      <div class="top"><span><b>앞면</b> · 1–4번</span><span><b>공통</b></span></div>
       <h1>끝말잇기 모의고사</h1>
       <span class="area">끝말잇기 영역</span>
       <p class="meta">표준 사전 2문항 · 복합 사전 2문항 · 이 면 10점</p>
@@ -115,7 +117,7 @@ const card = q => `
   </section>`;
 
 const paper = document.getElementById('paper');
-paper.innerHTML = `<div class="col">${Q.slice(0,2).map(card).join('')}</div><div class="col">${Q.slice(2).map(card).join('')}</div>`;
+paper.innerHTML = `<div class="col"><p class="kind">5지선다형</p>${Q.slice(0,2).map(card).join('')}</div><div class="col">${Q.slice(2).map(card).join('')}</div>`;
 
 function draw(){
   let got = 0, done = 0;
