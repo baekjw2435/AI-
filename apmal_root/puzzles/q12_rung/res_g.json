@@ -1,0 +1,53 @@
+{
+ "statement": "g",
+ "words_original": [
+  "헤르츠스프룽",
+  "헤헤"
+ ],
+ "want_for_player_to_move": "L",
+ "proof": "apmal_root/results/roots_split/proof/R030_U006.v4.gz",
+ "accepted": true,
+ "wall_verify_seconds": 0.2,
+ "verify": {
+  "verified": true,
+  "format": "route-proof-v4",
+  "rule": "engine-standard-dueum (ㄹ:ㅑㅕㅖㅛㅠㅣ→ㅇ, ㅏㅐㅗㅚㅜㅡ→ㄴ; ㄴ:ㅕㅛㅠㅣ→ㅇ; one-way)",
+  "result_for_player_to_move": "L",
+  "initial_syllable": "룽",
+  "current_vertex": "헤",
+  "history": [
+   "룽프스츠르헤",
+   "헤헤"
+  ],
+  "initial_used_words": [],
+  "dictionary_words": 534,
+  "used_words": 2,
+  "model_vertices": 121,
+  "model_groups": 458,
+  "shared_groups": 0,
+  "checked_certificate_states": 5602,
+  "checked_certificate_moves": 6239,
+  "checked_static_leaves": 430,
+  "reduced_root_word_count": 314,
+  "certificate_nodes": 5602,
+  "unreached_nodes": 0,
+  "state_storage": "deflate-exact",
+  "dictionary_sha256": "1271450c11a0b20e793f4f74c3bd90039f3d2d0643fcd451ecc3ad5a9434b62b",
+  "position_sha256": "01a0e922586a2847d8cd8151d11e6d1c9f7f77201ebf2e071fa6bddc4fa4cf6d",
+  "proof_sha256": "3c9893b496671181ed863b9700aa0c03de31ebf1748149af67734ff4f183bb14",
+  "input_sha256": "68f48aa7ecca65319f9cfb22140bd782be89fb7307ef323e6a81a5699ce7a138",
+  "elapsed_seconds": 0.147,
+  "exit_code": 0,
+  "verifier": "verify_v4 (C++)",
+  "acceptance": {
+   "exit_code_0": true,
+   "verified_true": true,
+   "result": true,
+   "state_storage": true,
+   "dictionary_sha256": true,
+   "position_sha256": true,
+   "input_sha256": true,
+   "proof_sha256": true
+  }
+ }
+}

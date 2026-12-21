@@ -1,0 +1,5 @@
+01:39:36 g ['헤르츠스프룽', '헤헤'] L accepted {'exit_code_0': True, 'verified_true': True, 'result': True, 'state_storage': True, 'dictionary_sha256': True, 'position_sha256': True, 'input_sha256': True, 'proof_sha256': True}
+01:43:31 n ['얼룽', '얼얼'] W accepted {'exit_code_0': True, 'verified_true': True, 'result': True, 'state_storage': True, 'dictionary_sha256': True, 'position_sha256': True, 'input_sha256': True, 'proof_sha256': True}
+01:48:07 d ['희룽', '곽희'] L accepted {'exit_code_0': True, 'verified_true': True, 'result': True, 'state_storage': True, 'dictionary_sha256': True, 'position_sha256': True, 'input_sha256': True, 'proof_sha256': True}
+01:51:52 e ['얼룽', '웅얼'] L accepted {'exit_code_0': True, 'verified_true': True, 'result': True, 'state_storage': True, 'dictionary_sha256': True, 'position_sha256': True, 'input_sha256': True, 'proof_sha256': True}
+01:51:53 h ['헤룽헤룽', '헤헤'] L accepted {'exit_code_0': True, 'verified_true': True, 'result': True, 'state_storage': True, 'dictionary_sha256': True, 'position_sha256': True, 'input_sha256': True, 'proof_sha256': True}
