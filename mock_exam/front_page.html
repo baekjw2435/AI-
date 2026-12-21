@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <title>끝말잇기 모의고사</title>
-<meta name="claude:search" content="끝말잇기 모의고사 문제지 두 쪽(1–4번, 5–8번)입니다. 인쇄하거나 PDF로 저장하기 좋은 A3 시험지 모양으로, 흰 종이에 명조체 문제와 굵은 고딕 제목, 두 단 배치와 넉넉한 풀이 공간이 있습니다. 끝말잇기 시험지, 단어 퀴즈, 모의 시험지.">
+<meta name="claude:search" content="끝말잇기 모의고사 문제지 네 쪽(1–4번, 5–8번, 9–11번, 12번)입니다. 인쇄하거나 PDF로 저장하기 좋은 A3 시험지 모양으로, 흰 종이에 명조체 문제와 굵은 고딕 제목, 두 단 배치와 넉넉한 풀이 공간이 있습니다. 끝말잇기 시험지, 단어 퀴즈, 모의 시험지.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Noto+Sans+KR:wght@500;800&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
@@ -39,6 +39,19 @@ u{text-underline-offset:.22em;text-decoration-thickness:.06em}
 .ch li::before{content:attr(data-n);margin-right:.55em;letter-spacing:0}
 .ch.long{grid-template-columns:minmax(0,1fr);gap:calc(var(--u)*.6)}
 .ch.long li{padding-left:1.6em;text-indent:-1.6em}
+.head2 .pno.end{justify-self:end}
+.box.para{text-align:left}
+.box.list{text-align:left}
+.box.list p{margin:0}
+.tbl{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;align-items:start;gap:calc(var(--u)*.7) calc(var(--u)*1);margin:0 0 0 .6em;text-align:center;line-height:1.6;letter-spacing:0}
+.tbl span{overflow-wrap:normal}
+.tbl span:nth-child(5n+1){text-align:left;letter-spacing:0}
+.bogi{position:relative;margin:calc(var(--u)*1.6) 0 calc(var(--u)*1.8);padding:calc(var(--u)*1.8) calc(var(--u)*1.4) calc(var(--u)*1.1);border:calc(var(--u)*.12) solid #111}
+.bogi .bl{position:absolute;top:0;left:50%;transform:translate(-50%,-55%);background:#fff;padding:0 .5em;font:500 .9em/1 var(--goth);letter-spacing:.1em}
+.bogi p{margin:0;padding-left:1.6em;text-indent:-1.6em}
+.bogi b{font-weight:400}
+.ch.flow{display:flex;flex-wrap:wrap;column-gap:1.1em;row-gap:calc(var(--u)*.6)}
+.ch.flow li{white-space:nowrap}
 .foot{display:flex;justify-content:center;padding-top:calc(var(--u)*2.4)}
 .frac{position:relative;width:calc(var(--u)*8);height:calc(var(--u)*4);border:calc(var(--u)*.12) solid #111;font:400 calc(var(--u)*1.9)/1 "Tinos",serif;letter-spacing:0;background:linear-gradient(to top right,transparent calc(50% - .7px),#111 calc(50% - .7px),#111 calc(50% + .7px),transparent calc(50% + .7px))}
 .frac i{position:absolute;left:calc(var(--u)*.9);top:calc(var(--u)*.4);font-style:normal}
@@ -51,6 +64,7 @@ u{text-underline-offset:.22em;text-decoration-thickness:.06em}
   header{padding-bottom:1cqw}
   .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .col{grid-template-rows:1fr 1fr;padding-top:0}
+  .col.one{grid-template-rows:1fr}
   .col:first-child{padding-right:2.2cqw}
   .col+.col{border-left:.18cqw solid #111;padding-left:2.2cqw}
   .q{padding:2.4cqw 0 0;overflow:hidden}
@@ -99,7 +113,7 @@ u{text-underline-offset:.22em;text-decoration-thickness:.06em}
           </section>
         </div>
       </div>
-      <div class="foot"><span class="frac"><i>1</i><b>2</b></span></div>
+      <div class="foot"><span class="frac"><i>1</i><b>4</b></span></div>
     </article>
   </div>
 
@@ -140,7 +154,78 @@ u{text-underline-offset:.22em;text-decoration-thickness:.06em}
           </section>
         </div>
       </div>
-      <div class="foot"><span class="frac"><i>2</i><b>2</b></span></div>
+      <div class="foot"><span class="frac"><i>2</i><b>4</b></span></div>
+    </article>
+  </div>
+
+  <div class="page">
+    <article class="sheet">
+      <header class="head2">
+        <span></span>
+        <h2>끝말잇기 영역</h2>
+        <span class="pno end">3</span>
+      </header>
+      <div class="cols">
+        <div class="col">
+          <section class="q">
+            <p class="stem"><span class="no">9.</span>3인이서 복합 사전으로 끝말잇기를 하고, 플레이어 A → B → C 순으로 게임이 진행된다. A가 C를 <u>필연적으로 패배</u>시키기 위해서 낼 단어를 다음 중에서 고르시오. (단, B는 무조건 단어를 내야 하며, 보호막은 존재하지 않는다.) <span class="pt">[4점]</span></p>
+            <ol class="ch r3"><li data-n="①">메깟</li><li data-n="②">강퍅</li><li data-n="③">봉죡</li><li data-n="④">깰깩</li><li data-n="⑤">멀쯧멀쯧</li></ol>
+          </section>
+          <section class="q">
+            <p class="stem"><span class="no">10.</span>3인이서 표준 사전으로 끝말잇기를 하고, 플레이어 A → B → C 순으로 게임이 진행된다. A가 C를 <u>필연적으로 패배</u>시키기 위해서 낼 단어가, 표준 사전이 아닌 다른 낱말집에 존재하는 경우 그 낱말집은 무엇인지 고르시오. (단, B는 무조건 단어를 내야 하며, 보호막은 존재하지 않는다.) <span class="pt">[4점]</span></p>
+            <ol class="ch long">
+              <li data-n="①">리그 오브 레전드, 포켓몬스터</li>
+              <li data-n="②">백준, xkcd's What If? &amp; Randall Munroe</li>
+              <li data-n="③">마인크래프트, 발로란트</li>
+              <li data-n="④">스텔라이브, 빨간내복야코</li>
+              <li data-n="⑤">원신, 쿠키런:킹덤</li>
+            </ol>
+          </section>
+        </div>
+        <div class="col one">
+          <section class="q">
+            <p class="stem"><span class="no">11.</span>표준 사전 어인정에서는 기존 표준 사전 루트전에 다음과 같은 영향을 미친다. 다음 중 (A), (B), (C), (D)에 들어갈 낱말집으로 알맞은 것은? (단, 어인정은 끄투 온라인의 어인정을 따른다.) <span class="pt">[4점]</span></p>
+            <div class="box para">족, 벽, 덕, 템은 표준 사전의 대표적인 음절들이라고 볼 수 있다. 하지만 어인정에서는, 족의 경우 (A) 낱말집으로 인해 제시자가 패배하며, 덕의 경우에도 (A) 낱말집으로 인해 패배한다. 덕업의 경우에는 (B) 낱말집으로 인해서 해당 낱말집 공격단어를 받으면 이을 단어가 하나밖에 없다. 벽의 경우에는 (C) 낱말집으로 인해 패배하며, 템의 경우에는 (D) 낱말집으로 각각 제시자가 모두 패배한다.</div>
+            <div class="tbl" role="table">
+              <span></span><span>(A)</span><span>(B)</span><span>(C)</span><span>(D)</span>
+              <span>①</span><span>속담</span><span>한국 대중음악</span><span>드라마</span><span>냥코대전쟁</span>
+              <span>②</span><span>한자</span><span>스텔라이브</span><span>냥코대전쟁</span><span>백준</span>
+              <span>③</span><span>속담</span><span>오버워치</span><span>마인크래프트</span><span>이름이 붙은 소행성</span>
+              <span>④</span><span>속담</span><span>Xkcd</span><span>마인크래프트</span><span>쿠키런 클래식</span>
+              <span>⑤</span><span>한자</span><span>동방프로젝트</span><span>마인크래프트</span><span>쿠키런 킹덤</span>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="foot"><span class="frac"><i>3</i><b>4</b></span></div>
+    </article>
+  </div>
+
+  <div class="page">
+    <article class="sheet">
+      <header class="head2">
+        <span class="pno">4</span>
+        <h2>끝말잇기 영역</h2>
+        <span></span>
+      </header>
+      <div class="cols">
+        <div class="col one">
+          <section class="q">
+            <p class="stem"><span class="no">12.</span>표준 사전 앞말잇기에 관한 내용이다. ㄱ, ㄴ, ㄷ 중 옳은 것만을 고르시오.</p>
+            <p class="cond">시작 음절은 '룽'이고 처음에는 쓴 단어가 없다. B부터 낸다. '룽'으로 끝나는 단어는 다음 10개뿐이다('눙'으로 끝나는 단어는 없다).</p>
+            <div class="box list"><p>• 얼룽, 얼룽덜룽, 얼룽얼룽, 얼루룽덜루룽, 얼루룽얼루룽</p><p>• 헤르츠스프룽, 헤룽헤룽</p><p>• 희룽, 희룽희룽, 희룽히룽</p></div>
+            <p class="cond">&lt;보기&gt;에서 옳은 것만을 있는 대로 고른 것은? (단, "A는 ○○을(를) 내서 반드시 이긴다"는, A가 ○○을(를) 낸 뒤 B가 매번 어떤 단어를 내든 A가 알맞은 단어로 계속 제출하여 끝내 이기는 방법이 있다는 뜻이다.) <span class="pt">[4점]</span></p>
+            <div class="bogi"><span class="bl">&lt;보 기&gt;</span>
+              <p><b>ㄱ.</b> B가 헤르츠스프룽을 내면, A는 헤헤를 내서 반드시 이긴다.</p>
+              <p><b>ㄴ.</b> B가 얼룽을 내면, A는 얼얼을 내서 반드시 이긴다.</p>
+              <p><b>ㄷ.</b> B가 처음에 어떤 단어를 내더라도, A는 알맞은 단어를 내서 반드시 이긴다.</p>
+            </div>
+            <ol class="ch flow"><li data-n="①">ㄱ</li><li data-n="②">ㄴ</li><li data-n="③">ㄱ, ㄷ</li><li data-n="④">ㄴ, ㄷ</li><li data-n="⑤">ㄱ, ㄴ, ㄷ</li></ol>
+          </section>
+        </div>
+        <div class="col one"></div>
+      </div>
+      <div class="foot"><span class="frac"><i>4</i><b>4</b></span></div>
     </article>
   </div>
 </div>
