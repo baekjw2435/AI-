@@ -1,0 +1,3 @@
+01:12:56 g ['혼궐', '빙혼', '춘빙', '룽징춘', '희룽', '궐희', '졸궐', '둔졸'] L accepted {'exit_code_0': True, 'verified_true': True, 'result': True, 'state_storage': True, 'dictionary_sha256': True, 'position_sha256': True, 'input_sha256': True, 'proof_sha256': True}
+01:13:12 n ['혼궐', '빙혼', '춘빙', '룽징춘', '희룽', '궐희', '퇴궐', '겸퇴'] L accepted {'exit_code_0': True, 'verified_true': True, 'result': True, 'state_storage': True, 'dictionary_sha256': True, 'position_sha256': True, 'input_sha256': True, 'proof_sha256': True}
+01:13:22 d ['퇴궐', '겸퇴'] W accepted {'exit_code_0': True, 'verified_true': True, 'result': True, 'state_storage': True, 'dictionary_sha256': True, 'position_sha256': True, 'input_sha256': True, 'proof_sha256': True}
