@@ -12,3 +12,5 @@
 23:16:39 컨테이너 재시작(12-04 17:28 무렵 멈춤 → 12-20 23:15 재시작). tt 체크포인트에서 이어서 다시 시작.
 {"roots": 21, "units": 179, "batches": 84, "hours_per_batch": 6.0, "jobs": 4, "solver": "/home/user/AI-/eoinjeong_root/shield/bin/solver_v5", "verifier": "/home/user/AI-/eoinjeong_root/shield/bin/verify_v4"}
 23:50:38 R002 견 R002_U008 졸견 둘 차례인 쪽 승 탐색 1854.4s 누적 3119.4s
+03:12:02 R002 견 R002_U014 혜견 undecided 탐색 14115.5s 누적 18818.3s
+03:12:10 R002 견 R002_U007 참불인견 undecided 탐색 14123.2s 누적 20271.9s
