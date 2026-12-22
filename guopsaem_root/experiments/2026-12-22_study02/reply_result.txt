@@ -1,0 +1,16 @@
+15
+홰꾼 ? pn=16 dn=1 expanded=189093 nodes=1207173 sec=100.0 | children: 274:80/151
+홰불춤 ? pn=21 dn=135 expanded=187013 nodes=1236505 sec=100.0 | children: 1259:133/21 1
+홰뿔 ? pn=78 dn=143 expanded=164495 nodes=1073261 sec=100.0 | children: 742:1/80 743:
+홰삭 ? pn=59 dn=139 expanded=160414 nodes=1056236 sec=100.0 | children: 760:1/80 761:
+홰홰 ? pn=34 dn=132 expanded=210280 nodes=1255677 sec=100.0 | children: 1595:129/34 1
+뽈그름 ? pn=101 dn=137 expanded=152462 nodes=1024873 sec=100.0 | children: 344:58/127 3
+뽈그스름 ? pn=101 dn=137 expanded=163472 nodes=1104669 sec=100.0 | children: 344:58/127 3
+뽈깃뽈깃 ? pn=21 dn=69 expanded=166689 nodes=1076022 sec=100.0 | children: 238:1/81 239:1
+뽈딱 ? pn=58 dn=164 expanded=185348 nodes=1176145 sec=100.0 | children: 414:162/73 41
+뽈똑 ? pn=101 dn=139 expanded=154520 nodes=1046219 sec=100.0 | children: 444:1/135 44
+뽈똑뽈똑 ? pn=101 dn=139 expanded=153088 nodes=1036253 sec=100.0 | children: 444:1/135 44
+뽈락 ? pn=62 dn=148 expanded=159629 nodes=1082655 sec=100.0 | children: 294:1/80 295:
+뽈룩 ? pn=44 dn=97 expanded=213572 nodes=1251793 sec=100.0 | children: 336:96/44 337:
+뽈룩뽈룩 ? pn=44 dn=97 expanded=214963 nodes=1258509 sec=100.0 | children: 336:96/44 337:
+뽈뽈 ? pn=127 dn=70 expanded=193299 nodes=1142938 sec=100.0 | children: 727:65/134 72
