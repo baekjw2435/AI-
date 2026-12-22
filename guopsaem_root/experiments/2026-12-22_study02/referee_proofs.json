@@ -1,0 +1,85 @@
+{
+ "problems": [
+  {
+   "sentence": "그래서 29개 자리는 문을 지워 보는 것만으로는 풀 수 없다. (4절)",
+   "why": "False, and it contradicts section 5. Position 2 of the 29 (긍, after 면긍) has exactly one door left in the 1,973 list. Its doors there are 면긍 and 형애긍, and 면긍 is already used. So 정리 2 decides it exactly by comparing the board with and without that door, which is the question section 5 poses. The counterexample only shows that, with two or more doors, 'P wins on every door-deleted board' does not imply 'P wins holding the loop'. By my count of doors in the 1,973 list, the other 28 positions still have two or more doors (칭 6, 억 4, 욱 2, 푼 2, 톱 3, and so on).",
+   "fix": "그래서 문이 둘 이상 남은 28개 자리에서는, 문을 지운 판에서 모두 이긴다는 것만으로 P의 승을 결론 내릴 수 없다. 긍(2번)만은 줄인 사전에서 남은 문이 형애긍 하나라서 정리 2로 정확히 풀 수 있다(5절).",
+   "severity": "false"
+  },
+  {
+   "sentence": "받은 사람이 지면, 그 단어는 늘 이긴다. (정리 8, 규칙 ㄴ의 둘째 항목)",
+   "why": "False when the word can also be played inside T. Take the words 나마나, 나마다, 다마나 with start 라 (conv 라 = 나). For s = 다, T = {다, 나} and 라 is not in T. Entering by 라 → 나마다, the receiver plays 다마나, the opponent plays 나마나, and the receiver is stuck, so the receiver loses. But in 라 → 나마나 → 나마다 → 다마나 the player of 나마다 is stuck and loses. In random boards with 두음, a word of this kind lost in some history in 11,113 of 59,470 cases. When the word could not be played inside T there were 0 failures in 250,360. The next sentence, about words ending in a syllable outside T, is still correct: 0 failures in 367,413. The words actually used (밑깔이짚, 벳짚, 잇짚, 칙칙) are not affected.",
+   "fix": "받은 사람이 지면, 그 단어는 T 밖에서 낼 때는 늘 이긴다(T 안에서도 낼 수 있는 단어라면 T 안에서 낼 때는 질 수 있다). 그래서 T 밖의 음절 가운데 그 단어를 낼 수 있는 음절로 끝나는 단어는 늘 진다.",
+   "severity": "false"
+  },
+  {
+   "sentence": "네 4절은 내 답변에 없던 내용이고 맞다. 면흉과 면벨벳은 첫 수가 아니어도 늘 진다. (결론)",
+   "why": "The 'not in my answer' part is false for much of that section. 연구 01, 정리 1 따름 2 already lists 면흉, 짚뽈 and 짚홰 as '언제 내도 지는 단어'. 연구 01 section 3 (면긍 item) already shows that 잎밑, 긴밑 and 홍예밑 lose because 밑깔이짚 must still be there and wins. What 연구 01 lacks is the history-independent status of 면벨벳, 벳짚 and 잇짚.",
+   "fix": "네 4절은 맞다. 면흉·짚뽈·짚홰가 언제 내도 진다는 것과 잎밑이 밑깔이짚 때문에 진다는 것은 내 답변(따름 2, 면긍 항목)에도 있었다. 내 답변에 없던 것은 면벨벳이 첫 수가 아니어도 늘 지고 벳짚·잇짚이 늘 이긴다는 부분이다.",
+   "severity": "false"
+  },
+  {
+   "sentence": "3. 두 글을 함께 써서 새로 판정된 갈래",
+   "why": "Some entries are not new. '면쟁·면절정쟁 → 쟁규(규슨)' is already in 연구 01 section 3 ('쟁규는 B의 지는 응수다'). '면벚 → 벚꽃잎 → 잎밑(밑깔이짚)' is in both 연구 01 and the 추가 적용 of 연구 02 section 4. Most entries also do not combine the two texts. Every 규슨·엠프슨·갬비슨·넬슨 line follows from 정리 3 alone, and every '미상' line follows from 따름 2 alone. Only the lines ending in 잇짚 (흉칙, 궤칙, 학칙, 회칙, 삭릿) use a statement from 연구 02 section 4. As the answer to request ⑤, the heading overstates what the combination gives.",
+   "fix": "3. 두 글의 정리로 판정되는 갈래 (쟁규와 잎밑은 연구 01에 이미 있던 것이다. 규슨·엠프슨·갬비슨·넬슨 줄은 내 정리 3만으로, '미상' 줄은 내 따름 2만으로 나온다. 네 4절의 잇짚을 쓰는 것은 흉칙·궤칙·학칙·회칙·삭릿이다.)",
+   "severity": "false"
+  },
+  {
+   "sentence": "1 | (ㄱ) 면흉, 짐즉, …, 젖산부틸, … (적용 결과 1회)",
+   "why": "Rule (ㄱ) as written ('X의 문도 하나면') does not give 젖산부틸. In the 2,276 list 틸 has two doors, 젖산부틸 and 렌틸. 렌틸 is only irrelevant because 렌 cannot be reached from 면. Applying (ㄱ) to the full 2,276 list gives 17 words, without 젖산부틸. All 18 appear only after first removing the 19 words unreachable from 면 (넷…, 렌…, 뷰…). The letter never states that step; it says only to remove words that become unreachable after deletions. This also explains why the letter's opening names 짐즉 as the only new such word while the table shows two words missing from the 16 in 연구 01.",
+   "fix": "먼저 `면`에서 갈 수 없는 단어 19개(넷…, 렌…, 뷰…)를 지운다. 이때 렌틸이 빠져서 틸의 문은 젖산부틸 하나가 된다. 그다음 1회에 (ㄱ)으로 18개를 지운다.",
+   "severity": "gap"
+  },
+  {
+   "sentence": "지운 단어가 아직 하나도 안 쓰인 자리를 본다. 지운 단어를 내는 수는 지는 수이므로, 없어도 그 자리의 승패가 같다. (정리 8 증명)",
+   "why": "The class of positions must also be 'reachable by a legal history from the start'. The deleted words are known to lose only in such histories. Counterexample with the real list: 칙 received with all 2,276 words unused, so no deleted word has been used. The receiver wins by 칙칙 → 칙릿 → 잇짚 → 짚뽈 or 짚홰, and then wins by 따름 1. In the 1,973 list 칙 has no word, so the receiver loses. The theorem itself is correct: 284,756 random boards with 0 failures.",
+   "fix": "시작 음절에서 합법 이력으로 갈 수 있고 지운 단어가 아직 하나도 안 쓰인 자리를 본다. 그런 자리에서 지운 단어를 내는 수는 지는 수이므로, 없어도 그 자리의 승패가 같다.",
+   "severity": "gap"
+  },
+  {
+   "sentence": "받은 사람이 이기고 들어가는 단어를 T 안에서는 낼 수 없으면, 그 단어는 늘 진다. (규칙 ㄴ의 첫째 항목)",
+   "why": "Without a comma it reads as 'the word with which the receiver wins and enters', so the two conditions run together. The second condition is essential. Where the word could also be played inside T, it won in some history in 27,348 of 59,928 random cases. With the condition there were 0 failures in 164,428.",
+   "fix": "어떤 단어로 T에 들어갔을 때 받은 사람이 이기고, 또 그 단어를 T의 어느 음절에서도 낼 수 없으면, 그 단어는 늘 진다.",
+   "severity": "wording"
+  },
+  {
+   "sentence": "정리 1의 (나), 곧 \"P가 X를 스스로 넘기지 않고 이긴다\"는 여전히 쓸 수 있는 충분조건이다. (4절)",
+   "why": "정리 1 (나) says the opposite: in every winning strategy P himself passes X in some case, and this is a necessary condition for P to lose. The quoted condition is the negation of (나), so '곧' is wrong. It also omits that the strategy is on the board with ℓ removed. Without that, 'P wins → P wins' is trivial.",
+   "fix": "정리 1의 (나)를 뒤집은 조건, 곧 \"ℓ을 지운 판에서 P가 상대에게 X를 한 번도 넘기지 않고 이기는 전략이 있다\"는 여전히 쓸 수 있는 충분조건이다.",
+   "severity": "wording"
+  },
+  {
+   "sentence": "읽기에 따라 깨진다. \"h 이외의 어떤 수로 X를 떠난 뒤에도\"라고 쓰면, X에 고리가 하나 더 있을 때 그 고리는 X를 떠나지 않으므로 가정에 걸리지 않는다. (답 ①)",
+   "why": "The letter quotes only the second sentence of the assumption. The sentence just before it in 연구 02 is '남은 단어 중 X를 다시 넘겨주는 자기 고리 h가 하나 있다'. If that means exactly one loop, the counterexample 마갹마·마걱마 violates the assumption and the original proof has no gap. The letter should say which reading breaks. The corrected sentence itself is right: 230,530 random cases with 0 failures. The literal weaker reading failed in 90,370 of 171,022 cases.",
+   "fix": "네 글의 \"자기 고리 h가 하나 있다\"를 '꼭 하나뿐이다'로 읽으면 깨지지 않는다. '적어도 하나 있다'로 읽으면 깨진다. 이때는 X에 다른 고리가 더 있을 수 있고, 그 고리를 내는 것은 X를 떠나는 수가 아니라서 가정에 걸리지 않는다.",
+   "severity": "wording"
+  },
+  {
+   "sentence": "단, `면`에서 시작한다는 조건은 꼭 필요하다. 흉에서 시작하면 흉흉을 먼저 쓸 수 있다. (답 ②)",
+   "why": "What is needed is only that the start is not the syllable itself. From any start other than 흉, 뽈 or 홰, the first visit still happens through the single outside word with the loop unused. The letter's own rule (ㄱ) says just '시작 음절이 아닌 X'. So starting at 면 is sufficient, not necessary.",
+   "fix": "단, 시작 음절이 흉·뽈·홰가 아니라는 조건은 꼭 필요하다(`면`은 이 조건을 만족한다). 흉에서 시작하면 흉흉을 먼저 쓸 수 있다.",
+   "severity": "wording"
+  },
+  {
+   "sentence": "달라진 사실 하나: 즉의 문이 짐즉 하나만 남아서, 짐즉이 새로 \"언제 내도 지는 단어\"가 됐다.",
+   "why": "This reads as the only fact that changed from 연구 01. 관찰 사실 2 there also changes: words with the same first and last syllable are 117 in the 2,280 list and 118 in the 2,276 list (융융 out, 앙큼앙큼-type words not counted, 큼큼 and 청토단청 in). The count in 따름 2 becomes 17 instead of 16.",
+   "fix": "연구 01의 사실 가운데 달라진 것: 즉의 문이 짐즉 하나만 남아서 짐즉이 새로 \"언제 내도 지는 단어\"가 됐고(따름 2의 목록은 16개에서 17개), 첫 글자와 끝 글자가 같은 단어는 117개에서 118개가 됐다.",
+   "severity": "wording"
+  }
+ ],
+ "verified": [
+  "Word lists: sizes are 2,276, 1,973, 2,948 and 2,280 with no duplicates. SHA-256 prefixes ac3c05d8 and 3a57bd61 match. Old to new list: 28 removed, 24 added. The 17 first words of 면 are unchanged. 2,276 is a subset of 2,948.",
+  "돌림단어: 2,948 minus 2,276 is 672 words. They pair up exactly as 303 pairs between different syllables, 31 pairs of loops on one syllable, and the two 두음 pairs 늠창·창도름 and 잇템·템플릿, so 334 + 2 = 336. No word in the 2,948 list ends in 늠 or 잇.",
+  "정리 7: proof read line by line (conv applied twice changes nothing, so moves from a are contained in moves from s). An exhaustive solver on random boards with 락/낙, 름/늠, 려/여, 륜/윤, 릿/잇 checked 2,804,109 positions with both words left: 0 failures.",
+  "정리 7, 두음 pairs: with no word ending in 늠/잇-type syllables and the start not such a syllable, 732,026 boards gave 0 failures. Without that condition 25,016 of 487,572 failed, so the letter's extra argument for the two pairs is needed and correct.",
+  "정리 8 statement: deleting all always-losing words on 284,756 random boards gave 0 changes. Rule (ㄱ): 62,156 cases, 0 failures. Rule (ㄴ) first item with its condition: 164,428 cases, 0 failures. Rule (ㄴ) final conclusion (words ending outside T): 367,413 cases, 0 failures, including words playable inside and outside T.",
+  "Repetition: my own implementation of (ㄱ), (ㄴ) and removal of unreachable words, with the 19 originally unreachable words removed first, gives rounds of 18, 12 and 6 words (36 in total). The words are the same as in the letter's table. The final list equals 면_줄인사전_1973.txt exactly, and a fourth round finds nothing.",
+  "넬 table: rows 1 and 2 proved by hand from 넬 → 넬슨 only, 슨 → 슨몽 only, 꾼 → 꾼둑·꾼둑꾼둑 only. On 14,167 real-word small boards, row 1 won 8,905 of 8,905 and row 2 lost 15,693 of 15,693. 둑슨 was never gone while 슨몽 was left. The example history to row 3 (면회객 … 곤면) uses real words, is legal, and ends with A receiving 면.",
+  "Section 3 lists: all 28 (first word, reply, third word) lines and their winning replies exist and are legal. Every third word is a losing move, and I found no missing line of the same kinds. 흉 has 20 words, 뽈 10 and 홰 5. 흉칙 → 칙칙 → 칙릿 → 잇짚 is correct and forced.",
+  "Corrected sentence in answer ①: proof checked, and 230,530 random cases gave 0 failures. The 마갹마·마걱마 example loses as stated.",
+  "Section 4 counterexample: with 마마 and both doors, P loses. Without 마마, P wins for all four door choices. Confirmed by exhaustive search.",
+  "Section 5: 긍 has the loop 긍긍, playable only from 긍. In the 1,973 list the doors are 면긍 and 형애긍, and the other words from 긍 are 긍낙, 긍척 and 긍휼. The reduction to one question matched exhaustive search on 19,151 small boards (892 where A wins) with 0 failures.",
+  "연구 01 and 연구 02 on the new list: the words from 잎, 휼, 럼, 눙, 틀, 짚, 슨, 꾼, 벚 and 섶 used in 정리 6 are unchanged, so the 29 positions are the same. The three-row table and the 면착 … 몽탄면 history of 연구 02 also remain valid.",
+  "Not checkable from the folder: the exact counts in the letter's test tables (11,085 boards, 260,225, 178,231). They are internally consistent: 23,471 + 58,813 − 60,114 = 22,170 = 2 × 11,085. My own independent tests agree with them."
+ ]
+}
