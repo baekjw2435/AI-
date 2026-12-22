@@ -16,6 +16,8 @@
 | `final.py`, `scale.py`, `rak.py`, `ends.py` | 작은 목록에서 자리 풀기, 목록을 자를 때 생긴 가짜 막다른 음절 세기 |
 | `back.py`, `ret2.py`, `ret3.py`, `ret4.py` | 되돌리기 첫 시도. `ret2.py`의 "없음"은 가지를 자른 결과라 증명이 아니다 |
 | `gt.py`, `tree.py`, `mong2.py`, `goals.py`, `cmp10.py`, `run9.py`, `patch9.py`, `patch10.py` | 자동으로 목표 쪼개기, 풀이기에 표 찾기 넣기 (성과 없음) |
-| `referee.json` | 첫 검토 결과 |
+| `cond.py` | 되돌리기 전략을 A가 끊는 수순 확인 (정리 11의 조건이 전체 사전에서 깨짐) |
+| `referee.json`, `referee2.json` | 검토 두 차례의 결과 |
+| `referee2_code/` | 두 번째 검토자가 새로 짠 풀이기, 전략 걷기, 되돌리기 판정 |
 
 OR-Tools가 필요하고, `facts2.py`·`dead2.py`는 `2026-12-22_study02`에 있다.

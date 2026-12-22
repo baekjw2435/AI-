@@ -1,0 +1,20 @@
+// PURE 정리11 test on raw words. State: used words, received syllable, player. B may only play words w s.t. in the blocked game
+// (all 면-first words deleted, used words deleted) A loses. A may play anything. A wins iff blocked game is lost for B after some first word,
+// or B has no such word (cannot happen while blocked=B win). B wins iff A cannot move.
+#include "solver.h"
+static vector<string> W; static vector<char> used; static Solver*SB; static TT tb; static vector<int> eo; static map<u32,vector<int>> by; static u32 MY; static long evals=0,nodes=0; static double T0,LIM;
+static map<pair<vector<int>,u32>,int> bc; static vector<int> ul;
+static vector<int> legal(u32 s,bool twin){vector<int>r;set<int> seen;for(u32 k:{s,conv(s)}){ if(k==conv(s)&&k==s&&!r.empty())break; for(int w:by[k])if(!used[w]){ if(twin){ int id=W[w].size(); (void)id; u32 l=dec8(W[w]).back(); int key=k*131071+l; if(!seen.insert(key).second)continue;} r.push_back(w);} if(conv(s)==s)break;} return r;}
+static int blk(u32 s){ // 1: receiver of s wins the blocked game with current used words
+  if(s==MY)return 2; vector<int> k=ul; sort(k.begin(),k.end()); auto key=make_pair(k,s); auto it=bc.find(key); if(it!=bc.end())return it->second; evals++; Solver&S=*SB; S.undo(0); S.qL.clear();S.qW.clear();S.qD.clear(); map<int,int> m; for(int w:ul)if(eo[w]>=0)m[eo[w]]++; int v=S.vid[s]; S.cur=v; for(auto&p:m)S.setc(p.first,S.cnt[p.first]-p.second); S.deadline=now()+10; int r=S.start(v); if(!r)r=S.solve(); S.undo(0); if(!r){puts("blocked undecided");exit(1);} return bc[key]=r; }
+static void push(int w){used[w]=1;ul.push_back(w);} static void pop(){used[ul.back()]=0;ul.pop_back();}
+static map<pair<vector<int>,u32>,int> memo; // A-to-move: depth proven A win
+// can A force (within d A-moves) a 면-return whose blocked game is lost for B?
+static bool aw(u32 s,int d,vector<string>*tree,string ind){ nodes++; if(now()-T0>LIM){puts("time");exit(1);} if(d==0)return false; vector<int>k=ul;sort(k.begin(),k.end()); static map<pair<vector<int>,u32>,int> no; auto key=make_pair(k,s); auto it=no.find(key); if(it!=no.end()&&it->second>=d)return false;
+  vector<int> mv=legal(s,true); if(s==MY)for(int f:mv){push(f);u32 l=dec8(W[f]).back();int r=blk(l);pop(); if(r==2){ if(tree)tree->push_back(ind+"A "+W[f]+"  => 막힌 판에서 B 패"); return true;} }
+  for(int a:mv){ push(a); u32 t=dec8(W[a]).back(); vector<int> bm; for(int b:legal(t,true)){push(b);if(blk(dec8(W[b]).back())==2)bm.push_back(b);pop();} bool all=!bm.empty(); vector<string> sub; for(int b:bm){ push(b); vector<string> s2; bool ok=aw(dec8(W[b]).back(),d-1,tree?&s2:nullptr,ind+"   "); pop(); if(!ok){all=false;break;} if(tree){sub.push_back(ind+"A "+W[a]+" / B "+W[b]);sub.insert(sub.end(),s2.begin(),s2.end());} } pop(); if(all){ if(tree)tree->insert(tree->end(),sub.begin(),sub.end()); return true; } if(bm.empty()){puts("?? B has no blocked-winning word");} }
+  no[key]=d; return false; }
+int main(int c,char**v){ setvbuf(stdout,0,_IOLBF,0); string D="/home/user/AI-/.work/research/guopsaem_root/theory/2026-12-22/"; auto A=readw(D+"루트단어_2276.txt"); MY=dec8("면")[0]; LIM=atof(v[1]); int md=atoi(v[2]); tb.init(20);
+  set<string>K; string x=v[3],y; stringstream ss(x); while(getline(ss,y,','))K.insert(y); vector<string>B; for(auto&w:A){ if(w.substr(0,3)!="면"){B.push_back(w);W.push_back(w);}else if(K.count(w))W.push_back(w);} used.assign(W.size(),0); for(size_t i=0;i<W.size();i++)by[dec8(W[i])[0]].push_back(i);
+  {vector<string> st0={"면"};for(auto&w:A)if(w.substr(0,3)=="면")st0.push_back(enc8(dec8(w).back()));SB=new Solver(B,st0,&tb);} map<string,int> we; for(int e=0;e<SB->m;e++)for(auto&w:SB->ew[e])we[w]=e; for(auto&w:W)eo.push_back(we.count(w)?we[w]:-1); T0=now();
+  for(int d=1;d<=md;d++){ bool r=aw(MY,d,nullptr,""); printf("%s depth %d: %s (nodes %ld, blocked evals %ld, %.1fs)\n",v[3],d,r?"A가 정리11 조건을 깬다":"-",nodes,evals,now()-T0); if(r){vector<string> t;aw(MY,d,&t,"");printf("tree lines %zu\n",t.size());for(size_t i=0;i<t.size()&&i<(size_t)atoi(v[4]);i++)puts(t[i].c_str());break;} } }
