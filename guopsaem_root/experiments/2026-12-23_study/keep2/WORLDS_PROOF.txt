@@ -1,0 +1,37 @@
+PROOF OF THE WORLD TABLES (file worlds.txt), re-derived by the skeptic, 2026-12-22.
+Setting: restricted board {면벚, 면사포구름}: the other 15 면-words are gone from the start; the game starts at 면. "Legal" = reached from there by legal play.
+R = receiver of the syllable in question, O = opponent. "stuck" = no word left.
+Word lists (checked in dict.txt): 면: 면벚, 면사포구름. 름: 늠균 늠급 늠름 늠쩍 (nothing else starts 름/늠). 쩍: 쩍쩍, 쩍하면. 벚: 벚꽃잎 only.
+잎 and 닢 (conv 닢=잎): 잎덧거름 잎밑 잎삭 잎숟가락 잎자욱 잎점무늬 잎혀. 꾼: 꾼둑, 꾼둑꾼둑. 슨: 슨몽. 급사면 is the only 급..면.
+(F) Free 면-returns. If exactly one of 면벚/면사포구름 is used and the current syllable is not 면, then 면 has been received exactly once (at the start), so every word
+    X면 is unused. If the current syllable is 면, only the word just played is used among them. (Every completed visit to 면 uses up one 면-word.)
+(G) Line at 급 when 급수꾼 둑슨 슨몽 몽고주름 are unused: P at 급 plays 급수꾼, the other must play 꾼둑/꾼둑꾼둑 (or is stuck), P 둑슨, other 슨몽 (forced), P 몽고주름:
+    the other player receives 름.
+(H) At 급 with 급사면 unused and both 면-words used: 급사면 wins at once.
+
+W3b (used 면벚 늠름 늠균 늠급; free 면사포구름 늠쩍 쩍쩍 쩍하면). Closed set, no legality needed.
+  름=L: R 늠쩍 (only word), O 쩍쩍, R 쩍하면, O 면사포구름, R stuck.   쩍=L: R 쩍쩍: O 쩍하면, R 면사포구름, O 늠쩍, R stuck. R 쩍하면: O 면사포구름, R 늠쩍, O 쩍쩍, R stuck.
+  면=W: R 면사포구름, O 늠쩍, R 쩍하면, O stuck.
+W3 (used 면벚 늠름 늠균; free 면사포구름 늠급 늠쩍 쩍쩍 쩍하면). 
+  쩍=L: R 쩍쩍: O 쩍하면, R 면사포구름, O 늠쩍, R stuck. R 쩍하면: O 면사포구름, then R 늠쩍: O 쩍쩍, R stuck; R 늠급: O 급사면 (free by F), R stuck.
+  면=W (entered by a word other than 급사면): R 면사포구름; O 늠쩍: R 쩍하면, O stuck; O 늠급: R 급사면, O stuck.  름 is left open.
+W3c (W3 plus 급수꾼 둑슨 슨몽 몽고주름 free): additionally 름=L: R 늠쩍: O 쩍쩍, R 쩍하면, O 면사포구름, R 늠급 (only word), O line G, R at 름 stuck.
+  R 늠급: O line G, R 늠쩍, O 쩍쩍, R 쩍하면, O 면사포구름, R stuck.
+W2/W2o (used 면사포구름 늠름 늠균 늠급; free 면벚 벚꽃잎 잎덧거름 늠쩍 쩍쩍 쩍하면):
+  름=L: R 늠쩍 (only), O 쩍쩍, R 쩍하면, O 면벚, R 벚꽃잎, O 잎덧거름, R stuck.   면=W: R 면벚, O 벚꽃잎, R 잎덧거름, O 늠쩍, R 쩍하면, O stuck.
+  쩍, 벚 open; in W2o also 잎, 닢 open.
+W2, 잎=닢=W (extra: 창름 free, one of 빠름/빠드름 free): R 잎덧거름, O 늠쩍 (only), R chooses
+     (a) 쩍하면, O 면벚, R 벚꽃잎: O at 잎;   (b) 쩍쩍, O 쩍하면 (only), R 면벚, O 벚꽃잎: R at 잎.
+  Both end at 잎 with the same words used except that 쩍쩍 is free in (a) and used in (b). Claim: the value v is the same; then R takes (a) if v=L, (b) if v=W.
+  Proof of the claim: now 름 and 면 have no word left (L). By F every other X면 is free, so 밑(밑면) 삭(삭면) 락(낙면) 혀(혀면) and every other syllable with an X면 are W; 창 (창름), 빠 (빠름)
+  are W. Deleting the words into W syllables, repeatedly (lemS.py), the syllables reachable from 잎 (through 잎자욱, 잎점무늬) never include 끔 or 뿔, so 쩍 is not reachable
+  (the words into 쩍 are 끔벅번쩍 끔쩍 끔쩍끔쩍 뿔쩍뿔쩍 늠쩍 쩍쩍) and 쩍쩍 does not matter. QED
+W1 (used 면사포구름 늠름 늠균; free 면벚 벚꽃잎 잎덧거름 늠쩍 쩍쩍 쩍하면 늠급): 면=W (entered by a word other than 급사면): R 면벚, O 벚꽃잎, R 잎덧거름;
+  O 늠쩍: R 쩍하면, O stuck; O 늠급: R 급사면, O stuck.  The rest is open.
+W1c (W1 plus 창름, 빠름/빠드름, 급수꾼 둑슨 슨몽 몽고주름 free): 면=W as in W1.
+  름=L: R 늠쩍: O 쩍쩍, R 쩍하면, O 면벚, R 벚꽃잎, O 잎덧거름, R 늠급 (only), O line G, R stuck.  R 늠급: O line G, R 늠쩍 (only), then the same up to O 잎덧거름, R stuck.
+  잎=닢=W: R 잎덧거름; O 늠급: R line G, O 늠쩍 (only), R chooses (a)/(b) as in W2; O 늠쩍: R chooses (a)/(b) at once; 늠급 is then still free, but 급 is W by H, so 름 is still L
+  and the claim (same value in (a) and (b)) holds with the same deletion argument.
+Use in certificates: words marked special (급사면 and the line words) are never counted as entering a table syllable, because playing them changes the condition itself. 창름/빠름 may be
+the word that enters 름: 름=L was proved without them. A table value is only used when the play ENTERS that syllable; the condition words that can be played elsewhere are all special or lead into
+a table syllable, so the condition still holds at the first entry. Boxes proved with worlds are statements about LEGAL positions only.
