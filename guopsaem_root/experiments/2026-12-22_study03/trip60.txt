@@ -1,0 +1,17 @@
+L 3 면긍 면억 면쟁 1960  pn=1000000000 dn=0 expanded=18223 nodes=110953 sec=11.8 plan 0/0 steps 0.0 proof=1396
+L 3 면긍 면쟁 면접시험 1960  pn=1000000000 dn=0 expanded=9767 nodes=55093 sec=4.6 plan 0/0 steps 0.0 proof=830
+L 3 면긍 면억 면혜 1960  pn=1000000000 dn=0 expanded=47984 nodes=273934 sec=23.3 plan 0/0 steps 0.0 proof=2260
+L 3 면긍 면쟁 면혜 1960  pn=1000000000 dn=0 expanded=18121 nodes=101492 sec=8.3 plan 0/0 steps 0.0 proof=572
+? 3 면긍 면억 면회객 1960  pn=147 dn=17 expanded=98499 nodes=665888 sec=60.0 plan 0/0 steps 0.0
+L 3 면긍 면접시험 면혜 1960  pn=1000000000 dn=0 expanded=19854 nodes=105136 sec=8.4 plan 0/0 steps 0.0 proof=1002
+? 3 면긍 면쟁 면회객 1960  pn=176 dn=39 expanded=92219 nodes=603166 sec=60.0 plan 0/0 steps 0.0
+? 3 면긍 면접시험 면회객 1960  pn=184 dn=13 expanded=111518 nodes=669063 sec=60.0 plan 0/0 steps 0.0
+L 3 면긍 면혜 면회객 1960  pn=1000000000 dn=0 expanded=54966 nodes=315894 sec=25.9 plan 0/0 steps 0.0 proof=2828
+L 3 면억 면쟁 면혜 1955  pn=1000000000 dn=0 expanded=18515 nodes=115276 sec=9.9 plan 0/0 steps 0.0 proof=1294
+L 3 면억 면접시험 면혜 1955  pn=1000000000 dn=0 expanded=10347 nodes=60269 sec=5.0 plan 0/0 steps 0.0 proof=870
+? 3 면억 면쟁 면회객 1955  pn=152 dn=15 expanded=96493 nodes=644306 sec=60.0 plan 0/0 steps 0.0
+? 3 면억 면접시험 면회객 1955  pn=192 dn=18 expanded=101707 nodes=679026 sec=60.0 plan 0/0 steps 0.0
+? 3 면억 면혜 면회객 1955  pn=149 dn=8 expanded=100372 nodes=678788 sec=60.0 plan 0/0 steps 0.0
+? 3 면쟁 면접시험 면회객 1955  pn=191 dn=17 expanded=108927 nodes=709897 sec=60.0 plan 0/0 steps 0.0
+? 3 면쟁 면혜 면회객 1955  pn=187 dn=36 expanded=109569 nodes=694308 sec=60.0 plan 0/0 steps 0.0
+? 3 면접시험 면혜 면회객 1955  pn=187 dn=19 expanded=138839 nodes=803455 sec=60.0 plan 0/0 steps 0.0
