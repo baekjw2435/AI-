@@ -1,0 +1,146 @@
+{
+ "observations": [
+  "Dictionary: 2,280 distinct words, SHA-256 matches the one in the problem. 면 has 17 first moves: 면겅 면긍 면대칭 면벚 면벨벳 면사포구름 면억 면역첩 면쟁 면절정쟁 면접시험 면착 면플란넬 면혜 면회객 면후란넬 면흉. conv(면) does not exist.",
+  "Ordinary dead-end analysis from the empty state decides almost nothing: only 렛 (no word) is lost and only 뷰 (뷰렛) is won. The other 258 of the 260 syllables in the list stay undecided.",
+  "Exactly 16 syllables x have one self-loop word (x...x) and exactly one other word in the whole dictionary ending in x: 겔(규산겔) 괄(창괄) 껑(춘떼뜨껑) 꼽(또꼽) 낄(뜻낄) 딴(퉁딴) 뜩(뿔뜩) 뜰(청뜰) 뽈(짚뽈) 쾌(창쾌) 킬(핀킬) 탐(맹탐) 탱(괘불탱) 홰(짚홰) 횡(탐횡) 흉(면흉). None of these loops can be played from another syllable. Checked by verify.py.",
+  "짚 has only two words, 짚뽈 and 짚홰. Both are in the list above. Words into 짚 are exactly 밑깔이짚, 벳짚, 잇짚.",
+  "슨 has only one word (슨몽) and six words into it: 갬비슨 규슨 넬슨 둑슨 엠프슨 잇슨. 꾼 has only two words (꾼둑, 꾼둑꾼둑), both ending in 둑, and 53 words lead into 꾼. 둑 has only 둑슨 and 둑지꽝.",
+  "슨몽 is a trigger. If it alone is marked used, dead-end analysis (with loop parity) decides 122 syllables at once: 슨 is dead, 둑 wins by 둑슨, 꾼 is lost, and every syllable with an x꾼 word wins. If 둑슨 is also used, only 11 are decided (렛 슨 갬 규 넬 릿 뷰 엠 밑? no: the printed list is L 렛 슨, W 갬 규 넬 릿 뷰 엠 잇 칙), so the collapse depends on who spends 둑슨.",
+  "No cancelable pair (two exclusive loops on one syllable, or X to Y with Y to X where the option sets match) was found by script. The 42 near-pairs that do exist, such as 굿거리가락/낙성굿, all rely on a return through the 낙/락 asymmetry in the ones printed, so they do not cancel freely.",
+  "Only 락 has more than one loop word (락막락, 낙락, 낙막락), and the last two are also playable from 낙."
+ ],
+ "claims": [
+  {
+   "name": "L1. Isolated loop (tempo) lemma",
+   "statement": "Position: a player receives x, with used set U. Let l be an unused word playable at x and ending exactly in x. Assume (a) no other unused word ends in x, and (b) l cannot be played by the receiver of any other syllable that can still occur. Then the player to move wins.",
+   "proof": "Compare with the position (x, U+l), where the loop is already spent. If the mover loses there, the mover now plays l and hands exactly that position to the opponent. If the mover wins there, it is by some word w other than l leading to y. By (a) y is not x, and x is never received again, so by (b) l can never be played after w. The game after w is therefore word for word the game (y, U+l+w), which the opponent loses. So w wins now. One of the two cases always holds. The proof covers every reply but does not name the winning word.",
+   "each_assumption_and_counterexample_without_it": "Drop (a): list {이a가, 이b이, 마c이, 가d마}, receive 이: the mover loses (이b이 이a가 가d마 마c이, or 이a가 가d마 마c이 이b이). Drop (b): {리a이, 이b리}, receive 리: the mover loses, because 이b리 is also playable from 이. Even number of loops: {가a가, 가b가}, receive 가: the mover loses. The letters a, b, c only make the words distinct.",
+   "check": "Raw exhaustive search on random lists of 2 to 9 words over 락 낙 리 이 가 마 (두음 included): 123,102 qualifying cases in two runs, 0 failures. With an odd number of loops, all exclusive, the lemma also held in these tests. Cases are random samples and may repeat.",
+   "applies_to_real_dictionary": "Decides first move 면흉: words ending in 흉 are only 면흉 and 흉흉, and 흉흉 is playable only at 흉."
+  },
+  {
+   "name": "L2. Last entry to a looped syllable loses at any time",
+   "statement": "In the full dictionary let x (not the starting syllable) have one loop word l playable only at x, and exactly one other word u ending in x. Then whoever plays u, at any reachable moment of the game, loses.",
+   "proof": "x can be received for the first time only through u, and u can be used only once. So when u is played, x has never been received and l is unused. No other unused word ends in x. L1 applies to the receiver.",
+   "each_assumption_and_counterexample_without_it": "Two entry words instead of one: {리a마, 이b마, 마c이, 마d마, 이e리}, start 이: playing 이b마 wins although 마 has the loop 마d마. The exclusivity and single-loop conditions are the ones shown in L1.",
+   "check": "127,653 direct cases, 0 failures; 94,761 cases inside whole games, 0 failures. An earlier run gave 176 failures out of 129,448. The harness had allowed start syllables that the reduction itself had already classified; I attributed the failures to that. Excluding them gave 0 failures on a new seed. The failing cases were not traced one by one.",
+   "applies_to_real_dictionary": "16 words always lose for the player who uses them: 규산겔 창괄 춘떼뜨껑 또꼽 뜻낄 퉁딴 뿔뜩 청뜰 짚뽈 창쾌 핀킬 맹탐 괘불탱 짚홰 탐횡 면흉."
+  },
+  {
+   "name": "L3. The 짚 collapse and permanent pruning",
+   "statement": "In the real dictionary: (i) whoever plays a word ending in 짚 wins, at any moment. (ii) While the matching word 밑깔이짚, 벳짚, 잇짚 is unused, whoever plays a word ending in 밑, 벳, 릿 loses. The same holds for 넷뷰, answered by 뷰렛. (iii) The first player to enter 칙 loses, if 잇짚 is unused. (iv) Deleting all these losing words, and the words playable only from syllables settled this way, does not change the winner from 면 or after any remaining first move.",
+   "proof": "(i) The receiver of 짚 has only 짚뽈 and 짚홰, both losing by L2, or no word. (ii) The opponent answers with the word into 짚 and (i) applies. The receiver of 릿 may start with 잇 by 두음, so 잇짚 is legal. 렛 has no word. (iii) 칙 has only 칙칙 and 칙릿. On the first entry the receiver plays 칙칙; the other player then has only 칙릿, which loses by (ii), or nothing. (iv) Stop the game as soon as someone enters 짚 or 렛, or enters 밑, 벳, 릿, 뷰 or 칙. Each stop has a known winner. Before any stop, no word into 짚 or 렛 and no 칙칙 has been used, so the claims keep holding. A player never benefits from a word known to lose, and a player on a settled winning syllable needs only the winning word.",
+   "each_assumption_and_counterexample_without_it": "The uniqueness and loop conditions are those of L1 and L2, with the same counterexamples. The start syllable must not itself be one of the settled syllables; otherwise the \"at any later moment\" part is not guaranteed, and the test without this condition produced the 176 failures reported under L2 and 1 failure out of 451,799 for settled winning syllables. In (ii) the winning word must be unused: in {락a마, 이b이} with 락a마 already used, the receiver of 락 no longer wins.",
+   "check": "Reduced list against raw list by exhaustive search: 752,151 start positions and 653,793 first moves, 0 failures. In the run with the start condition, entries into settled winning syllables lost in all 220,690 cases.",
+   "applies_to_real_dictionary": "Decides first move 면벨벳. The dictionary shrinks from 2,280 to 2,214 words for solving from 면. Besides the 16 words of L2, 20 more words lose under the stated conditions: 넷뷰, 면벨벳, 긴밑 잎밑 홍예밑, 곤틀릿 뉘릿뉘릿 또릿 또릿또릿 빠릿빠릿 삭릿 칙릿 캠릿 턴릿, 궤칙 응능원칙 학칙 회칙 효칙 흉칙."
+  },
+  {
+   "name": "L4. Forced return to a single-exit syllable (the 슨 cycle)",
+   "statement": "P enters s with word w. Assume (1) the receiver has exactly one unused word e: s to m. (2) P has an unused word p1: m to a. (3) For every unused word q: a to b available to the receiver, P has an unused word p_q: b to s. (4) None of p1, p_q equals w, e, p1 or q as already spent on that line. Then P wins. If the receiver has no unused word at s, P wins at once.",
+   "proof": "The receiver must play e. P plays p1. If the receiver has no word at a, P has won. Otherwise every legal reply q is covered by (3), and P plays p_q, returning the receiver to s. The only word of s is spent, so the receiver has no move. The list of replies at s and a is complete, so this is a proof and not a sample line.",
+   "each_assumption_and_counterexample_without_it": "(1) second exit: {리a마, 이b마, 마c이, 마d마, 이e리}, entering 마 by 리a마 loses. (2) first strategy word already used: {이a이, 마b이, 이c마}, entering 마 by 이c마 with 이a이 used loses. (3) one reply not covered: {마a가, 이b마, 가c이, 가d가, 마e마}, entering 가 by 가d가 loses. (4) closing word is the entry word itself: {이a가, 이b이, 마c이, 가d마}, entering 가 by 이a가 loses.",
+   "check": "497,351 cases in test.py and 854,899 in cex.py, 0 failures. The real-dictionary trees were also replayed by verify.py, enumerating every legal reply.",
+   "applies_to_real_dictionary": "s=슨, e=슨몽, p1=몽꾼, a=꾼 with replies 꾼둑 and 꾼둑꾼둑, both answered by 둑슨. Decides 면플란넬 and 면후란넬. More generally, while 몽꾼 is unused, 갬비슨 규슨 넬슨 엠프슨 잇슨 win for the player who uses them. 둑슨 needs no separate condition: if 슨몽 is unused nobody has entered 슨, so 둑슨 is unused; if 슨몽 is used, 슨 is dead. Hence, while 몽꾼 and the entry word concerned are unused, playing into 갬, 규, 넬 or 엠 loses."
+  },
+  {
+   "name": "L5. Exact formula when a looped syllable has one re-entry",
+   "statement": "The mover receives x with an unused loop l playable only at x. Exactly one other unused word u ends in x, and u is not playable at x. Then the mover wins if and only if (A) the mover wins at x with both l and u deleted, or (B) the mover loses at x with only l deleted.",
+   "proof": "While l is unused, whoever plays u loses by L1, because afterwards only l ends in x. After a word w other than l, x can be reached only through u and l can be played only at x. So by induction on the number of unused words, the position after w has the same winner as with l and u deleted: the winner there keeps the same strategy and wins by L1 if the opponent plays u. So some non-loop word wins exactly in case (A). The loop word l wins exactly in case (B).",
+   "each_assumption_and_counterexample_without_it": "Two re-entries: {마a이, 이b이, 락c이, 이d가, 이e락, 가f마}, receive 이: the analogous formula (delete l and both re-entries, or l only) gives the wrong winner. The losing case is real: in {이a가, 이b이, 마c이, 가d마} the receiver of 이 loses, so one cannot simply say that a loop wins. Exclusivity is needed as in L1(b).",
+   "check": "86,780 cases, 0 failures.",
+   "applies_to_real_dictionary": "First move 면긍. Words ending in 긍 are 긍긍, 면긍, 밑긍, 형애긍. L3 removes 밑긍, leaving the single re-entry 형애긍. In the reduced list, 면긍 is a winning first move if and only if the receiver of 긍 loses with 긍긍 and 형애긍 deleted and wins with only 긍긍 deleted. So 면긍 can win only if the single word 형애긍 changes the result. This is a reduction, not a decision."
+  },
+  {
+   "name": "L6. Twin words",
+   "statement": "If two unused words have the same first syllable and the same last syllable, playing either one from the same position has the same result.",
+   "proof": "Exchanging the names of the two words is a symmetry of the rules and of the remaining word set, and it carries one resulting position to the other.",
+   "each_assumption_and_counterexample_without_it": "Same last syllable but first syllables x and conv(x): {리a이, 이b이}, receive 리: 리a이 loses and 이b이 wins.",
+   "check": "326,417 pairs, 0 failures.",
+   "applies_to_real_dictionary": "면쟁 and 면절정쟁 have the same verdict, so the open first moves are at most 12 different questions. It also justifies treating 꾼둑 and 꾼둑꾼둑 alike."
+  },
+  {
+   "name": "L7. Support lemma",
+   "statement": "Let P have a winning strategy from a position and let R be the set of words P plays anywhere in that strategy tree. If any words outside R are additionally marked used, P still wins from the same syllable with the same strategy.",
+   "proof": "Removing words outside R only removes options of the opponent. Every reply P needs is in R and is still unused.",
+   "each_assumption_and_counterexample_without_it": "One word of R already used: {락a마, 이b이}, receive 락: P wins by 락a마 but loses once 락a마 is used.",
+   "check": "3,409,266 random deletions, 0 failures.",
+   "applies_to_real_dictionary": "Turns the 슨 proof into one valid at later moments: only the entry word, 몽꾼 and 둑슨 have to be unused. It gives, for example, that after 면쟁 or 면절정쟁 the reply 쟁규 loses to 규슨."
+  },
+  {
+   "name": "C1. Conditional collapse through 꾼 (implication proved, hypothesis open)",
+   "statement": "Let f be one of 면억, 면쟁, 면절정쟁, 면접시험, 면회객, and let k be respectively 억지꾼, 쟁기꾼, 쟁기꾼, 험담꾼, 객꾼. If the player to move at 몽 wins with used set {f, k, 꾼둑, 둑슨, 슨몽}, then f is a losing first move.",
+   "proof": "The opponent answers f with k. The first player has only 꾼둑 or 꾼둑꾼둑, equivalent by L6. The opponent plays 둑슨, the first player is forced to play 슨몽, and the opponent is to move at 몽 in the stated position.",
+   "each_assumption_and_counterexample_without_it": "The only assumption is the hypothesis about 몽. L4 does not supply it, because 둑슨 has already been spent as the entry word. The list {이a가, 이b이, 마c이, 가d마} under L4(4) shows exactly how that breaks.",
+   "check": "The hypothesis for f=면억 was searched for 50 s by each of two solvers (3,582,976 and 1,069,335 nodes) and stayed undecided.",
+   "applies_to_real_dictionary": "Five of the 13 open first moves would be settled by it, each needing its own check of the 몽 position because the used words differ."
+  }
+ ],
+ "first_moves_decided": [
+  {
+   "word": "면흉",
+   "verdict": "losing first move",
+   "proof_covering_all_replies": "Only 면흉 and 흉흉 end in 흉, and 흉흉 can be played only when 흉 is received. After 면흉 the opponent is at 흉 with 흉흉 unused and no other way back to 흉. If the position with 흉흉 spent is lost for its mover, the opponent plays 흉흉. If it is won by some other word w, the opponent plays w; 흉 never recurs, 흉흉 never matters, and w still wins. Either way the opponent wins (L1). The proof does not say which case holds."
+  },
+  {
+   "word": "면벨벳",
+   "verdict": "losing first move",
+   "proof_covering_all_replies": "The opponent plays 벳짚. The first player has exactly two words, 짚뽈 and 짚홰. After 짚뽈 the opponent is at 뽈, where only 뽈뽈 and the just-used 짚뽈 end in 뽈. After 짚홰 the opponent is at 홰, where only 홰홰 and the just-used 짚홰 end in 홰. Neither loop is playable elsewhere, so the opponent wins both by L1."
+  },
+  {
+   "word": "면플란넬",
+   "verdict": "losing first move",
+   "proof_covering_all_replies": "The opponent plays 넬슨. The first player's only word is 슨몽. The opponent plays 몽꾼. The first player's only words are 꾼둑 and 꾼둑꾼둑. To either one the opponent plays 둑슨. The first player is at 슨, whose only word 슨몽 is used, and has no move. Every legal reply is listed."
+  },
+  {
+   "word": "면후란넬",
+   "verdict": "losing first move",
+   "proof_covering_all_replies": "Same tree as 면플란넬: 넬슨, forced 슨몽, 몽꾼, then 꾼둑 or 꾼둑꾼둑, then 둑슨, and 슨 has no word left. The entry word 면후란넬 is not used in the strategy."
+  }
+ ],
+ "other_positions_decided": [
+  "Always losing for the player who uses them, at any reachable moment (L2): 규산겔 창괄 춘떼뜨껑 또꼽 뜻낄 퉁딴 뿔뜩 청뜰 짚뽈 창쾌 핀킬 맹탐 괘불탱 짚홰 탐횡 면흉.",
+  "Always winning for the player who uses them (L3): 밑깔이짚, 벳짚, 잇짚, and also 뷰렛.",
+  "Losing while the matching killer word is unused (L3): 긴밑 잎밑 홍예밑 (answer 밑깔이짚); 곤틀릿 뉘릿뉘릿 또릿 또릿또릿 빠릿빠릿 삭릿 칙릿 캠릿 턴릿 (answer 잇짚); 넷뷰 (answer 뷰렛); the first use of any of 궤칙 응능원칙 학칙 회칙 효칙 흉칙 (answer 칙칙).",
+  "Losing while 몽꾼 and the matching word into 슨 are unused (L4 and L7): 꽂갬 (갬비슨); 굉규 규규 락규 윤동규 쟁규 촉규 탁발규 홍규 (규슨); 빙설턴넬 빠넬 턴넬 (넬슨); 뽕디엠 응오딘지엠 (엠프슨).",
+  "After 면쟁 or 면절정쟁, the reply 쟁규 loses to 규슨.",
+  "면벚 is equivalent to being the mover at 잎: 벚꽃잎 is the opponent's only word and 벚 never recurs. There 잎밑 loses to 밑깔이짚, so 면벚 wins if and only if one of 잎덧거름 잎삭 잎숟가락 잎자욱 잎점무늬 잎혀 wins.",
+  "면 to 첩 to 꽂 branch: after 면역첩 첩시꽂, the word 꽂갬 loses to 갬비슨, leaving 꽂을땜 꽂이접 꽂임촉.",
+  "At 몽 with 둑슨, 슨몽, 꾼둑 and 꾼둑꾼둑 all used, the mover wins at once by 몽꾼."
+ ],
+ "overall_answer": "Not decided: I have no proof that A wins or loses from 면. What is proved, for all replies in the real 2,280-word dictionary, is that 4 of the 17 first moves lose: 면흉, 면벨벳, 면플란넬, 면후란넬. If A wins, it must be with one of the other 13: 면겅 면긍 면대칭 면벚 면사포구름 면억 면역첩 면쟁 면절정쟁 면접시험 면착 면혜 면회객. 면쟁 and 면절정쟁 have the same verdict, so 12 separate questions remain. 면긍 can win only if the single word 형애긍 changes the result. 면억, 면쟁, 면절정쟁, 면접시험 and 면회객 would lose if the mover wins one specific kind of 몽 position after 둑슨 and 슨몽 are spent, which is still open.",
+ "failed_attempts": [
+  "Pair cancellation (deleting two loops on one syllable, or a word and its return word) removed nothing: the script found 0 pairs with matching option sets.",
+  "Plain proof-number search on the raw rules plus dead-end analysis: 3 s per first move decided only 면플란넬 and 면후란넬. Adding the isolated-loop rule also gave 면벨벳 and 면흉, and nothing more.",
+  "Longer runs stayed undecided: 면착 and 면접시험 for 28 s each (2,360,320 and 2,136,064 nodes), and the 몽 position of C1 for 50 s in each of two solvers. The search numbers for 면착, 면접시험 and 면쟁 leaned towards the replier, but that is not evidence I would rely on.",
+  "Following C1 by 몽꾼, 꾼둑꾼둑, 둑지꽝 leads to 꽝, where the receiver chooses who moves at 쇄 (play 꽝쇄, or 꽝꽝 and force 꽝쇄). Around 800 words remain active there, and two 25 s searches at 쇄 stayed undecided.",
+  "A solver that reuses proved positions through the support sets of L7 decided 28 of 259 syllables as fresh starting points, but no additional first move.",
+  "Trying every reply to the 12 open first moves (면절정쟁 omitted as a twin) for 0.35 s each decided only 쟁규.",
+  "The simple hope that a syllable with an unused loop is won for its receiver is false once re-entry is possible. L5 is what survives for one re-entry, and its direct extension to two re-entries failed.",
+  "The first permanence test reported 176 failures and 1 failure. I had not required the start syllable to be unsettled. With that condition added, a new seed gave 0 failures."
+ ],
+ "open": [
+  "The main question: who wins from 면.",
+  "The 13 first moves listed in the overall answer.",
+  "Whether the mover at 몽 wins after 둑슨 and 슨몽 (with one of 꾼둑/꾼둑꾼둑 and the entry words) are spent. This is the most valuable single position I found, since it bears on five first moves.",
+  "Whether 형애긍 is pivotal in the 긍 position, which is the only way 면긍 could win.",
+  "An exact formula for a looped syllable with two or more re-entries. 겅, 쟁, 험, 억, 칭, 착, 첩, 객 are all of that type.",
+  "The proofs for 면흉 and 면벨벳 do not identify the opponent's winning word at 흉, 뽈 or 홰."
+ ],
+ "files": [
+  "/tmp/claude-0/s/277957607726/scratchpad/indep/a/verify.py",
+  "/tmp/claude-0/s/277957607726/scratchpad/indep/a/base.py",
+  "/tmp/claude-0/s/277957607726/scratchpad/indep/a/globred.py",
+  "/tmp/claude-0/s/277957607726/scratchpad/indep/a/test.py",
+  "/tmp/claude-0/s/277957607726/scratchpad/indep/a/cex.py",
+  "/tmp/claude-0/s/277957607726/scratchpad/indep/a/test_g.py",
+  "/tmp/claude-0/s/277957607726/scratchpad/indep/a/tree.py",
+  "/tmp/claude-0/s/277957607726/scratchpad/indep/a/indeg.py",
+  "/tmp/claude-0/s/277957607726/scratchpad/indep/a/static.py",
+  "/tmp/claude-0/s/277957607726/scratchpad/indep/a/reduce.py",
+  "/tmp/claude-0/s/277957607726/scratchpad/indep/a/pn.cpp",
+  "/tmp/claude-0/s/277957607726/scratchpad/indep/a/pn2.cpp",
+  "/tmp/claude-0/s/277957607726/scratchpad/indep/a/cs.cpp",
+  "/tmp/claude-0/s/277957607726/scratchpad/indep/a/proof_면플란넬.txt",
+  "/tmp/claude-0/s/277957607726/scratchpad/indep/a/proof_면후란넬.txt"
+ ]
+}
