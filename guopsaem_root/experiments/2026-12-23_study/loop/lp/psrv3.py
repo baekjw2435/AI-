@@ -178,7 +178,7 @@ while True:
     P('>>',' '.join(c)[:200])
     if c[0]=='opt': [C.L.p.stdin.write(f'-20 {c[1]} {c[2]}\n') for C in E]
     if c[0]=='st': stage([w for w in c[1].split(',') if w and w!='-'],float(c[2]),float(c[3]),c[4] if len(c)>4 else '')
-    if c[0]=='save': save(asked,c[1])
+    if c[0]=='save': save(list(dict.fromkeys(asked[-int(c[2]):] if len(c)>2 else asked)),c[1])  # save 이름 [마지막 몇 물음만]
     if c[0]=='w':  # w 총초 잎초 아랫단뺀단어 이단뺀단어 쓴단어,..>글자 W|L
         a,y=c[5].split('>'); X=[w for w in a.split(',') if w]; f=lambda q:[w for w in q.split(',') if w and w!='-']; W_=Walk(f(c[3]),f(c[4]),X,y,c[6],float(c[2])); r=W_.run(float(c[1])); P('== 걷기',c[4],c[5],{0:'증명됨 '+c[6],Walk.INF:'반대로 나옴'}.get(r,'?'))
         if r==0: asked.append((frozenset(W_.T+X),y)) if (frozenset(W_.T+X),y) in SOL else P('   풀이기 상자는 아직 없음')
