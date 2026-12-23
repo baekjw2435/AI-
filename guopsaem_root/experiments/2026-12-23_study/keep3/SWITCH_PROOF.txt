@@ -1,0 +1,60 @@
+THE SWITCH: exact statements and proofs (r7_sw, 2026-12-22)
+
+0. The cluster (read off dict.txt; conv() changes none of these letters and no other received syllable maps to them)
+   out(꾼) = {꾼둑, 꾼둑꾼둑}      out(둑) = {둑슨, 둑지꽝}      out(꽝) = {꽝꽝, 꽝쇄}
+   out(슨) = {슨몽}
+   So play can leave the cluster K = {꾼,둑,꽝} only by 둑슨 (to 슨) and by 꽝쇄 (to 쇄): at most twice in a whole game.
+   Direct doors: into 둑 from outside: 못둑 댕기망둑 삭둑(x2) 싹둑(x2) 운남바둑 접바둑 젖부둑 청둑 청방둑 홍대둑;
+   into 꽝 from outside: 꿍꽝(x2) 또꼬냥꽝 또꼬망꽝 멩꽝 푼체꽝 학산꽝.
+   Notation: n = number of unused words in out(꾼), d = 둑지꽝 unused, q = 꽝꽝 unused, c = 꽝쇄 unused, s = 둑슨 unused.
+   W/L = value for the receiver.
+
+Lemma 1 (values in K after 꽝쇄 and 둑슨 are both used). They are constants for the rest of the game:
+      꽝 = W if q, L if not q.     둑 = L if not d; if d it is the opposite of 꽝.     꾼 = L if n=0; if n>0 it is the opposite of 둑.
+   Proof. 꽝: with q the receiver plays 꽝꽝, the opponent has no word; without q there is no word. 둑: the only possible word is 둑지꽝.
+   꾼: every word goes to 둑. A word of K can be used only by somebody who stands in K, and a visit to K then ends the game inside K
+   with the value above, so nothing in K changes before that visit. QED
+   Hence only these terminal worlds T = (꾼,둑,꽝) occur after 꽝쇄:
+      q free            : n>0 (W,L,W) = S ;  n=0 (L,L,W) = x
+      q used, d used    : n>0 (W,L,L) = y' ; n=0 (L,L,L) = y
+      q used, d free    : (L,W,L) = y''   (n arbitrary)
+   For a set U of used words outside K write T(U) for the value of 쇄 in the game on the words outside K, not in U, where the three
+   syllables of K are terminals with the values T.  By Lemma 1 this IS the value of 쇄 on the real board.
+
+Theorem A (when is the switch on). Let 둑슨 be used and q, c free. Then
+      꽝 is W  <=>  [value of 쇄 after 꽝꽝, 꽝쇄] = W   or   [value of 쇄 after 꽝쇄, 꽝꽝 free] = L.
+   In worlds:   E1 (received from 꾼, n was 1, d used now)         꽝 = W <=> y(U)=W   or x(U)=L
+                E2 (received by a direct word into 둑, n=1)        꽝 = W <=> y'(U)=W  or S(U)=L
+                E3 (received by a direct word into 꽝, n=1, d free) 꽝 = W <=> y''(U)=W or S(U)=L
+   and then 둑 (with 둑지꽝 its only word) is L, and 꾼 with n=1 is W.
+   Proof. The receiver of 꽝 has two words. After 꽝쇄 the opponent receives 쇄 with q free. After 꽝꽝 the opponent has the single word
+   꽝쇄 and the receiver gets 쇄 back with q used. The rest is Lemma 1. QED
+
+Theorem B (the smaller game). Let 둑슨 be used, n=1, d,q,c free. Let S-game = the game on the words outside K with terminals 꾼=W, 둑=L, 꽝=W.
+   Let P be a position of the S-game in which player X wins, with a winning strategy t. If
+     (i)  at every position of t-play where the opponent of X can play an unused word into 꾼, the condition of E1 holds after that word,
+     (ii) the same for unused words into 꽝 and E3,
+     (iii) at every position where t finishes by a direct word into 둑, E2 holds after it,
+   then X wins P on the real board. (A direct word of the opponent into 둑 never occurs unanswered: in the S-game it wins for him, so t avoids it.)
+   Proof. X follows t. While nobody enters K the real game and the S-game have the same moves. If the opponent enters 꾼 or 꽝, X wins by
+   Theorem A and (i),(ii). If X enters 둑, he wins by (iii). QED
+   In particular, if E1, E2, E3 hold at every reachable position the S-game has exactly the real values.
+
+Remark C (why the switch hardly ever fails). The two worlds in each line of Theorem A differ only in the value of 꽝, that is only in the
+   seven direct doors into 꽝 at the syllables 꿍 또 멩 푼 학. If from 쇄 none of these doors can be reached (after deleting dead words) the
+   two values are equal, so one of the two alternatives holds and 꽝 is W. For the switch to be off, the player who receives 쇄 must win when the
+   doors are dead but lose when they win for whoever uses them: his winning play must be forced to hand one of 꿍 또 멩 푼 학 to the opponent.
+   It is NOT a theorem for arbitrary used sets: with every word used except 쇄행 행향 향학 학산꽝 꽝꽝 꽝쇄 (둑슨,둑지꽝,꾼-words used)
+   the receiver of 꽝 loses (꽝쇄: 쇄행, 행향, 향학, 학 has only 학산꽝, then 꽝꽝 answers it; 꽝꽝 꽝쇄 쇄행 행향 향학 학산꽝: no word).
+
+Theorem D (burning 꽝꽝). 꽝꽝 can only be used by a player who has received 꽝. In a position with q,c free that player wins whenever the
+   condition of Theorem A holds (for s free as well: replace the worlds by the true values of 쇄 after 꽝꽝,꽝쇄 and after 꽝쇄).
+   So B can burn 꽝꽝 only by handing 꽝 to A or by receiving it from A; the first loses, the second already wins. The same for a
+   꾼둑 word: 꾼둑 without 둑슨 is burnt only on the way 꾼둑 둑지꽝, i.e. through 꽝.
+
+Check of Lemma 1 / Theorem A: thmtest.py (own exhaustive search in Python, boards of 6-20 words outside K drawn from the real dictionary,
+   seeds 1 and 2, 28 s each): about 490,000 comparisons of the real value of 꽝 with the formula, 0 differences; the value was L in
+   112 E1 cases, 131 E2 cases, 9,252 E3 cases, so the "off" side of the formula was exercised as well.  In the same runs the plain S-game had
+   a different value from the real game on 152 of about 163,000 boards: the conditions (i)-(iii) of Theorem B cannot be dropped.
+Correction to an earlier hand remark: "a non-gate reply before the gate hands A the gate" is WRONG as a general rule; see q4 (certificate).
+Theorem D says that B cannot profit from burning 꽝꽝 where the condition of Theorem A holds; it says nothing about positions where it fails.

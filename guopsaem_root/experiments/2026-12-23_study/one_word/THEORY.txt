@@ -1,0 +1,29 @@
+r8_one: WHICH SINGLE WORDS MAKE THE 17-WORD GAME L, AND WHY  (2026-12-22)
+Cluster C = {꾼,둑,슨,몽}.  out(꾼)={꾼둑,꾼둑꾼둑}  out(둑)={둑슨,둑지꽝}  out(슨)={슨몽}  out(셸)={셸락}, into(셸)={몽생미셸}.
+conv() changes none of these letters and no other syllable maps to them, so words of out(C) can be used only by a player who stands in C.
+Regime R0:  꾼=L, 둑=W, 슨=L, 몽=W for the receiver, whatever else has been used.
+Lemma. R0 holds as long as C has not been entered, on each of these boards (P = pre-used words):
+  (K2)  P contains 꾼둑, 꾼둑꾼둑.  꾼 has no word (L); 몽꾼 -> 꾼, so 몽=W; 슨 has only 슨몽 (or nothing) -> L; 둑슨 -> 둑=W.
+  (Sh)  P contains 셸락.  셸 has no word, 몽생미셸 -> 몽=W; 슨 -> L; 둑슨 -> 둑=W; 꾼 leads only to 둑 -> L.
+  (Sm)  P contains 슨몽.  슨 has no word (L); 둑슨 -> 둑=W; 꾼 leads only to 둑 -> L; 몽꾼 -> 몽=W.
+  (needed unused: 둑슨 and 몽꾼, resp. 둑슨 and 몽생미셸, resp. 둑슨 and 몽꾼 - true at the start, and these words can only be used from inside C.)
+  Proof: read the lines from left to right; every statement uses only words of out(C) that are still unused when C is entered for the first time. QED
+Theorem. Let U be a set of used words outside out(C), y a syllable outside C (and not 셸). The value of (y,U) is the same on the boards K2, Sh, Sm,
+  because in all three the game outside C is the same game with the four syllables of C as terminals with the constant values R0. (셸 is entered only from 몽.) QED
+Consequence: the certificate k2b.cert (17 words, board K2) proves 면 = L for all 17 first words when ONLY 셸락, or ONLY 슨몽, is pre-used.
+  Mechanical check: tr.py rewrites the 510,404 boxes (condition '꾼둑 group empty' -> '셸락 used, 몽생미셸 and 둑슨 free' resp. '슨몽 used, 둑슨 and 몽꾼 free');
+  the unmodified vchk accepts both files: 510404 ok, 0 fail, 7 queries ALL PROVED (tSh.chk).
+WHERE THE REAL BOARD DIFFERS. B follows the K2 strategy; the game ends there when C is entered:
+  T1  B plays X꾼: A 꾼둑, B 둑슨, A 슨몽, B at 몽 (gate used).         real board: open condition M;   K1 (꾼둑 pre-used): B plays 몽꾼 and wins.
+  T2  A plays X둑: B 둑슨, A 슨몽, B at 몽 (gate used).                real board and K1: open condition M.
+  T3  A plays X몽 (gate free).                                       K1: B plays 몽꾼 꾼둑꾼둑 둑슨 슨몽 or 몽탄면 ... ; all cases tried are W at once.
+  T4  B plays X슨 (X != 둑): A 슨몽, B 몽꾼, A 꾼둑, B 둑슨, A at 슨 has no word: B wins on every board.
+  So on K1 the ONLY event that can spoil the K2 proof is T2: A playing one of 못둑 댕기망둑 삭둑(x2) 싹둑(x2) 운남바둑 접바둑 젖부둑 청둑 청방둑 홍대둑.
+  In M (B at 몽, 둑슨 슨몽 used, one 꾼둑 word left): with 꽝쇄 also used, M=W at closure level (0.0 s) in the critical positions of {벚,사} and {겅,대칭} (move 몽둥이춤);
+  so the whole difficulty of M is the switch condition 꽝=W, i.e. y'(U)=W or S(U)=L for 쇄 (SWITCH_PROOF, E2).
+SECOND FAMILY (non-cluster word). (Ny) P contains 냐짱: out(냐)={냐짱}, so 냐 is dead; 낙지저냐 -> 락=W and 낙=W, 멸치저냐 -> 멸=W, 붕어저냐 -> 붕=W for good;
+  then 셸=L (셸락 gives 락=W), 몽생미셸 -> 몽=W, 슨=L, 둑=W, 꾼=L: the regime R0 holds again (plus the four extra constants, so the game outside C differs from K2 and needs its own certificate).
+  On the real board: 몽=W already follows if 락=W after 몽생미셸 셸락. So 'B at 락 after 몽생미셸 셸락' (or the switch 꽝=W) is all that is missing.
+RESULTS (all accepted by the unmodified vchk): only 셸락 used: 17 words L (tSh). only 슨몽 used: 17 words L (tSm = tr.py 슨몽 tSm). only 냐짱 used: 17 words L, 16 s from scratch (ny).
+ only 꽝꽝 used: E+R (13) and E+R+대칭 (14) L, {겅,벚} {겅,사} L (kk1). K1: see red.q (reductions).
+ Caution: in the 냐짱 world (= real board after 냐짱) 짱 is often L or '?', so on the real board 냐 is not simply L; 냐짱 is not a harmless word.
