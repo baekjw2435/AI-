@@ -1,0 +1,12 @@
+a 객 0.3 초 → ? 실제 0.3초 ? mism 0 redo 0 nodes 16256 tt 10180 boxes 148 gc 0 0.0s pool 0M avg 96.4 scan/lookup 1 full/lookup 0.11 hit 0.02 reent 0.37 ev 16350 guess 0.473 mW 0.412/85 mL 0.524/42 0.30s p 731 d 1830 rootbox 0
+
+a 객 3.0 초 → ? 실제 3.0초 ? mism 0 redo 0 nodes 172992 tt 117835 boxes 944 gc 0 0.0s pool 0M avg 121.0 scan/lookup 9 full/lookup 0.39 hit 0.03 reent 0.38 ev 190166 guess 0.594 mW 0.580/488 mL 0.516/322 3.00s p 1787 d 4811 rootbox 0
+
+a 객 8.0 초 → ? 실제 8.0초 ? mism 0 redo 22 nodes 453696 tt 411024 boxes 3827 gc 0 0.0s pool 0M avg 139.9 scan/lookup 31 full/lookup 0.47 hit 0.04 reent 0.36 ev 646607 guess 0.616 mW 0.630/1996 mL 0.523/1429 8.00s p 2511 d 6960 rootbox 0
+
+a 첩 0.3 초 → ? 실제 0.3초 ? mism 0 redo 24 nodes 16896 tt 421310 boxes 3871 gc 0 0.0s pool 0M avg 139.9 scan/lookup 32 full/lookup 0.47 hit 0.04 reent 0.36 ev 663637 guess 0.615 mW 0.629/2017 mL 0.523/1448 0.30s p 489 d 999 rootbox 0
+
+a 첩 3.0 초 → ? 실제 3.0초 ? mism 0 redo 26 nodes 203328 tt 539245 boxes 4553 gc 0 0.0s pool 0M avg 140.2 scan/lookup 40 full/lookup 0.50 hit 0.04 reent 0.38 ev 868805 guess 0.633 mW 0.649/2384 mL 0.544/1708 3.00s p 1499 d 3180 rootbox 0
+
+a 첩 8.0 초 → ? 실제 8.0초 ? mism 0 redo 52 nodes 604032 tt 897454 boxes 7324 gc 0 0.0s pool 1M avg 144.0 scan/lookup 63 full/lookup 0.52 hit 0.04 reent 0.39 ev 1478505 guess 0.694 mW 0.712/3870 mL 0.624/2812 8.00s p 2929 d 6518 rootbox 0
+
