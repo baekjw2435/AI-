@@ -27,3 +27,8 @@ SECOND FAMILY (non-cluster word). (Ny) P contains 냐짱: out(냐)={냐짱}, so 
 RESULTS (all accepted by the unmodified vchk): only 셸락 used: 17 words L (tSh). only 슨몽 used: 17 words L (tSm = tr.py 슨몽 tSm). only 냐짱 used: 17 words L, 16 s from scratch (ny).
  only 꽝꽝 used: E+R (13) and E+R+대칭 (14) L, {겅,벚} {겅,사} L (kk1). K1: see red.q (reductions).
  Caution: in the 냐짱 world (= real board after 냐짱) 짱 is often L or '?', so on the real board 냐 is not simply L; 냐짱 is not a harmless word.
+
+CORRECTION (final cross-check, same day)
+  Line "the ONLY event that can spoil the K2 proof is T2" is a CONJECTURE, not a theorem:
+  A's direct words into 몽 while 둑슨 and 슨몽 are still free were tested in a few positions only.
+  H0, H1 and D몽 (pos.py) are not reachable positions (their word lists do not chain).
