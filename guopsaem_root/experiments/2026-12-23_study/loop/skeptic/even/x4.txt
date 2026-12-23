@@ -1,0 +1,10 @@
+m=1 done 0.0s
+m=2 done 0.0s
+m=3 done 0.0s
+BAD theorem mark round 1 set 1 board: a>a a>b b>c c>a 
+BAD theorem mark round 1 set 1 board: a>a a>c b>a c>b 
+BAD theorem mark round 1 set 1 board: a>a b>a ab>c c>b 
+m=4 done 0.0s
+m=5 done 0.0s
+m=6 done 0.1s
+mode=exh ctrl=4 generated=134595 boards_checked=134595 closure0=35817 bad=0 | thm_round1=29391 bad=291 thm_later=0 bad=0 (|C|>=2: 6309) | reclosure=7869 bad=42 | persist=0 bad=0 | corollary L-live=0 noPathAvoidH=0 noPathAvoidAllLoops=0 (with single loops only 0) noLooplessTrail=0 | 0.1s

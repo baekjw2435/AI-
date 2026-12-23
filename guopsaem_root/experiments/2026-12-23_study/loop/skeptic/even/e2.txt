@@ -1,0 +1,13 @@
+m=1 done 0.0s
+m=2 done 0.0s
+m=3 done 0.0s
+m=4 done 0.0s
+m=5 done 0.0s
+m=6 done 0.0s
+m=7 done 0.0s
+m=8 done 0.0s
+m=9 done 0.1s
+m=10 done 0.2s
+m=11 done 0.9s
+m=12 done 2.7s
+mode=exh ctrl=0 generated=18563 boards_checked=18563 closure0=336 bad=0 | thm_round1=1038 bad=0 thm_later=0 bad=0 (|C|>=2: 200) | reclosure=132 bad=0 | persist=0 bad=0 | corollary L-live=3066 noPathAvoidH=0 noPathAvoidAllLoops=0 (with single loops only 0) noLooplessTrail=0 | 2.7s

@@ -1,0 +1,9 @@
+m=1 done 0.0s
+m=2 done 0.0s
+m=3 done 0.0s
+m=4 done 0.1s
+m=5 done 0.7s
+COR no all-split loopless odd return: s=a board: a>a a>b b>c c>c ac>c bc>a 
+COR(single loops only) no all-split loopless odd return: s=a board: a>a a>b b>c c>c ac>c bc>a 
+m=6 done 10.7s
+mode=exh ctrl=0 generated=9366818 boards_checked=9366818 closure0=6458272 bad=0 | thm_round1=1832592 bad=0 thm_later=144 bad=0 (|C|>=2: 212508) | reclosure=591928 bad=0 | persist=0 bad=0 | corollary L-live=808948 noPathAvoidH=0 noPathAvoidAllLoops=144 (with single loops only 144) noLooplessTrail=0 | 10.7s

@@ -1,0 +1,1 @@
+mode=all ctrl=0 generated=6433 boards_checked=143877008 closure0=342669798 bad=0 | thm_round1=98028638 bad=0 thm_later=15225 bad=0 (|C|>=2: 19689259) | reclosure=51691833 bad=0 | persist=0 bad=0 | corollary L-live=0 noPathAvoidH=0 noPathAvoidAllLoops=0 (with single loops only 0) noLooplessTrail=0 | 55.0s
