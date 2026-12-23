@@ -1,0 +1,5 @@
+FAIL box 10546710 syl 죽 res 1
+boxes 510404 ok 510403 fail 1 : closure 105335 door 114466 loop 10718 move 279884
+QUERY NOT PROVED: 면 L 객몽 격몽 멸몽 몽중설몽 밑구몽 슨몽 접몽 청루몽 춘몽 쾌몽 향몽 현몽 홍루몽 홍몽 흉몽
+QUERY NOT PROVED: 면 L
+queries 2 proved 0 (W 0 L 0) NOT ALL
