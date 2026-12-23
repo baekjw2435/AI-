@@ -1,14 +1,15 @@
-"""N판 k형의 작은 판들(실제로 둘 수 있는 줄에서 뽑음)에서 글자마다 승패가 몇 단어에 달려 있는가. 표본 모으기"""
-import sys,random,time,json; sys.path[:0]=['.','lp','cross']; from hub6 import *; from naive import NM,G,Sy,acc,W as WW
-U0=NM+G+['꾼둑꾼둑']; rnd=random.Random(int(sys.argv[1])); T=float(sys.argv[2]); out=sys.argv[3]; EX={s:[w for w in WW if s in acc[w] and w not in set(U0)] for s in Sy}
-C=Climb('./core','LIVE 300000;NOISE 3',tt=10); C.vb=0; t0=time.time(); f=open(out,'a'); n=u=0
-Q=[y for y in '객첩름균락탁겅뚱쇄벽급현촉척덕륜긍득맹창' if y in C.L.b.ix]
-while time.time()-t0<T:
-    y=rnd.choice(Sy); us=set(); L=rnd.choice([10,20,30,45,60,80])
-    for _ in range(L):
-        o=[w for w in EX[y] if w not in us]
-        if not o: y=rnd.choice(Sy); continue
-        w=rnd.choice(o); us.add(w); y=w[-1]
-    for z in rnd.sample(Q,6):
-        C.L.sett(.25); r=C.L.ask2(U0+sorted(us),z); n+=1; u+=r=='?'; f.write(json.dumps([z,r,sorted(us)],ensure_ascii=False)+'\n')
-f.close(); print('물음',n,'모름',u)
+"""증명서에서 '이 단어가 없다'에 기대는 상자 수를 센다. dep.py 이름 단어,단어..  → 단어마다 (직접 기대는 상자 수, 그 상자들의 글자별 수)"""
+import sys,lzma,collections
+nm=sys.argv[1]; F=sys.argv[2].split(',')
+G=[l.split() for l in open(f'lp/{nm}.grp')]; S=open(f'lp/{nm}.syl').read().split(); gi={w:i for i,g in enumerate(G) for w in g}
+C={w:collections.Counter() for w in F}; tot=0; sizes=collections.Counter(); par={}; own={}
+for l in lzma.open(f'lp/{nm}.cert.xz','rt'):
+    h,_=l.split('|',1); f=h.split(); y=S[int(f[1])]; r='LW'[int(f[2])]; tot+=1
+    cs={}
+    for c in f[4:]:
+        g,lb,ub=map(int,c.split(',')); cs[g]=(lb,ub)
+    for w in F:
+        g=gi[w]
+        if g in cs and cs[g][1]>=0 and cs[g][1]<len(G[g]): C[w][y+r]+=1
+print('상자',tot)
+for w in F: print(w,sum(C[w].values()),C[w].most_common(8))
