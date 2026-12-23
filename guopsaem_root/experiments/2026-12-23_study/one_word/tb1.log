@@ -1,0 +1,25 @@
+    6 load s16 A 256123
+    6 셸락 | 벚사 L 0.0 | 겅대칭 L 0.0 | 겅벚 L 0.0 | 대칭사 L 0.1 | 긍험객 L 0.0 | 6어 L 0.0 | E L 0.0
+   10 슨몽 | 벚사 L 0.4 | 겅대칭 ? 3.0 | 겅벚 L 0.0 | 대칭사 L 0.2 | 긍험객 L 0.0 | 6어 L 0.0 | E L 0.0
+   29 꽝쇄 | 벚사 ? 3.0 | 겅대칭 ? 3.0 | 겅벚 ? 3.0 | 대칭사 ? 3.0 | 긍험객 L 0.4 | 6어 ? 3.0 | E ? 3.0
+   42 꽝꽝 | 벚사 ? 3.0 | 겅대칭 ? 3.0 | 겅벚 ? 3.0 | 대칭사 ? 3.0 | 긍험객 L 0.0 | 6어 L 0.1 | E L 0.4
+   61 둑지꽝 | 벚사 ? 3.0 | 겅대칭 ? 3.0 | 겅벚 ? 3.0 | 대칭사 ? 3.0 | 긍험객 L 0.0 | 6어 ? 3.0 | E ? 3.0
+   83 둑슨 | 벚사 ? 3.0 | 겅대칭 ? 3.0 | 겅벚 ? 3.0 | 대칭사 ? 3.0 | 긍험객 ? 3.0 | 6어 ? 3.0 | E ? 3.0
+   91 꾼둑 | 벚사 ? 3.0 | 겅대칭 ? 3.0 | 겅벚 L 0.1 | 대칭사 L 1.6 | 긍험객 L 0.0 | 6어 L 0.0 | E L 0.0
+  113 몽탄면 | 벚사 ? 3.0 | 겅대칭 ? 3.0 | 겅벚 ? 3.0 | 대칭사 ? 3.0 | 긍험객 ? 3.0 | 6어 ? 3.0 | E ? 3.0
+  135 몽꾼 | 벚사 ? 3.0 | 겅대칭 ? 3.0 | 겅벚 ? 3.0 | 대칭사 ? 3.0 | 긍험객 ? 3.0 | 6어 ? 3.0 | E ? 3.0
+  156 몽생미셸 | 벚사 ? 3.0 | 겅대칭 ? 3.0 | 겅벚 ? 3.0 | 대칭사 ? 3.0 | 긍험객 ? 3.0 | 6어 ? 3.0 | E ? 3.0
+  175 둑지꽝+꽝쇄 | 벚사 ? 3.0 | 겅대칭 ? 3.0 | 겅벚 ? 3.0 | 대칭사 ? 3.0 | 긍험객 L 0.0 | 6어 ? 3.0 | E ? 3.0
+  180 꾼둑+꽝쇄 | 벚사 L 1.1 | 겅대칭 ? 3.0 | 겅벚 L 0.0 | 대칭사 L 0.0 | 긍험객 L 0.0 | 6어 L 0.0 | E L 0.0
+  182 냐짱 | 벚사 L 0.3 | 겅대칭 L 0.8 | 겅벚 L 0.0 | 대칭사 L 0.3 | 긍험객 L 0.0 | 6어 L 0.0 | E L 0.0
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/277957607726/scratchpad/indep/r8_one/tab.py", line 9, in <module>
+    for n,u in Q: r=C.ask(u+x,'면',ts); o.append(f'{n} {r} %.1f'%C.L.sec)
+                    ~~~~~^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/277957607726/scratchpad/indep/r8_one/hub6.py", line 19, in ask
+    s.L.sett(t); r=s.L.ask2(list(u),y)
+                   ~~~~~~~~^^^^^^^^^^^
+  File "/tmp/claude-0/s/277957607726/scratchpad/indep/r8_one/stair.py", line 8, in ask2
+    s.p.stdin.write(f"{s.b.ix[syl]} {len(used)} {' '.join(str(s.b.gi[w]) for w in used)}\n"); s.p.stdin.flush(); l=s.p.stdout.readline(); s.last=l; t=l.split(); s.nodes=int(t[t.index('nodes')+1]); s.nb=int(t[t.index('boxes')+1]); s.sec=float(t[t.index('p')-1][:-1]); return l[0]
+                                                                                                                                                                               ~~~~~~~^^^^^^^^^
+ValueError: 'nodes' is not in list
