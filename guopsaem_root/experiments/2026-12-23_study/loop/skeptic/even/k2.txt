@@ -1,0 +1,4 @@
+BAD theorem mark round 1 set 1 board: ab>a a>a 
+BAD theorem mark round 1 set 1 board: b>a ab>a a>a 
+BAD theorem mark round 1 set 1 board: c>a ab>a a>a 
+mode=all ctrl=2 generated=49663 boards_checked=101202752 closure0=301646297 bad=0 | thm_round1=63578656 bad=1701450 thm_later=2574 bad=121 (|C|>=2: 11012643) | reclosure=31719548 bad=603117 | persist=0 bad=0 | corollary L-live=0 noPathAvoidH=0 noPathAvoidAllLoops=0 (with single loops only 0) noLooplessTrail=0 | 40.0s

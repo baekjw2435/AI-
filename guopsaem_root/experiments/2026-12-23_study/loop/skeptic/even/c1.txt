@@ -1,0 +1,10 @@
+COR no all-split loopless odd return: s=c board: ae>b c>c bc>a d>e b>e de>a bc>a a>c a>a 
+COR(single loops only) no all-split loopless odd return: s=c board: ae>b c>c bc>a d>e b>e de>a bc>a a>c a>a 
+COR no all-split loopless odd return: s=a board: c>a a>b a>b a>a b>c c>a c>c b>c 
+COR(single loops only) no all-split loopless odd return: s=a board: c>a a>b a>b a>a b>c c>a c>c b>c 
+COR no all-split loopless odd return: s=b board: ab>a a>b a>a c>a b>c b>c b>b 
+COR(single loops only) no all-split loopless odd return: s=b board: ab>a a>b a>a c>a b>c b>c b>b 
+COR no loopless odd return trail at all: s=d board: c>a c>d f>e a>e d>d e>e de>f de>c 
+COR no all-split loopless odd return: s=b board: ac>b b>a bc>c b>b a>c c>c 
+COR(single loops only) no all-split loopless odd return: s=b board: ac>b b>a bc>c b>b a>c c>c 
+mode=cor ctrl=0 generated=303813 boards_checked=12152520 closure0=28243951 bad=0 | thm_round1=6943579 bad=0 thm_later=807 bad=0 (|C|>=2: 1322871) | reclosure=3294694 bad=0 | persist=0 bad=0 | corollary L-live=367554 noPathAvoidH=0 noPathAvoidAllLoops=473 (with single loops only 383) noLooplessTrail=37 | 55.0s

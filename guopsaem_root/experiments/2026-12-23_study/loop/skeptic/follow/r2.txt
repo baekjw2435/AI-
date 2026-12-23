@@ -1,0 +1,104 @@
+  reading: remove ALL own loops, any count z=0: R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{1>0}
+  ctl: no condition z=0: R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{1>0}
+  ctl: parity misread, s not re-expanded z=0: R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{1>0}
+  reading: remove ALL own loops, any count z=0: R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{1>0}
+  ctl: no condition z=0: R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{1>0}
+  ctl: parity misread, s not re-expanded z=0: R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{1>0}
+  ctl: non-exclusive loop (two sources) allowed z=2: R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{12>1}
+  ctl: non-exclusive loop (two sources) allowed z=2: R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{12>1}
+  ctl: loop word ignored, no loop needed z=2: R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>1} R{12>0}
+  ctl: loop word ignored, no loop needed z=2: R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>1} R{12>0}
+  ctl: loops justify each other z=2: R{0>0} R{0>0} R{0>0} R{0>0} R{0>1} R{0>1} R{1>2} R{2>0} R{2>2}
+  ctl: loops justify each other z=2: R{0>0} R{0>0} R{0>0} R{0>0} R{0>1} R{0>1} R{1>2} R{2>0} R{2>2}
+exhaustive mode 2 n=3 m=9 types=18 boards=3124550 COMPLETE
+time 36.1s
+25-2: variant | boards with >=1 loop mark | loop marks | extra closure marks | WRONG marks
+  THM exact (s not on an a-seat; remove 1 loop)             558498      587502       59964         0
+  THM literal (no word a-seat -> s; remove 1 loop)          521244      544986       10614         0
+  reading: remove ALL own loops, any count                  889982      990042      120624    138138
+  reading: remove ALL own loops, odd count                  652832      700026       79908         0
+  ctl: no condition                                        4530342     6277224     1506288   2061312
+  ctl: loops justify each other                             617586      722826       96894      3900
+  ctl: parity misread, s not re-expanded                   1089386     1338246      159288    394080
+  ctl: non-exclusive loop (two sources) allowed            1154076     1291578      206898    122016
+  ctl: loop word ignored, no loop needed                   1027632     1091008       43232    254298
+  THM exact: boards with a two-source word 542526; boards by number of loop marks 1..: 530292 27408 798 0 0 0 0 
+  marks re-checked at first contact later in play: 2287332 wrong 0
+  reading: remove ALL own loops, any count z=0: R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0}
+  ctl: no condition z=0: R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0}
+  ctl: parity misread, s not re-expanded z=0: R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0}
+  reading: remove ALL own loops, any count z=0: R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0}
+  ctl: no condition z=0: R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0}
+  ctl: parity misread, s not re-expanded z=0: R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{0>0}
+  ctl: loop word ignored, no loop needed z=1: R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{1>0}
+  ctl: loop word ignored, no loop needed z=1: R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{1>0}
+  ctl: non-exclusive loop (two sources) allowed z=2: R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{12>1}
+  ctl: non-exclusive loop (two sources) allowed z=2: R{0>0} R{0>0} R{0>0} R{0>0} R{0>0} R{12>1}
+  ctl: loops justify each other z=2: R{0>0} R{0>0} R{0>1} R{1>2} R{2>0} R{2>2}
+  ctl: loops justify each other z=2: R{0>0} R{0>0} R{0>1} R{1>2} R{2>0} R{2>2}
+exhaustive mode 2 n=4 m=6 types=40 boards=8145060 COMPLETE
+time 31.4s
+25-2: variant | boards with >=1 loop mark | loop marks | extra closure marks | WRONG marks
+  THM exact (s not on an a-seat; remove 1 loop)            2809380     3094856      980616         0
+  THM literal (no word a-seat -> s; remove 1 loop)         2552892     2788760      428064         0
+  reading: remove ALL own loops, any count                 3203844     3578264     1180248    404312
+  reading: remove ALL own loops, odd count                 2849600     3142704     1003296         0
+  ctl: no condition                                        6448524     7520024     4366040   2756608
+  ctl: loops justify each other                            2871460     3269352     1035384      2976
+  ctl: parity misread, s not re-expanded                   3783496     4353872     1323736   1400728
+  ctl: non-exclusive loop (two sources) allowed            7804804    10787552     6571544   3503384
+  ctl: loop word ignored, no loop needed                   9302224    12567594     1369206   5592104
+  THM exact: boards with a two-source word 2761316; boards by number of loop marks 1..: 2540184 253408 15296 492 0 0 0 
+  marks re-checked at first contact later in play: 2145684 wrong 0
+  reading: remove ALL own loops, any count z=3: R{1>1} R{3>3} R{1>0} R{3>1} R{0>0} R{2>0} R{0>1} R{3>3} R{1>1} R{1>1}
+  ctl: no condition z=3: R{1>1} R{3>3} R{1>0} R{3>1} R{0>0} R{2>0} R{0>1} R{3>3} R{1>1} R{1>1}
+  ctl: parity misread, s not re-expanded z=3: R{1>1} R{3>3} R{1>0} R{3>1} R{0>0} R{2>0} R{0>1} R{3>3} R{1>1} R{1>1}
+  ctl: loop word ignored, no loop needed z=2: R{1>1} R{3>3} R{1>0} R{3>1} R{0>0} R{2>0} R{0>1} R{3>3} R{1>1} R{1>1}
+  ctl: no condition z=1: R{1>1} R{1>0} R{3>1} R{0>0} R{2>0} R{0>1} R{1>1}
+  ctl: loop word ignored, no loop needed z=2: R{1>1} R{1>0} R{3>1} R{0>0} R{2>0} R{0>1} R{1>1}
+  reading: remove ALL own loops, any count z=1: R{3>3} R{3>1} R{0>0} R{2>0} R{0>1} R{3>3} R{1>1} R{1>1}
+  ctl: parity misread, s not re-expanded z=1: R{3>3} R{3>1} R{0>0} R{2>0} R{0>1} R{3>3} R{1>1} R{1>1}
+  ctl: non-exclusive loop (two sources) allowed z=0: R{1>0} R{12>3} R{03>3} R{02>3} R{1>1} R{1>1}
+  ctl: non-exclusive loop (two sources) allowed z=0: R{23>0} R{01>0} R{0>3} R{0>1} R{0>2} R{2>1}
+  ctl: loops justify each other z=3: R{03>0} R{03>0} R{3>3} R{0>2} R{0>1} R{0>0} R{12>3}
+  ctl: loops justify each other z=0: R{02>0} R{1>2} R{1>1} R{0>3} R{1>1} R{0>0} R{03>1} R{0>0}
+random mode 4 n<=6 m<=12 seed 21 boards=66374 x200 sub-boards
+time 60.0s
+25-2: variant | boards with >=1 loop mark | loop marks | extra closure marks | WRONG marks
+  THM exact (s not on an a-seat; remove 1 loop)            6384558     9256970     3548754         0
+  THM literal (no word a-seat -> s; remove 1 loop)         6024425     8621063     2455927         0
+  reading: remove ALL own loops, any count                 7567672    12285504     4660983   2813796
+  reading: remove ALL own loops, odd count                 6600448     9736274     3719496         0
+  ctl: no condition                                        9807059    17033074     8326744   5181143
+  ctl: loops justify each other                            7479175    12494138     4382857     41887
+  ctl: parity misread, s not re-expanded                   7622574    12513198     4141815   3615165
+  ctl: non-exclusive loop (two sources) allowed            2063956     2384194     1739189    786756
+  ctl: loop word ignored, no loop needed                  10708037    17679004     1690711  14530046
+  THM exact: boards with a two-source word 3465254; boards by number of loop marks 1..: 4196770 1626806 452956 93452 13532 1042 0 
+  marks re-checked at first contact later in play: 660154 wrong 0
+  reading: remove ALL own loops, any count z=1: R{5>5} R{1>1} R{5>5} R{5>3} R{3>3} R{1>1} R{5>1} R{5>2}
+  ctl: no condition z=1: R{5>5} R{1>1} R{5>5} R{5>3} R{3>3} R{1>1} R{5>1} R{5>2}
+  ctl: parity misread, s not re-expanded z=1: R{5>5} R{1>1} R{5>5} R{5>3} R{3>3} R{1>1} R{5>1} R{5>2}
+  reading: remove ALL own loops, any count z=1: R{0>4} R{5>5} R{1>1} R{5>5} R{3>3} R{1>1} R{5>1} R{5>2}
+  ctl: no condition z=1: R{0>4} R{5>5} R{1>1} R{5>5} R{3>3} R{1>1} R{5>1} R{5>2}
+  ctl: parity misread, s not re-expanded z=1: R{0>4} R{5>5} R{1>1} R{5>5} R{3>3} R{1>1} R{5>1} R{5>2}
+  ctl: loop word ignored, no loop needed z=5: R{0>3} R{0>0} R{1>0} R{4>1} R{0>0} R{0>1} R{1>3} R{4>1} R{1>3} R{3>2} R{0>3} R{1>1} R{0>1} R{1>3}
+  ctl: loop word ignored, no loop needed z=5: R{0>3} R{0>0} R{1>0} R{4>1} R{1>3} R{4>1} R{3>2} R{0>3} R{1>1} R{0>1} R{1>3}
+  ctl: non-exclusive loop (two sources) allowed z=3: R{03>0} R{2>2} R{45>0} R{2>6} R{5>5} R{6>6} R{6>6}
+  ctl: non-exclusive loop (two sources) allowed z=3: R{03>0} R{5>5} R{6>6}
+  ctl: loops justify each other z=1: R{3>1} R{0>0} R{0>3} R{1>0} R{2>2} R{0>2} R{0>0} R{34>1} R{1>4} R{1>1}
+  ctl: loops justify each other z=1: R{02>2} R{3>1} R{0>0} R{0>3} R{1>0} R{0>0} R{2>2} R{1>1}
+random mode 4 n<=7 m<=14 seed 22 boards=31198 x200 sub-boards
+time 45.0s
+25-2: variant | boards with >=1 loop mark | loop marks | extra closure marks | WRONG marks
+  THM exact (s not on an a-seat; remove 1 loop)            3298935     5090995     2092119         0
+  THM literal (no word a-seat -> s; remove 1 loop)         3138811     4777100     1504771         0
+  reading: remove ALL own loops, any count                 3788831     6621019     2708018   1474769
+  reading: remove ALL own loops, odd count                 3382035     5320800     2185624         0
+  ctl: no condition                                        4734857     8999621     4930651   2681719
+  ctl: loops justify each other                            3750716     6705355     2573192     22184
+  ctl: parity misread, s not re-expanded                   3812337     6745475     2465208   1888211
+  ctl: non-exclusive loop (two sources) allowed            1048350     1225346      957824    402663
+  ctl: loop word ignored, no loop needed                   5188034     9523995     1017085   7671968
+  THM exact: boards with a two-source word 1958692; boards by number of loop marks 1..: 2011213 894830 300180 76033 14717 1869 93 
+  marks re-checked at first contact later in play: 583638 wrong 0

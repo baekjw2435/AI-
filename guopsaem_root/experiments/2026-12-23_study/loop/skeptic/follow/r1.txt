@@ -1,0 +1,80 @@
+  ctl: no condition z=0: R{0>0} D2{0>0} D1{0>0} D1{0>0} D1{0>0} D1{0>0}
+  ctl: no condition z=0: R{0>0} D1{0>0} D2{0>0} D1{0>0} D1{0>0} D1{0>0}
+  ctl: drop 'a has no D2' z=0: R{0>0} D2{0>0} D2{0>0} D2{0>0} D2{0>0} D2{0>0}
+  ctl: drop 'a has no D2' z=0: D2{0>0} R{0>0} D2{0>0} D2{0>0} D2{0>0} D2{0>0}
+  ctl: drop 'b has no D1' z=0: D1{0>0} D1{0>0} D1{0>0} D1{0>0} D1{0>0} D1{0>1}
+  ctl: a/b swapped z=0: D1{0>0} D1{0>0} D1{0>0} D1{0>0} D1{0>0} D1{0>1}
+  ctl: drop 'b has no D1' z=0: D2{0>0} D2{0>0} D1{0>0} D1{0>0} D1{0>0} D1{0>1}
+  ctl: a/b swapped z=0: D1{0>0} D1{0>0} D1{0>0} D1{0>0} D1{0>0} D1{0>2}
+  ctl: const L uses exits of R only z=0: R{0>0} R{0>0} R{0>0} D2{0>1} R{1>2} D2{2>0}
+  ctl: const L uses exits of R only z=0: R{0>0} R{0>0} R{0>0} R{0>1} R{1>2} D2{2>0}
+exhaustive mode 1 n=3 m=6 types=18 boards=100947 COMPLETE
+time 19.3s
+25-1: variant | condition holds | and receiver wins R+D1 | loses R+D2 (WRONG)
+  THM 25-1                                  23828499       4184988           0
+  ctl: no condition                        209395101     123768717    45191535
+  ctl: drop 'a has no D2'                   51356157      21661227     6374388
+  ctl: drop 'b has no D1'                  109507995      56763354    22002633
+  ctl: a/b swapped                          23828499      15082767    10897779
+  ctl: const L uses exits of R only          6303057       4234107       42120
+  constants checked (each on 2 boards) 11375988 wrong 0; THM applications with D1,D2 both nonempty 2777334, with a two-source word 3926727, with a syllable on both seats 3783615, with D1 at an a-seat and D2 at a b-seat 257286
+  ctl: no condition z=0: R{4>2} R{35>3} R{0>2} R{3>5} R{4>2} D1{0>0} R{1>5} R{5>1} R{25>5} R{4>1} R{1>0}
+  ctl: drop 'b has no D1' z=0: R{4>2} R{35>3} R{0>2} R{3>5} R{4>2} D1{0>0} R{1>5} R{5>1} R{25>5} R{4>1} R{1>0}
+  ctl: no condition z=4: R{4>2} R{35>3} R{0>2} R{3>5} R{4>2} D1{0>0} R{1>5} R{5>1} R{25>5} R{4>1} R{1>0}
+  ctl: drop 'b has no D1' z=4: R{4>2} R{35>3} R{0>2} R{3>5} R{4>2} D1{0>0} R{1>5} R{5>1} R{25>5} R{4>1} R{1>0}
+  ctl: drop 'a has no D2' z=5: D2{4>2} D2{35>3} R{0>2} D2{3>5} D2{4>2} R{0>0} D2{1>5} R{5>1} D2{4>1} D1{1>0}
+  ctl: a/b swapped z=2: D1{4>2} D1{35>3} D2{0>2} D1{3>5} D2{4>2} R{1>5} D1{5>1} D1{25>5} R{4>1} D1{1>0}
+  ctl: a/b swapped z=3: D1{4>2} D1{35>3} D2{0>2} D1{3>5} D2{4>2} R{1>5} D1{5>1} D1{25>5} R{4>1} D1{1>0}
+  ctl: drop 'a has no D2' z=3: D1{4>2} R{35>3} D2{3>5} D2{0>0} R{1>5} D1{25>5} R{4>1} R{1>0}
+  ctl: const L uses exits of R only z=3: R{4>2} R{35>3} R{0>2} R{3>5} R{4>2} R{0>0} D2{1>5} R{5>1} D1{25>5} R{4>1} D2{1>0}
+  ctl: const L uses exits of R only z=4: R{4>2} R{35>3} R{3>5} D1{0>0} R{1>5} D1{5>1} R{25>5} R{4>1} R{1>0}
+random mode 3 n<=6 m<=12 seed 11 boards=144374 x200 sub-boards
+time 60.0s
+25-1: variant | condition holds | and receiver wins R+D1 | loses R+D2 (WRONG)
+  THM 25-1                                  34206827      16577493           0
+  ctl: no condition                        117864005      72425780    18548326
+  ctl: drop 'a has no D2'                   56480666      31483507     4075973
+  ctl: drop 'b has no D1'                   70208342      39975561     9339116
+  ctl: a/b swapped                          34204975      23082684     6506551
+  ctl: const L uses exits of R only         26828527      17324779      114748
+  constants checked (each on 2 boards) 26521595 wrong 0; THM applications with D1,D2 both nonempty 5326528, with a two-source word 10261193, with a syllable on both seats 15952294, with D1 at an a-seat and D2 at a b-seat 208895
+  ctl: no condition z=1: D1{12>0} R{01>1} R{02>1} D2{1>1} D2{0>0} D2{01>0}
+  ctl: no condition z=2: D1{12>0} R{02>0} R{01>1} R{2>1} D2{1>2} R{0>0} D2{01>0}
+  ctl: drop 'a has no D2' z=1: D2{12>0} R{02>0} D2{01>1} D2{2>1} R{02>1} R{1>1} R{1>2} R{0>0}
+  ctl: drop 'b has no D1' z=2: D1{12>0} D1{02>0} R{01>1} D1{2>1} D2{02>1} D1{1>1} R{1>2} D1{0>0} R{01>0}
+  ctl: drop 'b has no D1' z=0: R{12>0} D1{02>0} R{01>1} R{2>1} R{02>1} R{1>1} R{1>2} R{0>0} R{01>0}
+  ctl: drop 'a has no D2' z=1: R{12>0} R{02>0} R{01>1} D2{2>1} R{02>1} R{1>1} R{1>2} R{01>0}
+  ctl: a/b swapped z=0: D1{12>0} D1{02>0} R{2>1} D1{02>1} D1{0>0} D1{01>0}
+  ctl: a/b swapped z=1: D1{12>0} D1{02>0} R{2>1} D1{02>1} D1{0>0} D1{01>0}
+  ctl: const L uses exits of R only z=4: D2{2>1} R{2>1} R{4>1} R{1>1} R{3>0} D1{0>0} R{4>3} D1{2>2}
+  ctl: const L uses exits of R only z=4: R{2>1} R{2>1} R{4>1} R{3>0} D1{0>0} R{1>1} D1{4>3} R{2>2}
+random mode 3 n<=5 m<=10 seed 12 boards=194086 x200 sub-boards
+time 50.0s
+25-1: variant | condition holds | and receiver wins R+D1 | loses R+D2 (WRONG)
+  THM 25-1                                  40655584      20270711           0
+  ctl: no condition                        128710057      78653478    20415607
+  ctl: drop 'a has no D2'                   65444529      36769368     4907645
+  ctl: drop 'b has no D1'                   80256496      45937307    10434268
+  ctl: a/b swapped                          40652965      27197611     6924686
+  ctl: const L uses exits of R only         32423970      20777409       92648
+  constants checked (each on 2 boards) 26432943 wrong 0; THM applications with D1,D2 both nonempty 4536110, with a two-source word 11824332, with a syllable on both seats 19604086, with D1 at an a-seat and D2 at a b-seat 182582
+  ctl: no condition z=0: R{0>0} D2{0>0} D1{0>0} D1{0>0}
+  ctl: no condition z=0: R{0>0} D1{0>0} D2{0>0} D1{0>0}
+  ctl: drop 'a has no D2' z=0: R{0>0} D2{0>0} D2{0>0} D2{0>0}
+  ctl: drop 'a has no D2' z=0: D2{0>0} R{0>0} D2{0>0} D2{0>0}
+  ctl: drop 'b has no D1' z=0: D1{0>0} D1{0>0} D1{0>0} D1{0>1}
+  ctl: a/b swapped z=0: D1{0>0} D1{0>0} D1{0>0} D1{0>1}
+  ctl: drop 'b has no D1' z=0: D2{0>0} D2{0>0} D1{0>0} D1{0>1}
+  ctl: a/b swapped z=0: D1{0>0} D1{0>0} D1{0>0} D1{0>2}
+  ctl: const L uses exits of R only z=0: R{0>0} D2{0>1} R{1>2} D2{2>0}
+  ctl: const L uses exits of R only z=0: R{0>0} R{0>1} R{1>2} D2{2>0}
+exhaustive mode 1 n=4 m=4 types=40 boards=123410 COMPLETE
+time 2.7s
+25-1: variant | condition holds | and receiver wins R+D1 | loses R+D2 (WRONG)
+  THM 25-1                                   9662084       2006856           0
+  ctl: no condition                         31208052      16927828     7568000
+  ctl: drop 'a has no D2'                   13946824       5072108     1277512
+  ctl: drop 'b has no D1'                   24575932      12056564     5442844
+  ctl: a/b swapped                           9662084       6845788     4838932
+  ctl: const L uses exits of R only          2704364       1862268        7272
+  constants checked (each on 2 boards) 8776788 wrong 0; THM applications with D1,D2 both nonempty 771900, with a two-source word 1957104, with a syllable on both seats 1787388, with D1 at an a-seat and D2 at a b-seat 64668
