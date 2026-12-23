@@ -1,0 +1,2 @@
+import sys,time; sys.path[:0]=['.','lp','cross']; from hub6 import *; from naive import NM,G
+exe,opt,T,brd=sys.argv[1],sys.argv[2],float(sys.argv[3]),sys.argv[4]; C=Climb(exe,'LIVE 300000;NOISE 3;'+opt,tt=16); C.vb=0; U0=NM+G+([] if brd=='a' else ['꾼둑꾼둑']); C.L.sett(T); r=C.L.ask2(U0+sys.argv[5].split(','),sys.argv[5][-1]); print(brd,opt,r,'%.1f초'%C.L.sec,'노드 %.2fM'%(C.L.nodes/1e6),flush=True); C.L.p.stdin.close(); C.L.p.wait()
