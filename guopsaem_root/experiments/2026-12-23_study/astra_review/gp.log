@@ -1,0 +1,6 @@
+boxes 510404 ok 510404 fail 0 : closure 105335 door 114466 loop 10718 move 279885
+queries 1 proved 1 (W 0 L 1) ALL PROVED
+
+real	0m41.048s
+user	0m40.294s
+sys	0m0.716s
