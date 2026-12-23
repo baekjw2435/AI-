@@ -192,10 +192,15 @@ def repair(pf,cnt,te,dp,name=''):
     sec=.5 if dp==0 else .3; tm=TM/2**dp; st=TM*6/3**dp; n=0; tried=set()
     while 0 not in R and time.time()<te:
         run(sec); stuck=[b for b in dict.fromkeys(stuck) if b not in R]
-        if 0 in R or not stuck: break
+        if 0 in R: break
+        if not stuck: # 줄이기로 근거가 서로 물리면 아무것도 준비되지 않는다: 끝에 가까운 것부터 그냥 묻는다
+            left=sorted((b for b in D if b not in R),key=lambda b:-len(pf.p[b]))
+            if not left: break
+            if name: P(f'   {name}: 서로 기다림 {len(left)}개 → 끝쪽 40개부터')
+            ready.extend(left[:40]); continue
         n0=len(R); s=set(stuck); up=[b for b in dict.fromkeys(q for b in stuck for q in par[b]) if b not in R and b not in s][:200*N]; hold=list(stuck); stuck.clear(); ready.extend(up); run(sec); stuck[:]=hold
         if name: P(f'   {name}: 막힘 {len(hold)}자리',' '.join(f'{a}{c}' for a,c in collections.Counter(SL[pf.Y[b]]+'LW'[pf.R[b]] for b in hold).most_common(8)),f'남은 상자 {len(D)-len(R)} 위쪽 {len(up)}에서 {len(R)-n0} 뒤집힘 {sum(flip.values())} 집중 {tm:.0f}초 메모리 {C.mem():.1f}G',dict(SUB))
-        if name and len(hold)<=2 and tm>=2*TM: [P('      자리',SL[pf.Y[b]],'←',' '.join(B.g[g][0] for g in pf.p[b][-16:])) for b in hold]
+        if name and len(hold)<=3: [P('      자리',SL[pf.Y[b]],'←',' '.join(B.g[g][0] for g in pf.p[b][-16:])) for b in hold]
         if ready: continue
         for b in sorted(hold,key=lambda b:-len(pf.p[b]))[:24]:
             if b in R or time.time()>te: continue
@@ -244,13 +249,14 @@ if __name__=='__main__':
             q={w for g in z for w in pf.ws[g]}|set(pf.free); pf.U=[w for w in pf.U if w not in q]; finish(pf); P(f'  그냥 되살림 {len(q)}',' '.join(sorted(q))[:200]); dirty=True; continue
         if pf.nblk==0: P('*** 막은 단어 0개 ***'); break
         c=sorted(pf.rep,key=lambda g:(tried[pf.rep[g]],pf.rep[g] not in FIRST,len(pf.dep[g]))); P(f'== {cur}: 상자 {len(pf.Y)} 막은 단어 {pf.nblk}',' '.join(f'{pf.rep[g]}{len(pf.dep[g])}' for g in c)[:300])
-        gs=[c[0]]; sm=len(pf.dep[c[0]])
-        for g in c[1:]:
-            if len(gs)>=bs or tried[pf.rep[g]]!=tried[pf.rep[c[0]]] or sm+len(pf.dep[g])>FR*len(pf.Y): break
-            gs.append(g); sm+=len(pf.dep[g])
+        gs=[c[0]]; un=np.zeros(len(pf.Y),bool); un[pf.dep[c[0]]]=True; m0=int(un.sum()); lim=max(FR*len(pf.Y),1.25*m0+500)
+        for g in c[1:]: # 기대는 상자들의 합집합이 별로 커지지 않는 만큼 묶는다
+            if len(gs)>=bs or tried[pf.rep[g]]!=tried[pf.rep[c[0]]]: break
+            v=un.copy(); v[pf.dep[g]]=True
+            if v.sum()<=lim: gs.append(g); un=v
         if since>=int(ev('TRY','3'))*len(c): P('더 되살리지 못함'); break
-        g=gs[0]; TM=float(ev('TM','8'))*min(4,2**(tried[pf.rep[g]]//2)); STALL=min(4,1+tried[pf.rep[g]]) if len(gs)==1 else 1
-        try: x=fix(pf,gs,t0+T if len(gs)==1 else min(t0+T,time.time()+240))
+        g=gs[0]; TM=float(ev('TM','8'))*min(4,2**(tried[pf.rep[g]]//2)); STALL=max(int(ev('STALL0','1')),min(4,1+tried[pf.rep[g]]) if len(gs)==1 else 1)
+        try: x=fix(pf,gs,t0+T if len(gs)==1 else min(t0+T,time.time()+float(ev('BT','240'))))
         except RuntimeError as e: P('오류',e); x=None
         if not x:
             C.stop()
