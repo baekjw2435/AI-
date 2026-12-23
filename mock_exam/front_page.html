@@ -61,6 +61,9 @@ u{text-underline-offset:.22em;text-decoration-thickness:.06em}
 .pic{display:block;width:92%;height:auto;margin:0 auto calc(var(--u)*1.8)}
 .pic text{stroke:none;font-family:var(--serif);letter-spacing:0}
 .cond.eq{text-align:center}
+.beads{display:grid;grid-template-columns:repeat(6,2.1em);justify-content:center;gap:.5em .8em;margin:calc(var(--u)*.4) 0 calc(var(--u)*1.4)}
+.beads span{display:grid;place-items:center;width:2.1em;height:2.1em;border:calc(var(--u)*.12) solid #111;border-radius:50%;line-height:1;letter-spacing:0}
+.bogi p.names{padding-left:0;text-indent:0}
 .box.prf{text-align:left}
 .box.prf p{margin:0}
 .box.prf .li{padding-left:1em;text-indent:-1em}
@@ -397,9 +400,23 @@ u{text-underline-offset:.22em;text-decoration-thickness:.06em}
             <p class="stem"><span class="no">24.</span>표준 사전 중간말잇기에서, '벽'의 한방단어는? <span class="pt">[3점]</span></p>
           </section>
         </div>
-        <div class="col">
+        <div class="col top">
           <section class="q">
             <p class="stem"><span class="no">25.</span>복합 사전 중간말잇기에서, '는'의 한방단어는? (하나만 적어도 인정) <span class="pt">[3점]</span></p>
+          </section>
+          <section class="q">
+            <p class="stem"><span class="no">26.</span>다음은 어떤 사람이 가진 글자 구슬 12개이다. 구슬은 모두 1단계이다.</p>
+            <div class="beads"><span>구</span><span>규</span><span>길</span><span>동</span><span>무</span><span>밤</span><span>붕</span><span>섬</span><span>소</span><span>염</span><span>원</span><span>황</span></div>
+            <p class="cond">구슬은 그대로 쓰거나, 다음 규칙에 따라 재조합하여 쓸 수 있다.</p>
+            <div class="box dlg">
+              <p>(가) 구슬 세 개를 초성, 중성, 종성 자리에 하나씩 놓으면, 각 자리의 낱자만 합친 글자 구슬 한 개가 되고 세 구슬은 없어진다. 예를 들어 라, 유, 감을 놓으면 륨이 된다.</p>
+              <p>(나) 받침이 없는 글자를 만들 때에도 종성 자리에 받침이 없는 글자를 놓아야 한다. 예를 들어 소, 주, 라를 놓으면 수가 된다.</p>
+            </div>
+            <p class="cond">이 구슬들로 완성할 수 있는 &lt;보기&gt;의 원소 이름은 최대 몇 개인가? (단, 구슬은 한 번씩만 쓸 수 있고, 같은 이름은 한 번만 센다.) <span class="pt">[3점]</span></p>
+            <div class="bogi"><span class="bl">&lt;보 기&gt;</span>
+              <p class="names">수소, 헬륨, 리튬, 베릴륨, 붕소, 탄소, 질소, 산소, 플루오린, 네온, 나트륨, 마그네슘, 알루미늄, 규소, 인, 황, 염소, 아르곤, 칼륨, 칼슘</p>
+            </div>
+            <ol class="ch r5"><li data-n="①">2개</li><li data-n="②">3개</li><li data-n="③">4개</li><li data-n="④">5개</li><li data-n="⑤">6개</li></ol>
           </section>
         </div>
       </div>
