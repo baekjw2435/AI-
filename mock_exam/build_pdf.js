@@ -1,4 +1,4 @@
-// Build the exam PDF (A3, 2 pages) from front_page.html with Playwright's Chromium.
+// Build the exam PDF (A3) from front_page.html with Playwright's Chromium.
 // Usage: node build_pdf.js <dir holding @fontsource/{noto-serif-kr,noto-sans-kr,tinos}> <out.pdf>
 // The page itself loads Google Fonts, whose Korean fonts are variable fonts; Chromium embeds those in a PDF
 // as Type 3 fonts. Static @fontsource files give ordinary embedded fonts, so this script swaps them in.
@@ -8,7 +8,7 @@ const { chromium } = require('playwright');
 const [fsdir, out] = process.argv.slice(2);
 const here = __dirname;
 let html = fs.readFileSync(path.join(here, 'front_page.html'), 'utf8');
-const css = [['noto-serif-kr', [400, 700]], ['noto-sans-kr', [500, 800]], ['tinos', [400, 700]]]
+const css = [['noto-serif-kr', [400, 700]], ['noto-sans-kr', [500, 800]], ['tinos', [400, 700, '400-italic']]]
   .flatMap(([f, ws]) => ws.map(w => `<link rel="stylesheet" href="file://${path.resolve(fsdir, '@fontsource', f, w + '.css')}">`)).join('\n');
 html = html.replace(/<link rel="preconnect"[^>]*>\n<link href="https:\/\/fonts\.googleapis\.com[^>]*>/, css);
 if (!html.includes('@fontsource')) throw new Error('font link not replaced');
