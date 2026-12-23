@@ -52,12 +52,18 @@ u{text-underline-offset:.22em;text-decoration-thickness:.06em}
 .bogi b{font-weight:400}
 .ch.flow{display:flex;flex-wrap:wrap;column-gap:1.1em;row-gap:calc(var(--u)*.6)}
 .ch.flow li{white-space:nowrap}
+.ch.flow.r3{column-gap:.75em;padding-left:.3em}
+.ch.flow.r3 li{letter-spacing:0}
 .stem i,.cond i,.bogi i,.box i{font-family:"Tinos",serif;letter-spacing:0}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;letter-spacing:0;margin:0 .15em}
 .fr>span{padding:0 .2em}
 .fr>span+span{border-top:.07em solid #111}
 .pic{display:block;width:92%;height:auto;margin:0 auto calc(var(--u)*1.8)}
 .pic text{stroke:none;font-family:var(--serif);letter-spacing:0}
+.box.prf{text-align:left}
+.box.prf p{margin:0}
+.box.prf .li{padding-left:1em;text-indent:-1em}
+.box.prf .gap{margin-top:.5em}
 .box.dlg{text-align:left}
 .box.dlg p{margin:0;padding-left:1.6em;text-indent:-1.6em}
 .foot{display:flex;justify-content:center;padding-top:calc(var(--u)*2.4)}
@@ -318,7 +324,30 @@ u{text-underline-offset:.22em;text-decoration-thickness:.06em}
             <ol class="ch r5"><li data-n="①">36</li><li data-n="②">37</li><li data-n="③">38</li><li data-n="④">39</li><li data-n="⑤">40</li></ol>
           </section>
         </div>
-        <div class="col one"></div>
+        <div class="col one">
+          <section class="q">
+            <p class="stem"><span class="no">20.</span>다음은 끝말잇기에서 음절 A를 제시한 사람이 패배함을 증명하는 과정이다. 두 사람은 모두 최선을 다하고, 한 번 쓴 단어는 다시 쓸 수 없다.</p>
+            <div class="box prf">
+              <p>[전제]</p>
+              <p class="li">• 갑이 A를 제시하고, 을이 A를 받는다.</p>
+              <p class="li">• A의 회문은 세 개, A의 돌림단어는 두 쌍이다.</p>
+              <p class="li">• A로 되돌아오는 길은 회문과 돌림단어뿐이다.</p>
+              <p class="li">• 회문도 돌림단어도 쓰지 않고 전개하면, A를 받은 사람이 패배한다.</p>
+              <p class="gap">[증명] ( ㉮ ) → ( ㉯ ) → ( ㉰ ) → ( ㉱ )</p>
+              <p>그러므로 A를 제시한 사람이 패배한다.</p>
+            </div>
+            <p class="cond">㉮~㉱에 들어갈 문장을 &lt;보기&gt;에서 골라 순서대로 바르게 배열한 것은? <span class="pt">[4점]</span></p>
+            <div class="bogi"><span class="bl">&lt;보 기&gt;</span>
+              <p><b>ㄱ.</b> 갑이 돌림단어를 내더라도 마찬가지로, 을이 그 짝을 내면 A는 다시 갑에게 돌아간다.</p>
+              <p><b>ㄴ.</b> 갑이 돌림단어를 내면 차례가 뒤집혀, 이번에는 을이 A를 받게 된다.</p>
+              <p><b>ㄷ.</b> 을이 회문 하나를 내면, A는 갑에게 돌아가고 남은 회문은 두 개가 된다.</p>
+              <p><b>ㄹ.</b> 따라서 갑은 결국 회문도 돌림단어도 없이 전개해야 하므로, 패배한다.</p>
+              <p><b>ㅁ.</b> 이때 갑이 회문을 내더라도, 을이 남은 회문으로 받아치면 A는 다시 갑에게 돌아간다.</p>
+              <p><b>ㅂ.</b> 이때 갑이 회문을 내면, 남은 회문이 한 개뿐이므로 A를 받은 을이 패배한다.</p>
+            </div>
+            <ol class="ch flow r3"><li data-n="①">ㄷ-ㅁ-ㄱ-ㄹ</li><li data-n="②">ㄷ-ㅁ-ㄴ-ㄹ</li><li data-n="③">ㄷ-ㅂ-ㄱ-ㄹ</li><li data-n="④">ㄷ-ㅂ-ㄴ-ㄹ</li><li data-n="⑤">ㅁ-ㄷ-ㄱ-ㄹ</li></ol>
+          </section>
+        </div>
       </div>
       <div class="foot"><span class="frac"><i>6</i><b>6</b></span></div>
     </article>
