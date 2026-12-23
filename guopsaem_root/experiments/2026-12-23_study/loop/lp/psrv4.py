@@ -16,7 +16,7 @@ def exp(a,u0=NM+G):
 u0=exp(sys.argv[5]); E=[]
 class K: pass
 for j in range(N):
-    C=K(); C.nb=0; C.L=Eng(u0,os.environ.get('EXEP','./lp/coreP2'),tt=tt,opts=f'LIVE {live};NOISE {3+2*j};SEED {j+1};'+xo,env=dict(PARNAME=name,PARID=str(j),PARN=str(N),XMIN=os.environ.get('XMIN','8'))); E.append(C)
+    C=K(); C.nb=0; C.L=Eng(u0,os.environ.get('EXEP','./lp/coreP2'),tt=tt,opts=f'LIVE {live};NOISE {3+2*j};SEED {j+1};'+xo,env=dict(PARNAME=name,PARID=str(j),PARN=str(N+1),XMIN=os.environ.get('XMIN','8'))); E.append(C)
 B=E[0].L; o=collections.Counter(y for w in WW if w not in set(u0) for y in acc[w]); T0=time.time(); TG=['늠름','첩첩','객객']; SOL={}  # (쓴단어집합,글자)->(결과,일꾼,id,쓴단어)
 def P(*a): print('%6.0f'%(time.time()-T0),*a,flush=True)
 def mem(): 
@@ -44,13 +44,21 @@ def sweep(Qs,t,end):
             if (frozenset(U),y) not in SOL: one(j,U,y,t)
     th=[threading.Thread(target=run,args=(j,)) for j in range(N)]; [t_.start() for t_ in th]; [t_.join() for t_ in th]
 def save(ks,p):
-    need=[[] for _ in E]; [need[SOL[k][1]].append(SOL[k][2]) for k in ks if SOL[k][2] is not None]; tmp=f'lp/{p}.cert.part'; SY,si,G2,add=B.frame(); ad=' '.join(add)
+    need=[[] for _ in range(N+1)]; [need[SOL[k][1]].append(SOL[k][2]) for k in ks if SOL[k][2] is not None]; tmp=f'lp/{p}.cert.part'; SY,si,G2,add=B.frame(); ad=' '.join(add)
     if os.path.exists(tmp): os.remove(tmp)
-    seen=[set() for _ in E]; first=[True]*N; n=0; out=f'lp/{p}.cert.xz'; x=subprocess.Popen(f'xz -T1 -1 -c > {out}',shell=True,stdin=subprocess.PIPE,text=True); dead=0
+    seen=[set() for _ in range(N+1)]; first=[True]*N; n=0; out=f'lp/{p}.cert.xz'; x=subprocess.Popen(f'xz -T1 -1 -c > {out}',shell=True,stdin=subprocess.PIPE,text=True); dead=0
     def put(gid,y,r,nn,c,kids): x.stdin.write(f"{gid} {si[y]} {r} {nn+len(add)} {c} {ad} |{kids}\n")
     for q,k in enumerate(ks):
         if SOL[k][2] is None: put(2000000000+q,k[1],int(SOL[k][0]=='W'),0,'',''); n+=1
+    es=set()
     while any(need):
+        if need[N]:
+            st=need[N]; need[N]=[]
+            while st:
+                i=st.pop()
+                if i in es: continue
+                es.add(i); y,r,nn,c,kd=EXT[i]; put(i<<3|N,y,r,nn,c,''.join(f' {a_},{b_<<3|N}' for a_,b_ in kd)); n+=1; st+=[b_ for a_,b_ in kd]
+            continue
         j=max(range(N),key=lambda i:len(need[i])); ids=[i for i in dict.fromkeys(need[j]) if i not in seen[j]]; need[j]=[]
         if not ids: continue
         seen[j].update(ids); p_=E[j].L.p; p_.stdin.write(f"-33 {tmp} {-len(ids)-1 if first[j] else len(ids)} {' '.join(map(str,ids))}\n"); p_.stdin.flush(); assert p_.stdout.readline().strip()=='D'; first[j]=False
@@ -64,10 +72,53 @@ def save(ks,p):
                 if i!=j and b_ not in seen[i]: need[i].append(b_)
         os.remove(tmp)
     x.stdin.close(); x.wait(); open(f'lp/{p}.grp','w').write('\n'.join(' '.join(ws) for ws in G2)+'\n'); open(f'lp/{p}.syl','w').write(' '.join(SY)+'\n'); open(f'lp/{p}.q','w').write('\n'.join(f"{k[1]} {SOL[k][0]} {' '.join(SOL[k][3])}" for k in ks)+'\n'); P('저장',p,'상자',n,'끊긴 것',dead,'크기 %dM'%(os.path.getsize(out)>>20))
+import mmap,struct,lzma
+EXT={}; EO=[0]; EM=[None]  # 불러온 상자: 번호 -> (글자,결과,조건 수,조건,[(묶음,번호)])
+def load(nm):
+    """저장된 증명서의 상자를 N번 일꾼이 나눠 준 것처럼 모두에게 준다. 증명서의 바탕(이미 쓴 단어)이 이 서버의 바탕에 들어 있어야 한다."""
+    if EM[0] is None:
+        f=f'/dev/shm/{name}.{N}'
+        while not os.path.exists(f) or os.path.getsize(f)<64: time.sleep(.1)
+        EM[0]=mmap.mmap(os.open(f,os.O_RDWR),0)
+    m=EM[0]; e=B; Gp=[l.split() for l in open(f'lp/{nm}.grp')]; SYp=open(f'lp/{nm}.syl').read().split(); supg={(tuple(acc[w]),w[-1]) for w in e.sup.values()}; T=[]
+    for ws in Gp:
+        al=[w for w in ws if w not in e.b]; k=(tuple(acc[ws[0]]),ws[0][-1])
+        if not al: T.append(('0',0,0))                                  # 이 판에는 남은 것이 없다
+        elif al[0] in e.gi and sorted(e.g[e.gi[al[0]]])==sorted(al): T.append(('g',e.gi[al[0]],len(al)))
+        elif al[0] not in e.gi: T.append(('s',k in supg,len(al)))       # 닫힘으로 정해진 쪽 단어
+        else: T.append(('x',0,0))
+    idm={}; rows=[]; bad=0; off=max(EXT,default=0)+1
+    for l in lzma.open(f'lp/{nm}.cert.xz','rt'):
+        h,kd=l.rstrip('\n').split('|',1); f=h.split(); y=SYp[int(f[1])]; cs=[]; ok=y in e.ix and int(f[0])<2000000000
+        for c in f[4:] if ok else ():
+            g,lb,ub=map(int,c.split(',')); t,i,n=T[g]
+            if t=='0': ok=lb==0
+            elif t=='g':
+                if lb>n: ok=False
+                elif lb or 0<=ub<n: cs.append((i,lb,-1 if ub<0 or ub>=n else ub))
+            elif t=='s': ok=ub<0 and (lb==0 or (i and lb==1))
+            else: ok=False
+            if not ok: break
+        if not ok: bad+=1; continue
+        idm[int(f[0])]=off+len(rows); rows.append((y,int(f[2]),cs,[tuple(map(int,t.split(','))) for t in kd.split()]))
+    # 근거가 빠진 상자는 쓰지 않는다(되풀이해서 지운다). 이 판에 없는 단어로 가는 근거는 필요 없다
+    keep=[True]*len(rows); kid=[]
+    for y,r,cs,k in rows: kid.append([(T[a][1],idm.get(b)) for a,b in k if T[a][0]=='g'] if all(T[a][0] in 'g0' for a,b in k) else None)
+    ch=True
+    while ch:
+        ch=False
+        for i,k in enumerate(kid):
+            if keep[i] and (k is None or any(b is None or not keep[b-off] for a,b in k) or (rows[i][1]==1 and not k and rows[i][3])): keep[i]=False; ch=True
+    o=EO[0]; buf=[]; n=0
+    for i,(y,r,cs,_) in enumerate(rows):
+        if not keep[i]: continue
+        EXT[off+i]=(y,r,len(cs),' '.join('%d,%d,%d'%c for c in cs),kid[i]); buf+=[off+i,e.ix[y]|r<<16,len(cs)]+[g|lb<<16|(255 if ub<0 else ub)<<24 for g,lb,ub in cs]; n+=1
+    b=struct.pack('<%dI'%len(buf),*buf); m[64+4*o:64+4*o+len(b)]=b; EO[0]=o+len(buf); m[0:8]=struct.pack('<Q',EO[0]); return n,bad+keep.count(False)
 def trim(ks,tg):
     """푼 물음 ks의 증명에 쓰인 상자를 우선 남기고, 나머지는 자주 쓰인 순으로 tg개까지만 둔다(모든 일꾼)"""
-    need=[[] for _ in E]; [need[SOL[k][1]].append(SOL[k][2]) for k in ks if SOL[k][2] is not None]; tmp=f'/dev/shm/{name}.trim'; seen=[set() for _ in E]; first=[True]*N; nb=0
+    need=[[] for _ in range(N+1)]; [need[SOL[k][1]].append(SOL[k][2]) for k in ks if SOL[k][2] is not None]; tmp=f'/dev/shm/{name}.trim'; seen=[set() for _ in range(N+1)]; first=[True]*N; nb=0
     while any(need):
+        need[N]=[]
         j=max(range(N),key=lambda i:len(need[i])); ids=[i for i in dict.fromkeys(need[j]) if i not in seen[j]]; need[j]=[]
         if not ids: continue
         if os.path.exists(tmp): os.remove(tmp)
@@ -200,6 +251,7 @@ while True:
     P('>>',' '.join(c)[:200])
     if c[0]=='opt': [C.L.p.stdin.write(f'-20 {c[1]} {c[2]}\n') for C in E]
     if c[0]=='st': stage([w for w in c[1].split(',') if w and w!='-'],float(c[2]),float(c[3]),c[4] if len(c)>4 else '')
+    if c[0]=='load': P('불러옴',c[1],'쓸 수 있는 상자 %d 버린 것 %d'%load(c[1]))  # load 증명서이름
     if c[0]=='trim': P('정리 증명 상자 %d 남은 것 %s'%trim(list(dict.fromkeys(asked[-int(c[1]):])),int(c[2])))  # trim 마지막몇물음 남길수
     if c[0]=='save': save(list(dict.fromkeys(asked[-int(c[2]):] if len(c)>2 else asked)),c[1])  # save 이름 [마지막 몇 물음만]
     if c[0]=='w':  # w 총초 잎초 아랫단뺀단어 이단뺀단어 쓴단어,..>글자 W|L
