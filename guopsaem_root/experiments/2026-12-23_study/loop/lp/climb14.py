@@ -221,16 +221,30 @@ class KDV: # 근거 목록을 복사하지 않고 그때그때 번호만 밀어 
     def __init__(s,k,o): s.k=k; s.o=o
     def __getitem__(s,i): return s.k[i] if i<s.o else tuple(v+s.o if z&1 else v for z,v in enumerate(Lib.KD[i-s.o]))
 CK=[time.time(),0]
+def push(n0):
+    """Lib의 n0번부터를 풀이기의 묶음 자리(공유 메모리)에 덧붙인다"""
+    d=b''.join(struct.pack('<3I',OFF+i,Lib.Y[i]|Lib.R[i]<<16,len(Lib.CS[i])//4)+Lib.CS[i] for i in range(n0,len(Lib.Y)))
+    o=64+4*struct.unpack('<Q',C.m[0:8])[0]
+    if o+len(d)>LCAP: P('   받을 자리 없음'); return
+    C.m[o:o+len(d)]=d; C.m[0:8]=struct.pack('<Q',(o+len(d)-64)//4)
 def addin():
     """도움 계산(helper.py)이 놓고 간 상자를 도는 중에 받아 싣는다. 실은 수를 돌려준다"""
     k=0
     for f in sorted(glob.glob(f'lp/{nm}.add.*.pkl')):
-        n0=len(Lib.Y); a=Lib.put(pickle.load(open(f,'rb'))); os.remove(f); d=b''.join(struct.pack('<3I',OFF+i,Lib.Y[i]|Lib.R[i]<<16,len(Lib.CS[i])//4)+Lib.CS[i] for i in range(n0,len(Lib.Y)))
-        o=64+4*struct.unpack('<Q',C.m[0:8])[0]
-        if o+len(d)>LCAP: P('   받을 자리 없음'); return k
-        C.m[o:o+len(d)]=d; C.m[0:8]=struct.pack('<Q',(o+len(d)-64)//4); k+=a[0]
+        n0=len(Lib.Y); a=Lib.put(pickle.load(open(f,'rb'))); os.remove(f); push(n0); k+=a[0]
     if k: P(f'   도움 계산에서 받은 상자 {k}')
     return k
+def tailsave(n0,o):
+    """n0번 뒤에 더해진 상자와 그 근거만 작은 묶음으로 저장한다"""
+    keep=bytearray(len(Lib.Y)); st=list(range(n0,len(Lib.Y)))
+    for i in st: keep[i]=1
+    while st:
+        for x in Lib.KD[st.pop()][1::2]:
+            if not keep[x]: keep[x]=1; st.append(x)
+    I=[i for i in range(len(Lib.Y)) if keep[i]]; ix={i:n for n,i in enumerate(I)}; K=[]
+    for i in I: k=Lib.KD[i]; K.append(struct.pack('<%dI'%len(k),*[ix[v] if z&1 else v for z,v in enumerate(k)]))
+    with lzma.open(f'lp/{o}.libtmp','wb',preset=0) as h: pickle.dump(([Lib.Y[i] for i in I],[Lib.R[i] for i in I],[Lib.CS[i] for i in I],K),h,4)
+    os.replace(f'lp/{o}.libtmp',f'lp/{o}.lib.xz'); return len(I)
 def ckpt(pf,R,left):
     """오래 걸리는 되살리기의 중간 저장"""
     if time.time()-CK[0]<float(ev('CKPT','420')) or len(R)-CK[1]<100: return
@@ -380,6 +394,9 @@ def repair(pf,cnt,te,dp,name='',mv=None,pl=None):
         k={x for x in pf.KD[b][1::2] if x in inD and pp[x] is not None}; need[b]=len(k); [par[x].append(b) for x in k]
     R={}; flip=collections.Counter()
     if name: LAST[0]=R
+    if name and dp==0: # 도움 계산에 판(막은 단어와 앞 수순)을 알린다
+        if os.path.exists(f'lp/{nm}.stuck'): os.remove(f'lp/{nm}.stuck')
+        open(f'lp/{nm}.blk.tmp','w').write(','.join(B.g[g][0] for g in pre)); os.replace(f'lp/{nm}.blk.tmp',f'lp/{nm}.blk')
     flip=collections.Counter(); ready=collections.deque(b for b in D if need[b]==0); stuck=[]; lk=threading.Lock(); fly=[0]; err=[]; lastp=[time.time()]
     if name: P(f' {name}: 기대는 상자 {len(D)}/{len(pf.Y)} 맨 아래 {len(ready)}')
     def done(b,r,j,i):
@@ -423,7 +440,7 @@ def repair(pf,cnt,te,dp,name='',mv=None,pl=None):
         top=name and dp==0 and mv is None and pf is EXT
         if top:
             ckpt(pf,R,len(D)-len(R))
-            if addin(): ready.extend(stuck); stuck.clear(); continue
+        if name and dp==0 and addin(): ready.extend(stuck); stuck.clear(); continue
         n0=len(R); s=set(stuck); up=[b for b in dict.fromkeys(q for b in stuck for q in par[b]) if b not in R and b not in s and seen.get(b,1<<30)>need[b]][:int(max(10,200*rate))*N]; hold=list(stuck); stuck.clear(); t1=time.time(); seen.update((b,need[b]) for b in up); ready.extend(up); run(sec); stuck[:]=hold; Z['위 묻기']+=time.time()-t1
         if rt in R: break # 뿌리가 풀렸으면 남은 상자는 필요 없다
         if up: rate=.5*rate+.5*min(1,2*sum(b in R for b in up)/len(up))
@@ -434,7 +451,7 @@ def repair(pf,cnt,te,dp,name='',mv=None,pl=None):
         t1=time.time()
         for b in sorted(hold,key=lambda b:-len(pp[b]))[:24]:
             if b in R or time.time()>te: continue
-            if top and glob.glob(f'lp/{nm}.add.*.pkl'): break
+            if name and dp==0 and glob.glob(f'lp/{nm}.add.*.pkl'): break
             ids=pre+list(pp[b]); x=rule(pf.Y[b],ids,te) if DOOR and dp==0 else None
             if not x: x=xfer(pf.Y[b],ids,min(te,time.time()+st),dp+1) if dp<int(ev('XD','1')) and b not in tried else None; tried.add(b)
             if not x: x=team(pf.Y[b],ids,tm,te)
@@ -446,7 +463,7 @@ def repair(pf,cnt,te,dp,name='',mv=None,pl=None):
         stuck[:]=[b for b in stuck if b not in R]
         if ready: continue
         if C.mem()>MEM: P('   메모리 한도'); break
-        if top and addin(): ready.extend(stuck); stuck.clear(); continue
+        if name and dp==0 and addin(): ready.extend(stuck); stuck.clear(); continue
         x=team(pf.Y[rt],pre,min(30,tm*2),te)
         if x: done(rt,*x); break
         n+=1; tm*=2; st*=2; sec=min(sec*2,8)
@@ -460,8 +477,6 @@ def fix(pf,gs,te):
     # 되살린 단어가 쓰이고 난 자리는 막은 판과 같으므로 옛 상자를 모두 싣는다(상자마다 조건이 붙은 참말)
     if ev('SKIP','0')=='1':
         for b in deps(pf,cnt).tolist(): skip[b]=1
-    lv={w for g in gs for w in pf.ws[g]}; open(f'lp/{nm}.blk.tmp','w').write(','.join(w for w in pf.U if w not in lv)); os.replace(f'lp/{nm}.blk.tmp',f'lp/{nm}.blk')
-    if os.path.exists(f'lp/{nm}.stuck'): os.remove(f'lp/{nm}.stuck')
     C=Cores(pf,skip); EXT=pf; NR[0]=None; t1=time.time(); x=repair(pf,cnt,te,0,pf.rep[gs[0]]+('+%d'%(len(gs)-1) if len(gs)>1 else '')); P(f'  {time.time()-t1:.0f}초',dict(SUB)); return x
 def bgwrite(pf,cn):
     """뒤에서 저장하고 검사한다. 결과는 lp/이름.chk"""
