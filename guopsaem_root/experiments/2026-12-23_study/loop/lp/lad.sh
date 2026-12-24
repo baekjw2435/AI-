@@ -8,5 +8,6 @@ L=set(open('lp/d0c.cand').read().split(',')); open(f'lp/{n}.w','w').write(','.jo
 P
 CAND=lp/$n.cand QY=$r QB="$K,$(cat lp/$n.w)" QU="$U" LIB= SAVE=${n}l EXEP=./lp/coreP12j python3 lp/par3.py ${n}a $N el_12 $5 ${n}_0 lp/d0.txt > lp/${n}a.log 2>&1
 grep " 답 " lp/${n}a.log | tail -n 1; grep -q " 답 [0-9]* [WL]" lp/${n}a.log || exit 1
+[ -n "$ONLY0" ] && exit 0
 CAND=lp/$n.cand WORD="$(cat lp/$n.w)" LIB=$7 LONG=${LONG:-60} REM=2.2 NODEP=1 SWEEP=1 EXEP=./lp/coreP11 python3 lp/climb19.py ${n}b $N ${n}_0 $6 ${n}_1 lp/d0.txt > lp/${n}b.log 2>&1
 grep "되살림\|끝 " lp/${n}b.log | tail -n 2 | cut -c1-200
