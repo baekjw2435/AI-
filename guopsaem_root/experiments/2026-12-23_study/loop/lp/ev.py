@@ -22,7 +22,7 @@ def sync():
     while o<e:
         i,yr,n=H.unpack_from(m,o); o+=12
         if i>=OFF:
-            assert i-OFF==len(Lib.Y); y=yr&0xffff; r=yr>>16; h=hash((y,r,m[o:o+4*n])); Lib.key.setdefault(h,i-OFF); Lib.Y.append(y); Lib.R.append(r); Lib.CS.add(o,4*n); Lib.KD.o.append(q); q+=4+4*struct.unpack_from('<I',KM,q)[0]
+            assert i-OFF==len(Lib.Y); y=yr&0xffff; r=yr>>16&1; h=hash((y,r,m[o:o+4*n])); Lib.key.setdefault(h,i-OFF); Lib.Y.append(y); Lib.R.append(r); Lib.CS.add(o,4*n); Lib.KD.o.append(q); q+=4+4*struct.unpack_from('<I',KM,q)[0]
         o+=4*n
     CUR[:]=[o,q]
 sync(); NS=len(Lib.Y); ln=0
