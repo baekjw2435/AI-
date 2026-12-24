@@ -21,10 +21,10 @@ for j,e in enumerate(C.E): e.p.stdin.write(f'-2 {T}\n{B.ix[y]} {len(ids)} {" ".j
 x=('?',None,None); left=N; tl=time.time()
 while left:
     for k,_ in sl.select(5):
-        l=k.fileobj.readline(); sl.unregister(k.fileobj); left-=1; P('답',k.data,l[:1],f'{time.time()-t1:.1f}초',l.split(' boxes ')[1][:60].strip() if ' boxes ' in l else l[:80])
+        l=k.fileobj.readline(); sl.unregister(k.fileobj); left-=1; P('답',k.data,l[:1],f'{time.time()-t1:.1f}초',' p '.join([l.split(' boxes ')[1].split()[0]+'상자',' '.join(l.split(' p ')[1].split()[:3])]) if ' boxes ' in l and ' p ' in l else l[:80])
         if l[:1] in ('W','L') and x[0]=='?': x=(l[0],k.data,int(l.split(' id ',1)[1].split(' ',1)[0]))
         if x[0]!='?': break
-    if x[0]!='?': break
+    if x[0]!='?' or os.path.exists(f'lp/{nm}.halt'): break # lp/이름.halt 파일을 만들면 저장하고 멈춘다
     if time.time()-tl>60: tl=time.time(); P('나눈 상자(MB)',exported(),'메모리',[round(int(open(f'/proc/{e.p.pid}/statm').read().split()[1])*4/1e6,1) for e in C.E])
 for k in list(sl.get_map().values()): C.E[k.data].p.send_signal(signal.SIGUSR1); k.fileobj.readline()
 if x[0]!='?':
