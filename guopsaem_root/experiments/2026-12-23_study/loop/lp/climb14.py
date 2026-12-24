@@ -122,7 +122,7 @@ def finish(pf,main=True):
             c=k[z+1]
             if pth[c] is None and av[k[z]]>p.count(k[z]): pth[c]=p+(k[z],); o.append(c)
     pf.p=pth; L=np.array([len(c)//4 for c in pf.CS]); own=np.repeat(np.arange(n),L); a=np.frombuffer(b''.join(pf.CS),dtype='<u4'); g=a&0xffff; hi=a>>24; rc=np.zeros(n,bool); rc[o]=True; m=(hi!=255)&rc[own]; pf.ow,pf.gg,pf.hh=own[m],g[m],hi[m]
-    if main: pf.dep={x:deps(pf,{x:len(pf.ws[x])}) for x in pf.rep}
+    if main and not ev("NODEP"): pf.dep={x:deps(pf,{x:len(pf.ws[x])}) for x in pf.rep}
     return pf
 def deps(pf,cnt):
     """단어를 cnt만큼 되살리면 조건이 깨질 수 있는 상자들"""
@@ -280,7 +280,7 @@ class Near: # 막힌 자리와 같은 글자의 아는 상자 가운데 어긋�
         a=Proof(); s.a=a; o=len(pf.Y); assert o==OFF; a.Y=pf.Y+Lib.Y; a.R=pf.R+Lib.R; a.CS=Cat(pf.CS,Lib.CS); a.KD=KDV(pf.KD,o); s.by=collections.defaultdict(list); [s.by[y].append(i) for i,y in enumerate(a.Y)]; s.c={}
     def best(s,y,ids,k):
         if y not in s.c:
-            I=s.by[y]; L=np.array([len(s.a.CS[i])//4 for i in I]); x=np.frombuffer(b''.join(s.a.CS[i] for i in I),dtype='<u4'); s.c[y]=(np.array(I,dtype=np.int32),np.repeat(np.arange(len(I),dtype=np.int32),L),(x&0xffff).astype(np.uint16),(x>>16&255).astype(np.uint8),(x>>24).astype(np.uint8),np.array([s.a.R[i] for i in I]))
+            I=s.by[y]; L=np.array([len(s.a.CS[i])//4 for i in I],dtype=np.int64); x=np.frombuffer(b''.join(s.a.CS[i] for i in I),dtype='<u4'); s.c[y]=(np.array(I,dtype=np.int32),np.repeat(np.arange(len(I),dtype=np.int32),L),(x&0xffff).astype(np.uint16),(x>>16&255).astype(np.uint8),(x>>24).astype(np.uint8),np.array([s.a.R[i] for i in I]))
             while sum(len(q[1]) for q in s.c.values())>12_000_000 and len(s.c)>1: s.c.pop(next(iter(s.c))) # 표가 커지면 오래된 것부터 버린다
         I,own,g,lo,hi,r=s.c[y]
         if not len(I): return []
