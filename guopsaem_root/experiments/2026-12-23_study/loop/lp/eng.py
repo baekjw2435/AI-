@@ -18,7 +18,7 @@ class Eng:
             if w[-1] in s.ix and any(x in s.ix for x in acc[w]): g.setdefault((tuple(acc[w]),w[-1]),[]).append(w)
         s.g=list(g.values()); s.gi={w:i for i,ws in enumerate(s.g) for w in ws}; L=[]
         for (sr,t),ws in g.items(): r=[s.ix[x] for x in sr if x in s.ix]; L.append(f"{len(r)} {' '.join(map(str,r))} {s.ix[t]} {len(ws)} {len(ws)}")
-        s.p=subprocess.Popen([exe,str(secs),str(tt),'3000','2'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,env=dict(os.environ,**(env or {}))); s.p.stdin.write(f"{len(und)} {len(L)}\n"+'\n'.join(L)+'\n'); [s.p.stdin.write('-20 '+o+'\n') for o in opts.split(';') if o.strip()]
+        s.p=subprocess.Popen([exe,str(secs),str(tt),'3000',os.environ.get('LEM','2')],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,env=dict(os.environ,**(env or {}))); s.p.stdin.write(f"{len(und)} {len(L)}\n"+'\n'.join(L)+'\n'); [s.p.stdin.write('-20 '+o+'\n') for o in opts.split(';') if o.strip()]
         s.b=set(base); s.nb=s.nodes=0; s.sec=0
     def sett(s,t): s.p.stdin.write(f'-2 {t}\n')
     def ask2(s,used,y):
