@@ -77,7 +77,7 @@ class Cores:
                 del hv
             d=b''.join(b); m[o:o+len(d)]=d; o+=len(d)
         m[0:8]=struct.pack('<Q',(o-64)//4); s.m=m
-        for j in range(N): s.E.append(Eng(u0,ev('EXEP','./lp/coreP5n'),tt=int(ev('TT','8')),opts=f'LIVE {LIVE};NOISE {3+2*j};SEED {j+1}',env=dict(PARNAME=nm,PARID=str(j),PARN=str(N+1),XMIN=ev('XMIN','20'),LIBU=ev('LIBU','1'),KB2=ev('KB2','64'))))
+        for j in range(N): s.E.append(Eng(u0,ev('EXEP','./lp/coreP6n'),tt=int(ev('TT','8')),opts=f'LIVE {LIVE};NOISE {3+2*j};SEED {j+1}',env=dict(PARNAME=nm,PARID=str(j),PARN=str(N+1),XMIN=ev('XMIN','20'),LIBU=ev('LIBU','2'),KB2=ev('KB2','64'))))
         s.B=s.E[0]
     def ask(s,j,y,ids,t):
         p=s.E[j].p; p.stdin.write(f'-2 {t}\n{y} {len(ids)} {" ".join(map(str,ids))}\n'); p.stdin.flush(); l=p.stdout.readline()
@@ -91,7 +91,7 @@ class Cores:
         return t/2**20
     def stop(s):
         for e in s.E: e.p.kill(); e.p.wait()
-        s.m.close()
+        if not (isinstance(Lib.CS,Csv) and Lib.CS.m is s.m): s.m.close() # 묶음이 아직 이 자리를 읽고 있으면 닫지 않는다
         for f in glob.glob(f'/dev/shm/{nm}.*'): os.remove(f)
 C=Cores(None,None); B=C.B; SY,si,G,add=B.frame(); NL=len(B.g); SL=list(B.S); src=[[B.ix[x] for x in acc[ws[0]] if x in B.ix] for ws in B.g]; cap=np.array([len(ws) for ws in B.g]); ad=' '.join(add); C.stop(); gi=B.gi; val=B.val
 def parse(cn):
@@ -498,7 +498,7 @@ def fix(pf,gs,te):
     # 되살린 단어가 쓰이고 난 자리는 막은 판과 같으므로 옛 상자를 모두 싣는다(상자마다 조건이 붙은 참말)
     if ev('SKIP','0')=='1':
         for b in deps(pf,cnt).tolist(): skip[b]=1
-    C=Cores(pf,skip); EXT=pf; NR[0]=None; t1=time.time(); x=repair(pf,cnt,te,0,pf.rep[gs[0]]+('+%d'%(len(gs)-1) if len(gs)>1 else '')); P(f'  {time.time()-t1:.0f}초',dict(SUB)); return x
+    C=Cores(pf,skip); lean(pf); EXT=pf; NR[0]=None; t1=time.time(); x=repair(pf,cnt,te,0,pf.rep[gs[0]]+('+%d'%(len(gs)-1) if len(gs)>1 else '')); P(f'  {time.time()-t1:.0f}초',dict(SUB)); return x
 def bgwrite(pf,cn):
     """뒤에서 저장하고 검사한다. 결과는 lp/이름.chk"""
     pid=os.fork()

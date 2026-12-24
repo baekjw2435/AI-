@@ -50,7 +50,7 @@ def pv(n):
 def loop(root,te):
     last=sv=time.time()
     while True:
-        if out!='-' and time.time()-sv>1200 and free and not ask: sv=time.time(); j=min(free); job[send(j,dict(k='save',name=out))]=('save',None,None)
+        if out!='-' and time.time()-sv>600 and free and not ask: sv=time.time(); j=min(free); job[send(j,dict(k='save',name=out))]=('save',None,None)
         while free and ask: n=ask.pop(0); j=min(free); job[send(j,dict(k='ask',y=n.y,path=n.path,sec=8))]=('ask',n,None)
         if root.r!='?' and not ask and not any(v[0]=='ask' for v in job.values()): return
         if time.time()>te and root.r=='?': return
