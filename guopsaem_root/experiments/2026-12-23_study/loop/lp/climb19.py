@@ -287,5 +287,5 @@ if 0 in R:
         if i in rows: continue
         k=Lib.KD[i]; rows[i]=(Lib.Y[i],Lib.R[i],bytes(Lib.CS[i]),[(k[z],k[z+1]) for z in range(0,len(k),2)]); st+=k[1::2]
     ws=[w for g in cnt for w in pf.ws[g]]; U=[w for w in pf.U if w not in ws]; nw=build((rows,root[0]),pf.y,U,R[0],True); cn=OUT_; P(f'  되살림 {" ".join(ws)} → {cn} 답 {R[0]} (앞 {pf.r}) 상자 {len(nw.Y)} 막은 단어 {nw.nblk}')
-    write(nw,cn,False); n0=len(nw.Y); ev('FIX') or (globals().__setitem__('pf',shrink(cn)),P(f'  줄이기 {n0} → {len(pf.Y)}')); a=subprocess.run(['bash','-c',f'../r5_chk/{ev("VCHK","vchk3")} dict.txt lp/{cn}.grp lp/{cn}.syl <(xz -dc lp/{cn}.cert.xz) < lp/{cn}.q | tail -n 1'],capture_output=True,text=True).stdout; open(f'lp/{cn}.chk','w').write(a); P('  검사',a.strip())
+    write(nw,cn,False); n0=len(nw.Y); ev('FIX') or ev('NOSHR') or (globals().__setitem__('pf',shrink(cn)),P(f'  줄이기 {n0} → {len(pf.Y)}')); a=subprocess.run(['bash','-c',f'../r5_chk/{ev("VCHK","vchk3")} dict.txt lp/{cn}.grp lp/{cn}.syl <(xz -dc lp/{cn}.cert.xz) < lp/{cn}.q | tail -n 1'],capture_output=True,text=True).stdout; open(f'lp/{cn}.chk','w').write(a); P('  검사',a.strip())
 os.system(f'rm -f /dev/shm/{GRP}.* /dev/shm/{GRP}w*'); P('끝',R.get(0,'?'))
