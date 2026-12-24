@@ -8,7 +8,7 @@ def give(rows):
     global nf
     if not rows: return
     nf+=1; f=f'lp/{big}.add.{nf:05d}'; pickle.dump(rows,open(f+'.tmp','wb'),4); os.replace(f+'.tmp',f+'.pkl')
-def alive(): return subprocess.run(['pgrep','-f',f'climb1[0-9].py {big} '],stdout=subprocess.DEVNULL).returncode==0
+def alive(): return subprocess.run(['pgrep','-f',f'py {big} [0-9]'],stdout=subprocess.DEVNULL).returncode==0
 while time.time()<t0+T and alive():
     try:
         z=open(f'lp/{big}.blk').read()
