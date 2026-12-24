@@ -9,10 +9,14 @@ class One(Cores): # 풀이기 하나. 묶음은 모든 일꾼이 함께 쓰는 �
         for f in glob.glob(f'/dev/shm/{nm}.*'): os.remove(f)
         os.symlink(f'/dev/shm/{big}.lib',f'/dev/shm/{nm}.1'); s.m=mo(f'/dev/shm/{big}.lib'); s.E=[Eng(u0,ev('EXEP','./lp/coreP6n'),tt=int(ev('TT','8')),opts=f'LIVE {LIVE};NOISE {3+2*int(nm[-1])};SEED {int(nm[-1])+1}',env=dict(PARNAME=nm,PARID='0',PARN='2',XMIN='1000000000',LIBU=ev('LIBU','2'),KB2=ev('KB2','64')))]; s.B=s.E[0]
 class KV: # 근거도 공유 메모리에서 바로 읽는다
-    def __init__(s,m): s.m=m; s.o=array.array('Q')
+    def __init__(s,m): s.m=m; s.o=Ar('Q')
     def __len__(s): return len(s.o)
     def __getitem__(s,i): o=s.o[i]; n=struct.unpack_from('<I',s.m,o)[0]; return struct.unpack_from('<%dI'%n,s.m,o+4)
-C=One(); KM=mo(f'/dev/shm/{big}.kdl'); LK=open(f'/dev/shm/{big}.lock','a'); Lib.Y=array.array('H'); Lib.R=array.array('B'); Lib.CS=Csv(C.m); Lib.KD=KV(KM); Lib.key={}; CUR=[0,8]; NS=None
+class Ar(array.array): # 풀이기가 다른 일꾼의 새 상자를 먼저 보고 번호를 알려 줄 수 있다. 모르는 번호면 묶음을 다시 읽고 찾는다
+    def __getitem__(s,i):
+        try: return array.array.__getitem__(s,i)
+        except IndexError: sync(); return array.array.__getitem__(s,i)
+C=One(); KM=mo(f'/dev/shm/{big}.kdl'); LK=open(f'/dev/shm/{big}.lock','a'); Lib.Y=Ar('H'); Lib.R=Ar('B'); Lib.CS=Csv(C.m); Lib.CS.o=Ar('Q'); Lib.CS.n=Ar('I'); Lib.KD=KV(KM); Lib.key={}; CUR=[0,8]; NS=None
 def sync():
     m=C.m; e=64+4*struct.unpack('<Q',m[0:8])[0]; o=CUR[0] or 64; q=CUR[1]; H=struct.Struct('<3I')
     while o<e:
@@ -84,7 +88,7 @@ for l in sys.stdin:
                     if x[0]=='?': cc=cands(cy,ci,q['e'].get('ck',8)); kd.append([w,'?',cost(cc,1),cost(cc,0)])
                     else: ok.append((0,x[1])); kd.append([w,x[0],0,0])
                 give(pf,ok); a['kids']=kd
-    except Exception as ex: a['err']=repr(ex)[:300]; a['r']='?'; a.setdefault('kids',[])
+    except Exception as ex: a['err']=repr(ex)[:300]; __import__('traceback').print_exc(); a['r']='?'; a.setdefault('kids',[])
     a['s']=round(time.time()-t,1); a['mem']=round(C.mem(),2); print('@@'+json.dumps(a),flush=True)
     fresh()
 C.stop()
