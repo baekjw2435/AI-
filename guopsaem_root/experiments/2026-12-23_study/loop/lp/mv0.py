@@ -19,5 +19,5 @@ for l in sys.stdin:
             a=Lib.put(dump(NR[0].a,[(j,i) for _,j,i in LAST[0].values() if j>=0],True)[0]) if LAST[0] else 0; P('  실패, 남긴 상자',a); x=None
     P(SL[y],u,'→',x and x[0],f'{time.time()-t:.1f}초',dict(SUB)); x and got.append((x[1],x[2]))
 if got and out!='-': a=Lib.put(dump(pf,got,True)[0]); 
-if out!='-': pickle.dump((Lib.Y,Lib.R,Lib.CS,Lib.KD),open(f'lp/{out}.pkl','wb')); P('저장',len(Lib.Y))
+if out!='-': pickle.dump((Lib.Y,Lib.R,Lib.CS,Lib.KD.a),open(f'lp/{out}.pkl','wb')); P('저장',len(Lib.Y))
 C.stop()
