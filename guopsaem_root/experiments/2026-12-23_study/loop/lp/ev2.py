@@ -63,10 +63,11 @@ def solve(y,ids,e):
     te=time.time()+e['cap']; alts=[]; x=C.ask(0,y,ids,e['ask'])
     if x[0]!='?': give(pf,[(0,x[1])]); return x[0],[],alts
     c=cands(y,ids,e['nk']); a=NR[0].a; t=c[:e['nt']]; v={a.R[z[1]] for z in t}
-    if len(v)==1: t+=[z for z in c if a.R[z[1]] not in v][:1] # 반대 답 쪽 증명도 하나는 본떠 본다
+    if len(v)==1: t=[z for z in c if a.R[z[1]] not in v][:e.get('no',1)]+t # 반대 답 쪽 증명도 하나는 본떠 본다
+    if e.get('want'): k=e['want']=='W'; t=[z for z in c if bool(a.R[z[1]])==k][:e['nt']+1]+[z for z in c if bool(a.R[z[1]])!=k][:e.get('no',1)] # 기대하는 답 쪽 증명부터
     for n,b,D,pp in t:
         if time.time()>te or n>e['mx']: continue
-        LAST[0]={}; x=repair(a,None,min(te,time.time()+e['pt']),0,name='옮김'+'LW'[a.R[b]],mv=ids,pl=(b,D,pp)); R=LAST[0]
+        LAST[0]={}; x=repair(a,None,min(te,time.time()+(e['pt'] if n<250 else e.get('ptb',e['pt']))),0,name='옮김'+'LW'[a.R[b]],mv=ids,pl=(b,D,pp)); R=LAST[0]
         if x and x[1]>=0: give(pf,[(x[1],x[2])]); return x[0],c,alts
         if R: give(a,[(j,i) for _,j,i in R.values() if j>=0])
         f=front(a,D,pp,R)
