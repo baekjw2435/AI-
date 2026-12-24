@@ -1,6 +1,6 @@
 """xf.py 이름 일꾼수 증명서 총초 새묶음 바탕 : 표준입력 "글자 쓴단어,.." 여러 줄을 '증명 옮기기'로 푼다. 살릴단어는 환경변수 LIVEW"""
 import sys,pickle
-s=open('lp/climb12.py').read(); s=s[:s.index("if __name__=='__main__':")]; exec(s)
+s=open('lp/climb13.py').read(); s=s[:s.index("if __name__=='__main__':")]; exec(s)
 seed(); pf=parse(cert0); EXT=pf; ws=ev('LIVEW','').split(','); cnt={g:len(pf.ws[g]) for g in {gi[w] for w in ws if w in pf.U}}; skip=bytearray(len(pf.Y))
 pre=collections.Counter(pf.pre); pre.subtract(cnt); pre=list(pre.elements()); C=Cores(pf,skip); NR[0]=None; got=[]; P('시작',len(pf.Y),len(Lib.Y),'막음',len(pre))
 for l in sys.stdin:

@@ -1,7 +1,7 @@
 """ask4.py 이름 일꾼수 증명서 총초 - 바탕파일 : 한 단어만 살리고 나머지 거점 단어를 막은 판에서 몇 자리를 묻는다.
 물음은 표준입력: "글자 쓴단어,.. | 살릴단어,.. | 막기(all 또는 cur) | 초" """
 import sys,os
-s=open('lp/climb12.py').read(); s=s[:s.index("if __name__=='__main__':")]; exec(s)
+s=open('lp/climb13.py').read(); s=s[:s.index("if __name__=='__main__':")]; exec(s)
 seed(); pf=parse(cert0); EXT=pf; P('불러옴',len(pf.Y),pf.nblk)
 Q=[l.strip() for l in sys.stdin if l.strip()]; last=None
 def wid(ws): return [gi[w] for w in ws]
