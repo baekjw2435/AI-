@@ -1,12 +1,13 @@
 """줄인 판 풀이기: 바탕(이미 쓴 단어)에서 닫힘으로 정해진 글자를 빼고 남은 글자·단어만 풀이기에 넣는다.
 정해진 글자의 표시는 뒤에서도 유지된다(README 25-11 보조 사실). 저장할 때는 바탕 단어 '쓰임' 조건과 근거 단어 '남음' 조건을 되붙여, 원래 규칙만 아는 vchk가 온전한 판에서 검사하게 한다."""
 import sys,os,subprocess,collections; sys.path[:0]=['.','lp','cross']; from naive import W as WW,acc
+HOLE=os.environ.get('HOLE','')
 def static(base):
-    u=set(base); al=[w for w in WW if w not in u]; ex=collections.defaultdict(list); [ex[x].append(w) for w in al for x in acc[w]]; S=set(ex)|{w[-1] for w in al}|{w[-1] for w in WW}; val={}; sup={}; ch=True
+    u=set(base); al=[w for w in WW if w not in u]; ex=collections.defaultdict(list); HOLE and ex[HOLE]; [ex[x].append(w) for w in al for x in acc[w]]; S=set(ex)|{w[-1] for w in al}|{w[-1] for w in WW}; val={}; sup={}; ch=True
     while ch:
         ch=False
         for s in sorted(S):
-            if s in val: continue
+            if s in val or s==HOLE: continue # 모르는 자리는 이름표를 붙이지 않는다
             g=[w for w in ex[s] if val.get(w[-1])=='L']
             if g: val[s]='W'; sup[s]=g[0]; ch=True
             elif all(val.get(w[-1])=='W' for w in ex[s]): val[s]='L'; ch=True
@@ -18,7 +19,7 @@ class Eng:
             if w[-1] in s.ix and any(x in s.ix for x in acc[w]): g.setdefault((tuple(acc[w]),w[-1]),[]).append(w)
         s.g=list(g.values()); s.gi={w:i for i,ws in enumerate(s.g) for w in ws}; L=[]
         for (sr,t),ws in g.items(): r=[s.ix[x] for x in sr if x in s.ix]; L.append(f"{len(r)} {' '.join(map(str,r))} {s.ix[t]} {len(ws)} {len(ws)}")
-        s.p=subprocess.Popen([exe,str(secs),str(tt),'3000',os.environ.get('LEM','2')],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,env=dict(os.environ,**(env or {}))); s.p.stdin.write(f"{len(und)} {len(L)}\n"+'\n'.join(L)+'\n'); [s.p.stdin.write('-20 '+o+'\n') for o in opts.split(';') if o.strip()]
+        s.p=subprocess.Popen([exe,str(secs),str(tt),'3000',os.environ.get('LEM','2')],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,env=dict(os.environ,**(env or {}))); s.p.stdin.write(f"{len(und)} {len(L)}\n"+'\n'.join(L)+'\n'); [s.p.stdin.write('-20 '+o+'\n') for o in (opts+';'+os.environ.get('XOPT','')+(f';HOLE {s.ix[HOLE]}' if HOLE else '')).split(';') if o.strip()]
         s.b=set(base); s.nb=s.nodes=0; s.sec=0
     def sett(s,t): s.p.stdin.write(f'-2 {t}\n')
     def ask2(s,used,y):

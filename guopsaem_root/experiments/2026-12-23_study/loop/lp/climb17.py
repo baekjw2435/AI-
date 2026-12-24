@@ -94,7 +94,7 @@ q_=p_[p_.index("class Nd:"):p_.index("def gv():")].replace(' N[k]',' NN[k]').rep
 for a_,b_ in (("'alts','re')","'alts','re','lazy')"),("n.re=False; NN[k]=n","n.re=False; n.lazy=False; NN[k]=n"),("    if 'L' in r or all(x=='W' for x in r):","    if 'L' in r or not n.lazy and all(x=='W' for x in r):"),("    a=(min(c.dl for c in n.kids),min(INF,sum(c.phi for c in n.kids)))\n","    a=(1e6,1e6) if n.lazy else (min(c.dl for c in n.kids),min(INF,sum(c.phi for c in n.kids)))\n    if n.lazy and not n.alts: n.re=True; a=(3,3)\n")): assert q_.count(a_)==1,a_; q_=q_.replace(a_,b_)
 exec(q_); exec(p_[p_.index('def pv('):p_.index('def loop(')])
 # ---------- 고쳐 올라가기
-te=T0+float(TT_); D=deps(pf,cnt).tolist(); inD=set(D); par=collections.defaultdict(list); need={}; R={}; flip=collections.Counter(); root=[None]
+te=T0+float(TT_); D=[x for x in map(int,open(ev('FIX')).read().split()) if pf.p[x] is not None] if ev('FIX') else deps(pf,cnt).tolist(); inD=set(D); par=collections.defaultdict(list); need={}; R={}; flip=collections.Counter(); root=[None]
 for b in D: k={x for x in pf.KD[b][1::2] if x in inD}; need[b]=len(k); [par[x].append(b) for x in k]
 ready=collections.deque(b for b in D if need[b]==0); stuck={}; own=collections.defaultdict(list); seen={}; rate=1.; upq=collections.deque(); upf=[0,0,0]; asked={}
 P('되살릴 단어',ev('WORD',''),'기대는 상자',len(D),'/',len(pf.Y),'맨 아래',len(ready)); assert 0 in inD
@@ -170,7 +170,7 @@ def give_work():
             b,_=quick.popitem(last=False); n=stuck.get(b)
             if n is not None and n.r=='?' and live(b): QS[0]+=1; tq[b]=time.time(); n.busy+=1; send(j,dict(k='eval',y=n.y,path=n.path,e=dict(E1,want='LW'[pf.R[b]])),(n,[n])); job[nid]=('quick',(n,[n]),j)
             continue
-        if not upq and not upf[0] and not any(v[0]=='mask' for v in job.values()): ups()
+        if not ev('FIX') and not upq and not upf[0] and not any(v[0]=='mask' for v in job.values()): ups()
         if upq and upf[0]<1: b=[x for x in (upq.popleft() for _ in range(min(12,len(upq)))) if x not in R]; upf[0]+=1; send(j,dict(k='mask',b=b,sec=.3,cap=20),1); continue
         p=choose()
         if p: n=p[-1]; [setattr(x,'busy',x.busy+1) for x in p]; nev+=1; send(j,dict(k='eval',y=n.y,path=n.path,e=eff(n)),(n,p)); continue
@@ -241,5 +241,5 @@ if 0 in R:
         if i in rows: continue
         k=Lib.KD[i]; rows[i]=(Lib.Y[i],Lib.R[i],bytes(Lib.CS[i]),[(k[z],k[z+1]) for z in range(0,len(k),2)]); st+=k[1::2]
     ws=[w for g in cnt for w in pf.ws[g]]; U=[w for w in pf.U if w not in ws]; nw=build((rows,root[0]),pf.y,U,R[0],True); cn=OUT_; P(f'  되살림 {" ".join(ws)} → {cn} 답 {R[0]} (앞 {pf.r}) 상자 {len(nw.Y)} 막은 단어 {nw.nblk}')
-    write(nw,cn,False); n0=len(nw.Y); pf=shrink(cn); P(f'  줄이기 {n0} → {len(pf.Y)}'); a=subprocess.run(['bash','-c',f'../r5_chk/vchk3 dict.txt lp/{cn}.grp lp/{cn}.syl <(xz -dc lp/{cn}.cert.xz) < lp/{cn}.q | tail -n 1'],capture_output=True,text=True).stdout; open(f'lp/{cn}.chk','w').write(a); P('  검사',a.strip())
+    write(nw,cn,False); n0=len(nw.Y); ev('FIX') or (globals().__setitem__('pf',shrink(cn)),P(f'  줄이기 {n0} → {len(pf.Y)}')); a=subprocess.run(['bash','-c',f'../r5_chk/{ev("VCHK","vchk3")} dict.txt lp/{cn}.grp lp/{cn}.syl <(xz -dc lp/{cn}.cert.xz) < lp/{cn}.q | tail -n 1'],capture_output=True,text=True).stdout; open(f'lp/{cn}.chk','w').write(a); P('  검사',a.strip())
 os.system(f'rm -f /dev/shm/{GRP}.* /dev/shm/{GRP}w*'); P('끝',R.get(0,'?'))

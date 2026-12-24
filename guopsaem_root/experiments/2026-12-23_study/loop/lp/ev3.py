@@ -22,7 +22,7 @@ def sync():
     while o<e:
         i,yr,n=H.unpack_from(m,o); o+=12
         if i>=OFF:
-            assert i-OFF==len(Lib.Y); y=yr&0xffff; r=yr>>16; h=hash((y,r,m[o:o+4*n])); Lib.key.setdefault(h,i-OFF); Lib.Y.append(y); Lib.R.append(r); Lib.CS.add(o,4*n); Lib.KD.o.append(q); q+=4+4*struct.unpack_from('<I',KM,q)[0]
+            assert i-OFF==len(Lib.Y); y=yr&0xffff; r=yr>>16&1; h=hash((y,r,m[o:o+4*n])); Lib.key.setdefault(h,i-OFF); Lib.Y.append(y); Lib.R.append(r); Lib.CS.add(o,4*n); Lib.KD.o.append(q); q+=4+4*struct.unpack_from('<I',KM,q)[0]
         o+=4*n
     CUR[:]=[o,q]
 sync(); NS=len(Lib.Y); ln=0
@@ -38,15 +38,15 @@ def give(q,roots):
     if not roots: return
     rows=dump(q,roots,True,True)[0]; fcntl.flock(LK,fcntl.LOCK_EX)
     try:
-        sync(); n0=len(Lib.Y); ix={}; new=[]
+        sync(); n0=len(Lib.Y); ix={}; new=[]; ds=[]
         for x,(y,r,cs,kd) in rows.items():
             h=hash((y,r,cs)); i=Lib.key.get(h)
-            if i is None: i=Lib.key[h]=n0+len(new); new.append((y,r,cs,kd))
+            if i is None: i=Lib.key[h]=n0+len(new); new.append((y,r,cs,kd)); ds.append(DSX.get(x,0) if ev('FIX') else 0)
             ix[x]=i
         if not new: return
         f=lambda k: ix[k] if k in ix else (k>>3)-OFF
         z=[]; b=[]
-        for t,(y,r,cs,kd) in enumerate(new): v=[w for g,k in kd for w in (g,f(k))]; z.append(struct.pack('<%dI'%(len(v)+1),len(v),*v)); b.append(struct.pack('<3I',OFF+n0+t,y|r<<16,len(cs)//4)); b.append(cs)
+        for t,(y,r,cs,kd) in enumerate(new): v=[w for g,k in kd for w in (g,f(k))]; z.append(struct.pack('<%dI'%(len(v)+1),len(v),*v)); b.append(struct.pack('<3I',OFF+n0+t,y|(r|LEAF(kd)|ds[t]<<4)<<16,len(cs)//4)); b.append(cs)
         d=b''.join(z); q0=struct.unpack('<Q',KM[0:8])[0]; assert q0==CUR[1] and q0+len(d)<len(KM); KM[q0:q0+len(d)]=d; KM[0:8]=struct.pack('<Q',q0+len(d))
         d=b''.join(b); o=64+4*struct.unpack('<Q',C.m[0:8])[0]; assert o+len(d)<=LCAP; C.m[o:o+len(d)]=d; C.m[0:8]=struct.pack('<Q',(o+len(d)-64)//4); sync()
     finally: fcntl.flock(LK,fcntl.LOCK_UN)

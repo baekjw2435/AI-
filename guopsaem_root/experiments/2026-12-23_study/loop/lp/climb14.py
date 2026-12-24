@@ -94,6 +94,8 @@ class Cores:
         if not (isinstance(Lib.CS,Csv) and Lib.CS.m is s.m): s.m.close() # 묶음이 아직 이 자리를 읽고 있으면 닫지 않는다
         for f in glob.glob(f'/dev/shm/{nm}.*'): os.remove(f)
 C=Cores(None,None); B=C.B; SY,si,G,add=B.frame(); NL=len(B.g); SL=list(B.S); src=[[B.ix[x] for x in acc[ws[0]] if x in B.ix] for ws in B.g]; cap=np.array([len(ws) for ws in B.g]); ad=' '.join(add); C.stop(); gi=B.gi; val=B.val
+DSX={} # 규칙까지의 거리(벗기기에서만)
+LEAF=lambda k: 0 if len(k) or not ev('FIX') else 8 # 수가 없는(닫힘·규칙) 상자 표시: 벗기기에서는 풀이기가 다시 쓰지 않는다
 def parse(cn):
     pf=Proof(); assert [l.split() for l in open(f'lp/{cn}.grp')]==[list(x) for x in G],'바탕이 다름'; S=open(f'lp/{cn}.syl').read().split(); q=open(f'lp/{cn}.q').read().strip().split('\n'); assert len(q)==1; q=q[0].split(); pf.y,pf.r,pf.U=q[0],q[1],[w for w in dict.fromkeys(q[2:]) if w not in inb]; ix={}; rows=[]
     for l in lzma.open(f'lp/{cn}.cert.xz','rt'):
@@ -158,7 +160,7 @@ def dump(pf,root,many=False,leaf=False):
             a,b=l.rstrip('\n').split('|'); h=a.split(); cs=[]
             if rk is None: rk=int(h[0])
             for c in h[4:]: x,lo,hi=c.split(','); cs.append(int(x)|int(lo)<<16|(255 if hi=='-1' else int(hi))<<24)
-            kd=[tuple(map(int,t.split(','))) for t in b.split()]; rows[int(h[0])]=(int(h[1]),int(h[2]),struct.pack('<%dI'%len(cs),*cs),kd)
+            kd=[tuple(map(int,t.split(','))) for t in b.split()]; DSX[int(h[0])]=int(h[2])>>1; rows[int(h[0])]=(int(h[1]),int(h[2])&1,struct.pack('<%dI'%len(cs),*cs),kd)
             for _,x in kd:
                 i,z=x&7,x>>3
                 if i!=j and z not in seen[i]: need[i].append(z)
@@ -179,7 +181,7 @@ def write(pf,cn,check=True):
     for i in range(len(pf.Y)):
         c=struct.unpack('<%dI'%(len(pf.CS[i])//4),pf.CS[i]); k=pf.KD[i]; cs=' '.join('%d,%d,%d'%(a&0xffff,a>>16&255,-1 if a>>24==255 else a>>24) for a in c); x.stdin.write(f"{i} {si[SL[pf.Y[i]]]} {pf.R[i]} {len(c)+len(add)} {cs} {ad} |{''.join(f' {k[z]},{k[z+1]}' for z in range(0,len(k),2))}\n")
     x.stdin.close(); x.wait(); open(f'lp/{cn}.grp','w').write('\n'.join(' '.join(w) for w in G)+'\n'); open(f'lp/{cn}.syl','w').write(' '.join(SY)+'\n'); open(f'lp/{cn}.q','w').write(f"{pf.y} {pf.r} {' '.join(u0+pf.U)}\n")
-    return subprocess.Popen(['bash','-c',f'../r5_chk/vchk3 dict.txt lp/{cn}.grp lp/{cn}.syl <(xz -dc lp/{cn}.cert.xz) < lp/{cn}.q | tail -n 1'],stdout=subprocess.PIPE,text=True) if check else None
+    return subprocess.Popen(['bash','-c',f'../r5_chk/{ev("VCHK","vchk3")} dict.txt lp/{cn}.grp lp/{cn}.syl <(xz -dc lp/{cn}.cert.xz) < lp/{cn}.q | tail -n 1'],stdout=subprocess.PIPE,text=True) if check else None
 def team(y,ids,t,te):
     end=min(te,time.time()+t); res=[]; err=[]
     def work(j):
@@ -241,7 +243,7 @@ class KDV: # 근거 목록을 복사하지 않고 그때그때 번호만 밀어 
 CK=[time.time(),0]
 def push(n0):
     """Lib의 n0번부터를 풀이기의 묶음 자리(공유 메모리)에 덧붙인다"""
-    d=b''.join(struct.pack('<3I',OFF+i,Lib.Y[i]|Lib.R[i]<<16,len(Lib.CS[i])//4)+Lib.CS[i] for i in range(n0,len(Lib.Y)))
+    d=b''.join(struct.pack('<3I',OFF+i,Lib.Y[i]|(Lib.R[i]|LEAF(Lib.KD[i]))<<16,len(Lib.CS[i])//4)+Lib.CS[i] for i in range(n0,len(Lib.Y)))
     o=64+4*struct.unpack('<Q',C.m[0:8])[0]
     if o+len(d)>LCAP: P('   받을 자리 없음'); return
     C.m[o:o+len(d)]=d; C.m[0:8]=struct.pack('<Q',(o+len(d)-64)//4)
@@ -562,7 +564,7 @@ if __name__=='__main__':
             bgdone(bg,True); bg=None; p=write(pf,cn,False); n0=len(pf.Y); pf=shrink(cn); last=len(pf.Y); P(f'  줄이기 {n0} → {last}'); p.wait() if p else 0
             bg=(cn,os.fork()); 
             if bg[1]==0:
-                a=subprocess.run(['bash','-c',f'../r5_chk/vchk3 dict.txt lp/{cn}.grp lp/{cn}.syl <(xz -dc lp/{cn}.cert.xz) < lp/{cn}.q | tail -n 1'],capture_output=True,text=True).stdout; open(f'lp/{cn}.chk','w').write(a); os._exit(0)
+                a=subprocess.run(['bash','-c',f'../r5_chk/{ev("VCHK","vchk3")} dict.txt lp/{cn}.grp lp/{cn}.syl <(xz -dc lp/{cn}.cert.xz) < lp/{cn}.q | tail -n 1'],capture_output=True,text=True).stdout; open(f'lp/{cn}.chk','w').write(a); os._exit(0)
             saved.append(cn); dirty=False
         elif bgdone(bg): bg=bgwrite(pf,cn); saved.append(cn); dirty=False
         while len(saved)>3: clean(saved.pop(0))
