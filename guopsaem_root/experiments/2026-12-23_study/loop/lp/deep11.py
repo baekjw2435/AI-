@@ -1,7 +1,7 @@
 """deep.py 이름 일꾼수 증명서 총초 - 바탕 : 한 자리를 나눠 가며 푼다(두 일꾼이 서로 다른 자식을 맡고, 푼 상자는 함께 쓴다).
 표준입력 한 줄: "글자 쓴단어,.. | 살릴단어,.. | all|cur" """
 import sys
-s=open('lp/climb11.py').read(); s=s[:s.index("if __name__=='__main__':")]; exec(s)
+s=open('lp/climb12.py').read(); s=s[:s.index("if __name__=='__main__':")]; exec(s)
 seed(); pf=parse(cert0); EXT=pf; a,al,md=[x.strip() for x in sys.stdin.readline().split('|')]; y,us=(a.split()+[''])[:2]; us=[w for w in us.split(',') if w]; al=[w for w in al.split(',') if w]
 cnt={g:len(pf.ws[g]) for g in {gi[w] for w in al if w in pf.U}}; skip=bytearray(len(pf.Y))
 if cnt:
