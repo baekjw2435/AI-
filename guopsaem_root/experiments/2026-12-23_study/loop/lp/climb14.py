@@ -1,7 +1,7 @@
 """증명 고치기로 오르기(풀이기를 직접 부리고, 막힌 자리는 그 안에서 다시 "막고 풀고 되살리기"를 한다).
 climb3.py 이름 일꾼수 증명서 총초 기록이름 [바탕파일] ; 환경 MEM(기가) TM(집중 첫 초) LIVE STALL(집중 두 배를 몇 번까지) FIRST(먼저 되살릴 단어,..)
 증명서의 물음은 하나. 되살릴 때마다 저장 + vchk2(뒤에서), 풀이기는 새로 켠다."""
-import sys,time,os,re,json,lzma,collections,subprocess,struct,threading,mmap,glob,pickle
+import array,sys,time,os,re,json,lzma,collections,subprocess,struct,threading,mmap,glob,pickle
 sys.path[:0]=['.','lp','cross']; import numpy as np; from naive import W as WW,acc; from hub6 import FW; from eng import Eng
 nm,N,cert0,T,out=sys.argv[1],int(sys.argv[2]),sys.argv[3],float(sys.argv[4]),sys.argv[5]; ev=os.environ.get; bfile=sys.argv[6] if len(sys.argv)>6 else 'lp/toM.txt'
 MEM=float(ev('MEM','6')); TM=float(ev('TM','8')); LIVE=ev('LIVE','400000'); STALL=int(ev('STALL','4')); DMAX=int(ev('DMAX','2')); FIRST=[w for w in ev('FIRST','').split(',') if w]; LCAP=(3<<30)*4+64
@@ -39,6 +39,24 @@ class Lib: # 이미 아는 상자들(따로 참인 말이라 판이 바뀌어도
         for i,kd in new: L.KD[i]=tuple(v for g,k in kd for v in (g,ix[k] if k in ix else (k>>3)-OFF))
         return len(L.Y)-n0,len(bad)
 OFF=0
+class Csv: # 조건 바이트를 따로 들지 않고 공유 메모리의 자리만 기억한다
+    def __init__(s,m): s.m=m; s.o=array.array('Q'); s.n=array.array('I'); s.x={}
+    def add(s,o,n): s.o.append(o); s.n.append(n)
+    def append(s,b): s.x[len(s.o)]=b; s.o.append(0); s.n.append(len(b))
+    def fix(s,i,o): s.o[i]=o; s.x.pop(i,None)
+    def __len__(s): return len(s.o)
+    def __getitem__(s,i): b=s.x.get(i) if s.x else None; return b if b is not None else s.m[s.o[i]:s.o[i]+s.n[i]]
+class Cat: # 두 목록을 이어 붙인 것처럼 본다
+    def __init__(s,a,b): s.a=a; s.b=b; s.k=len(a)
+    def __len__(s): return s.k+len(s.b)
+    def __getitem__(s,i): return s.a[i] if i<s.k else s.b[i-s.k]
+def lean(pf):
+    """풀이기를 띄운 뒤 부른다. 실은 묶음의 조건을 공유 메모리에서 바로 읽게 바꾼다"""
+    v=Csv(C.m); o=64+sum(12+len(c) for c in pf.CS); hv={(pf.Y[i],pf.R[i],pf.CS[i]) for i in range(len(pf.Y))}
+    for i,c in enumerate(Lib.CS):
+        if (Lib.Y[i],Lib.R[i],c) in hv: v.append(c); continue
+        v.add(o+12,len(c)); o+=12+len(c)
+    assert o==64+4*struct.unpack('<Q',C.m[0:8])[0]; assert all(v[i]==Lib.CS[i] for i in range(0,len(v),997)); Lib.CS=v
 class Cores:
     def __init__(s,pf,skip):
         for f in glob.glob(f'/dev/shm/{nm}.*'): os.remove(f)
@@ -227,6 +245,8 @@ def push(n0):
     o=64+4*struct.unpack('<Q',C.m[0:8])[0]
     if o+len(d)>LCAP: P('   받을 자리 없음'); return
     C.m[o:o+len(d)]=d; C.m[0:8]=struct.pack('<Q',(o+len(d)-64)//4)
+    if isinstance(Lib.CS,Csv):
+        for i in range(n0,len(Lib.Y)): n=Lib.CS.n[i]; Lib.CS.fix(i,o+12); o+=12+n
 def addin():
     """도움 계산(helper.py)이 놓고 간 상자를 도는 중에 받아 싣는다. 실은 수를 돌려준다"""
     k=0
@@ -257,13 +277,14 @@ def ckpt(pf,R,left):
     CK[0]=time.time(); CK[1]=len(R)
 class Near: # 막힌 자리와 같은 글자의 아는 상자 가운데 어긋나는 조건이 적은 것을 찾는다
     def __init__(s,pf):
-        a=Proof(); s.a=a; o=len(pf.Y); assert o==OFF; a.Y=pf.Y+Lib.Y; a.R=pf.R+Lib.R; a.CS=pf.CS+Lib.CS; a.KD=KDV(pf.KD,o); s.by=collections.defaultdict(list); [s.by[y].append(i) for i,y in enumerate(a.Y)]; s.c={}
+        a=Proof(); s.a=a; o=len(pf.Y); assert o==OFF; a.Y=pf.Y+Lib.Y; a.R=pf.R+Lib.R; a.CS=Cat(pf.CS,Lib.CS); a.KD=KDV(pf.KD,o); s.by=collections.defaultdict(list); [s.by[y].append(i) for i,y in enumerate(a.Y)]; s.c={}
     def best(s,y,ids,k):
         if y not in s.c:
-            I=s.by[y]; L=np.array([len(s.a.CS[i])//4 for i in I]); x=np.frombuffer(b''.join(s.a.CS[i] for i in I),dtype='<u4'); s.c[y]=(np.array(I),np.repeat(np.arange(len(I)),L),x&0xffff,(x>>16&255).astype(np.int16),(x>>24).astype(np.int16),np.array([s.a.R[i] for i in I]))
+            I=s.by[y]; L=np.array([len(s.a.CS[i])//4 for i in I]); x=np.frombuffer(b''.join(s.a.CS[i] for i in I),dtype='<u4'); s.c[y]=(np.array(I,dtype=np.int32),np.repeat(np.arange(len(I),dtype=np.int32),L),(x&0xffff).astype(np.uint16),(x>>16&255).astype(np.uint8),(x>>24).astype(np.uint8),np.array([s.a.R[i] for i in I]))
+            while sum(len(q[1]) for q in s.c.values())>12_000_000 and len(s.c)>1: s.c.pop(next(iter(s.c))) # 표가 커지면 오래된 것부터 버린다
         I,own,g,lo,hi,r=s.c[y]
         if not len(I): return []
-        av=cap.copy(); np.subtract.at(av,ids,1); v=av[g]; d=np.maximum(lo-v,0)+np.maximum(v-hi,0); n=np.bincount(own,weights=d,minlength=len(I)); out=[]
+        av=cap.astype(np.int16); np.subtract.at(av,ids,1); v=av[g]; d=np.maximum(lo.astype(np.int16)-v,0)+np.maximum(v-hi.astype(np.int16),0); n=np.bincount(own,weights=d,minlength=len(I)); out=[]
         for q in (0,1):
             z=np.where(r==q)[0]; z=z[np.argsort(n[z],kind='stable')[:k]]; out+=[(n[i],int(I[i])) for i in z]
         return [i for _,i in sorted(out)]

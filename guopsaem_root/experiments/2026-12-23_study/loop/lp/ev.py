@@ -1,34 +1,51 @@
-"""ev.py 이름 1 증명서 총초 묶음이름 바탕 : pnt.py가 부리는 일꾼. 표준입력으로 일(JSON)을 받아 자리 하나를 풀거나 펼친다. 푼 상자는 lp/묶음이름.bx/ 로 서로 나눈다"""
-import sys,pickle,json
+"""ev.py 이름 1 증명서 총초 묶음이름 바탕 : pnt.py가 부리는 일꾼. 표준입력으로 일(JSON)을 받아 자리 하나를 풀거나 펼친다. 푼 상자는 공유 메모리의 묶음 하나에 함께 쌓는다(libload.py가 먼저 올린다)"""
+import sys,pickle,json,zlib
 s=open('lp/climb14.py').read(); s=s[:s.index("if __name__=='__main__':")]; a_='if b in R or time.time()>te: continue'; assert a_ in s; s=s.replace(a_,'if b in R or time.time()>te or (mv is not None and dp==0 and b==rt): continue'); exec(s)
-big=out; seed(); pf=parse(cert0); EXT=pf; ws=[w for w in ev('LIVEW','').split(',') if w]; cnt={g:len(pf.ws[g]) for g in {gi[w] for w in ws if w in pf.U}}; pre0=collections.Counter(pf.pre); pre0.subtract(cnt); pre0=list(pre0.elements()); C=Cores(pf,bytearray(len(pf.Y))); NS=len(Lib.Y); D0=f'lp/{big}.bx'; seen=set(); ln=0
+big=out; pf=parse(cert0); EXT=pf; OFF=len(pf.Y); ws=[w for w in ev('LIVEW','').split(',') if w]; cnt={g:len(pf.ws[g]) for g in {gi[w] for w in ws if w in pf.U}}; pre0=collections.Counter(pf.pre); pre0.subtract(cnt); pre0=list(pre0.elements())
+import fcntl
+def mo(p): fd=os.open(p,os.O_RDWR); m=mmap.mmap(fd,0); os.close(fd); return m
+class One(Cores): # 풀이기 하나. 묶음은 모든 일꾼이 함께 쓰는 공유 메모리
+    def __init__(s):
+        for f in glob.glob(f'/dev/shm/{nm}.*'): os.remove(f)
+        os.symlink(f'/dev/shm/{big}.lib',f'/dev/shm/{nm}.1'); s.m=mo(f'/dev/shm/{big}.lib'); s.E=[Eng(u0,ev('EXEP','./lp/coreP5n'),tt=int(ev('TT','8')),opts=f'LIVE {LIVE};NOISE {3+2*int(nm[-1])};SEED {int(nm[-1])+1}',env=dict(PARNAME=nm,PARID='0',PARN='2',XMIN='1000000000',LIBU=ev('LIBU','1'),KB2=ev('KB2','64')))]; s.B=s.E[0]
+class KV: # 근거도 공유 메모리에서 바로 읽는다
+    def __init__(s,m): s.m=m; s.o=array.array('Q')
+    def __len__(s): return len(s.o)
+    def __getitem__(s,i): o=s.o[i]; n=struct.unpack_from('<I',s.m,o)[0]; return struct.unpack_from('<%dI'%n,s.m,o+4)
+C=One(); KM=mo(f'/dev/shm/{big}.kdl'); LK=open(f'/dev/shm/{big}.lock','a'); Lib.Y=array.array('H'); Lib.R=array.array('B'); Lib.CS=Csv(C.m); Lib.KD=KV(KM); Lib.key={}; CUR=[0,8]; NS=None
+def sync():
+    m=C.m; e=64+4*struct.unpack('<Q',m[0:8])[0]; o=CUR[0] or 64; q=CUR[1]; H=struct.Struct('<3I')
+    while o<e:
+        i,yr,n=H.unpack_from(m,o); o+=12
+        if i>=OFF:
+            assert i-OFF==len(Lib.Y); y=yr&0xffff; r=yr>>16; h=hash((y,r,m[o:o+4*n])); Lib.key.setdefault(h,i-OFF); Lib.Y.append(y); Lib.R.append(r); Lib.CS.add(o,4*n); Lib.KD.o.append(q); q+=4+4*struct.unpack_from('<I',KM,q)[0]
+        o+=4*n
+    CUR[:]=[o,q]
+sync(); NS=len(Lib.Y); ln=0
+class By:
+    def __init__(s,a): s.a=a
+    def __getitem__(s,y): return np.concatenate([np.flatnonzero(s.a==y)]).tolist()
 def near():
     global ln
-    if NR[0] is None or len(Lib.Y)-ln>3000: NR[0]=Near(EXT); NR[0].a.r='?'; ln=len(Lib.Y)
-def pull():
-    n0=len(Lib.Y); miss=0
-    for f in sorted(os.listdir(D0)):
-        if f in seen or not f.endswith('.pkl'): continue
-        seen.add(f)
-        if f.split('_')[1]==nm+'.pkl': continue
-        L=pickle.load(open(f'{D0}/{f}','rb'))
-        if any(not t and v not in Lib.key for _,_,_,kd in L for g,t,v in kd): miss+=1; seen.discard(f); continue # 근거가 아직 안 왔다: 다음에 다시
-        ix=[]; new=[]
-        for y,r,c,kd in L:
-            h=hash((y,r,c)); i=Lib.key.get(h)
-            if i is None: i=Lib.key[h]=len(Lib.Y); Lib.Y.append(y); Lib.R.append(r); Lib.CS.append(c); Lib.KD.append(None); new.append((i,kd))
-            ix.append(i)
-        for i,kd in new: Lib.KD[i]=tuple(v for g,t,q in kd for v in (g,ix[q] if t else Lib.key[q]))
-    if len(Lib.Y)>n0: push(n0)
-    if miss: P('미룬 파일',miss)
+    if NR[0] is None or len(Lib.Y)-ln>2000:
+        n=object.__new__(Near); a=Proof(); n.a=a; k=len(Lib.Y); a.Y=Cat(pf.Y,Lib.Y); a.R=Cat(pf.R,Lib.R); a.CS=Cat(pf.CS,Lib.CS); a.KD=KDV(pf.KD,OFF); a.r='?'; n.by=By(np.concatenate([np.array(pf.Y,dtype=np.uint16),np.array(Lib.Y,dtype=np.uint16)])); n.c={}; NR[0]=n; ln=k
+def pull(): sync()
 def give(q,roots):
     if not roots: return
-    n0=len(Lib.Y); Lib.put(dump(q,roots,True,True)[0],True); n1=len(Lib.Y)
-    if n1==n0: return
-    push(n0); o=[]
-    for i in range(n0,n1):
-        k=Lib.KD[i]; o.append((Lib.Y[i],Lib.R[i],Lib.CS[i],[(k[z],1,k[z+1]-n0) if k[z+1]>=n0 else (k[z],0,hash((Lib.Y[k[z+1]],Lib.R[k[z+1]],Lib.CS[k[z+1]]))) for z in range(0,len(k),2)]))
-    f=f'{D0}/{time.time_ns()}_{nm}'; pickle.dump(o,open(f+'.tmp','wb'),4); os.replace(f+'.tmp',f+'.pkl')
+    rows=dump(q,roots,True,True)[0]; fcntl.flock(LK,fcntl.LOCK_EX)
+    try:
+        sync(); n0=len(Lib.Y); ix={}; new=[]
+        for x,(y,r,cs,kd) in rows.items():
+            h=hash((y,r,cs)); i=Lib.key.get(h)
+            if i is None: i=Lib.key[h]=n0+len(new); new.append((y,r,cs,kd))
+            ix[x]=i
+        if not new: return
+        f=lambda k: ix[k] if k in ix else (k>>3)-OFF
+        z=[]; b=[]
+        for t,(y,r,cs,kd) in enumerate(new): v=[w for g,k in kd for w in (g,f(k))]; z.append(struct.pack('<%dI'%(len(v)+1),len(v),*v)); b.append(struct.pack('<3I',OFF+n0+t,y|r<<16,len(cs)//4)); b.append(cs)
+        d=b''.join(z); q0=struct.unpack('<Q',KM[0:8])[0]; assert q0==CUR[1] and q0+len(d)<len(KM); KM[q0:q0+len(d)]=d; KM[0:8]=struct.pack('<Q',q0+len(d))
+        d=b''.join(b); o=64+4*struct.unpack('<Q',C.m[0:8])[0]; assert o+len(d)<=LCAP; C.m[o:o+len(d)]=d; C.m[0:8]=struct.pack('<Q',(o+len(d)-64)//4); sync()
+    finally: fcntl.flock(LK,fcntl.LOCK_UN)
 def cands(y,ids,k):
     near(); c=[]
     for b in NR[0].best(y,ids,k):
