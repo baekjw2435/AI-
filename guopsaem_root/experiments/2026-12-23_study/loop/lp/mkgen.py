@@ -1,6 +1,6 @@
 """mkgen.py 새이름 K 바탕 증명(이름표용) 막은단어,.. 묶음.. : 묶음들에서 '쓰여 있어야 하는 단어'가 K개 이하인(두루 통하는) 상자만 모은다. 근거는 싣지 않고 어느 묶음의 몇 번인지 적어 둔다 → lp/새이름.gen"""
 import sys,os,pickle
-o,K,base,cert,blk=sys.argv[1],int(sys.argv[2]),sys.argv[3],sys.argv[4],[w for w in sys.argv[5].split(',') if w]; libs=sys.argv[6:]
+o,K,base,cert,blk=sys.argv[1],int(sys.argv[2]),sys.argv[3],sys.argv[4],[w for w in dict.fromkeys(sys.argv[5].split(',')) if w]; libs=sys.argv[6:]
 s=open('lp/climb14.py').read(); s=s[:s.index("if __name__=='__main__':")]
 sys.argv=['x','zgen%d'%os.getpid(),'1',cert,'1','zz',base]; os.environ['LIB']=''; exec(s)
 av=cap.astype(int).copy(); [av.__setitem__(gi[w],av[gi[w]]-1) for w in blk if w in gi]; seen={}; Y=[];R=[];CS=[];SRC=[]

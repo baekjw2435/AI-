@@ -1,7 +1,7 @@
 """par.py 이름 일꾼수 증명(이름만) 초 새증명서 바탕 : 한 자리(환경 QY=글자, QU=쓴단어,.. QB=막은단어,..)를 일꾼 여럿이 상자를 나누며 함께 푼다. LIB=묶음, SAVE=푼 상자를 저장할 묶음이름(못 풀어도 저장), EXEP=coreP12i"""
 import sys,signal,selectors
 s=open('lp/climb14.py').read(); s=s[:s.index("if __name__=='__main__':")]; exec(s)
-y=ev('QY'); U=[w for w in (ev('QB','')+','+ev('QU','')).split(',') if w and w not in inb]; bad=[w for w in U if w not in gi]; ids=[gi[w] for w in U if w in gi]
+y=ev('QY'); U=[w for w in dict.fromkeys((ev('QB','')+','+ev('QU','')).split(',')) if w and w not in inb]; bad=[w for w in U if w not in gi]; ids=[gi[w] for w in U if w in gi]; assert all((lambda n:n<=cap[g])(ids.count(g)) for g in set(ids)),'쓴 단어가 남은 개수보다 많다'
 EXT=Proof(); EXT.Y=[]; EXT.R=[]; EXT.CS=[]; EXT.KD=[]; OFF=0; seed(); g_=ev('GEN')
 if g_: # 근거 없이 조건만 실은 상자(mkgen.py). 끝난 뒤 fillgen.py가 근거를 채운다
     a_,b_,c_,GS=pickle.load(open(f'lp/{g_}.gen','rb')); assert not Lib.Y; Lib.Y=list(a_); Lib.R=list(b_); Lib.CS=list(c_); Lib.KD=[()]*len(a_); Lib.key={(a_[i],b_[i],c_[i]):i for i in range(len(a_))}

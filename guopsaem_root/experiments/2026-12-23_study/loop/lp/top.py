@@ -1,6 +1,6 @@
 """top.py 도는이름 gen이름 일꾼수 깊이 [단어..] : 도는 계산이 지금까지 푼 상자로 처음 자리(또는 단어들을 낸 뒤 자리)의 나무를 위에서부터 훑어, 무엇이 풀렸고 무엇이 남았는지 본다"""
 import sys,os
-big,gen,NW,DP=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]); path=sys.argv[5:]; blk=[w for w in os.environ['QB'].split(',') if w]; sys.argv=['x','ztop','1',os.environ.get('CERT0','sa_0'),'1','zz',os.environ.get('BASE0','lp/rsh.txt')]
+big,gen,NW,DP=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]); path=sys.argv[5:]; blk=[w for w in os.environ['QB'].split(',') if w]; sys.argv=['x','ztop','1',os.environ.get('CERT0','sa_0'),'1','zz',os.environ.get('BASE0',os.environ.get('BASE','lp/rsh.txt'))]
 s=open('lp/climb14.py').read(); s=s[:s.index("if __name__=='__main__':")]; exec(s)
 S=list(B.S); rows=[]
 if gen!='-': a,b,c,_=pickle.load(open(f'lp/{gen}.gen','rb')); rows=list(zip(a,b,c))
@@ -35,6 +35,6 @@ def val(y,av,d):
 av=cap.astype(int).copy()
 for w in blk+path:
     if w in gi: av[gi[w]]-=1
-y=path[-1][-1] if path else '면'; r,ch=val(B.ix[y],av,DP); print(y,'쓴',' '.join(path),'→',r)
+qu=[w for w in dict.fromkeys(os.environ.get('QU','').split(',')) if w and w in gi and w not in path]; [av.__setitem__(gi[w],av[gi[w]]-1) for w in qu]; y=path[-1][-1] if path else os.environ.get('QY','면'); r,ch=val(B.ix[y],av,DP); print(y,'쓴',' '.join(path),'→',r)
 for w,v in sorted(ch,key=lambda z:z[1]):
     av[gi[w]]-=1; c2=val(B.ix[w[-1]],av,DP-1)[1]; av[gi[w]]+=1; print('  ',w,v,'|',' '.join(a+b for a,b in c2)[:300] if v=='?' else '')
