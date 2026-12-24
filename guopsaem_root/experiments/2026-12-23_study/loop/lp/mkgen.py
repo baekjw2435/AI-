@@ -2,7 +2,7 @@
 import sys,os,pickle
 o,K,base,cert,blk=sys.argv[1],int(sys.argv[2]),sys.argv[3],sys.argv[4],[w for w in sys.argv[5].split(',') if w]; libs=sys.argv[6:]
 s=open('lp/climb14.py').read(); s=s[:s.index("if __name__=='__main__':")]
-sys.argv=['x','zgen','1',cert,'1','zz',base]; os.environ['LIB']=''; exec(s)
+sys.argv=['x','zgen%d'%os.getpid(),'1',cert,'1','zz',base]; os.environ['LIB']=''; exec(s)
 av=cap.astype(int).copy(); [av.__setitem__(gi[w],av[gi[w]]-1) for w in blk if w in gi]; seen={}; Y=[];R=[];CS=[];SRC=[]
 for l in libs:
     if l.startswith('gen:'):

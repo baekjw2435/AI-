@@ -1,7 +1,7 @@
 """fillgen.py 증명 새증명 바탕 묶음.. : 근거 없이 실은 상자(mkgen.py)가 남은 증명에, 묶음들에서 같은 상자를 찾아 근거를 채운다. 검사기가 거절하는 맨 끝 상자가 없어질 때까지 되풀이한다"""
 import sys,os
 a_,o_,base=sys.argv[1:4]; libs=sys.argv[4:]; os.environ['LIB']=''
-s=open('lp/climb14.py').read(); s=s[:s.index("if __name__=='__main__':")]; sys.argv=['x','zfill','1',a_,'1','zz',base]; exec(s)
+s=open('lp/climb14.py').read(); s=s[:s.index("if __name__=='__main__':")]; sys.argv=['x','zfill%d'%os.getpid(),'1',a_,'1','zz',base]; exec(s)
 pf=parse(a_); Y,R,CS,KD=list(pf.Y),[r&1 for r in pf.R],[bytes(c) for c in pf.CS],[tuple(k) for k in pf.KD]; key={(Y[i],R[i],CS[i]):i for i in range(len(Y))}; cur=a_
 def failed(cn):
     fo=f'lp/{o_}.fail'; os.path.exists(fo) and os.remove(fo); t=subprocess.run(['bash','-c',f'FAILOUT={fo} ../r5_chk/{ev("VCHK","vchk3")} dict.txt lp/{cn}.grp lp/{cn}.syl <(xz -dc lp/{cn}.cert.xz) < lp/{cn}.q | tail -n 1'],capture_output=True,text=True).stdout.strip(); return ([int(x) for x in open(fo).read().split()] if os.path.exists(fo) else []),t
