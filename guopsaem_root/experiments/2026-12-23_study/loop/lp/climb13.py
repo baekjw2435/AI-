@@ -10,12 +10,19 @@ CAND=set(open(ev('CAND','lp/rh5.txt')).read().strip().split(',')); t0=time.time(
 def P(*z): print('%6.0f'%(time.time()-t0),*z,flush=True)
 class Proof: # 번호 0이 뿌리. CS는 (묶음|아래<<16|위<<24) 꾸러미, KD는 (묶음,번호) 이어 붙인 것
     pass
+class Pk: # 근거 목록을 바이트로 눌러 담는다(정수 객체를 만들지 않아 메모리가 크게 준다)
+    def __init__(s,a=()): s.a=[x if x is None or isinstance(x,bytes) else struct.pack('<%dI'%len(x),*x) for x in a]
+    def append(s,v): s.a.append(v)
+    def __len__(s): return len(s.a)
+    def __getitem__(s,i): x=s.a[i]; return struct.unpack('<%dI'%(len(x)//4),x)
+    def __setitem__(s,i,v): s.a[i]=struct.pack('<%dI'%len(v),*v)
 class Lib: # 이미 아는 상자들(따로 참인 말이라 판이 바뀌어도 그대로 쓴다). 실패한 시도에서 푼 것과 다른 증명의 상자
-    Y=[];R=[];CS=[];KD=[];key={}
+    Y=[];R=[];CS=[];KD=Pk();key={}
     @classmethod
-    def put(L,rows):
+    def put(L,rows,leaf=False):
         """rows: 이름 → (글자,답,조건,[(묶음,이름)..]). 근거가 빠진 것은 뺀다"""
-        bad=[x for x,r in rows.items() if any(k not in rows for _,k in r[3])]; par=collections.defaultdict(list)
+        known=lambda k: leaf and k&7==N and k>>3>=OFF # 불러온 묶음 상자는 이미 있으므로 번호만 쓴다
+        bad=[x for x,r in rows.items() if any(k not in rows and not known(k) for _,k in r[3])]; par=collections.defaultdict(list)
         if bad:
             for x,r in rows.items():
                 for _,k in r[3]: par[k].append(x)
@@ -26,10 +33,10 @@ class Lib: # 이미 아는 상자들(따로 참인 말이라 판이 바뀌어도
             rows={x:r for x,r in rows.items() if x not in z}
         n0=len(L.Y); ix={}; new=[]
         for x,(y,r,cs,kd) in rows.items():
-            k=(y,r,cs); i=L.key.get(k)
+            k=hash((y,r,cs)); i=L.key.get(k)
             if i is None: i=L.key[k]=len(L.Y); L.Y.append(y); L.R.append(r); L.CS.append(cs); L.KD.append(None); new.append((i,kd))
             ix[x]=i
-        for i,kd in new: L.KD[i]=tuple(v for g,k in kd for v in (g,ix[k]))
+        for i,kd in new: L.KD[i]=tuple(v for g,k in kd for v in (g,ix[k] if k in ix else (k>>3)-OFF))
         return len(L.Y)-n0,len(bad)
 OFF=0
 class Cores:
@@ -104,7 +111,7 @@ def deps(pf,cnt):
     lim=np.full(NL,-1); 
     for g,k in cnt.items(): lim[g]=pf.av[g]+k-1
     return np.unique(pf.ow[pf.hh.astype(int)<=lim[pf.gg]])
-def dump(pf,root,many=False):
+def dump(pf,root,many=False,leaf=False):
     """풀이기에서 roots=[(일꾼,번호)]의 증명을 모아 새 증명으로. 불러온 상자는 pf에서 가져온다"""
     need=[[] for _ in range(N+1)]; [need[j].append(i) for j,i in (root if many else [root])]; rk=None; seen=[set() for _ in range(N+1)]; first=[True]*N; rows={}; tmp=f'/dev/shm/{nm}.dump'
     while any(need):
@@ -114,6 +121,7 @@ def dump(pf,root,many=False):
                 i=st.pop()
                 if i in seen[N]: continue
                 seen[N].add(i)
+                if i>=OFF and leaf: continue
                 if i>=OFF: e=i-OFF; k=Lib.KD[e]; k=[v+OFF if z&1 else v for z,v in enumerate(k)]; rows[i<<3|N]=(Lib.Y[e],Lib.R[e],Lib.CS[e],[(k[z],k[z+1]<<3|N) for z in range(0,len(k),2)]); st+=k[1::2]; continue
                 k=pf.KD[i]; rows[i<<3|N]=(pf.Y[i],pf.R[i],pf.CS[i],[(k[z],k[z+1]<<3|N) for z in range(0,len(k),2)]); st+=k[1::2]
             continue
@@ -218,8 +226,8 @@ def ckpt(pf,R,left):
     if time.time()-CK[0]<float(ev('CKPT','420')) or len(R)-CK[1]<100: return
     t=time.time()
     try:
-        a=Lib.put(dump(pf,[(j,i) for _,j,i in list(R.values()) if j>=0],True)[0])
-        with lzma.open(f'lp/{nm}.libtmp','wb',preset=0) as f: pickle.dump((Lib.Y,Lib.R,Lib.CS,Lib.KD),f,4)
+        a=Lib.put(dump(pf,[(j,i) for _,j,i in list(R.values()) if j>=0],True,True)[0],True)
+        with lzma.open(f'lp/{nm}.libtmp','wb',preset=0) as f: pickle.dump((Lib.Y,Lib.R,Lib.CS,Lib.KD.a),f,4)
         os.replace(f'lp/{nm}.libtmp',f'lp/{nm}.lib.xz'); P(f'   중간 저장 새 상자 {a[0]} 모두 {len(Lib.Y)} {time.time()-t:.0f}초')
     except Exception as e: P('   중간 저장 실패',repr(e)[:200])
     CK[0]=time.time(); CK[1]=len(R)
@@ -459,8 +467,10 @@ def seed():
     for f in ev('LIB','').split(','):
         if not f: continue
         pk=next((x for x in (f'lp/{f}.pkl',f'/dev/shm/{f}.lib',f'lp/{f}.lib.xz') if os.path.exists(x)),None)
+        if pk and Lib.Y: # 둘째 묶음부터는 합친다
+            y,r,c,k=pickle.load((lzma.open if pk.endswith('.xz') else open)(pk,'rb')); k=Pk(k); a=Lib.put({i:(y[i],r[i],c[i],[(q[z],q[z+1]) for q in (k[i],) for z in range(0,len(q),2)]) for i in range(len(y))}); P('합친 묶음',f,a,len(Lib.Y)); continue
         if pk:
-            Lib.Y,Lib.R,Lib.CS,Lib.KD=pickle.load((lzma.open if pk.endswith('.xz') else open)(pk,'rb')); Lib.key={(y,r,c):i for i,(y,r,c) in enumerate(zip(Lib.Y,Lib.R,Lib.CS))}; P('아는 상자(묶음)',f,len(Lib.Y)); continue # 맨 앞에 적는다
+            Lib.Y,Lib.R,Lib.CS,Lib.KD=pickle.load((lzma.open if pk.endswith('.xz') else open)(pk,'rb')); Lib.KD=Pk(Lib.KD); Lib.key={hash((y,r,c)):i for i,(y,r,c) in enumerate(zip(Lib.Y,Lib.R,Lib.CS))}; P('아는 상자(묶음)',f,len(Lib.Y)); continue # 맨 앞에 적는다
         q=parse(f); a=Lib.put({i:(q.Y[i],q.R[i],q.CS[i],[(q.KD[i][z],q.KD[i][z+1]) for z in range(0,len(q.KD[i]),2)]) for i in range(len(q.Y))}); P('아는 상자',f,a)
 if __name__=='__main__':
     seed()
@@ -482,8 +492,8 @@ if __name__=='__main__':
         except RuntimeError as e: P('오류',e); x=None
         if not x:
             try: # 실패해도 푼 상자는 남긴다
-                if len(Lib.Y)>int(ev('LIBMAX','900000')): Lib.Y=[];Lib.R=[];Lib.CS=[];Lib.KD=[];Lib.key={}; seed()
-                t1=time.time(); a=Lib.put(dump(pf,[(j,i) for _,j,i in LAST[0].values() if j>=0],True)[0]); P(f'  남긴 상자 {a[0]} (빠진 것 {a[1]}) 모두 {len(Lib.Y)} {time.time()-t1:.0f}초'); pickle.dump((Lib.Y,Lib.R,Lib.CS,Lib.KD),lzma.open(f'lp/{nm}.libtmp','wb',preset=0),4); os.replace(f'lp/{nm}.libtmp',f'lp/{nm}.lib.xz')
+                if len(Lib.Y)>int(ev('LIBMAX','900000')): Lib.Y=[];Lib.R=[];Lib.CS=[];Lib.KD=Pk();Lib.key={}; seed()
+                t1=time.time(); a=Lib.put(dump(pf,[(j,i) for _,j,i in LAST[0].values() if j>=0],True,True)[0],True); P(f'  남긴 상자 {a[0]} (빠진 것 {a[1]}) 모두 {len(Lib.Y)} {time.time()-t1:.0f}초'); pickle.dump((Lib.Y,Lib.R,Lib.CS,Lib.KD.a),lzma.open(f'lp/{nm}.libtmp','wb',preset=0),4); os.replace(f'lp/{nm}.libtmp',f'lp/{nm}.lib.xz')
             except Exception as e: P('  남기기 실패',repr(e)[:200])
             C.stop()
             if len(gs)>1: bs=max(1,len(gs)//3)
