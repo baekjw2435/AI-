@@ -1,0 +1,6 @@
+// dom.cpp : 다른 상자가 덮는(조건이 더 느슨한 같은 글자·답 상자가 있는) 상자를 뺀다. 입력: n, 줄마다 글자 답 k (g lo hi)*k ; 출력: 남길 번호
+#include <bits/stdc++.h>
+using namespace std; typedef unsigned long long u64;
+int main(){ int n; if(scanf("%d",&n)!=1) return 1; struct B{ vector<array<int,3>> c; u64 s; }; vector<B> b(n); map<int,vector<int>> by; for(int i=0;i<n;i++){ int y,r,k; if(scanf("%d %d %d",&y,&r,&k)!=3) return 1; b[i].c.resize(k); b[i].s=0; for(auto&x:b[i].c){ if(scanf("%d %d %d",&x[0],&x[1],&x[2])!=3) return 1; b[i].s|=1ull<<(x[0]*2654435761u>>26&63); } sort(b[i].c.begin(),b[i].c.end()); by[y*2+r].push_back(i); }
+  long kept=0; vector<char> keep(n,1); for(auto&p:by){ auto v=p.second; stable_sort(v.begin(),v.end(),[&](int a,int c){ return b[a].c.size()<b[c].c.size(); }); vector<int> K; for(int i:v){ bool dom=false; for(int j:K){ if(b[j].s&~b[i].s) continue; if(b[j].c.size()>b[i].c.size()) break; size_t q=0; bool ok=true; for(auto&x:b[j].c){ while(q<b[i].c.size()&&b[i].c[q][0]<x[0]) q++; if(q==b[i].c.size()||b[i].c[q][0]!=x[0]||b[i].c[q][1]<x[1]||b[i].c[q][2]>x[2]){ ok=false; break; } } if(ok){ dom=true; break; } } if(dom) keep[i]=0; else { K.push_back(i); kept++; } } }
+  for(int i=0;i<n;i++) if(keep[i]) printf("%d\n",i); fprintf(stderr,"%d 가운데 남김 %ld\n",n,kept); }
