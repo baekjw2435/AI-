@@ -7,7 +7,7 @@ def mo(p): fd=os.open(p,os.O_RDWR); m=mmap.mmap(fd,0); os.close(fd); return m
 class One(Cores): # 풀이기 하나. 묶음은 모든 일꾼이 함께 쓰는 공유 메모리
     def __init__(s):
         for f in glob.glob(f'/dev/shm/{nm}.*'): os.remove(f)
-        os.symlink(f'/dev/shm/{big}.lib',f'/dev/shm/{nm}.1'); s.m=mo(f'/dev/shm/{big}.lib'); s.E=[Eng(u0,ev('EXEP','./lp/coreP5n'),tt=int(ev('TT','8')),opts=f'LIVE {LIVE};NOISE {3+2*int(nm[-1])};SEED {int(nm[-1])+1}',env=dict(PARNAME=nm,PARID='0',PARN='2',XMIN='1000000000',LIBU=ev('LIBU','1'),KB2=ev('KB2','64')))]; s.B=s.E[0]
+        os.symlink(f'/dev/shm/{big}.lib',f'/dev/shm/{nm}.1'); s.m=mo(f'/dev/shm/{big}.lib'); s.E=[Eng(u0,ev('EXEP','./lp/coreP6n'),tt=int(ev('TT','8')),opts=f'LIVE {LIVE};NOISE {3+2*int(nm[-1])};SEED {int(nm[-1])+1}',env=dict(PARNAME=nm,PARID='0',PARN='2',XMIN='1000000000',LIBU=ev('LIBU','2'),KB2=ev('KB2','64')))]; s.B=s.E[0]
 class KV: # 근거도 공유 메모리에서 바로 읽는다
     def __init__(s,m): s.m=m; s.o=array.array('Q')
     def __len__(s): return len(s.o)
@@ -66,6 +66,9 @@ def moves(y,ids):
     av=cap.copy(); [av.__setitem__(g,av[g]-1) for g in ids]
     return [g for g in range(NL) if av[g]>0 and y in src[g]]
 print('@@'+json.dumps({'ready':nm}),flush=True)
+def fresh(): # 풀이기는 오래 돌면 메모리가 붇는다. 모음은 함께 쓰므로 새로 띄워도 잃는 것이 없다
+    global C
+    if C.mem()>float(ev('REM','1.9')): t=time.time(); C.E[0].p.kill(); C.E[0].p.wait(); C=One(); C.ask(0,0,pre0,.1); P('풀이기 새로 띄움',f'{time.time()-t:.0f}초')
 for l in sys.stdin:
     q=json.loads(l); t=time.time(); pull(); a={'id':q['id'],'k':q['k']}
     if q['k']=='save': a['n']=tailsave(NS,q['name']); print('@@'+json.dumps(a),flush=True); continue
@@ -83,4 +86,5 @@ for l in sys.stdin:
                 give(pf,ok); a['kids']=kd
     except Exception as ex: a['err']=repr(ex)[:300]; a['r']='?'; a.setdefault('kids',[])
     a['s']=round(time.time()-t,1); a['mem']=round(C.mem(),2); print('@@'+json.dumps(a),flush=True)
+    fresh()
 C.stop()
