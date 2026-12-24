@@ -1,8 +1,7 @@
 """door.py 이름 일꾼수 증명서 총초 새묶음 바탕 "살릴단어,.." : 증명에서 ~꽝을 낼 수 있는 자리마다 '~꽝을 내면 진다'(꽝을 받은 쪽 승)를 먼저 풀어 상자 묶음으로 남긴다"""
 import sys,pickle
-s=open('lp/climb11.py').read(); s=s[:s.index("if __name__=='__main__':")]; exec(s)
+s=open('lp/climb12.py').read(); s=s[:s.index("if __name__=='__main__':")]; exec(s)
 seed(); pf=parse(cert0); EXT=pf; ws=sys.argv[7].split(','); cnt={g:len(pf.ws[g]) for g in {gi[w] for w in ws if w in pf.U}}; D=deps(pf,cnt).tolist(); skip=bytearray(len(pf.Y)); dg=set(cnt)|DS; assert set(cnt)<=DS,'DOORS에 살릴 단어를 넣는다'
-for b in D: skip[b]=1
 pre=collections.Counter(pf.pre); pre.subtract(cnt); pre=list(pre.elements()); av0=cap.copy(); np.subtract.at(av0,pre,1); Q={}; big=0
 def tree(y,p):
     """규칙으로 끝난 자리를 펼쳐 문 자리를 모은다"""

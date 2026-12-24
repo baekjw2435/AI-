@@ -165,14 +165,14 @@ def team(y,ids,t,te):
     th=[threading.Thread(target=work,args=(j,)) for j in range(N)]; [x.start() for x in th]; [x.join() for x in th]
     if err: raise err[0]
     return res[0] if res else None
-SUB=collections.Counter(); LAST=[None]
+SUB=collections.Counter(); LAST=[None]; KEEP={gi[w] for w in ev('KEEP','').split(',') if w} # 거점이어도 막지 않을 단어
 def sub(y,ids,te,dp):
     """막힌 자리 하나: 거점 단어를 모두 막아 풀고, 그 증명을 고쳐 가며 되살린다"""
-    c=collections.Counter(ids); ex={g:min(k,int(cap[g])-c[g]) for g,k in CG.items() if cap[g]>c[g]}; low=[g for g,k in ex.items() for _ in range(k)]
+    c=collections.Counter(ids); ex={g:min(k,int(cap[g])-c[g]) for g,k in CG.items() if cap[g]>c[g] and g not in KEEP}; low=[g for g,k in ex.items() for _ in range(k)]
     if not low: return None
-    x=team(y,ids+low,max(6,12/dp),te)
+    x=team(y,ids+low,float(ev('SUBT','0')) or max(6,12/dp),te)
     if not x: SUB['바닥부터 모름']+=1; return None
-    rem=dict(ex); fr=1.0; q=None
+    rem=dict(ex); fr=float(ev('FR0','1')) if dp<=int(ev('DP','1')) else 1.0; q=None
     while rem and time.time()<te:
         q=q or build(dump(EXT,(x[1],x[2])),y,ids+[g for g,k in rem.items() for _ in range(k)],x[0]); d={g:len(deps(q,{g:rem[g]})) for g in rem}; L=sorted(rem,key=lambda g:d[g]); z=[g for g in L if d[g]==0]; S=z+L[len(z):len(z)+max(1,int(fr*(len(L)-len(z))))]; S={g:rem[g] for g in S}
         r=repair(q,S,min(te,time.time()+max(8,(te-time.time())*.4)),dp)
