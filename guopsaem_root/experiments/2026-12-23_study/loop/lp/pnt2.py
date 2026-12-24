@@ -5,7 +5,7 @@ import sys,subprocess,threading,queue,json,time,os,shutil
 nm,NW,cert,T,out,base=sys.argv[1:7]; NW=int(NW); T=float(T); t0=time.time()
 def P(*a): print(f'{time.time()-t0:6.0f}',*a,flush=True)
 E0=dict(ask=2,nk=24,nt=3,pt=12,cap=30,mx=250); E0.update(json.loads(os.environ.get('EFF','{}'))); INF=1e9; SC=float(os.environ.get('SC','20'))
-Q=queue.Queue(); W=[]
+Q=queue.Queue(); W=[]; GIVE=os.environ.get('GIVE',''); SV=[False,0] # GIVE=도는 climb14 이름: 한 자리를 풀 때마다 푼 상자를 넘겨준다
 def rd(j,p):
     lg=open(f'lp/{nm}.w{j}.log','w')
     for l in p.stdout:
@@ -58,6 +58,11 @@ def pick(n,g,bud=None,p=()):
             x=pick(k,t,bud,p)
             if x: return x
     return None
+def gv():
+    if GIVE: SV[1]+=1; subprocess.Popen([sys.executable,'lp/togive.py',out,GIVE,str(SV[1])])
+def still(l):
+    try: return not GIVE or l.strip() in [f'{z[0]} {z[3:].strip()}'.strip() for z in open(f'lp/{GIVE}.stuck')]
+    except OSError: return True
 def send(j,q):
     global nid; nid+=1; q['id']=nid; free.discard(j); W[j].stdin.write(json.dumps(q)+'\n'); W[j].stdin.flush(); return nid
 def pv(n,g):
@@ -71,7 +76,7 @@ def pv(n,g):
 def loop(root,te):
     last=sv=time.time(); turn=0
     while True:
-        if out!='-' and time.time()-sv>600 and free and not ask: sv=time.time(); j=min(free); job[send(j,dict(k='save',name=out))]=('save',None,None)
+        if out!='-' and (time.time()-sv>600 or SV[0]) and free and not ask: SV[0]=False; sv=time.time(); j=min(free); job[send(j,dict(k='save',name=out))]=('save',None,None)
         while free and ask: n=ask.pop(0); j=min(free); job[send(j,dict(k='ask',y=n.y,path=n.path,sec=8))]=('ask',n,None)
         if root.r!='?' and not ask and not any(v[0]=='ask' for v in job.values()): return
         if time.time()>te and root.r=='?': return
@@ -89,7 +94,7 @@ def loop(root,te):
         if 'ready' in a: P('일꾼 준비',j); continue
         kind,n,p=job.pop(a['id'])
         if a.get('err'): P('!! 오류',a['err'])
-        if kind=='save': P('   중간 저장',a['n']); continue
+        if kind=='save': P('   중간 저장',a['n']); gv(); continue
         if kind=='ask':
             if a['r']!=n.r:
                 n.n+=1; P('확인 다시',n.y,' '.join(n.path[-6:]),n.r,a['r'])
@@ -115,7 +120,8 @@ def loop(root,te):
         if time.time()-last>60: last=time.time(); P(f'== W까지 {root.phi:.1f} L까지 {root.dl:.1f} 자리 {len(N)} 푼 것 {sum(x.r!="?" for x in N.values())} 메모리 {a["mem"]}G 다시 {sum(x.re for x in N.values())} 줄기W: {pv(root,'W')[:170]} | 줄기L: {pv(root,'L')[:170]}')
 for l in sys.stdin:
     if not l.strip(): continue
-    a=l.split(); n=node(a[0],a[1].split(',') if len(a)>1 else []); t=time.time(); loop(n,t0+T); P('######',a[0],'←',' '.join(n.path),'→',n.r,f'{time.time()-t:.0f}초')
+    if not still(l): P('이미 풀림',l[:60]); continue
+    a=l.split(); n=node(a[0],a[1].split(',') if len(a)>1 else []); t=time.time(); loop(n,min(t0+T,time.time()+float(os.environ.get('QT','1e9')))); P('######',a[0],'←',' '.join(n.path),'→',n.r,f'{time.time()-t:.0f}초'); SV[0]=n.r!='?'
 while job:
     try: j,a=Q.get(timeout=120)
     except queue.Empty: break
@@ -124,5 +130,5 @@ if free and out!='-':
     j=min(free); send(j,dict(k='save',name=out))
     while True:
         jj,a=Q.get(timeout=300)
-        if a.get('k')=='save': P('저장',out,a['n']); break
+        if a.get('k')=='save': P('저장',out,a['n']); gv(); break
 [p.kill() for p in W if p]; os.system(f'pkill -f "[e]v2.py {nm}w"; rm -f /dev/shm/{nm}w* /dev/shm/{nm}.*')
