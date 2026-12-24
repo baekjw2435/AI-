@@ -1,7 +1,7 @@
 """pnt.py 이름 일꾼수 증명서 총초 새묶음 바탕 : 표준입력 "글자 쓴단어,.." 자리마다, 여러 수를 저울질하며(증명 수 탐색) 쉬운 쪽부터 파고들어 푼다.
 잎마다 일꾼(ev.py)이 '비슷한 증명 본떠 풀기'를 짧게 하고, 안 되면 한 수씩 펼친다. 어려움의 어림은 고칠 상자 수. 환경변수 LIVEW LIB"""
 import sys,subprocess,threading,queue,json,time,os,shutil
-nm,NW,cert,T,out,base=sys.argv[1:7]; NW=int(NW); T=float(T); t0=time.time(); BX=f'lp/{nm}.bx'; shutil.rmtree(BX,ignore_errors=True); os.makedirs(BX)
+nm,NW,cert,T,out,base=sys.argv[1:7]; NW=int(NW); T=float(T); t0=time.time()
 def P(*a): print(f'{time.time()-t0:6.0f}',*a,flush=True)
 E0=dict(ask=2,nk=24,nt=3,pt=12,cap=30,mx=250); E0.update(json.loads(os.environ.get('EFF','{}'))); INF=1e9; SC=float(os.environ.get('SC','20'))
 Q=queue.Queue(); W=[]
@@ -11,6 +11,7 @@ def rd(j,p):
         if l.startswith('@@'): Q.put((j,json.loads(l[2:])))
         else: lg.write(l); lg.flush()
     Q.put((j,{'dead':1}))
+os.system(f'rm -f /dev/shm/{nm}.*'); ev_=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1'); r=subprocess.run([sys.executable,'lp/libload.py',nm,'1',cert,'0','-',base],capture_output=True,text=True,env=ev_); P(r.stdout.strip().split('\n')[-1][:100])
 for j in range(NW):
     p=subprocess.Popen([sys.executable,'lp/ev.py',f'{nm}w{j}','1',cert,str(T+600),nm,base],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=open(f'lp/{nm}.e{j}','w'),text=True,env=dict(os.environ,PYTHONHASHSEED='0',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')); W.append(p); threading.Thread(target=rd,args=(j,p),daemon=True).start(); time.sleep(float(os.environ.get('GAP','6')))
 free=set(); N={}; job={}; nid=0; ask=[]
@@ -47,8 +48,9 @@ def pv(n):
         if len(o)>40: break
     return ' '.join(o)
 def loop(root,te):
-    last=time.time(); one=False
+    last=sv=time.time()
     while True:
+        if out!='-' and time.time()-sv>1200 and free and not ask: sv=time.time(); j=min(free); job[send(j,dict(k='save',name=out))]=('save',None,None)
         while free and ask: n=ask.pop(0); j=min(free); job[send(j,dict(k='ask',y=n.y,path=n.path,sec=8))]=('ask',n,None)
         if root.r!='?' and not ask and not any(v[0]=='ask' for v in job.values()): return
         if time.time()>te and root.r=='?': return
@@ -66,11 +68,18 @@ def loop(root,te):
         if 'ready' in a: P('일꾼 준비',j); continue
         kind,n,p=job.pop(a['id'])
         if a.get('err'): P('!! 오류',a['err'])
+        if kind=='save': P('   중간 저장',a['n']); continue
         if kind=='ask':
-            if a['r']!=n.r: P('!! 확인 안 됨',n.y,' '.join(n.path),n.r,a['r'])
+            if a['r']!=n.r:
+                n.n+=1; P('확인 다시',n.y,' '.join(n.path[-6:]),n.r,a['r'])
+                if a['r']!='?': P('!! 답이 어긋남'); return
+                if n.n<4: ask.append(n)
+                else: P('!! 확인 못 함',n.y,' '.join(n.path))
             continue
         [setattr(x,'busy',x.busy-1) for x in p]; n.n+=1; d=n.path[len(root.path):]
         if a['r']!='?': P(f"{n.y} {a['r']}  {a['s']}초 ←",' '.join(d)); setr(n,a['r'])
+        elif a.get('err'):
+            if n.n>=3: n.phi=n.dl=1e6; [up(p) for p in list(n.par)]
         elif n.kids is None:
             n.kids=[]
             for w,r,cw,cl in a['kids']:
@@ -90,4 +99,4 @@ if free and out!='-':
     while True:
         jj,a=Q.get(timeout=300)
         if a.get('k')=='save': P('저장',out,a['n']); break
-[p.kill() for p in W if p]; os.system(f'rm -f /dev/shm/{nm}w*; pkill -f "[e]v.py {nm}w"'); shutil.rmtree(BX,ignore_errors=True)
+[p.kill() for p in W if p]; os.system(f'pkill -f "[e]v.py {nm}w"; rm -f /dev/shm/{nm}w* /dev/shm/{nm}.*')
