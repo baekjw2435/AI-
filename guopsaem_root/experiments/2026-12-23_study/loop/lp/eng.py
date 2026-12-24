@@ -20,6 +20,11 @@ class Eng:
         s.g=list(g.values()); s.gi={w:i for i,ws in enumerate(s.g) for w in ws}; L=[]
         for (sr,t),ws in g.items(): r=[s.ix[x] for x in sr if x in s.ix]; L.append(f"{len(r)} {' '.join(map(str,r))} {s.ix[t]} {len(ws)} {len(ws)}")
         s.p=subprocess.Popen([exe,str(secs),str(tt),'3000',os.environ.get('LEM','2')],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,env=dict(os.environ,**(env or {}))); s.p.stdin.write(f"{len(und)} {len(L)}\n"+'\n'.join(L)+'\n'); [s.p.stdin.write('-20 '+o+'\n') for o in (opts+';'+os.environ.get('XOPT','')+(f';HOLE {s.ix[HOLE]}' if HOLE else '')).split(';') if o.strip()]
+        if HOLE and os.environ.get('BLOCK'): # 봉인 규칙: 들어오는 단어를 풀이기가 모두 알고(또는 정말 막혔고) 고리는 그 글자에서만 낼 수 있는 글자
+            bl=set(os.environ['BLOCK'].split(',')); inw=collections.defaultdict(list); [inw[w[-1]].append(w) for w in WW]; s.seal=[]
+            for z in und:
+                lp_=[w for w in inw[z] if acc[w]==[z] or list(acc[w])==[z]]; ot=[w for w in inw[z] if w not in lp_]
+                if z!=HOLE and lp_ and all(w in s.gi for w in lp_) and all(w in s.gi or w in bl for w in ot): s.seal.append(z); s.p.stdin.write(f'-20 SEALZ {s.ix[z]}\n')
         s.b=set(base); s.nb=s.nodes=0; s.sec=0
     def sett(s,t): s.p.stdin.write(f'-2 {t}\n')
     def ask2(s,used,y):

@@ -91,7 +91,9 @@ def rd(j):
 # ---------- 저울질 나무(pnt2와 같음)
 p_=open('lp/pnt2.py').read(); INF=1e9; SC=20.; E0=dict(ask=1,nk=40,nt=2,pt=15,no=1,cap=40,mx=9000,ck=4,kid=.3); E0.update(json.loads(ev('EFF','{}'))); NN={}; ask=[]
 q_=p_[p_.index("class Nd:"):p_.index("def gv():")].replace(' N[k]',' NN[k]').replace('not in N:','not in NN:'); assert 'NN[k]=n' in q_; 
-for a_,b_ in (("'alts','re')","'alts','re','lazy')"),("n.re=False; NN[k]=n","n.re=False; n.lazy=False; NN[k]=n"),("    if 'L' in r or all(x=='W' for x in r):","    if 'L' in r or not n.lazy and all(x=='W' for x in r):"),("    a=(min(c.dl for c in n.kids),min(INF,sum(c.phi for c in n.kids)))\n","    a=(1e6,1e6) if n.lazy else (min(c.dl for c in n.kids),min(INF,sum(c.phi for c in n.kids)))\n    if n.lazy and not n.alts: n.re=True; a=(3,3)\n")): assert q_.count(a_)==1,a_; q_=q_.replace(a_,b_)
+for a_,b_ in (("'alts','re')","'alts','re','lazy','full')"),("n.re=False; NN[k]=n","n.re=False; n.lazy=False; n.full=0; NN[k]=n"),("    if 'L' in r or all(x=='W' for x in r):","    if 'L' in r or not n.lazy and all(x=='W' for x in r):"),("    a=(min(c.dl for c in n.kids),min(INF,sum(c.phi for c in n.kids)))\n","    a=(1e6,1e6) if n.lazy else (min(c.dl for c in n.kids),min(INF,sum(c.phi for c in n.kids)))\n    if n.lazy and not n.alts: n.re=True; a=(3,3)\n")): assert q_.count(a_)==1,a_; q_=q_.replace(a_,b_)
+q0_="    for _,k,t in opts(n,g)[:12]:\n"; assert q_.count(q0_)==1
+q_=q_.replace(q0_,"    O=opts(n,g)\n    if not O and n.lazy: # 본뜬 증명이 바라는 답과 반대쪽뿐이면 수를 다 펼친다\n        if n.busy: return None\n        n.full=1; return p\n    for _,k,t in O[:12]:\n")
 exec(q_); exec(p_[p_.index('def pv('):p_.index('def loop(')])
 # ---------- 고쳐 올라가기
 te=T0+float(TT_); D=[x for x in map(int,open(ev('FIX')).read().split()) if pf.p[x] is not None] if ev('FIX') else deps(pf,cnt).tolist(); inD=set(D); par=collections.defaultdict(list); need={}; R={}; flip=collections.Counter(); root=[None]
@@ -125,7 +127,7 @@ def eff(n):
     e=dict(E0); b=own.get(id(n)); t=WT.get(id(n))
     if b: e['want']='LW'[pf.R[b[0]]]
     elif t: e['want']=t
-    if n.lazy and not n.alts and n.n>=2 or n.n>=6: e['full']=1
+    if n.lazy and not n.alts and n.n>=2 or n.n>=6 or n.full: e['full']=1
     return e
 WT={}
 def choose():
@@ -146,10 +148,24 @@ def ups():
     u=[b for b in dict.fromkeys(q for b in list(stuck) for q in par[b]) if b not in R and b not in stuck and seen.get(b,1<<30)>need[b]][:int(max(10,200*rate))*NW]
     seen.update((b,need[b]) for b in u); upq.extend(u); upf[1]=len(u); upf[2]=0
 LONG=float(ev('LONG','0')); lt=collections.Counter(); LS=[0,0]
+DB=[0]
 def longpick():
-    """막힌 자리를 한 자리씩 길게 푼다: 덜 물어본 것, 깊은 것부터. 같은 무리는 하나씩만"""
-    run={ck(v[1]) for v in job.values() if v[0]=='long'}; H=[n for b,n in stuck.items() if n.r=='?' and live(b) and n.n>=1 and ck(n) not in run]
-    return min(H,key=lambda n:(lt[id(n)],-len(n.path)),default=None)
+    """막힌 자리를 한 자리씩 길게 푼다: 아직 길게 안 물어본 상자(깊은 것부터) → 나무에서 지금 가장 그럴듯한 길 위의 자리(깊은 것부터) → 다시 상자(더 길게)"""
+    run={ck(v[1]) for v in job.values() if v[0]=='long'}; H=list({id(n):n for b,n in stuck.items() if n.r=='?' and live(b) and n.n>=1}.values())
+    z=[n for n in H if not n.busy and lt[id(n)]==0 and ck(n) not in run]
+    if z: return max(z,key=lambda n:len(n.path))
+    H.sort(key=lambda n:min(n.phi,n.dl)*(1+n.busy)); c=[]
+    for n in H[:12]:
+        for g in 'WL':
+            m,h=n,g
+            for _ in range(40):
+                o=opts(m,h) if m.kids else []
+                if not o: break
+                m,h=o[0][1],o[0][2]
+                if m.r=='?' and not m.busy and m.n>=1 and lt[id(m)]<=lt[id(n)] and ck(m) not in run: c.append(m)
+        if c: return min(c,key=lambda m:(lt[id(m)],-len(m.path)))
+    z=[n for n in H if not n.busy and ck(n) not in run and n.n>2*lt[id(n)]]
+    return min(z,key=lambda n:(lt[id(n)],-len(n.path)),default=None)
 sweep=collections.deque(D if ev('SWEEP','0')=='1' else [])
 def give_work():
     global nev,ls,sv
@@ -179,8 +195,16 @@ def give_work():
         if upq and upf[0]<1: b=[x for x in (upq.popleft() for _ in range(min(12,len(upq)))) if x not in R]; upf[0]+=1; send(j,dict(k='mask',b=b,sec=.3,cap=20),1); continue
         if LONG and sum(v[0]=='long' for v in job.values())<max(1,NW-1):
             n=longpick()
-            if n is not None: n.busy+=1; LS[0]+=1; send(j,dict(k='ask',y=n.y,path=n.path,sec=LONG*2**lt[id(n)]),n); job[nid]=('long',n,j); continue
+            if n is not None: LS[0]+=1; send(j,dict(k='ask',y=n.y,path=n.path,sec=LONG*2**lt[id(n)]),n); job[nid]=('long',n,j); continue
         p=choose()
+        if not p and ev('DBG') and time.time()-DB[0]>20:
+            DB[0]=time.time(); P('빈손',[(v[0],x_.y if (x_:=v[1][0] if isinstance(v[1],tuple) else v[1]) and hasattr(x_,'y') else '') for v in job.values()])
+            for b,n in stuck.items():
+                if live(b) and n.r=='?':
+                    def dump_(m,d):
+                        print('   '+'  '*d,m.y,m.path[-1:],m.r,'phi',round(m.phi,1),'dl',round(m.dl,1),'busy',m.busy,'re',m.re,'lazy',m.lazy,'n',m.n,'kids',None if m.kids is None else [(k.y,k.r) for k in m.kids][:14],'alts',[(al[0],al[1],[(h.y,h.r,t,h.path[-3:]) for h,t in al[2]]) for al in m.alts])
+                        if d<3: [dump_(k,d+1) for k in (m.kids or []) if k.r=='?'][:0]; [dump_(h,d+1) for al in m.alts for h,t in al[2]]
+                    dump_(n,0); [dump_(k,1) for k in (n.kids or []) if k.r=='?']
         if p: n=p[-1]; [setattr(x,'busy',x.busy+1) for x in p]; nev+=1; send(j,dict(k='eval',y=n.y,path=n.path,e=eff(n)),(n,p)); continue
         if upq: b=[x for x in (upq.popleft() for _ in range(min(12,len(upq)))) if x not in R]; upf[0]+=1; send(j,dict(k='mask',b=b,sec=.3,cap=20),1); continue
         if not job: # 서로 기다리거나 일이 없다: 끝쪽 것부터 그냥 묻는다
@@ -211,8 +235,9 @@ while 0 not in R and time.time()<te:
             elif x==0: stick(b)
         if x==1 and not upq and not upf[0] and upf[1]: rate=.5*rate+.5*min(1,2*upf[2]/upf[1])
     elif kind=='long':
-        n=x; n.busy-=1; n.n+=1; lt[id(n)]+=1; LS[1]+=a['r']!='?'; P('  ~',n.y,a['r'],f"{a.get('s','')}초",'깊이',len(n.path),'←',' '.join(n.path[-5:]))
+        n=x; n.n+=1; lt[id(n)]+=1; LS[1]+=a['r']!='?'; P('  ~',n.y,a['r'],f"{a.get('s','')}초",'깊이',len(n.path),'←',' '.join(n.path[-5:]))
         if a['r']!='?' and n.r=='?': setr(n,a['r']); solved(n)
+        elif a['r']=='?' and n.n>=3 and n.lazy: n.re=True
     elif kind=='ask':
         n=x
         if a['r']==n.r: solved(n)
