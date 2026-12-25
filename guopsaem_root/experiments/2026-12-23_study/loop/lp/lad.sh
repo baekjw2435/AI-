@@ -1,6 +1,8 @@
 # lad.sh 이름 글자 "쓴단어 전부(막은 것 포함)" "가정(꽝W,윤W,..)" 풀기초 되살리기초 "묶음,묶음" [일꾼] : 지는 단어를 막고 풀고(이름0) 한꺼번에 되살린다(이름1)
 cd /tmp/claude-0/s/277957607726/scratchpad/indep/me; n=$1; r=$2; U=$3; A=$4; N=${8:-1}
-python3 lp/e34.py $n $r "$U" "$A" > lp/$n.e34 2>&1; [ -n "$MORE" ] && echo -n ",$MORE" >> lp/$n.e
+python3 lp/e34.py $n $r "$U" "$A" > lp/$n.e34 2>&1; [ -n "$UNB" ] && python3 -c "
+u=set('$UNB'.split(',')); f='lp/$n.e'; e=[w for w in open(f).read().split(',') if w not in u]; open(f,'w').write(','.join(e))"
+[ -n "$MORE" ] && echo -n ",$MORE" >> lp/$n.e
 unset HOLE BLOCK; export LEM=2 VCHK=vchk3 XOPT="SEMI 0"; K=$(cat lp/k8.txt)
 python3 - $n "$U" <<'P'
 import sys; n,U=sys.argv[1:3]; U=set(U.split(',')); e=[w for w in open(f'lp/{n}.e').read().split(',') if w and w not in U and w not in open('lp/k8.txt').read().strip().split(',')]
