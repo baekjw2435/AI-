@@ -1,0 +1,2 @@
+# round.sh 앞이름 바퀴수 초 : bu.py 넷을 돌리고 합치기를 되풀이한다 (앞이름m{i-1} → 앞이름m{i})
+cd /tmp/claude-0/s/277957607726/scratchpad/indep/me; a=$1; for r in $(seq 1 $2); do q=$((r-1)); for i in 0 1 2 3; do python3 lp/bu.py $i/4 $3 ${a}w$i ${a}m$q > lp/${a}w$i.txt 2>&1 & done; wait; cat lp/${a}w?.txt >> lp/$a.hist; python3 lp/merge.py ${a}m$r ${a}w0 ${a}w1 ${a}w2 ${a}w3 >> lp/$a.hist 2>&1; date +%H:%M:%S >> lp/$a.hist; [ $r -gt 2 ] && rm -f lp/${a}m$((r-2)).ck; done

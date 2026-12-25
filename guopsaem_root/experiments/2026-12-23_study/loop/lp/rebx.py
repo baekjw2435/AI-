@@ -11,12 +11,13 @@ ls=lambda t:[w for w in t.split(',') if w]; D=sorted({e.gi[w] for w in ls(sys.ar
 for w in ls(sys.argv[4]):
     if w in e.gi: a[e.gi[w]]-=1
 X=[e.gi[w] for w in ls(sys.argv[6])] if len(sys.argv)>6 else []
+F=[e.gi[w] for w in ls(sys.argv[7])] if len(sys.argv)>7 else []
 if len(sys.argv)>5 and sys.argv[5]:
     for l in open(f'lp/{sys.argv[5]}.st'):
         for w in l.split()[1:]:
             w=w.split('/')[0]
             if w in e.gi: a[e.gi[w]]=0
 for g in D: a[g]=0
-a=[max(0,x) for x in a]; o=R(['lp/reb','lp/meta.txt',sys.argv[1],sys.argv[2]],input=f"{len(D)} {' '.join(map(str,D))}\n{' '.join(map(str,a))}\n{len(X)} {' '.join(map(str,X))}\n",capture_output=True,text=True).stdout
+a=[max(0,x) for x in a]; o=R(['lp/reb','lp/meta.txt',sys.argv[1],sys.argv[2]],input=f"{len(D)} {' '.join(map(str,D))}\n{' '.join(map(str,a))}\n{len(X)} {' '.join(map(str,X))}\n{len(F)} {' '.join(map(str,F))}\n",capture_output=True,text=True).stdout
 o=re.sub(r'@(\d+)=',lambda m:e.S[int(m[1])]+'=',o)
 print(re.sub(r' (\d+):(\d+)\[',lambda m:' '+'/'.join(e.g[int(m[1])])+f' {m[2]}개[',o),end='')
