@@ -1,6 +1,6 @@
 <meta charset="utf-8">
-<title>끝말잇기 모의고사</title>
-<meta name="claude:search" content="끝말잇기 모의고사 문제지 다섯 쪽(1–4번, 5–8번, 9–11번, 12–14번, 15–16번)입니다. 인쇄하거나 PDF로 저장하기 좋은 A3 시험지 모양으로, 흰 종이에 명조체 문제와 굵은 고딕 제목, 두 단 배치와 넉넉한 풀이 공간이 있습니다. 끝말잇기 시험지, 단어 퀴즈, 모의 시험지.">
+<title>끝말잇기 수능</title>
+<meta name="claude:search" content="끝말잇기 수능 문제지입니다. 표지 한 쪽과 문제 열 쪽(1–30번)입니다. 인쇄하거나 PDF로 저장하기 좋은 A3 시험지 모양으로, 흰 종이에 명조체 문제와 굵은 고딕 제목, 두 단 배치와 넉넉한 풀이 공간이 있습니다. 끝말잇기 시험지, 단어 퀴즈, 모의 시험지.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Noto+Sans+KR:wght@500;800&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -82,6 +82,24 @@ u{text-underline-offset:.22em;text-decoration-thickness:.06em}
 .frac b{position:absolute;right:calc(var(--u)*.9);bottom:calc(var(--u)*.4);font-weight:400}
 
 /* Wide screens and print: an A3 exam page, every size scaled to the page width (1u = 1% of it). */
+.cover{align-items:center;text-align:center;gap:calc(var(--u)*2.4);line-height:1.6}
+.cover p,.cover ul{margin:0}
+.cover .period{align-self:flex-start;padding:.15em 1em .2em;border:calc(var(--u)*.16) solid #111;border-radius:2em;font:700 calc(var(--u)*1.6)/1.4 var(--serif);letter-spacing:.04em}
+.cover .cvname{font:500 calc(var(--u)*2)/1.3 var(--goth);letter-spacing:.02em}
+.cover .cvtitle{font:800 calc(var(--u)*3.8)/1.15 var(--title);letter-spacing:.08em}
+.ids{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*2.4);font:500 calc(var(--u)*1.7)/1 var(--goth);letter-spacing:0;white-space:nowrap}
+.idbox{display:flex;height:2.2em;border:calc(var(--u)*.14) solid #111}
+.idbox b{display:grid;place-items:center;padding:0 .4em;background:#e4e4e4;font-weight:500}
+.idbox span{display:grid;place-items:center;width:1.35em;border-left:calc(var(--u)*.08) solid #111}
+.idbox b+span{border-left-width:calc(var(--u)*.14)}
+.idbox.nm span{width:6.4em}
+.cover .rules{list-style:none;width:100%;padding:calc(var(--u)*3) calc(var(--u)*3.4);border:calc(var(--u)*.14) solid #111;text-align:left;font-size:calc(var(--u)*1.55);line-height:1.9;letter-spacing:.01em}
+.rules li{position:relative;padding-left:1.5em}
+.rules li+li{margin-top:.45em}
+.rules li::before{content:"○";position:absolute;left:0}
+.rules .hand{display:inline-block;margin-top:.2em;padding:0 1em;border:calc(var(--u)*.12) solid #111;background:#dcdcdc;font-family:var(--goth);font-weight:500}
+.cover .wait{width:100%;padding:.45em 0;border:calc(var(--u)*.14) solid #111;background:#dcdcdc;font:500 calc(var(--u)*1.55)/1.5 var(--goth);letter-spacing:.02em}
+.cover .org{font:700 calc(var(--u)*2)/1.3 var(--serif);letter-spacing:.06em}
 @media (min-width:900px), print{
   :root{--u:1cqw}
   .sheet{aspect-ratio:297/420;padding:11% 9.6% 6% 10.4%}
@@ -94,6 +112,14 @@ u{text-underline-offset:.22em;text-decoration-thickness:.06em}
   .col+.col{border-left:.18cqw solid #111;padding-left:2.2cqw}
   .q{padding:2.4cqw 0 0;overflow:hidden}
   .ch.r5{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .sheet.cover{padding:8.5% 11% 7%;gap:0}
+  .cover .period{font-size:2.5cqw}
+  .cover .cvname{margin-top:3.4cqw;font-size:3.8cqw}
+  .cover .cvtitle{margin-top:2cqw;font-size:8cqw}
+  .cover .ids{margin-top:6.5cqw;font-size:3cqw}
+  .cover .rules{margin-top:8cqw;padding:4cqw 4.4cqw;font-size:2.65cqw;line-height:2}
+  .cover .wait{margin-top:auto;font-size:3cqw}
+  .cover .org{margin-top:8cqw;font-size:4cqw}
   .ch.r3{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media print{
@@ -109,9 +135,29 @@ u{text-underline-offset:.22em;text-decoration-thickness:.06em}
 
 <div class="desk">
   <div class="page">
+    <article class="sheet cover">
+      <p class="period">제 1 교시</p>
+      <p class="cvname">끝말잇기 수능 문제지</p>
+      <p class="cvtitle">끝말잇기 영역</p>
+      <div class="ids">
+        <div class="idbox nm"><b>성명</b><span></span></div>
+        <div class="idbox num"><b>수험 번호</b><span></span><span></span><span></span><span></span><span class="dash">–</span><span></span><span></span><span></span><span></span></div>
+      </div>
+      <ul class="rules">
+        <li>문제지의 해당란에 성명과 수험 번호를 정확히 쓰시오.</li>
+        <li>답안지의 필적 확인란에 다음의 문구를 정자로 기재하시오.<br><span class="hand">달이 밝고 구름이 흐르고 하늘이 펼치고</span></li>
+        <li>답안지의 해당란에 성명과 수험 번호를 쓰고, 또 수험 번호와 답을 정확히 표시하시오.</li>
+        <li>문항에 따라 배점이 다릅니다. 모든 문항에 점수가 표시되어 있습니다.</li>
+      </ul>
+      <p class="wait">※ 시험이 시작되기 전까지 표지를 넘기지 마시오.</p>
+      <p class="org">끝말잇기 수능 출제위원회</p>
+    </article>
+  </div>
+
+  <div class="page">
     <article class="sheet">
       <header>
-        <p class="exname">끝말잇기 모의고사 문제지</p>
+        <p class="exname">끝말잇기 수능 문제지</p>
         <span class="pno">1</span>
         <h1>끝말잇기 영역</h1>
       </header>
