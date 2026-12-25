@@ -1,7 +1,10 @@
-"""pth.py 이름 [간격] : 증명 나무에서 어디까지 갔는지(지는 쪽 수 몇 번째/몇 개) 시간별로"""
-import sys
-n=sys.argv[1]; k=int(sys.argv[2]) if len(sys.argv)>2 else 4
-L=[l for l in open(f'lp/{n}.err') if '초 증명상자' in l and ' 깊이 ' in l]
-def f(l):
-    q=l.split(' 깊이 ')[1].split(' : ',1)[1].split(); return ' '.join(x.split(':')[1] for x in q if not x.endswith('/-1') and not x.endswith(':0/1'))
-for l in L[::-k][:12][::-1]: print(l.split()[0], l.split()[2],f(l)[:120])
+"""pth.py 이름 [이상한도] : 아래가 다 풀렸는데 남은 자리를 '글자 누가 한도 수순(쉼표)'로 적는다 (lp/이름.pth). BASE 필요"""
+import sys,pickle,os; sys.path[:0]=['.','lp','cross']; import eng,base
+class P0:
+    def __init__(s,*a,**k): s.stdin=s; s.stdout=s
+    def write(s,x): pass
+    def flush(s): pass
+    def readline(s): return ''
+eng.subprocess.Popen=P0; e=eng.Eng([],'x',secs=1,tt=6,opts=''); a=sys.argv[1]; mt=float(sys.argv[2]) if len(sys.argv)>2 else 0; B,root,par=base.load(f"lp/{os.environ['BASE']}.ck"); S=pickle.load(open(f'lp/{a}.state','rb')); OK=S['ok']
+L=[x for x in S['live'] if x not in OK and all(z in OK for g,z in B[x][2]) and S['tr'].get(x,0)>=mt]; L.sort(key=lambda x:-S['tr'].get(x,0))
+open(f'lp/{a}.pth','w').write('\n'.join(f"{e.S[B[x][0]]} {'우리' if B[x][1] else '상대'} {S['tr'].get(x,0)} {','.join(e.g[g][0] for g in base.path(par,x))}" for x in L)+'\n'); print(len(L))
