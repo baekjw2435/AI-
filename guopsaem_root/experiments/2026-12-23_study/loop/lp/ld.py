@@ -27,6 +27,11 @@ if BX: # 상자만 빌리기: 다른 실행들(쉼표로 여럿)의 중간 저�
 if RS: # 이어 하기: 앞 실행의 단계 목록에서 남은 것만
     old=[l.split()[1:] for l in open(f'lp/{RS}.st')]; rest=[int(x) for x in open(f'lp/{RS}.ck.rest')]; st=[[e.gi[w.split('/')[0]] for w in old[i-1]] for i in rest]
     fs=set(g for s in fg for g in s) if os.environ.get('REORD') else set(); st=[s for s in fg if s in st]+[s for s in st if s[0] not in fs] if fs else st
+    CH=int(os.environ.get('CH','0'))
+    if CH: # 남은 묶음을 CH개씩 한 단계로. DEFER(쉼표)는 하나씩 맨 뒤로, HEAD(쉼표)는 하나씩 맨 앞으로
+        D={e.gi[w] for w in os.environ.get('DEFER','').split(',') if w in e.gi}; H={e.gi[w] for w in os.environ.get('HEAD','').split(',') if w in e.gi}; fl=[g for s in st for g in s]; md=[g for g in fl if g not in D and g not in H]; st=[[g] for g in fl if g in H]+[md[i:i+CH] for i in range(0,len(md),CH)]+[[g] for g in fl if g in D and g not in H]
+    if os.environ.get('STF'): # 단계를 파일로 정하기: 한 줄이 한 단계
+        s2=[[e.gi[w] for w in l.split()] for l in open(os.environ['STF']) if l.split()]; assert sorted(g for x in s2 for g in x)==sorted(g for x in st for g in x),'단계 파일이 남은 묶음과 다름'; st=s2
     AL=([l.split() for l in open(f'lp/{RS}.all')] if os.path.exists(f'lp/{RS}.all') else old) if not BX else ALLW; ALLW=AL
     x=[e.gi[w.split('/')[0]] for v in AL for w in v]; e.p.stdin.write(f"-63 {len(x)} {' '.join(map(str,x))}\n"); e.p.stdin.write(f"-61 lp/{RS}.ck\n"); e.p.stdin.flush(); print('이어 하기',RS,e.p.stdout.readline().strip(),'남은 단계',len(st),flush=True)
 e.p.stdin.write(f"-62 lp/{nm}.ck\n")
