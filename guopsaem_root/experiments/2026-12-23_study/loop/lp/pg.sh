@@ -1,0 +1,2 @@
+# pg.sh 이름.. : 계단 진행을 짧게(0.0초 단계는 뺌, 마지막 N개)
+cd /tmp/claude-0/s/277957607726/scratchpad/indep/me; for i in "$@"; do echo "== $i 본 것 $(grep -c '## 묶음' lp/$i.err)/$(( $(wc -l < lp/$i.st)+2 )) 막힘 $(grep '## 묶음' lp/$i.err | grep -c ' ? ')"; grep "## 묶음" lp/$i.err | awk '$5!="0.0초"' | sed -E 's/## 묶음 ([0-9]+) (.) ([0-9.]+초) \(모두 ([0-9]+초).*상자 ([0-9]+) .*조건 ([0-9]+).*속계단 ([0-9\/]+).*/\1:\2 \3 모두\4 \5 (\7)/' | tail -n ${N:-5} | tr '\n' ';' | cut -c1-900; echo; grep "초 증명" lp/$i.err | tail -n 1 | sed -E 's/짐작상자.*메모리/메모리/' | cut -c1-90; done; free -m | sed -n 2p; date -u
