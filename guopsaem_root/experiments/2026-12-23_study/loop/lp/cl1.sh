@@ -1,0 +1,3 @@
+# cl1.sh 이름 살릴글자들 바퀴 초 "상자" : 끝 글자 묶음 하나만 살린 판에서 면 자리들을 푼다(일꾼 하나)
+cd /tmp/claude-0/s/277957607726/scratchpad/indep/me; a=$1; export CLS=$2 BLK=$(python3 lp/cls.py $2)
+s0=$(cat lp/$a.n 2>/dev/null || echo 1); for r in $(seq $s0 $((s0+$3-1))); do cur=$(cat lp/$a.cur 2>/dev/null); python3 lp/bv.py w $a 0/1 $4 $cur${cur:+,}$5 >> lp/$a.hist 2>&1; python3 lp/merge.py ${a}M$r ${a}w0 >> lp/$a.hist 2>&1; python3 lp/bv.py m $a 1 >> lp/$a.hist 2>&1 && echo ${a}M$r > lp/$a.cur; [ -n "$cur" ] && rm -f /tmp/claude-0/s/277957607726/scratchpad/indep/me/lp/$cur.ck; echo $((r+1)) > lp/$a.n; [ -e lp/$a.done ] && break; done; echo 끝 >> lp/$a.hist
