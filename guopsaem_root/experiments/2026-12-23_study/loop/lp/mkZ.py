@@ -438,3 +438,24 @@ rp("vector<WL> HLB[2]; vector<int> HOLD;","double HGR=1.5; vector<WL> HLB[2]; ve
 rp('else if(s=="SLC") SLC=x;','else if(s=="SLC") SLC=x; else if(s=="HGR") HGR=x;')
 rp("if((LOGF&32)&&nestd<=1&&now()-t0>2.5)","if((LOGF&32)&&nestd<=0&&now()-t0>1)")
 open('lp/coreZ.cpp','w').write(s); print('ok40')
+s=open('lp/coreZ.cpp').read()
+# 31. 가까운 상자 길잡이(NEAR): 새 자리에서 조건 몇 개만 어긋난 상자를 찾아, 어긋난 묶음만 바꿔 놓은 판을 길잡이 판으로 삼고 따라 내려간다. 만드는 상자는 모두 보통 규칙으로 만든 참인 상자다
+rp("void setN(const vector<int>&v){ for(int g:NEWG) isN[g]=0; NEWG=v; for(int g:NEWG) isN[g]=1; }",'''vector<int> NOF; vector<vector<int>> NWO; void setN(const vector<int>&v,const vector<int>&o=vector<int>()){ for(int g:NEWG) isN[g]=0; NEWG=v; NOF=o; for(size_t i=0;i<NEWG.size();i++) isN[NEWG[i]]=i<NOF.size()&&NOF[i]>0?0:1; }
+void hintOn(vector<pair<int,int>>&z){ for(size_t i=0;i<NEWG.size();i++){ int g=NEWG[i],o=i<NOF.size()?NOF[i]:0,c=0; if(o>0){ while(o-->0&&fr[g]<cap_[g]){ inc(g); c--; } } else { int m=o?-o:999; while(m-->0&&fr[g]){ dec(g); c++; } } if(c) z.push_back({g,c}); } }
+void hintOff(vector<pair<int,int>>&z){ for(size_t i=z.size();i-->0;){ int g=z[i].first,c=z[i].second; for(;c>0;c--) inc(g); for(;c<0;c++) dec(g); } }''')
+rp("vector<pair<int,int>> z; for(int g:NEWG){ int c=0; while(fr[g]){ dec(g); c++; } if(c) z.push_back({g,c}); } int b=-1;","vector<pair<int,int>> z; hintOn(z); int b=-1;")
+rp("if(b<0) b=vprobe(1,y); } for(size_t i=z.size();i-->0;) for(int c=z[i].second;c>0;c--) inc(z[i].first); return b; }","if(b<0) b=vprobe(1,y); } hintOff(z); return b; }")
+rp("vector<pair<int,int>> z; for(int g:NEWG){ int c=0; while(fr[g]){ dec(g); c++; } if(c) z.push_back({g,c}); } int r=-1;","vector<pair<int,int>> z; hintOn(z); int r=-1;")
+rp("for(size_t i=z.size();i-->0;) for(int c=z[i].second;c>0;c--) inc(z[i].first); if(r>=0) nhmS++;","hintOff(z); if(r>=0) nhmS++;")
+rp("NWS.push_back(NEWG); for(auto&p:L)","NWS.push_back(NEWG); NWO.push_back(NOF); for(auto&p:L)")
+rp("setN(NWS.back()); NWS.pop_back();","setN(NWS.back(),NWO.back()); NWS.pop_back(); NWO.pop_back();")
+rp("int territory(int y,u64 fk,int ban,bool nn){",'''int NEAR=0; double NRV=3,NRA=1,NRT=5; u64 nnr=0,nnrS=0,nnr0=0; double tnr=0,tnrF=0; int nrd=0; unordered_set<u64> nrB; u64 nrH[10]={0},nrS[10]={0}; double nrT[10]={0};
+int nearTry(int y,u64 fk){ if(nrB.count(fk)||nrd>150) return -1; int best=-1; double bs=NRV+0.01; for(int r=1;r>=0;r--) for(u32 id:LBS[1][r][y].id){ const Box&B=boxes[id]; if(B.dead) continue; double v=0; for(int i=0;i<B.n&&v<bs;i++){ const C&c=pool[B.off+i]; if(fr[c.g]<c.lb) v+=NRA; else if(c.ub!=UI&&fr[c.g]>c.ub) v+=1; } if(v>=bs) continue; if(r==1&&!KD[id].empty()&&KD[id][0].first>=0&&!fr[KD[id][0].first]){ v+=1; if(v>=bs) continue; } bs=v; best=id; } if(best<0){ nnr0++; return -1; }
+  vector<int> gs,os; { const Box&B=boxes[best]; for(int i=0;i<B.n;i++){ const C&c=pool[B.off+i]; if(fr[c.g]<c.lb){ gs.push_back(c.g); os.push_back((int)c.lb-fr[c.g]); } else if(c.ub!=UI&&fr[c.g]>c.ub){ gs.push_back(c.g); os.push_back(c.ub?(int)c.ub-fr[c.g]:0); } } } int hr=boxes[best].res; double t0=now(),sv=vend; int hv=min(9,(int)gs.size()); nnr++; nrH[hv]++; nrd++; nrB.insert(fk); int b=-1; { Hold hold_; HOLD.push_back(best); size_t id0=boxes.size(); NWS.push_back(NEWG); NWO.push_back(NOF); setN(gs,os); vend=min(vend,t0+NRT); b=verify(y); vend=sv; setN(NWS.back(),NWO.back()); NWS.pop_back(); NWO.pop_back(); if(b>=0&&PRN&&boxes.size()-id0>=PMIN) pruneFrom(b,id0); } nrB.erase(fk); nrd--; double e=now()-t0; nrT[hv]+=e; if(b>=0){ nnrS++; nrS[hv]++; } else tnrF+=e; if((LOGF&64)&&nrd==0&&e>0.3) fprintf(stderr,"가까움 %d 짐작 %s 어긋남 %d 답 %s %.1f초\\n",y,hr?"W":"L",(int)gs.size(),b<0?"?":boxes[b].res?"W":"L",e); return b; }
+int territory(int y,u64 fk,int ban,bool nn){''')
+rp("int r=direct1(y,nn?max(DN,NDN):DN); if(r<0&&now()<vend&&!quitF){ XG=ban;","int r=direct1(y,nn&&!NEAR?max(DN,NDN):DN); if(NEAR&&r<0&&now()<vend&&!quitF) r=nearTry(y,fk); if(NEAR&&nn&&r<0&&now()<vend&&!quitF) r=direct1(y,NDN); if(r<0&&now()<vend&&!quitF){ XG=ban;")
+rp('else if(s=="SLC") SLC=x;','else if(s=="SLC") SLC=x; else if(s=="NEAR") NEAR=x; else if(s=="NRV") NRV=x; else if(s=="NRA") NRA=x; else if(s=="NRT") NRT=x;')
+rp("void dprintH(){","void nrPrint(); void dprintH(){ nrPrint();")
+rp("int hintMove(int y,const vector<int>&mv){",'''int hintMove(int y,const vector<int>&mv); void nrPrint(){ if(!NEAR) return; fprintf(stderr,"## 가까움 %llu/%llu 없음 %llu 실패시간 %.1f :",(unsigned long long)nnrS,(unsigned long long)nnr,(unsigned long long)nnr0,tnrF); for(int i=0;i<10;i++) if(nrH[i]) fprintf(stderr," %d:%llu/%llu(%.1f초)",i,(unsigned long long)nrS[i],(unsigned long long)nrH[i],nrT[i]); fprintf(stderr,"\\n"); }
+int hintMove(int y,const vector<int>&mv){''')
+open('lp/coreZ.cpp','w').write(s); print('ok41')
