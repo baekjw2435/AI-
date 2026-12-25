@@ -161,7 +161,7 @@ rp("b<0?0:boxes[b].n,rest); };","b<0?0:boxes[b].n,rest,(unsigned long long)ndirS
 open('lp/coreZ.cpp','w').write(s); print('ok13')
 s=open('lp/coreZ.cpp').read()
 # 12. 계단 속 계단(NST): 길잡이가 없는 새 자리는 살아 있는 막을 단어를 모두 막고 푼 뒤 차례로 되살린다
-rp("vector<int> NEWG; vector<u8> isN;","vector<int> ALLB; vector<vector<int>> NWS; int NST=0,NN=0; u64 nnest=0,nestok=0; int nestm=0; vector<int> NEWG; vector<u8> isN; int verify(int y);")
+rp("vector<int> NEWG; vector<u8> isN;","vector<int> ALLB; vector<vector<int>> NWS; int NST=0,NN=0; u64 nnest=0,nestok=0; int nestm=0; vector<int> NEWG; vector<u8> isN; int verify(int y); int hintBox(int y);")
 rp("int hintBox(int y){ if(NEWG.empty()||!HINT) return -1;","""void setN(const vector<int>&v){ for(int g:NEWG) isN[g]=0; NEWG=v; for(int g:NEWG) isN[g]=1; }
 size_t pruneFrom(int root,size_t id0){ unordered_set<int> keep; vector<int> st; if(root>=(int)id0){ st.push_back(root); keep.insert(root); } while(!st.empty()){ int b=st.back(); st.pop_back(); for(auto&k:KD[b]) if(k.second>=(int)id0&&keep.insert(k.second).second) st.push_back(k.second); } for(int r=0;r<2;r++) for(auto&l:LBS[1][r]){ if(l.id.empty()||l.id.back()<id0) continue; size_t j=0; for(size_t i=0;i<l.id.size();i++) if(l.id[i]<id0||keep.count(l.id[i])){ l.id[j]=l.id[i]; l.w[j]=l.w[i]; j++; } if(j<l.id.size()){ l.id.resize(j); l.w.resize(j); l.built=0; l.vb.clear(); if(j>=96) wlbuild(l); } } return keep.size(); }
 int nest(int y){ vector<pair<int,int>> L; for(int g:ALLB) if(fr[g]) L.push_back({g,fr[g]}); if(L.empty()) return -1; nnest++; nestd++; nestm=max(nestm,nestd); size_t id0=boxes.size(); NWS.push_back(NEWG); for(auto&p:L) for(int c=0;c<p.second;c++) dec(p.first);
@@ -196,3 +196,245 @@ rp("if(b<0) b=probe1<false>(HLB[1][y]); return b; }","if(b<0) b=probe1<false>(HL
 s=s.replace("vector<WL> HLB[2]; int SHM=0;","int SHM=0;"); rp("bool BADP=false;","vector<WL> HLB[2]; bool BADP=false;")
 rp("for(auto&l:LBS[md][r]) for(u32 id:l.id) K(id);","for(auto&l:LBS[md][r]) for(u32 id:l.id) K(id); for(int r=0;r<2;r++) for(auto&l:HLB[r]) for(u32 id:l.id) K(id);")
 open('lp/coreZ.cpp','w').write(s); print('ok16')
+s=open('lp/coreZ.cpp').read()
+# 14. 나눠 풀기(PAR): 길잡이를 따라 훑으며 새로 풀 자리만 모으고, 자리마다 갈라진 프로그램(fork)이 풀어 상자를 돌려준다
+rp("int nest(int y){",r'''int PAR=0; int*TOK=nullptr; u64 njob=0,nfork=0,ncov=0; int VQ=0; double tcol=0,twait=0;
+struct Job{ vector<int> p; int y; }; vector<Job> JB; unordered_set<u64> jseen; unordered_set<int> hbseen; vector<int> cpath; int vstepd=0;
+int collect(int y){ Mode md(1); if(now()>vend||quitF) return -2; int b=vprobe(0,y); if(b<0) b=vprobe(1,y); if(b>=0) return b; build(); int r=closure(y); if(r){ int r2=norm(NX,y); if(r2) return staticBox(NX,y,r2); }
+  vector<int> mv; for(int g:outE[y]) if(al[g]&&!in(Wm,to[g])) mv.push_back(g); for(int g:mv){ dec(g); int c=vprobe(0,to[g]); inc(g); if(c>=0) return solvedW(y,g,c); }
+  int hb=hintBox(y); auto job=[&]{ if(jseen.insert(stKey(y)).second) JB.push_back({cpath,y}); return -2; }; if(hb<0) return job(); if(hbseen.count(hb)) return -2;
+  auto go=[&](int g){ cpath.push_back(g); dec(g); int c=collect(to[g]); inc(g); cpath.pop_back(); return c; };
+  if(boxes[hb].res==1){ if(KD[hb].empty()||KD[hb][0].first<0||!fr[KD[hb][0].first]) return cpath.empty()?-2:job(); int g=KD[hb][0].first; int c=go(g); if(c>=0&&boxes[c].res==0) return solvedW(y,g,c); hbseen.insert(hb); return -2; }
+  vector<pair<int,int>> od; for(int g:mv) od.push_back({isN[g]?0:1,g}); stable_sort(od.begin(),od.end(),[](auto&a,auto&b){return a.first<b.first;}); vector<Ch> cs; bool pend=false; for(auto&o:od){ int g=o.second; int c=go(g); if(c<0){ pend=true; continue; } if(boxes[c].res==0) return solvedW(y,g,c); Ch x{}; x.g=g; x.box=c; cs.push_back(x); } if(!pend) return solvedL(y,cs); hbseen.insert(hb); return -2; }
+void dagOut(int b,size_t base,const char*fn){ vector<int> ids,st; unordered_set<int> seen; if(b>=(int)base){ st.push_back(b); seen.insert(b); } while(!st.empty()){ int x=st.back(); st.pop_back(); ids.push_back(x); for(auto&k:KD[x]) if(k.first>=0&&k.second>=(int)base&&seen.insert(k.second).second) st.push_back(k.second); } sort(ids.begin(),ids.end()); FILE*f=fopen(fn,"wb"); auto W4=[&](int v){ fwrite(&v,4,1,f); }; W4(b); W4(ids.size()); for(int x:ids){ Box&B=boxes[x]; W4(x); W4(BY[x]); W4(B.res); W4(B.n); fwrite(&pool[B.off],sizeof(C),B.n,f); W4(KD[x].size()); for(auto&k:KD[x]){ W4(k.first); W4(k.second); } } fclose(f); }
+int dagIn(size_t base,const char*fn){ FILE*f=fopen(fn,"rb"); if(!f) return -1; auto R4=[&](){ int v=-1; if(fread(&v,4,1,f)!=1) v=-1; return v; }; int b=R4(),n=R4(); if(b<0){ fclose(f); return -1; } unordered_map<int,int> mp; for(int i=0;i<n;i++){ int x=R4(); int y=R4(),r=R4(),k=R4(); Box B; B.off=pool.size(); B.n=k; B.res=r; B.dead=0; vector<C> cv(k); if(k&&fread(cv.data(),sizeof(C),k,f)!=(size_t)k){ fclose(f); return -1; } pool.insert(pool.end(),cv.begin(),cv.end()); int m=R4(); vector<pair<int,int>> kd(m); for(auto&q:kd){ q.first=R4(); q.second=R4(); if(q.first>=0&&q.second>=(int)base) q.second=mp.at(q.second); } int id=boxes.size(); mp[x]=id; boxes.push_back(B); LAY.resize(id,1); LAY.push_back(1); act.push_back(AINC*0.5f); pin.push_back(0); DS.push_back(255); KD.push_back(kd); BY.push_back(y); wlpush(LBS[1][r][y],k?pk(pool[B.off]):0xff000000u,id); } fclose(f); return b>=(int)base?mp.at(b):b; }
+bool covered(const Job&j){ for(int g:j.p) dec(g); bool c=vprobe(0,j.y)>=0||vprobe(1,j.y)>=0; for(size_t i=j.p.size();i-->0;) inc(j.p[i]); return c; }
+int doJob(const Job&j){ for(int g:j.p) dec(g); int b=verify(j.y); for(size_t i=j.p.size();i-->0;) inc(j.p[i]); return b; }
+int runJobs(vector<Job>&J){ struct Kid{ pid_t p; size_t base; string fn; }; vector<Kid> K; int good=0; size_t a=0,z=J.size(); auto reap=[&](bool wait){ for(size_t i=0;i<K.size();){ int st; pid_t r=waitpid(K[i].p,&st,wait?0:WNOHANG); if(r==K[i].p){ __atomic_add_fetch(TOK,1,__ATOMIC_SEQ_CST); int b=dagIn(K[i].base,K[i].fn.c_str()); unlink(K[i].fn.c_str()); if(b>=0) good++; K.erase(K.begin()+i); } else i++; } };
+  auto spawn=[&](const Job&j){ int t=__atomic_sub_fetch(TOK,1,__ATOMIC_SEQ_CST); if(t<0){ __atomic_add_fetch(TOK,1,__ATOMIC_SEQ_CST); return false; } static int ser=0; string fn="/dev/shm/cz_"+to_string(getpid())+"_"+to_string(ser++); size_t base=boxes.size(); fflush(stderr); fflush(stdout); pid_t p=fork(); if(p<0){ __atomic_add_fetch(TOK,1,__ATOMIC_SEQ_CST); return false; } if(p==0){ prctl(PR_SET_PDEATHSIG,SIGKILL); VQ=1; int b=doJob(j); dagOut(b,base,fn.c_str()); _exit(0); } nfork++; K.push_back({p,base,fn}); return true; };
+  while(a<z&&now()<vend&&!quitF){ reap(false); if(covered(J[a])){ a++; ncov++; continue; } while(z>a+1){ if(covered(J[z-1])){ z--; ncov++; continue; } if(!spawn(J[z-1])) break; z--; } njob++; if(doJob(J[a])>=0) good++; a++; }
+  double t0=now(); reap(true); twait+=now()-t0; return good; }
+int vstep(int y){ if(!PAR){ NN=1; return verify(y); } for(int rd=0;rd<60&&now()<vend&&!quitF;rd++){ double t0=now(); auto ob=std::move(JB); auto os=std::move(jseen); auto oh=std::move(hbseen); auto oc=std::move(cpath); JB.clear(); jseen.clear(); hbseen.clear(); cpath.clear(); int b=collect(y); vector<Job> J=std::move(JB); JB=std::move(ob); jseen=std::move(os); hbseen=std::move(oh); cpath=std::move(oc); tcol+=now()-t0; if(b>=0) return b; if(J.empty()) break; if(!runJobs(J)) break; } NN=1; return verify(y); }
+int nest(int y){''')
+rp("setN({g}); NN=1; b=verify(y); if(b<0) break; }","setN({g}); b=vstep(y); if(b<0) break; }")
+rp("vstk.clear(); vfM.clear(); b=verify(y); } return b; };","vstk.clear(); vfM.clear(); b=VLV==1?vstep(y):verify(y); } return b; };")
+rp("if((vs.call&63)==0){ vprint();","if((vs.call&63)==0){ if(!VQ) vprint();")
+rp("속계단 %llu/%llu 깊이 %d\\n\",i,","속계단 %llu/%llu 깊이 %d 일감 %llu 갈래 %llu 덮임 %llu 훑기 %.1f초 기다림 %.1f초\\n\",i,")
+rp("(unsigned long long)nnest,nestm);","(unsigned long long)nnest,nestm,(unsigned long long)njob,(unsigned long long)nfork,(unsigned long long)ncov,tcol,twait); njob=nfork=ncov=0; tcol=twait=0;")
+rp('else if(s=="NST") NST=x;','else if(s=="NST") NST=x; else if(s=="PAR"){ PAR=x; TOK=(int*)mmap(0,4096,PROT_READ|PROT_WRITE,MAP_SHARED|MAP_ANONYMOUS,-1,0); *TOK=PAR-1; }')
+s=s.replace('#include <bits/stdc++.h>','#include <bits/stdc++.h>\n#include <sys/wait.h>\n#include <sys/prctl.h>',1)
+open('lp/coreZ.cpp','w').write(s); print('ok17')
+s=open('lp/coreZ.cpp').read()
+# 15. 일감을 이웃한 묶음으로 나눠 준다. 갈래마다 정한 시간(SLC)만큼 풀고 한꺼번에 돌려준다
+rp("int runJobs(vector<Job>&J){",r'''double SLC=2; void dagOutM(const vector<array<int,2>>&R,size_t base,const char*fn){ vector<int> ids,st; unordered_set<int> seen; for(auto&r:R){ int b=r[1]; if(b>=(int)base&&seen.insert(b).second) st.push_back(b); } while(!st.empty()){ int x=st.back(); st.pop_back(); ids.push_back(x); for(auto&k:KD[x]) if(k.first>=0&&k.second>=(int)base&&seen.insert(k.second).second) st.push_back(k.second); } sort(ids.begin(),ids.end()); FILE*f=fopen(fn,"wb"); if(!f) return; auto W4=[&](int v){ fwrite(&v,4,1,f); }; W4(R.size()); for(auto&r:R){ W4(r[0]); W4(r[1]); } W4(ids.size()); for(int x:ids){ Box&B=boxes[x]; W4(x); W4(BY[x]); W4(B.res); W4(B.n); fwrite(&pool[B.off],sizeof(C),B.n,f); W4(KD[x].size()); for(auto&k:KD[x]){ W4(k.first); W4(k.second); } } W4(0x5A5A); fclose(f); }
+bool dagInM(size_t base,const char*fn,vector<array<int,2>>&R){ FILE*f=fopen(fn,"rb"); if(!f) return false; bool good=true; auto R4=[&](){ int v=-1; if(fread(&v,4,1,f)!=1){ good=false; v=0; } return v; }; int m0=R4(); for(int i=0;i<m0&&good;i++){ int a=R4(),b=R4(); R.push_back({a,b}); } int n=R4(); unordered_map<int,int> mp; for(int i=0;i<n&&good;i++){ int x=R4(); int y=R4(),r=R4(),k=R4(); Box B; B.off=pool.size(); B.n=k; B.res=r; B.dead=0; vector<C> cv(k); if(k&&fread(cv.data(),sizeof(C),k,f)!=(size_t)k) good=false; int m=R4(); vector<pair<int,int>> kd(m); for(auto&q:kd){ q.first=R4(); q.second=R4(); if(q.first>=0&&q.second>=(int)base){ auto it=mp.find(q.second); if(it==mp.end()) good=false; else q.second=it->second; } } if(!good) break; pool.insert(pool.end(),cv.begin(),cv.end()); int id=boxes.size(); mp[x]=id; boxes.push_back(B); LAY.resize(id,1); LAY.push_back(1); act.push_back(AINC*0.5f); pin.push_back(0); DS.push_back(255); KD.push_back(kd); BY.push_back(y); wlpush(LBS[1][r][y],k?pk(pool[B.off]):0xff000000u,id); } if(good&&R4()!=0x5A5A) good=false; fclose(f); return good; }
+int runJobsB(vector<Job>&J){ int good=0; vector<u8> done(J.size(),0); static int ser=0; while(now()<vend&&!quitF){ vector<int> q; for(size_t i=0;i<J.size();i++) if(!done[i]){ if(covered(J[i])){ done[i]=1; ncov++; } else q.push_back(i); } if(q.empty()) break; int k=1; while(k<PAR&&(int)q.size()>=2*(k+1)){ int t=__atomic_sub_fetch(TOK,1,__ATOMIC_SEQ_CST); if(t<0){ __atomic_add_fetch(TOK,1,__ATOMIC_SEQ_CST); break; } k++; }
+    size_t base=boxes.size(); vector<pair<pid_t,string>> K; auto work=[&](int c,vector<array<int,2>>&R){ double t0=now(); size_t a=q.size()*c/k,z=q.size()*(c+1)/k; for(size_t i=a;i<z;i++){ if(i>a&&k>1&&now()-t0>SLC) break; if(now()>vend||quitF) break; if(i>a&&covered(J[q[i]])) continue; int b=doJob(J[q[i]]); R.push_back({q[i],b}); } };
+    if(k>1){ fflush(stderr); fflush(stdout); } int kk=k; for(int c=1;c<kk;c++){ string fn="/dev/shm/cz_"+to_string(getpid())+"_"+to_string(ser++); pid_t p=fork(); if(p==0){ prctl(PR_SET_PDEATHSIG,SIGKILL); VQ=1; vector<array<int,2>> R; work(c,R); dagOutM(R,base,fn.c_str()); _exit(0); } if(p<0){ __atomic_add_fetch(TOK,1,__ATOMIC_SEQ_CST); continue; } nfork++; K.push_back({p,fn}); }
+    vector<array<int,2>> R; work(0,R); njob+=R.size(); double t0=now(); for(auto&x:K){ int st; waitpid(x.first,&st,0); __atomic_add_fetch(TOK,1,__ATOMIC_SEQ_CST); vector<array<int,2>> R2; if(dagInM(base,x.second.c_str(),R2)){ njob+=R2.size(); for(auto&r:R2) R.push_back(r); } unlink(x.second.c_str()); } twait+=now()-t0; for(auto&r:R){ done[r[0]]=1; if(r[1]>=0) good++; } if(R.empty()) break; } return good; }
+int runJobs(vector<Job>&J){''')
+rp("if(!runJobs(J)) break; }","if(!runJobsB(J)) break; }")
+rp('else if(s=="NST") NST=x;','else if(s=="NST") NST=x; else if(s=="SLC") SLC=x;')
+open('lp/coreZ.cpp','w').write(s); print('ok18')
+s=open('lp/coreZ.cpp').read()
+# 16. 고친 결함: 증명 층이 들고 있는 상자를 정리(hardGC)가 지워 조건이 빈 거짓 상자가 생길 수 있었다. 들고 있는 상자를 HOLD로 지킨다
+rp("vector<WL> HLB[2]; bool BADP=false;","vector<WL> HLB[2]; vector<int> HOLD; size_t LIVE1=200000; struct Hold{ size_t n; Hold(){ n=HOLD.size(); } ~Hold(){ HOLD.resize(n); } }; bool BADP=false;")
+rp("for(int r=0;r<2;r++) for(auto&l:HLB[r]) for(u32 id:l.id) K(id);","for(int r=0;r<2;r++) for(auto&l:HLB[r]) for(u32 id:l.id) K(id); for(int id:HOLD) K(id);")
+rp("if(liveN>LIVE) softGC(LIVE*0.6);","{ size_t lv=MD?LIVE1:LIVE; if(liveN>lv) softGC(lv*0.6); }")
+rp("int verify(int y){ int nn=NN; NN=0; vs.call++;","int verify(int y){ int nn=NN; NN=0; Hold hold_; vs.call++;")
+rp("inc(g); vstk.pop_back(); return c; };","inc(g); vstk.pop_back(); if(c>=0) HOLD.push_back(c); return c; };")
+rp("int collect(int y){ Mode md(1);","int collect(int y){ Mode md(1); Hold hold_;")
+rp("int c=collect(to[g]); inc(g); cpath.pop_back(); return c; };","int c=collect(to[g]); inc(g); cpath.pop_back(); if(c>=0) HOLD.push_back(c); return c; };")
+rp("if(L.empty()) return -1; nnest++;","if(L.empty()) return -1; Hold hold_; nnest++;")
+rp("setN({}); NN=1; int b=verify(y); size_t i=0;","setN({}); NN=1; int b=verify(y); if(b>=0) HOLD.push_back(b); size_t i=0;")
+rp("setN({g}); b=vstep(y); if(b<0) break; }","setN({g}); b=vstep(y); if(b<0) break; HOLD.push_back(b); }")
+rp("int runJobsB(vector<Job>&J){ int good=0;","int runJobsB(vector<Job>&J){ Hold hold_; int good=0;")
+rp("int b=doJob(J[q[i]]); R.push_back({q[i],b}); }","int b=doJob(J[q[i]]); if(b>=0) HOLD.push_back(b); R.push_back({q[i],b}); }")
+rp("for(auto&r:R2) R.push_back(r); }","for(auto&r:R2){ if(r[1]>=0&&r[1]>=(int)base){ auto it=lastMap.find(r[1]); r[1]=it==lastMap.end()?-1:it->second; } if(r[1]>=0) HOLD.push_back(r[1]); R.push_back(r); } }")
+rp("bool dagInM(size_t base,","unordered_map<int,int> lastMap; bool dagInM(size_t base,")
+rp("if(good&&R4()!=0x5A5A) good=false; fclose(f); return good; }","if(good&&R4()!=0x5A5A) good=false; fclose(f); lastMap.swap(mp); return good; }")
+rp("int hb=hintBox(y); if(hb>=0){ nhint++;","int hb=hintBox(y); if(hb>=0){ HOLD.push_back(hb); nhint++;")
+rp("nshr++; if(b>=0&&","nshr++; if(b>=0) HOLD.push_back(b); if(b>=0&&")
+# 뿌리 증명 상자는 활동값을 높여 목록에서 밀려나지 않게 한다
+rp("keep[k.second]=1; st.push_back(k.second); } } for(int r=0;r<2;r++) for(auto&l:LBS[1][r]){","keep[k.second]=1; st.push_back(k.second); } } for(size_t i=0;i<keep.size();i++) if(keep[i]) act[i]=AINC*1e6f; LIVE1=max<size_t>(200000,3*n); for(int r=0;r<2;r++) for(auto&l:LBS[1][r]){")
+rp("rep(0,b,ns); if(b>=0){ good=b;","rep(0,b,ns); if(b>=0){ HOLD.push_back(b); good=b;")
+rp("if(c>=0&&boxes[c].res==want){ any=true; good=c;","if(c>=0&&boxes[c].res==want){ any=true; good=c; HOLD.assign(1,good);")
+rp("{ int rt=c>=0&&boxes[c].res==want?c:good;","{ if(c>=0) HOLD.push_back(c); int rt=c>=0&&boxes[c].res==want?c:good;")
+# 검사: 지워진 상자나 짐작 층 상자를 증명에 쓰려 하면 바로 멈춘다
+rp("int store(int y,int res){ nstore++;","int store(int y,int res){ if(MD==1) for(auto&k:CM) if(k.first>=0&&(boxes[k.second].dead||LAY[k.second]!=1)){ fprintf(stderr,\"!! 지워졌거나 짐작 층인 상자 %d\\n\",k.second); abort(); } nstore++;")
+open('lp/coreZ.cpp','w').write(s); print('ok19')
+s=open('lp/coreZ.cpp').read()
+rp("for(int rd=0;rd<60&&now()<vend&&!quitF;rd++){ double t0=now(); auto ob","for(int rd=0;rd<RDM&&now()<vend&&!quitF;rd++){ double t0=now(); auto ob")
+rp("double SLC=2;","double SLC=2; ",1); rp("int PAR=0;","int PAR=0,RDM=2;")
+rp('else if(s=="SLC") SLC=x;','else if(s=="SLC") SLC=x; else if(s=="RDM") RDM=x;')
+rp("if(SHRK>0&&c>=0","if(c>=0) fprintf(stderr,\"## 뿌리 %zu\\n\",lastKeep); if(SHRK>0&&c>=0")
+open('lp/coreZ.cpp','w').write(s); print('ok20')
+s=open('lp/coreZ.cpp').read()
+# 17. 경주(RACE): 잠깐(RQ초) 풀어 보고 안 되면 설정이 다른 K개로 갈라져 풀고, 먼저 끝난 때의 (1+RG)배까지 기다려 가장 작은 증명을 가진 쪽이 이어 간다
+rp("int nest(int y){",r'''int RACE=0; double RQ=1.5,RG=0.3,RMEM=9000; struct RaceS{ volatile int go,win; volatile int done[16]; volatile long long sz[16]; }; RaceS*RC=nullptr; int raceK=-1; u64 raceN=0; int rwin[16]={0};
+template<class F,class P> int racerun(F&run,double lim,P&cnt){ raceK=-1; if(RACE<2) return run(lim); int c=run(min(lim,RQ)); if(c>=0||lim<=RQ||quitF) return c; if(!RC) RC=(RaceS*)mmap(0,4096,PROT_READ|PROT_WRITE,MAP_SHARED|MAP_ANONYMOUS,-1,0); long pg=0,rs=0; if(FILE*f=fopen("/proc/self/statm","r")){ if(fscanf(f,"%ld %ld",&pg,&rs)!=2) rs=0; fclose(f); } double mb=rs*4096.0/1e6; int K=max(2,min(RACE,(int)(RMEM/max(mb,1.0)))); memset((void*)RC,0,sizeof(RaceS)); fflush(stderr); fflush(stdout); double t0=now(); raceN++; vector<pid_t> kid(K,0);
+  for(int k=0;k<K;k++){ pid_t p=fork(); if(p==0){ static const int nz[8]={-1,6,10,3,2,8,14,1}; static const int dn[8]={-1,10000,30000,100000,5000,30000,10000,60000}; int vq=VQ; int n0=noise; auto s0=seed; int d0=DN; if(k){ VQ=1; noise=nz[k%8]; DN=dn[k%8]; } seed=s0+raceN*101+k*7919; int b=run(lim); long long n=b>=0?(long long)cnt(b):0; VQ=vq; noise=n0; seed=s0; DN=d0; RC->sz[k]=n; __sync_synchronize(); RC->done[k]=b>=0?1:-1; while(!RC->go) usleep(5000); if(RC->win!=k) _exit(0); raceK=k; rwin[k]++; return b; } kid[k]=p; }
+  double t1=-1; int win=-1; while(true){ usleep(20000); int st; for(int k=0;k<K;k++) if(kid[k]>0){ pid_t r=waitpid(kid[k],&st,WNOHANG); if(r==kid[k]){ kid[k]=0; if(RC->done[k]!=0||true) RC->done[k]=-1; } } int nd=0,ng=0; for(int k=0;k<K;k++){ if(RC->done[k]) nd++; if(RC->done[k]==1) ng++; } if(ng&&t1<0) t1=now()-t0; if(nd==K||(t1>=0&&now()-t0>t1*(1+RG))){ for(int k=0;k<K;k++) if(RC->done[k]==1&&(win<0||RC->sz[k]<RC->sz[win])) win=k; break; } }
+  for(int k=0;k<K;k++) if(k!=win&&kid[k]>0){ kill(kid[k],SIGKILL); int st; waitpid(kid[k],&st,0); } if(win<0) return -1; RC->win=win; __sync_synchronize(); RC->go=1; _exit(0); }
+int nest(int y){''')
+rp("int c=run(lim); rep(i,c,q_.size());","auto cntf=[&](int b){ return prune(b,1ull<<60); }; int c=racerun(run,lim,cntf); rep(i,c,q_.size()); if(raceK>=0) fprintf(stderr,\"## 경주 %d (이긴 횟수 %d %d %d %d)\\n\",raceK,rwin[0],rwin[1],rwin[2],rwin[3]);")
+rp('else if(s=="SLC") SLC=x;','else if(s=="SLC") SLC=x; else if(s=="RACE") RACE=x; else if(s=="RQ") RQ=x; else if(s=="RG") RG=x; else if(s=="RMEM") RMEM=x;')
+open('lp/coreZ.cpp','w').write(s); print('ok21')
+s=open('lp/coreZ.cpp').read()
+# 18. 중간 저장과 이어 하기: CKN 파일에 뿌리 증명과 남은 단계를 적고, "-61 파일"로 읽어 이어 간다. 이름.ctl 파일이 있으면 단계마다 설정을 다시 읽는다
+rp("int RACE=0;",'''string CKN; int RSM=-1; double ckT=0,CKS=20; void ckSave(int root,const vector<int>&rest){ if(CKN.empty()) return; string t=CKN+".tmp"; dagOutM({{0,root}},0,t.c_str()); rename(t.c_str(),CKN.c_str()); FILE*f=fopen((CKN+".rest").c_str(),"w"); if(f){ for(int i:rest) fprintf(f,"%d\\n",i); fclose(f); } ckT=now(); }
+int RACE=0;''')
+rp("if(q==-60){",'''if(q==-61){ char fn[512]; if(scanf("%511s",fn)!=1) return 1; vector<array<int,2>> R; bool ok=dagInM(0,fn,R); RSM=-1; if(ok&&R.size()==1){ auto it=lastMap.find(R[0][1]); if(it!=lastMap.end()) RSM=it->second; } printf("R %d %zu\\n",RSM,boxes.size()); fflush(stdout); continue; }
+    if(q==-62){ char fn[512]; if(scanf("%511s",fn)!=1) return 1; CKN=fn; continue; }
+    if(q==-60){''')
+rp("int b=-1; vt0=now(); if(S0){","int b=-1; vt0=now(); if(RSM>=0){ b=RSM; lastKeep=max<size_t>(500,prune(b,0)); } else if(S0){")
+rp("for(int i:q_){ if(now()>=T0+sc){ q2.push_back(i); continue; }",'''for(size_t qi=0;qi<q_.size();qi++){ int i=q_[qi]; if(now()>=T0+sc){ q2.push_back(i); continue; } if(!CKN.empty()){ if(FILE*f=fopen((CKN+".ctl").c_str(),"r")){ char o[32]; double x; while(fscanf(f,"%31s %lf",o,&x)==2){ string s=o; if(s=="RACE") RACE=x; else if(s=="RG") RG=x; else if(s=="RQ") RQ=x; else if(s=="DN") DN=x; else if(s=="NOISE") noise=x; else if(s=="RMEM") RMEM=x; else if(s=="LT0") lim=x; } fclose(f); } if(now()-ckT>CKS){ vector<int> rs(q_.begin()+qi,q_.end()); rs.insert(rs.end(),q2.begin(),q2.end()); ckSave(good,rs); } }''')
+rp("b=good; fprintf(stderr,\"## 남은 묶음\");","b=good; ckSave(good,q_); fprintf(stderr,\"## 남은 묶음\");")
+open('lp/coreZ.cpp','w').write(s); print('ok22')
+s=open('lp/coreZ.cpp').read()
+# 19. 함께 풀기(SMP): 갈라진 프로그램들이 새로 얻은 증명 상자를 한 장부에 적고 서로 읽는다. 지는 쪽 수를 도는 차례를 저마다 다르게 해서 다른 곳을 풀게 한다
+rp("int RACE=0;",r'''struct SmpL{ volatile u64 head; u64 pad[7]; }; SmpL*SMh=nullptr; u32*SMd=nullptr; const u64 SMcap=(2ull<<30)/4; u64 smCur=0,smTick=0,smOut=0,smIn=0,smBad=0; size_t smBase=0,SMX=12; int smMe=-1,SMP=0; vector<u8> smExp; vector<unordered_map<int,int>> smMap; unordered_map<int,pair<int,int>> smOrg;
+void smpOpen(){ char*m=(char*)mmap(0,SMcap*4+64,PROT_READ|PROT_WRITE,MAP_SHARED|MAP_ANONYMOUS|MAP_NORESERVE,-1,0); if(m==MAP_FAILED){ SMh=nullptr; return; } SMh=(SmpL*)m; SMd=(u32*)(m+64); }
+void smpStart(int me){ smMe=SMh?me:-1; smCur=0; smBase=boxes.size(); smExp.clear(); smMap.assign(16,{}); smOrg.clear(); smOut=smIn=smBad=0; }
+void smpStop(){ smMe=-1; if(SMh) munmap((void*)SMh,SMcap*4+64); SMh=nullptr; SMd=nullptr; smExp.clear(); smMap.clear(); smOrg.clear(); }
+void smpExport(int b){ if(b<(int)smBase) return; smExp.resize(boxes.size()-smBase,0); vector<int> ids,st; auto P=[&](int x){ if(x>=(int)smBase&&!smExp[x-smBase]){ smExp[x-smBase]=1; st.push_back(x); } }; P(b); while(!st.empty()){ int x=st.back(); st.pop_back(); ids.push_back(x); for(auto&k:KD[x]) if(k.first>=0) P(k.second); } sort(ids.begin(),ids.end());
+  for(int x:ids){ const Box&B=boxes[x]; u64 len=5+B.n+2*KD[x].size(); u64 o=__atomic_fetch_add((u64*)&SMh->head,len,__ATOMIC_ACQ_REL); if(o+len+1>SMcap) return; u32*q=SMd+o; q[1]=smMe|(u32)B.res<<4|(u32)BY[x]<<8; q[2]=x; q[3]=B.n; q[4]=KD[x].size(); u32*w=q+5; for(int i=0;i<B.n;i++) *w++=pk(pool[B.off+i]); for(auto&k:KD[x]){ *w++=(u32)k.first; if(k.first<0) *w++=(u32)k.second; else if(k.second<(int)smBase) *w++=15u<<28|(u32)k.second; else { auto it=smOrg.find(k.second); if(it!=smOrg.end()) *w++=(u32)it->second.first<<28|(u32)it->second.second; else *w++=(u32)smMe<<28|(u32)k.second; } } __atomic_store_n(q,(u32)len,__ATOMIC_RELEASE); smOut++; } }
+void smpImport(){ while(smCur+8<SMcap){ u32*q=SMd+smCur; u32 len=__atomic_load_n(q,__ATOMIC_ACQUIRE); if(!len) return; int ow=q[1]&15; if(ow!=smMe){ int res=q[1]>>4&1,y=q[1]>>8&0xffff,x=q[2],n=q[3],nk=q[4]; u32*w=q+5+n; vector<pair<int,int>> kd(nk); bool ok=true; for(auto&k:kd){ k.first=(int)w[0]; u32 v=w[1]; w+=2; if(k.first<0){ k.second=(int)v; continue; } int o=v>>28,id=v&((1u<<28)-1); if(o==15||o==smMe) k.second=id; else { auto it=smMap[o].find(id); if(it==smMap[o].end()){ ok=false; break; } k.second=it->second; } if(boxes[k.second].dead){ ok=false; break; } }
+      if(ok){ Box B; B.off=pool.size(); B.n=n; B.res=res; B.dead=0; for(int i=0;i<n;i++){ u32 c=q[5+i]; pool.push_back({(u16)(c&0xffff),(u8)(c>>16&0xff),(u8)(c>>24)}); } int id=boxes.size(); boxes.push_back(B); LAY.resize(id,1); LAY.push_back(1); act.push_back(AINC*0.5f); pin.push_back(0); DS.push_back(255); KD.push_back(kd); BY.push_back(y); wlpush(LBS[1][res][y],n?pk(pool[B.off]):0xff000000u,id); smMap[ow][x]=id; smOrg[id]={ow,x}; smExp.resize(id-smBase+1,0); smExp[id-smBase]=1; smIn++; } else smBad++; }
+    smCur+=len; } }
+int RACE=0;''')
+rp("int verify(int y){ int nn=NN;",r'''int verifyX(int y); int verify(int y){ if(smMe<0) return verifyX(y); if((++smTick&15)==0){ Mode m(1); smpImport(); } size_t b0=boxes.size(); int r=verifyX(y); if(r>=(int)smBase&&boxes.size()-b0>=SMX) smpExport(r); return r; }
+int verifyX(int y){ int nn=NN;''')
+rp("od.push_back({c>=0?0:isN[g]?1:2,g}); } stable_sort(od.begin(),od.end(),[](auto&a,auto&b){return a.first<b.first;});","od.push_back({c>=0?0:isN[g]?1:2,g}); } if(smMe>0){ for(size_t i=od.size();i>1;i--){ rseed=sm64(rseed); swap(od[i-1],od[rseed%i]); } stable_sort(od.begin(),od.end(),[](auto&a,auto&b){return (a.first>0)<(b.first>0);}); } else stable_sort(od.begin(),od.end(),[](auto&a,auto&b){return a.first<b.first;});")
+rp("} if(VRND){ for(size_t i=od.size();i>1;i--){ seed=sm64(seed); swap(od[i-1],od[seed%i]); }","} if(VRND||smMe>0){ for(size_t i=od.size();i>1;i--){ rseed=sm64(rseed); swap(od[i-1],od[rseed%i]); }")
+rp("struct SmpL{","u64 rseed=12345; struct SmpL{")
+rp("double t0=now(); raceN++; vector<pid_t> kid(K,0);","double t0=now(); raceN++; vector<pid_t> kid(K,0); if(SMP) smpOpen();")
+rp("seed=s0+raceN*101+k*7919; int b=run(lim);","seed=s0+raceN*101+k*7919; rseed=sm64(seed+k); if(SMP) smpStart(k); int b=run(lim); raceOut=smOut; raceIn=smIn; raceBad=smBad; smMe=-1;")
+rp("raceK=k; rwin[k]++; return b; }","raceK=k; rwin[k]++; if(SMP) smpStop(); return b; }")
+rp("int raceK=-1;","int raceK=-1; u64 raceOut=0,raceIn=0,raceBad=0;")
+rp("if(win<0) return -1; RC->win=win;","if(win<0){ if(SMP) smpStop(); return -1; } RC->win=win;")
+rp('fprintf(stderr,"## 경주 %d (이긴 횟수 %d %d %d %d)\\n",raceK,','fprintf(stderr,"## 경주 %d 냄 %llu 받음 %llu 버림 %llu (이긴 횟수 %d %d %d %d)\\n",raceK,(unsigned long long)raceOut,(unsigned long long)raceIn,(unsigned long long)raceBad,')
+rp('else if(s=="SLC") SLC=x;','else if(s=="SLC") SLC=x; else if(s=="SMP") SMP=x; else if(s=="SMX") SMX=x;')
+rp('else if(s=="LT0") lim=x; }','else if(s=="LT0") lim=x; else if(s=="SMP") SMP=x; else if(s=="SMX") SMX=x; }')
+open('lp/coreZ.cpp','w').write(s); print('ok23')
+s=open('lp/coreZ.cpp').read()
+# 20. 증명 층 상자 목록의 크기 한도를 따로 정한다(LV1). 너무 작으면 방금 증명한 상자를 버리고 다시 푼다
+rp("size_t LIVE1=200000;","size_t LIVE1=200000,LV1=1200000;")
+rp("LIVE1=max<size_t>(200000,3*n);","LIVE1=max<size_t>(LV1,3*n);")
+rp('else if(s=="SLC") SLC=x;','else if(s=="SLC") SLC=x; else if(s=="LV1") LIVE1=LV1=x;')
+rp("vector<int> tried; auto was=","u64 q_t0=0; (void)q_t0; vector<int> tried; auto was=")
+open('lp/coreZ.cpp','w').write(s); print('ok24')
+s=open('lp/coreZ.cpp').read()
+# 21. 직접 풀기의 성적표(자리 수별 성공·실패)와, 나눠 가진 상자는 목록에서 늦게 버리기
+rp("u64 DN=0,ndir=0,ndirS=0; double tdir=0;","u64 DN=0,ndir=0,ndirS=0; double tdir=0; u64 dhS[8]={0},dhF[8]={0}; double dtS[8]={0},dtF[8]={0}; void dprintH(){ fprintf(stderr,\"## 직접\"); for(int i=0;i<8;i++) if(dhS[i]||dhF[i]) fprintf(stderr,\" [%d] 성공 %llu %.1f초 실패 %llu %.1f초;\",i,(unsigned long long)dhS[i],dtS[i],(unsigned long long)dhF[i],dtF[i]); fprintf(stderr,\"\\n\"); for(int i=0;i<8;i++) dhS[i]=dhF[i]=0,dtS[i]=dtF[i]=0; }")
+rp("double t0=now(); ndir++; build(); u64 k=0;","double t0=now(); u64 n0_=nodes; ndir++; build(); u64 k=0;")
+rp("if(b>=0) ndirS++; tdir+=now()-t0; return b; }","if(b>=0) ndirS++; { double t=now()-t0; u64 q=nodes-n0_; int i=0; while(q>=10&&i<7){ q/=10; i++; } if(b>=0) dhS[i]++,dtS[i]+=t; else dhF[i]++,dtF[i]+=t; } tdir+=now()-t0; return b; }")
+rp("sort(ids.begin(),ids.end());\n  for(int x:ids){ const Box&B=boxes[x];","sort(ids.begin(),ids.end());\n  for(int x:ids){ act[x]=AINC*1e5f; const Box&B=boxes[x];")
+rp("smMap[ow][x]=id; smOrg[id]={ow,x};","act[id]=AINC*1e5f; smMap[ow][x]=id; smOrg[id]={ow,x};")
+rp('fprintf(stderr,"## 경주 %d 냄','dprintH(); fprintf(stderr,"## 경주 %d 냄')
+rp("if(!VQ) vprint();","if(!VQ&&now()-vlast>=10){ dprintH(); vprint(); }")
+open('lp/coreZ.cpp','w').write(s); print('ok25')
+s=open('lp/coreZ.cpp').read()
+rp("static const int dn[8]={-1,10000,30000,100000,5000,30000,10000,60000};","static const int dn[8]={-1,2000,3000,10000,5000,2000,10000,20000};")
+open('lp/coreZ.cpp','w').write(s); print('ok26')
+s=open('lp/coreZ.cpp').read()
+rp("u64 dhS[8]={0},dhF[8]={0};","vector<int> ALLB; u64 lvS[40]={0},lvF[40]={0}; int liveB(){ int c=0; for(int g:ALLB) if(fr[g]) c++; return min(c,39); } u64 dhS[8]={0},dhF[8]={0};")
+s=s.replace("vector<int> ALLB;","@@",1).replace("vector<int> ALLB;","").replace("@@","vector<int> ALLB;") if s.count("vector<int> ALLB;")>1 else s
+rp("double t=now()-t0; u64 q=nodes-n0_;","double t=now()-t0; (b>=0?lvS:lvF)[liveB()]++; u64 q=nodes-n0_;")
+rp('fprintf(stderr,"\\n"); for(int i=0;i<8;i++) dhS[i]','fprintf(stderr," | 산묶음별 성공/실패"); for(int i=0;i<40;i++) if(lvS[i]||lvF[i]) fprintf(stderr," %d:%llu/%llu",i,(unsigned long long)lvS[i],(unsigned long long)lvF[i]); fprintf(stderr,"\\n"); for(int i=0;i<8;i++) dhS[i]')
+open('lp/coreZ.cpp','w').write(s); print('ok27')
+s=open('lp/coreZ.cpp').read()
+# 22. 이어 할 때도 처음 막았던 묶음 전체(차례대로)를 계단 속 계단에 쓴다
+rp("isN.assign(E,0); ALLB.clear(); for(auto&v:sg) for(int g:v) ALLB.push_back(g);","isN.assign(E,0); ALLB=ALLX; for(auto&v:sg) for(int g:v) if(std::find(ALLB.begin(),ALLB.end(),g)==ALLB.end()) ALLB.push_back(g);")
+rp("vector<int> ALLB; vector<vector<int>> NWS;","vector<int> ALLB,ALLX; vector<vector<int>> NWS;")
+rp("if(q==-62){","if(q==-63){ int n=rd(); ALLX.clear(); while(n--) ALLX.push_back(rd()); continue; }\n    if(q==-62){")
+open('lp/coreZ.cpp','w').write(s); print('ok28')
+s=open('lp/coreZ.cpp').read()
+# 23. 계단 속 계단이 끝나 새 상자를 추릴 때 목록 색인을 끝부분만 고친다(전에는 통째로 다시 만들어 시간의 대부분을 썼다). 받은 상자는 버리지 않는다
+rp("if(l.id.empty()||l.id.back()<id0) continue; size_t j=0; for(size_t i=0;i<l.id.size();i++) if(l.id[i]<id0||keep.count(l.id[i])){ l.id[j]=l.id[i]; l.w[j]=l.w[i]; j++; } if(j<l.id.size()){ l.id.resize(j); l.w.resize(j); l.built=0; l.vb.clear(); if(j>=96) wlbuild(l); } }",
+"if(l.id.empty()||l.id.back()<id0) continue; size_t N=l.id.size(),p=lower_bound(l.id.begin(),l.id.end(),(u32)id0)-l.id.begin(); while(p<N&&(keep.count(l.id[p])||smOrg.count(l.id[p]))) p++; if(p==N) continue; if(l.built){ size_t b0=p>>9; for(size_t b=b0;(b+1)*l.K*16<=l.vb.size();b++) for(int k=0;k<l.K*2;k++) for(int w=0;w<8;w++){ size_t s0=b*512+w*64; u64&x=l.vb[b*l.K*16+k*8+w]; if(s0>=p) x=0; else if(s0+64>p) x&=(1ull<<(p-s0))-1; } } size_t j=p; vector<pair<u32,u32>> kp; for(size_t i=p;i<N;i++) if(keep.count(l.id[i])||smOrg.count(l.id[i])) kp.push_back({l.w[i],l.id[i]}); l.id.resize(j); l.w.resize(j); for(auto&q:kp){ l.w.push_back(q.first); l.id.push_back(q.second); if(l.built) wlbits(l,l.w.size()-1); } }")
+open('lp/coreZ.cpp','w').write(s); print('ok29')
+s=open('lp/coreZ.cpp').read()
+rp("vector<unordered_map<int,int>> smMap; unordered_map<int,pair<int,int>> smOrg;","vector<unordered_map<int,int>> smMap;")
+rp("size_t pruneFrom(int root,size_t id0){","unordered_map<int,pair<int,int>> smOrg;\nsize_t pruneFrom(int root,size_t id0){")
+open('lp/coreZ.cpp','w').write(s); print('ok30')
+s=open('lp/coreZ.cpp').read()
+rp("if(PRN) pruneFrom(b,id0); }","if(PRN&&boxes.size()-id0>=PMIN) pruneFrom(b,id0); }")
+rp("int nest(int y){","size_t PMIN=3000; int nest(int y){")
+rp('else if(s=="SLC") SLC=x;','else if(s=="SLC") SLC=x; else if(s=="PMIN") PMIN=x;')
+open('lp/coreZ.cpp','w').write(s); print('ok31')
+s=open('lp/coreZ.cpp').read()
+# 24. 같은 점수의 상자가 한꺼번에 버려지던 것을 고친다. 깊은 계단 안의 상자는 나누지 않는다
+rp("act[x]=AINC*1e5f; const Box&B=boxes[x];","act[x]=max(act[x],AINC*(50.f+x*1e-6f)); const Box&B=boxes[x];")
+rp("act[id]=AINC*1e5f; smMap[ow][x]=id;","act[id]=AINC*(50.f+id*1e-6f); smMap[ow][x]=id;")
+rp("if(r>=(int)smBase&&boxes.size()-b0>=SMX) smpExport(r);","if(nestd<=SMN&&r>=(int)smBase&&boxes.size()-b0>=SMX) smpExport(r);")
+rp("SMX=12;","SMX=30; int SMN=1;")
+rp('else if(s=="SLC") SLC=x;','else if(s=="SLC") SLC=x; else if(s=="SMN") SMN=x;')
+rp("if(keep[i]) act[i]=AINC*1e6f;","if(keep[i]) act[i]=AINC*(1e6f+i);")
+open('lp/coreZ.cpp','w').write(s); print('ok32')
+s=open('lp/coreZ.cpp').read()
+# 25. 작은 계단의 맨 아래(모두 막은 판)는 직접 풀기 한도를 크게 준다
+rp("if(DN&&hb<0){ int b=direct1(y,DN);","if(DN&&hb<0){ int b=direct1(y,nn?max(DN,NDN):DN);")
+rp("size_t PMIN=3000;","size_t PMIN=3000;"); rp("u64 DN=0,ndir=0","u64 NDN=300000,DN=0,ndir=0")
+rp('else if(s=="SLC") SLC=x;','else if(s=="SLC") SLC=x; else if(s=="NDN") NDN=x;')
+open('lp/coreZ.cpp','w').write(s); print('ok33')
+s=open('lp/coreZ.cpp').read()
+# 26. 길잡이 수가 반박되면: 반박이 이미 증명된 수를 모두 막고 작은 계단을 다시 놓는다(막은 수는 맨 나중에 되살린다). 짐작 층 계획은 그래도 안 될 때만 쓴다
+rp("vector<pair<int,int>> L; for(int g:ALLB) if(fr[g]) L.push_back({g,fr[g]}); if(L.empty()) return -1;","vector<pair<int,int>> L,Lb; vector<int> bn; if(BAN) for(int g:outE[y]) if(fr[g]&&to[g]!=y){ dec(g); int c=vprobe(1,to[g]); inc(g); if(c>=0) bn.push_back(g); } for(int g:ALLB) if(fr[g]&&std::find(bn.begin(),bn.end(),g)==bn.end()) L.push_back({g,fr[g]}); for(int g:bn) L.push_back({g,fr[g]}); if(L.empty()) return -1;")
+rp("size_t PMIN=3000; int nest","size_t PMIN=3000; int nest"); rp("u64 NDN=300000,","int BAN=1; u64 nban=0,nbanS=0; extern u64 nnest,nestok; u64 NDN=300000,")
+rp("tried.push_back(g); if(c>=0) vs.flL++; build(); closure(y); }","tried.push_back(g); if(c>=0) vs.flL++; if(BAN&&NST&&c>=0){ nban++; int b=direct1(y,DN); if(b<0&&!(now()>vend||quitF)) b=nest(y); if(b>=0){ nbanS++; return b; } if(now()>vend||quitF) return -1; } build(); closure(y); }")
+rp('else if(s=="SLC") SLC=x;','else if(s=="SLC") SLC=x; else if(s=="BAN") BAN=x;')
+rp('fprintf(stderr," | 산묶음별 성공/실패");','fprintf(stderr," | 다시놓기 %llu/%llu 계단 %llu/%llu | 산묶음별 성공/실패",(unsigned long long)nbanS,(unsigned long long)nban,(unsigned long long)nestok,(unsigned long long)nnest);')
+open('lp/coreZ.cpp','w').write(s); print('ok34')
+s=open('lp/coreZ.cpp').read()
+rp("{ int p=plan(y,PLN); for(u64 m=PLN*8;p<0&&m<=PLX&&now()<vend;m*=8) p=plan(y,m);","{ double tp0=now(); int p=plan(y,PLN); for(u64 m=PLN*8;p<0&&m<=PLX&&now()<vend;m*=8) p=plan(y,m); if((LOGF&16)&&now()-tp0>0.3) fprintf(stderr,\"계획느림 %d 층 %d 바닥 %d 길잡이 %d 해본수 %zu 산묶음 %d %.1f초 답 %d 깊이 %zu\\n\",y,nestd,nn,hb,tried.size(),liveB(),now()-tp0,p<0?-1:boxes[p].res,vstk.size());")
+open('lp/coreZ.cpp','w').write(s); print('ok35')
+s=open('lp/coreZ.cpp').read()
+# 27. 닫힘으로 얻은 W 길잡이는 수가 적혀 있지 않다: 새 단어를 막은 채로 지는 자식을 찾아 그 수를 길잡이로 쓴다
+rp("int verifyX(int y){ int nn=NN;",'''u64 nhm=0,nhmS=0; int hintMove(int y,const vector<int>&mv){ if(NEWG.empty()) return -1; nhm++; vector<pair<int,int>> z; for(int g:NEWG){ int c=0; while(fr[g]){ dec(g); c++; } if(c) z.push_back({g,c}); } int r=-1; for(int ph=0;ph<2&&r<0;ph++) for(int g:mv) if(fr[g]){ dec(g); int c=ph?direct1(to[g],300):vprobe(0,to[g]); inc(g); if(c>=0&&boxes[c].res==0){ r=g; break; } } for(size_t i=z.size();i-->0;) for(int c=z[i].second;c>0;c--) inc(z[i].first); if(r>=0) nhmS++; return r; }
+int verifyX(int y){ int nn=NN;''')
+rp("nhint++; int hr=boxes[hb].res; if(hr==1&&!KD[hb].empty()&&KD[hb][0].first>=0&&fr[KD[hb][0].first]&&!in(Wm,to[KD[hb][0].first])){ int g=KD[hb][0].first;","nhint++; int hr=boxes[hb].res; int hg=-1; if(hr==1&&!KD[hb].empty()&&KD[hb][0].first>=0&&fr[KD[hb][0].first]&&!in(Wm,to[KD[hb][0].first])) hg=KD[hb][0].first; else if(hr==1){ hg=hintMove(y,mv); build(); closure(y); } if(hr==1&&hg>=0){ int g=hg;")
+rp("if(DN&&hb<0){ int b=direct1(y,nn?max(DN,NDN):DN);","if(DN&&(hb<0||tried.empty())){ int b=direct1(y,nn?max(DN,NDN):DN);")
+rp('fprintf(stderr," | 다시놓기 %llu/%llu','fprintf(stderr," | 수찾기 %llu/%llu 다시놓기 %llu/%llu')
+rp('산묶음별 성공/실패",(unsigned long long)nbanS','산묶음별 성공/실패",(unsigned long long)nhmS,(unsigned long long)nhm,(unsigned long long)nbanS')
+rp("int BAN=1; u64 nban=0,nbanS=0;","int BAN=1; u64 nban=0,nbanS=0; extern u64 nhm,nhmS;")
+open('lp/coreZ.cpp','w').write(s); print('ok36')
+s=open('lp/coreZ.cpp').read()
+# 28. 막는 수에 닫힘으로 진 것이 보이는 수도 넣고, 막는 수가 늘어날 때만 같은 자리에서 계단을 다시 놓는다(끝없이 도는 것을 막는다)
+rp("if(BAN) for(int g:outE[y]) if(fr[g]&&to[g]!=y){ dec(g); int c=vprobe(1,to[g]); inc(g); if(c>=0) bn.push_back(g); }","if(BAN){ build(); closure(y); for(int g:outE[y]) if(fr[g]&&to[g]!=y){ if(in(Wm,to[g])){ bn.push_back(g); continue; } dec(g); int c=vprobe(1,to[g]); inc(g); if(c>=0) bn.push_back(g); } } u64 k_=stKey(y); int old_=-1; { auto it=nkey.find(k_); if(it!=nkey.end()) old_=it->second; } if((int)bn.size()<=old_||nestd>200) return -1; if(nn_&&bn.empty()) return -1; struct R_{ u64 k; int o; ~R_(){ if(o<0) nkey.erase(k); else nkey[k]=o; } } r__{k_,old_}; nkey[k_]=bn.size();")
+rp("size_t PMIN=3000; int nest(int y){","size_t PMIN=3000; unordered_map<u64,int> nkey; int nest(int y,bool nn_=false){")
+rp("if(NST&&!nn){ b=nest(y); if(b>=0) return b;","if(NST&&(!nn||BAN)){ b=nest(y,nn); if(b>=0) return b;")
+rp("b=nest(y); if(b>=0){ nbanS++; return b; }","b=nest(y,true); if(b>=0){ nbanS++; return b; }")
+open('lp/coreZ.cpp','w').write(s); print('ok37')
+s=open('lp/coreZ.cpp').read()
+# 29. 비용 한도(BUD): 길잡이가 없는 새 자리는 정한 시간 안에만 풀어 보고, 안 되면 위에서 다른 답을 찾는다. 한 바퀴가 안 되면 한도를 3배로 늘린다
+rp("u64 nhm=0,nhmS=0; int hintMove(",'''extern double BUD,curB; extern unordered_map<u64,float> vfB; extern u64 nter,nterS,nalt,naltS; int territory(int y,u64 fk,int ban,bool nn){ double sv=vend,b=curB,t0=now(); vend=min(vend,t0+b); curB=max(0.02,b/BDV); nter++; if(ban>=0) nalt++; int r=direct1(y,nn?max(DN,NDN):DN); if(r<0&&now()<vend&&!quitF){ XG=ban; r=nest(y,nn); XG=-1; } curB=b; bool outer=now()>sv; vend=sv; if(r>=0){ nterS++; if(ban>=0) naltS++; } else if(!outer&&!quitF){ vfB[fk]=b; vs.fail++; } return r; }
+u64 nhm=0,nhmS=0; int hintMove(''')
+rp("int BAN=1; u64 nban=0,nbanS=0;","int BAN=1,XG=-1; double BUD=0,curB=0,BDV=4; unordered_map<u64,float> vfB; u64 nter=0,nterS=0,nalt=0,naltS=0; u64 nban=0,nbanS=0;")
+s=s.replace("extern double BUD,curB; extern unordered_map<u64,float> vfB; extern u64 nter,nterS,nalt,naltS; ","",1)
+rp("vector<int> bn; if(BAN){ build(); closure(y); for(int g:outE[y]) if(fr[g]&&to[g]!=y){ if(in(Wm,to[g])){ bn.push_back(g); continue; }","vector<int> bn; int xg=XG; XG=-1; if(BAN){ build(); closure(y); for(int g:outE[y]) if(fr[g]&&(to[g]!=y||g==xg)){ if(g==xg||in(Wm,to[g])){ bn.push_back(g); continue; }")
+rp("if(it!=vfM.end()&&it->second>=VLV) return -1; }","if(it!=vfM.end()&&it->second>=VLV) return -1; if(BUD>0){ auto j=vfB.find(fk); if(j!=vfB.end()&&j->second>=curB*0.99f) return -1; } }")
+rp("tried.push_back(g); if(c>=0) vs.flL++; if(BAN&&NST&&c>=0){","tried.push_back(g); if(c>=0) vs.flL++; if(BUD>0) return territory(y,fk,c<0?g:-1,true); if(BAN&&NST&&c>=0){")
+rp("if(now()>vend||quitF) return -1; if(HINT==2){","if(now()>vend||quitF) return -1; if(BUD>0){ vfB[fk]=curB; vs.fail++; return -1; } if(HINT==2){")
+rp("if(DN&&(hb<0||tried.empty())){","if(BUD>0) return territory(y,fk,-1,nn);\n  if(DN&&(hb<0||tried.empty())){")
+rp("for(VLV=1;b<0&&now()<vend&&!quitF&&VLV<4;VLV++,PLN*=3){ vstk.clear(); vfM.clear();","for(VLV=1;b<0&&now()<vend&&!quitF&&VLV<(BUD>0?14:4);VLV++,PLN*=3){ if(BUD>0){ curB=BUD*pow(3.0,VLV-1); if(VLV==1) vfB.clear(); if(VLV>1) fprintf(stderr,\"## 한도 %.1f초 (%.0f초)\\n\",curB,now()-vt0); } vstk.clear(); vfM.clear();")
+rp("return b=VLV==1?","return b=VLV==1?",0) if False else None
+rp('else if(s=="SLC") SLC=x;','else if(s=="SLC") SLC=x; else if(s=="BUD") BUD=x; else if(s=="BDV") BDV=x;')
+rp('fprintf(stderr," | 수찾기 %llu/%llu','fprintf(stderr," | 새자리 %llu/%llu 다른답 %llu/%llu | 수찾기 %llu/%llu')
+rp('산묶음별 성공/실패",(unsigned long long)nhmS','산묶음별 성공/실패",(unsigned long long)nterS,(unsigned long long)nter,(unsigned long long)naltS,(unsigned long long)nalt,(unsigned long long)nhmS')
+open('lp/coreZ.cpp','w').write(s); print('ok38')
+s=open('lp/coreZ.cpp').read()
+rp("else if(!outer&&!quitF){ vfB[fk]=b; vs.fail++; } return r; }",'''else if(!outer&&!quitF){ vfB[fk]=b; vs.fail++; } if((LOGF&32)&&nestd<=1&&now()-t0>2.5){ fprintf(stderr,"못품새자리 %d 층 %d 금지 %d 한도 %.1f 걸림 %.1f 답 %s 산묶음 %d :",y,nestd,ban,b,now()-t0,r<0?(outer?"밖":"?"):boxes[r].res?"W":"L",liveB()); for(auto&a:vstk) fprintf(stderr," %d",a[0]); fprintf(stderr,"\\n"); } return r; }''')
+open('lp/coreZ.cpp','w').write(s); print('ok39')
+s=open('lp/coreZ.cpp').read()
+# 30. 장부를 아주 길게 잡고, 모두가 읽은 앞부분은 메모리에서 지운다
+rp("struct SmpL{ volatile u64 head; u64 pad[7]; };","struct SmpL{ volatile u64 head; volatile u64 cur[16]; volatile u64 freed; volatile int nk; u64 pad[494]; };")
+rp("const u64 SMcap=(2ull<<30)/4;","const u64 SMcap=(48ull<<30)/4;")
+s=s.replace("SMcap*4+64","SMcap*4+4096"); rp("SMd=(u32*)(m+64);","SMd=(u32*)(m+4096);")
+rp("void smpImport(){ while(","void smpFree(){ SMh->cur[smMe]=smCur; int nk=SMh->nk; if(!nk) return; u64 m=~0ull; for(int k=0;k<nk;k++) { u64 c_=SMh->cur[k]; if(c_<m) m=c_; } u64 a=SMh->freed,b=(m*4)&~((1ull<<20)-1); if(b>a+(16ull<<20)&&__sync_bool_compare_and_swap((u64*)&SMh->freed,a,b)) madvise((char*)SMd+a,b-a,MADV_REMOVE); }\nvoid smpImport(){ if((smTick&1023)==0) smpFree(); while(")
+rp("if(SMP) smpOpen();","if(SMP){ smpOpen(); if(SMh) SMh->nk=K; }")
+rp("if(pool.own()>max<size_t>(hardMin,lastHard*2)) hardGC(); }","if(pool.own()>max<size_t>(hardMin,lastHard*HGR)) hardGC(); }",2)
+rp("vector<WL> HLB[2]; vector<int> HOLD;","double HGR=1.5; vector<WL> HLB[2]; vector<int> HOLD;")
+rp('else if(s=="SLC") SLC=x;','else if(s=="SLC") SLC=x; else if(s=="HGR") HGR=x;')
+rp("if((LOGF&32)&&nestd<=1&&now()-t0>2.5)","if((LOGF&32)&&nestd<=0&&now()-t0>1)")
+open('lp/coreZ.cpp','w').write(s); print('ok40')

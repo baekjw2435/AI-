@@ -1,0 +1,2 @@
+# prof.sh 풀이기이름 횟수 : 돌고 있는 풀이기의 시간 표본(gdb)
+P=$(ps -eo pid,pcpu,args | grep "[${1:0:1}]${1:1}" | awk '$2>50{print $1}' | head -${3:-2} | tail -1); for i in $(seq 1 $2); do timeout 10 gdb -p $P -batch -ex bt 2>/dev/null | grep "^#" | awk '{for(i=1;i<=NF;i++) if($i=="in"){print $(i+1); next}; print $2}' | sed 's/(.*//' | awk '!s[$0]++' | tr '\n' ' '; echo; done | sed 's/verifyX.*//' | sort | uniq -c | sort -rn | cut -c1-160 | head -${N:-16}
