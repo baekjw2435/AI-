@@ -478,3 +478,6 @@ rp("if(b>=lim) return -1; } }\nint territory(","if(b0*0.2>=lim) return -1; } }\n
 rp("int c=down(g,0,-1); if(c>=0&&boxes[c].res==0){ vs.made++; nhW++; return solvedW(y,g,c); }","double sv_=vend; if(EXPN>0&&EXW>0) vend=min(vend,now()+EXW); int c=down(g,0,-1); vend=sv_; if(c>=0&&boxes[c].res==0){ vs.made++; nhW++; return solvedW(y,g,c); } if(EXPN>0&&EXW>0&&c<0&&now()<vend&&!quitF){ int b=expandY(y,-1,g); return b; }")
 rp('else if(s=="SLC") SLC=x;','else if(s=="SLC") SLC=x; else if(s=="EXW") EXW=x; else if(s=="EXH") EXH=x;')
 open('lp/coreZ.cpp','w').write(s); print('ok43')
+s=open('lp/coreZ.cpp').read()
+rp('else if(s=="SLC") SLC=x;','else if(s=="SLC") SLC=x; else if(s=="CKS") CKS=x;')
+open('lp/coreZ.cpp','w').write(s); print('ok44')
