@@ -1,6 +1,11 @@
-import sys,time,itertools; sys.path[:0]=['.','lp']; from hub6 import *
-C=Climb('./core','LIVE 200000',tt=8); C.vb=0; G=['꾼둑','둑슨','슨몽','둑지꽝','꽝쇄','꾼둑꾼둑']; S=sys.argv[1]; t=float(sys.argv[2]); X='긍휼 휼방지쟁 쟁볕 볕뉘 뉘우춤 춤꾼'.split(); base=[w for w in FW if w[1:]!=S]+G
-def q(u,k): 
-    r=C.ask(base+u+(['꽝꽝'] if k else []),'쇄',t); return r+(' '+' '.join(w for w in [] ) if r!='?' else '')
-print(S,'모두 쓰임',q(X,0),q(X,1)); 
-for w in X: print('  하나만 쓰임',w,q([w],0),q([w],1),'| 하나만 뺌',q([x for x in X if x!=w],0),q([x for x in X if x!=w],1),flush=True)
+"""ctx.py 이름 : 남은 자리 가운데 '아래가 다 풀린 우리@꽝'의 수순을 적는다 (lp/이름.ctx, 한 줄이 한 자리: 묶음 대표 단어 쉼표)"""
+import sys,pickle,os; sys.path[:0]=['.','lp','cross']; import eng,base
+class P0:
+    def __init__(s,*a,**k): s.stdin=s; s.stdout=s
+    def write(s,x): pass
+    def flush(s): pass
+    def readline(s): return ''
+eng.subprocess.Popen=P0; e=eng.Eng([],'x',secs=1,tt=6,opts=''); a=sys.argv[1]; bn=os.environ['BASE']; B,root,par=base.load(f'lp/{bn}.ck'); S=pickle.load(open(f'lp/{a}.state','rb')); OK=S['ok']
+L=[x for x in S['live'] if x not in OK and B[x][1]==1 and e.S[B[x][0]]=='꽝']; L.sort(key=lambda x:len(base.path(par,x)))
+open(f'lp/{a}.ctx','w').write('\n'.join(','.join(e.g[g][0] for g in base.path(par,x)) for x in L)+'\n')
+for i,x in enumerate(L): print(i,S['tr'].get(x,0),' '.join(e.g[g][0] for g in base.path(par,x))[:190])
