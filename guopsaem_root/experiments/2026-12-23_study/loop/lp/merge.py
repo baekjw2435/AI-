@@ -2,6 +2,7 @@
 import sys,struct,os
 out=sys.argv[1]; H={}; rec=[]; roots=set()
 for b in sys.argv[2:]:
+    if not os.path.exists(f'lp/{b}.ck'): continue
     d=open(f'lp/{b}.ck','rb').read(); m=struct.unpack_from('<i',d,0)[0]; R=struct.unpack_from(f'<{2*m}i',d,4)[1::2]; p=4+8*m; n=struct.unpack_from('<i',d,p)[0]; p+=4; mp={}
     for _ in range(n):
         x,y,r,k=struct.unpack_from('<4i',d,p); key=d[p+4:p+16+4*k]; p+=16+4*k; q=struct.unpack_from('<i',d,p)[0]; p+=4; K=struct.unpack_from(f'<{2*q}i',d,p); p+=8*q

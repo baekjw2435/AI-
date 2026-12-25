@@ -1,0 +1,4 @@
+# clr.sh 이름 살릴글자들 바퀴 초 "상자" [일꾼 4] : 묶음 하나를 일꾼 여럿으로 푼다. 뿌리가 덮이면 멈춘다
+cd /tmp/claude-0/s/277957607726/scratchpad/indep/me; a=$1; w=${6:-4}; export CLS=$2 BLK=$(python3 lp/cls.py $2); s0=$(cat lp/$a.n 2>/dev/null || echo 1)
+for r in $(seq $s0 $((s0+$3-1))); do cur=$(cat lp/$a.cur 2>/dev/null); L=""; for i in $(seq 0 $((w-1))); do rm -f lp/${a}w$i.ck lp/${a}w$i.res; python3 lp/bv.py w $a $i/$w $4 $cur${cur:+,}$5 > lp/${a}w$i.txt 2>&1 & done; wait; cat lp/${a}w[0-9].txt >> lp/$a.hist; for i in $(seq 0 $((w-1))); do L="$L ${a}w$i"; done
+python3 lp/merge.py ${a}M$r $L >> lp/$a.hist 2>&1 && python3 lp/bv.py m $a $w >> lp/$a.hist 2>&1 && echo ${a}M$r > lp/$a.cur && [ -n "$cur" ] && rm -f /tmp/claude-0/s/277957607726/scratchpad/indep/me/lp/$cur.ck; echo $((r+1)) > lp/$a.n; [ -e lp/$a.done ] && break; [ -e lp/$a.stop ] && break; done; echo 끝 >> lp/$a.hist

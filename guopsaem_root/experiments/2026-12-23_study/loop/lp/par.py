@@ -1,30 +1,30 @@
-"""par.py 이름 일꾼수 증명(이름만) 초 새증명서 바탕 : 한 자리(환경 QY=글자, QU=쓴단어,.. QB=막은단어,..)를 일꾼 여럿이 상자를 나누며 함께 푼다. LIB=묶음, SAVE=푼 상자를 저장할 묶음이름(못 풀어도 저장), EXEP=coreP12i"""
-import sys,signal,selectors
-s=open('lp/climb14.py').read(); s=s[:s.index("if __name__=='__main__':")]; exec(s)
-y=ev('QY'); U=[w for w in (ev('QB','')+','+ev('QU','')).split(',') if w and w not in inb]; bad=[w for w in U if w not in gi]; ids=[gi[w] for w in U if w in gi]
-EXT=Proof(); EXT.Y=[]; EXT.R=[]; EXT.CS=[]; EXT.KD=[]; OFF=0; seed(); NL0=len(Lib.Y); C=Cores(EXT,[]); lean(EXT) if NL0 else None; P(y,'쓴 단어',len(U),'판에 없는 단어',bad,'실은 상자',NL0); t1=time.time(); sl=selectors.DefaultSelector()
-def exported():
-    t=[]
-    for j in range(N):
-        a=np.memmap(f'/dev/shm/{nm}.{j}',dtype=np.uint32,mode='r'); t.append((int(a[0])|int(a[1])<<32)>>18)
-    return t
-def save(o):
-    rt=[]
-    for j in range(N):
-        a=np.memmap(f'/dev/shm/{nm}.{j}',dtype=np.uint32,mode='r'); e=int(a[0])|int(a[1])<<32; a=a[16:16+e]; i=0
-        while i<e: rt.append((j,int(a[i]))); i+=3+int(a[i+2])
-    n0=len(Lib.Y); a=Lib.put(dump(EXT,rt,True,True)[0],True); n=tailsave(n0,o); P('묶음 저장',o,'내보낸 것',len(rt),'새 상자',a,'저장',n)
-for j,e in enumerate(C.E): e.p.stdin.write(f'-2 {T}\n{B.ix[y]} {len(ids)} {" ".join(map(str,ids))}\n'); e.p.stdin.flush(); sl.register(e.p.stdout,selectors.EVENT_READ,j)
-x=('?',None,None); left=N; tl=time.time()
-while left:
-    for k,_ in sl.select(5):
-        l=k.fileobj.readline(); sl.unregister(k.fileobj); left-=1; P('답',k.data,l[:1],f'{time.time()-t1:.1f}초',l.split(' boxes ')[1][:60].strip() if ' boxes ' in l else l[:80])
-        if l[:1] in ('W','L') and x[0]=='?': x=(l[0],k.data,int(l.split(' id ',1)[1].split(' ',1)[0]))
-        if x[0]!='?': break
-    if x[0]!='?': break
-    if time.time()-tl>60: tl=time.time(); P('나눈 상자(MB)',exported(),'메모리',[round(int(open(f'/proc/{e.p.pid}/statm').read().split()[1])*4/1e6,1) for e in C.E])
-for k in list(sl.get_map().values()): C.E[k.data].p.send_signal(signal.SIGUSR1); k.fileobj.readline()
-if x[0]!='?':
-    pf=build(dump(EXT,(x[1],x[2])),y,U,x[0],True); p=write(pf,out); P(y,x[0],'상자',len(pf.Y),'막은',pf.nblk,p.communicate()[0].strip())
-if ev('SAVE'): save(ev('SAVE'))
-C.stop(); P('끝')
+"""par.py 바탕 살릴것 초 일꾼 상자,.. "길" [길..] : 여러 자리(길의 마지막 단어 끝 글자를 받은 자리)를 일꾼 여럿이 나눠 푼다. 길 뒤에 '*'를 붙이면 그 자리의 모든 수를 펼친다"""
+import sys,struct,os,time,subprocess,threading,collections; sys.path[:0]=['.','lp','cross']; import eng; from naive import acc
+bn,CL,sec,NW,bx=sys.argv[1:6]; sec=float(sec); NW=int(NW); bxs=[b for b in bx.split(',') if b]; CL=[c for c in CL.split(',') if c]; P=subprocess.Popen; mu=threading.Lock()
+opt="SEMI 0;LIVE 60000;"+open('lp/Zopt').read().strip().replace('SMP 1','SMP 0').replace('RACE 4','RACE 1').replace('S0 200','S0 0')+";EXPN 0;EXW 0;"+os.environ.get('OP','')
+st=[l.split()[1:] for l in open(f'lp/{bn}.st')]; W=[g.split('/') for i in open(f'lp/{bn}.ck.rest').read().split() for g in st[int(i)-1]]; blk=[g[0] for g in W if not any((len(c)==1 and g[0][-1]==c) or c in g for c in CL)]
+def engine(k):
+    with mu: eng.subprocess.Popen=lambda *a,**kw:P(*a,**dict(kw,stderr=subprocess.DEVNULL)); e=eng.Eng([],os.environ.get('EXE','./lp/coreZ48c'),secs=100000,tt=6,opts=opt); eng.subprocess.Popen=P
+    al={e.gi[g[0]] for g in W}
+    for b in [bn]+bxs: al|={e.gi[w.split('/')[0]] for l in open(f'lp/{b}.all') for w in l.split()}
+    x=sorted(al); e.p.stdin.write(f"-63 {len(x)} {' '.join(map(str,x))}\n")
+    for b in bxs:
+        hb=open(f'lp/{b}.ck','rb').read(); m=struct.unpack('<i',hb[:4])[0]; rt=hb[4:12]; t=f'lp/par{os.getpid()}_{k}.bx'; open(t,'wb').write(struct.pack('<i',2)+rt+rt+hb[4+8*m:]); del hb; e.p.stdin.write(f"-61 {t}\n"); e.p.stdin.flush(); e.p.stdout.readline(); os.remove(t)
+    return e
+E=[engine(k) for k in range(NW)]; e=E[0]; G=e.g; pre=[e.gi[w] for w in os.environ.get('PRE','꾼둑,둑슨,슨몽,몽생미셸,셸락').split(',')]+[e.gi[w] for w in blk for _ in G[e.gi[w]]]; J=[]
+for p in sys.argv[6:]:
+    star=p.endswith('*'); ph=p.rstrip('*').split(); 
+    if star:
+        c=collections.Counter(pre+[e.gi[w] for w in ph]); y=ph[-1][-1]; J+=[ph+[ws[0]] for g,ws in enumerate(G) if y in acc[ws[0]] and c[g]<len(ws)]
+    else: J.append(ph)
+J0=list(J); R={}; sv=os.environ.get('SV'); good=collections.defaultdict(list)
+def run(k):
+    e=E[k]
+    while True:
+        with mu:
+            if not J: break
+            ph=J.pop(0)
+        t=time.time(); pp=pre+[e.gi[w] for w in ph]; e.p.stdin.write(f"-60 {e.ix[ph[-1][-1]]} {len(pp)} {' '.join(map(str,pp))} 0 {sec} 20000\n"); e.p.stdin.flush(); a=e.p.stdout.readline().split(); R[tuple(ph)]=(a[0],time.time()-t); a[0] in 'WL' and good[k].append(a[2]); print(a[0],f'{time.time()-t:.1f}',' '.join(ph)[-120:],flush=True)
+    if sv and good[k]: e.p.stdin.write(f"-64 lp/{sv}_{k}.ck {len(good[k])} {' '.join(good[k])}\n"); e.p.stdin.flush(); e.p.stdout.readline(); open(f'lp/{sv}_{k}.all','w').write('\n'.join(sorted({w for b in [bn]+bxs for l in open(f'lp/{b}.all') for w in l.split()})))
+    e.p.kill()
+T=[threading.Thread(target=run,args=(k,)) for k in range(NW)]; [t.start() for t in T]; [t.join() for t in T]
