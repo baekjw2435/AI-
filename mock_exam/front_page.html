@@ -63,6 +63,9 @@ u{text-underline-offset:.22em;text-decoration-thickness:.06em}
 .cond.eq{text-align:center}
 .beads{display:grid;grid-template-columns:repeat(6,2.1em);justify-content:center;gap:.5em .8em;margin:calc(var(--u)*.4) 0 calc(var(--u)*1.4)}
 .beads span{display:grid;place-items:center;width:2.1em;height:2.1em;border:calc(var(--u)*.12) solid #111;border-radius:50%;line-height:1;letter-spacing:0}
+.cnt{width:100%;margin:0 0 calc(var(--u)*1.4);border-collapse:collapse;table-layout:fixed;font-size:.8em;line-height:1.55;letter-spacing:0;text-align:center}
+.cnt th,.cnt td{border:calc(var(--u)*.08) solid #111;padding:0;font-weight:400}
+.cnt tr:first-child th:first-child{width:3.6em;white-space:nowrap}
 .box.wl{display:grid;grid-template-columns:auto 1fr;column-gap:1em;text-align:left}
 .sok{display:grid;grid-template-columns:repeat(8,2.3em);justify-content:center;margin:calc(var(--u)*1.2) 0 0;padding:.5em 0;width:calc(2.3em*8 + 1em);margin-inline:auto;border:calc(var(--u)*.12) solid #111;border-radius:.6em}
 .sok span{display:grid;place-items:center;height:1.6em;font-size:1.4em;line-height:1;letter-spacing:0}
@@ -74,7 +77,7 @@ u{text-underline-offset:.22em;text-decoration-thickness:.06em}
 .box.dlg{text-align:left}
 .box.dlg p{margin:0;padding-left:1.6em;text-indent:-1.6em}
 .foot{display:flex;justify-content:center;padding-top:calc(var(--u)*2.4)}
-.frac{position:relative;width:calc(var(--u)*8);height:calc(var(--u)*4);border:calc(var(--u)*.12) solid #111;font:400 calc(var(--u)*1.9)/1 "Tinos",serif;letter-spacing:0;background:linear-gradient(to top right,transparent calc(50% - .7px),#111 calc(50% - .7px),#111 calc(50% + .7px),transparent calc(50% + .7px))}
+.frac{position:relative;width:calc(var(--u)*8);height:calc(var(--u)*4);border:calc(var(--u)*.12) solid #111;font:400 calc(var(--u)*1.9)/1 "Tinos",serif;letter-spacing:0;background:linear-gradient(to bottom right,transparent calc(50% - .7px),#111 calc(50% - .7px),#111 calc(50% + .7px),transparent calc(50% + .7px))}
 .frac i{position:absolute;left:calc(var(--u)*.9);top:calc(var(--u)*.4);font-style:normal}
 .frac b{position:absolute;right:calc(var(--u)*.9);bottom:calc(var(--u)*.4);font-weight:400}
 
@@ -135,7 +138,7 @@ u{text-underline-offset:.22em;text-decoration-thickness:.06em}
           </section>
         </div>
       </div>
-      <div class="foot"><span class="frac"><i>1</i><b>9</b></span></div>
+      <div class="foot"><span class="frac"><i>1</i><b>10</b></span></div>
     </article>
   </div>
 
@@ -176,7 +179,7 @@ u{text-underline-offset:.22em;text-decoration-thickness:.06em}
           </section>
         </div>
       </div>
-      <div class="foot"><span class="frac"><i>2</i><b>9</b></span></div>
+      <div class="foot"><span class="frac"><i>2</i><b>10</b></span></div>
     </article>
   </div>
 
@@ -219,7 +222,7 @@ u{text-underline-offset:.22em;text-decoration-thickness:.06em}
           </section>
         </div>
       </div>
-      <div class="foot"><span class="frac"><i>3</i><b>9</b></span></div>
+      <div class="foot"><span class="frac"><i>3</i><b>10</b></span></div>
     </article>
   </div>
 
@@ -257,7 +260,7 @@ u{text-underline-offset:.22em;text-decoration-thickness:.06em}
           </section>
         </div>
       </div>
-      <div class="foot"><span class="frac"><i>4</i><b>9</b></span></div>
+      <div class="foot"><span class="frac"><i>4</i><b>10</b></span></div>
     </article>
   </div>
 
@@ -309,7 +312,7 @@ u{text-underline-offset:.22em;text-decoration-thickness:.06em}
           </section>
         </div>
       </div>
-      <div class="foot"><span class="frac"><i>5</i><b>9</b></span></div>
+      <div class="foot"><span class="frac"><i>5</i><b>10</b></span></div>
     </article>
   </div>
 
@@ -356,7 +359,7 @@ u{text-underline-offset:.22em;text-decoration-thickness:.06em}
           </section>
         </div>
       </div>
-      <div class="foot"><span class="frac"><i>6</i><b>9</b></span></div>
+      <div class="foot"><span class="frac"><i>6</i><b>10</b></span></div>
     </article>
   </div>
 
@@ -381,9 +384,17 @@ u{text-underline-offset:.22em;text-decoration-thickness:.06em}
             <ol class="ch r5"><li data-n="①">312</li><li data-n="②">321</li><li data-n="③">329</li><li data-n="④">378</li><li data-n="⑤">387</li></ol>
           </section>
         </div>
-        <div class="col one"></div>
+        <div class="col one">
+          <section class="q">
+            <p class="stem"><span class="no">22.</span>채린쿵따룰의 루트 단어(돌림단어 제외) 중 첫 글자와 끝 글자가 모두 '기, 니, 디, 리, 미, 비, 시, 이, 지, 치, 키, 티, 피, 히' 가운데 하나인 단어는 305개이고, 그 개수는 다음 표와 같다. <span class="pt">(빈칸은 0개)</span></p>
+            <table class="cnt"><tr><th>첫＼끝</th><th>기</th><th>니</th><th>디</th><th>리</th><th>미</th><th>비</th><th>시</th><th>이</th><th>지</th><th>치</th><th>키</th><th>티</th><th>피</th><th>히</th></tr><tr><th>기</th><td>1</td><td></td><td></td><td>6</td><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td><td></td><td></td><td></td></tr><tr><th>니</th><td>1</td><td></td><td></td><td></td><td>1</td><td></td><td></td><td></td><td>1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>디</th><td>2</td><td></td><td>1</td><td></td><td>2</td><td></td><td></td><td>9</td><td>1</td><td>2</td><td></td><td>1</td><td>2</td><td></td></tr><tr><th>리</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>미</th><td>16</td><td></td><td></td><td>13</td><td></td><td></td><td></td><td>4</td><td></td><td>4</td><td></td><td></td><td></td><td></td></tr><tr><th>비</th><td>13</td><td>3</td><td>3</td><td>16</td><td>9</td><td>1</td><td></td><td>10</td><td>3</td><td>2</td><td></td><td></td><td></td><td></td></tr><tr><th>시</th><td>19</td><td>1</td><td>2</td><td>9</td><td>3</td><td>4</td><td></td><td></td><td>8</td><td>7</td><td></td><td></td><td></td><td></td></tr><tr><th>이</th><td>18</td><td>1</td><td></td><td>8</td><td></td><td></td><td>4</td><td></td><td>3</td><td>4</td><td></td><td></td><td></td><td></td></tr><tr><th>지</th><td>11</td><td></td><td></td><td>12</td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>치</th><td></td><td></td><td></td><td>1</td><td></td><td></td><td></td><td></td><td>2</td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>키</th><td></td><td></td><td></td><td>4</td><td></td><td></td><td>1</td><td>2</td><td></td><td>1</td><td></td><td>2</td><td></td><td></td></tr><tr><th>티</th><td></td><td></td><td></td><td>2</td><td></td><td>3</td><td>2</td><td>3</td><td>2</td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>피</th><td>10</td><td>1</td><td></td><td>7</td><td>3</td><td>1</td><td>2</td><td>4</td><td>6</td><td>1</td><td></td><td>1</td><td>1</td><td></td></tr><tr><th>히</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+            <p class="cond">이 305개의 단어만으로 갑과 을이 끝말잇기를 한다. 갑이 먼저 아무 단어나 하나 내고, 그다음부터는 을부터 번갈아 가며 앞 단어의 끝 글자나 그 글자에 두음법칙을 적용한 글자로 시작하는 단어를 낸다. (리→이, 니→이는 되지만 이→리, 이→니는 안 된다.) 한 번 나온 단어는 다시 쓸 수 없고, 낼 단어가 없는 사람이 진다. 첫 단어로 내면 을이 어떻게 이어도 갑이 반드시 이길 수 있는 단어를 필승 단어라 하자.</p>
+            <p class="cond">305개의 단어 중 필승 단어의 개수를 <i>p</i>라 하고, '기흉기' 한 단어만 뺀 나머지 304개의 단어로 게임을 할 때 필승 단어의 개수를 <i>q</i>라 하자. <span class="pt"><i>q</i> − <i>p</i></span>의 값은? <span class="pt">[4점]</span></p>
+            <ol class="ch r5"><li data-n="①">0</li><li data-n="②">65</li><li data-n="③">67</li><li data-n="④">68</li><li data-n="⑤">69</li></ol>
+          </section>
+        </div>
       </div>
-      <div class="foot"><span class="frac"><i>7</i><b>9</b></span></div>
+      <div class="foot"><span class="frac"><i>7</i><b>10</b></span></div>
     </article>
   </div>
 
@@ -418,7 +429,7 @@ u{text-underline-offset:.22em;text-decoration-thickness:.06em}
           </section>
         </div>
       </div>
-      <div class="foot"><span class="frac"><i>8</i><b>9</b></span></div>
+      <div class="foot"><span class="frac"><i>8</i><b>10</b></span></div>
     </article>
   </div>
 
@@ -450,7 +461,32 @@ u{text-underline-offset:.22em;text-decoration-thickness:.06em}
           </section>
         </div>
       </div>
-      <div class="foot"><span class="frac"><i>9</i><b>9</b></span></div>
+      <div class="foot"><span class="frac"><i>9</i><b>10</b></span></div>
+    </article>
+  </div>
+
+  <div class="page">
+    <article class="sheet">
+      <header class="head2">
+        <span class="pno">10</span>
+        <h2>끝말잇기 영역</h2>
+        <span></span>
+      </header>
+      <div class="cols">
+        <div class="col one">
+          <section class="q">
+            <p class="stem"><span class="no">30.</span>끄투코리아 노인정 매너의 루트 단어(돌림단어 제외) 중 첫 글자와 끝 글자의 받침이 모두 'ㄱ'인 단어는 443개이다. 이 443개의 단어만으로 두 사람이 끝말잇기를 한다.</p>
+            <div class="box prf">
+              <p class="li">• 먼저 하는 사람은 제시 글자로 시작하는 단어를 내고, 그다음부터는 번갈아 가며 앞 단어의 끝 글자로 시작하는 단어를 낸다.</p>
+              <p class="li">• 제시 글자나 끝 글자에 두음법칙을 적용한 글자로 시작해도 된다. <span class="pt">(락→낙은</span> 되지만 <span class="pt">낙→락은</span> 안 된다.)</p>
+              <p class="li">• 한 번 나온 단어는 다시 쓸 수 없고, 낼 단어가 없는 사람이 진다.</p>
+            </div>
+            <p class="cond">두 사람이 모두 최선을 다할 때, 443개 중 그 단어 하나만 빼고 게임을 하면 이기는 사람이 바뀌는 단어를 '급소'라 하자. 제시 글자가 '벽'일 때 급소의 개수를 <i>m</i>, '축'일 때 급소의 개수를 <i>n</i>이라 할 때, <i>mn</i>의 값을 구하시오. <span class="pt">[4점]</span></p>
+          </section>
+        </div>
+        <div class="col one"></div>
+      </div>
+      <div class="foot"><span class="frac"><i>10</i><b>10</b></span></div>
     </article>
   </div>
 </div>
