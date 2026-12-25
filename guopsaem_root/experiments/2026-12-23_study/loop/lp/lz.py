@@ -1,7 +1,16 @@
-"""꽝에서의 선택권(보조정리 Z)을 막는 글자: 꿍 또 멩 푼 학 이 a0판(꽝꽝 남음, 꽝을 받으면 이김)에서 닫힘만으로 승인가"""
-import sys; sys.path[:0]=['lp','cross']; from skel import *
-base=['꾼둑','둑슨','슨몽','둑지꽝','꽝쇄','춤알못','못둑']
-for S in ('벚','사포구름','역첩','회객',None):
-    us=set(base)|{w for w in FW if S is None or w[1:]!=S}; v,ex=clo2(us,{'꽝':'W'}); print('남은 첫 단어',S,'| 꽝 말고:',' '.join(x+(v.get(x) or '?') for x in '꿍또멩푼학'),'면',v.get('면'))
-    if S=='벚':
-        for x in '꿍또멩푼학': print('   ',x,'출구',' '.join(w+('='+v[w[-1]] if w[-1] in v else '') for w in ex[x] if v.get(w[-1])!='W')[:230],'| 들어옴',len([w for w in W if w[-1]==x and w not in us]),[w for w in W if w[-1]==x][:8])
+"""lz.py 이름 글자 "쓴단어" "짐작글자들" 초 한도 [옵션;..] : 두 층 풀이기(coreZ)로 온전한 판의 자리를 푼다. 둑은 둑슨이 남은 동안만 짐작한다"""
+import sys,time,os; sys.path.insert(0,'lp'); import eng
+nm,y,U,OMG,sec,pln=sys.argv[1:7]; opt=sys.argv[7] if len(sys.argv)>7 else ''; U=[w for w in U.split(',') if w]
+err=open(f'lp/{nm}.err','w'); P=eng.subprocess.Popen
+def po(*a,**k): k['stderr']=err; return P(*a,**k)
+eng.subprocess.Popen=po
+e=eng.Eng([],os.environ.get('CZ','./lp/coreZ'),secs=float(sec),tt=6,opts='SEMI 0;LIVE 60000'+(';'+opt if opt else ''))
+for c in OMG:
+    if c in e.ix: e.p.stdin.write(f"-21 {e.ix[c]} {e.gi['둑슨'] if c=='둑' else -1}\n")
+if y in e.val: print('바로',e.val[y]); sys.exit()
+u=[e.gi[w] for w in U if w in e.gi]; print('글자',len(e.S),'묶음',len(e.g),'판 밖 쓴단어',[w for w in U if w not in e.gi][:9],flush=True)
+e.p.stdin.write(f"-50 {e.ix[y]} {len(u)} {' '.join(map(str,u))} {sec} {pln}\n"); e.p.stdin.flush(); print(nm,y,e.p.stdout.readline().strip(),flush=True)
+if os.environ.get('DUMP'):
+    e.p.stdin.write(f"-52 lp/{nm}.box\n"); e.p.stdin.flush(); print(e.p.stdout.readline().strip()); inv={}
+    for w,g in e.gi.items(): inv.setdefault(g,[]).append(w)
+    import pickle; pickle.dump((list(e.S),e.g,inv),open(f'lp/{nm}.meta','wb'))
