@@ -1,13 +1,14 @@
-#!/bin/bash
-# chain.sh 앞계산 나온증명서 새이름 다음계산 다음단어 다음증명서 묶음들 : 앞 계산이 끝나 되살림이 나오면 두 검사기로 확인하고, 둘 다 통과할 때만 다음 단어를 건다
-A=$1 X=$2 N=$3 B=$4 W=$5 Y=$6 L=$7
-while pgrep -f "lp/climb17.py $A " >/dev/null; do sleep 2; done; sleep 2
-[ -s lp/$X.cert.xz ] || { echo "되살림 없음"; exit 1; }
-../r5_chk/vchk3 dict.txt lp/$X.grp lp/$X.syl <(xz -dc lp/$X.cert.xz) < lp/$X.q | tail -n 1 > lp/$N.chk1 & 
-xz -dc lp/$X.cert.xz | ../../audit/a2/ax_main dict.txt lp/$X.syl lp/$X.grp lp/$X.q | grep QUERY > lp/$N.chk2 & wait
-cat lp/$N.chk1 lp/$N.chk2
-grep -q "ALL PROVED" lp/$N.chk1 && ! grep -q "NOT ALL" lp/$N.chk1 && grep -q "QUERY PROVED" lp/$N.chk2 || { echo "검사 안 됨"; exit 1; }
-for e in cert.xz grp syl q; do ln -f lp/$X.$e lp/$N.$e; done
-echo "검사 통과 → $N"; [ -s lp/$A.lib.xz ] && L=$L,$A
-SWEEP=1 WORD=$W LIB=$L REM=1.5 setsid nohup python3 lp/climb17.py $B 4 $N 14000 $Y lp/root17.txt > lp/$B.log 2>&1 &
-sleep 5; setsid lp/cg15.sh $B 13300 > lp/$B.cg 2>&1 & echo "시작 $B $W"
+# chain.sh 이름 시작바탕 글자 "무리1 무리2 .." 일꾼 바퀴 초 "더 빌릴 상자" : 바탕 증명에서 무리를 하나씩 되살린다(자리 단위). 풀리면 그 증명이 다음 바탕. PRE 필요. lp/이름.cstop 이 있으면 멈춤
+M=/tmp/claude-0/s/277957607726/scratchpad/indep/me; cd $M; n=$1; b=$2; y=$3; q="$4"; w=$5; R=$6; T=$7; bx=$8; k=$(cat lp/$n.k 2>/dev/null || echo 0); lg=lp/$n.clog; say(){ echo "$(TZ=Asia/Seoul date +%T) $*" >> $lg; }; say "시작 바탕 $b 무리: $q"
+for pass in 1 2 3; do fail=""; for c in $q; do [ -e lp/$n.cstop ] && { say 멈춤; exit; }; k=$((k+1)); echo $k > lp/$n.k; a=${n}x$k; rm -f lp/$a.state lp/$a.cur lp/$a.n lp/$a.hist lp/$a.done; export BASE=$b; t0=$(date +%s)
+rm -f lp/$a.w1; RDY= bash lp/fr.sh $a $c 1 $T $b${bx:+,$bx} $w; [ -e lp/$a.done ] || RDY=1 bash lp/fr.sh $a $c $((R*pass)) $T $b${bx:+,$bx} $w
+last=$(grep 덮임 lp/$a.hist | tail -1 | cut -c1-140); cur=$(cat lp/$a.cur 2>/dev/null)
+if [ -e lp/$a.done ]; then nb=${n}b$k; BLK=$(python3 lp/cls.py $c) python3 lp/hd2.py $nb $y "" 60 $cur "S0 0" > lp/$nb.o 2>&1; if [ -s lp/$nb.ck ]; then python3 - $nb $c <<'P'
+import os,sys,subprocess
+L='lp/'; nb,c=sys.argv[1:]; r=subprocess.run(['python3','lp/cls.py',c],capture_output=True,text=True).stdout.strip().split(','); bn=os.environ['BASE']; fam={g.split('/')[0]:g for l in open(L+bn+'.st') for g in l.split()[1:]}; r=[w for w in r if w]
+open(L+nb+'.st','w').write('\n'.join(f'{i+1} {fam[w]}' for i,w in enumerate(r))+'\n'); open(L+nb+'.ck.rest','w').write('\n'.join(str(i+1) for i in range(len(r)))+'\n')
+P
+say "★ 무리 $c 되살림 $(( $(date +%s)-t0 ))초 → $nb $(cut -c1-90 lp/$nb.o | tr '\n' ' ') | $last"; b=$nb; else say "무리 $c 뿌리 덮였는데 옮기기 실패 $(cat lp/$nb.o | cut -c1-200)"; fail="$fail $c"; fi
+else say "무리 $c 못 끝냄 $(( $(date +%s)-t0 ))초 | $last"; fail="$fail $c"; fi
+for i in 0 1 2 3; do rm -f $M/lp/${a}w$i.ck; done; [ -n "$cur" ] && rm -f $M/lp/$cur.ck
+done; q="$fail"; [ -z "$(echo $q)" ] && break; say "바퀴 $pass 끝, 남은 무리:$q"; done; say "끝 바탕 $b 남은 무리:$q"
