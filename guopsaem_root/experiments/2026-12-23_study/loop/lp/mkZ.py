@@ -490,3 +490,36 @@ rp("double t1=-1; int win=-1; while(true){ usleep(20000);","size_t kb0=boxes.siz
 rp("if(win<0){ if(SMP) smpStop(); return -1; }","if(win<0){ if(KF&&SMP&&SMh&&smCur!=~0ull){ Mode m(1); smpImport(); } smMe=-1; if(SMP) smpStop(); if(KF){ xkAdd(kb0,boxes.size()); fprintf(stderr,\"## 실패에서 지킨 상자 %zu 모두 %zu\\n\",boxes.size()-kb0,xkq.size()); } return -1; }")
 rp('else if(s=="SLC") SLC=x;','else if(s=="SLC") SLC=x; else if(s=="KF") KF=x;')
 open('lp/coreZ.cpp','w').write(s); print('ok45')
+s=open('lp/coreZ.cpp').read()
+# 46. -64 파일 수 상자번호.. : 여러 뿌리의 증명을 한 파일로 적는다(수리한 자리 모으기)
+rp("    if(q==-61){","    if(q==-64){ char fn[512]; int k; if(scanf(\"%511s %d\",fn,&k)!=2) return 1; vector<array<int,2>> R; for(int i=0;i<k;i++){ int x=rd(); R.push_back({i,x}); } dagOutM(R,0,fn); printf(\"D %d\\n\",k); fflush(stdout); continue; }\n    if(q==-61){")
+open('lp/coreZ.cpp','w').write(s); print('ok46')
+s=open('lp/coreZ.cpp').read()
+# 47. 빌린 상자 지키기(이어 하기에서 바로 지워지던 잘못) + 옛 증명 따라가기(REP): 옛 증명을 그대로 걸으며 깨진 자리만 새로 푼다
+rp("vector<array<int,2>> R; bool ok=dagInM(0,fn,R); RSM=-1;","vector<array<int,2>> R; size_t bb0=boxes.size(); bool ok=dagInM(0,fn,R); RSM=-1; if(ok&&R.size()>1){ xk.resize(boxes.size(),0); for(size_t i=bb0;i<boxes.size();i++) xk[i]=1; }")
+rp("int q; while(","double REP=0,REP1=0.3,REP2=3,REPV=2; int q; while(") if "int q; while(" in s else None
+rp("auto rep=[&](int i,int b,size_t rest){","""struct Rp{ int x; vector<int> p; }; vector<Rp> rpS; vector<int> rpP; unordered_map<int,int> rpB; double rpEnd=0; u64 rpV=0,rpL=0,rpF=0; auto leaf=[&](int yy,double t){ int o=y; y=yy; int b=run(t); y=o; rpL++; return b; };
+      function<int(int,int&)> replay=[&](int x,int&lv)->int{ int yy=BY[x]; lv=0; { Mode md(1); int b=vprobe(0,yy); if(b<0) b=vprobe(1,yy); if(b>=0) return b; } if(now()>rpEnd){ lv=99; return -1; } { auto it=rpB.find(x); if(it!=rpB.end()&&it->second>=REPV){ lv=2; return -1; } } rpV++; int r=boxes[x].res,wo=0; bool fl=false; vector<pair<int,int>> ks=KD[x]; for(auto&k:ks){ if(k.first<0||k.second<0||!fr[k.first]) continue; dec(k.first); rpP.push_back(k.first); int l2=0; int c=replay(k.second,l2); rpP.pop_back(); inc(k.first); if(c<0) wo=max(wo,l2); else if(r==0&&boxes[c].res==0){ fl=true; rpF++; break; } }
+        if(!fl&&wo>=2){ lv=wo+1; return -1; } int b=leaf(yy,REP1); if(b<0&&(fl||!wo)) b=leaf(yy,REP2); if(b<0){ if(!wo) rpS.push_back({x,rpP}); rpB[x]++; lv=wo+1; return -1; } return b; };
+      auto replayStage=[&](int root,double lim){ rpS.clear(); rpB.clear(); rpP.clear(); rpV=rpL=rpF=0; double t0=now(); rpEnd=t0+lim; size_t kb0=boxes.size(); int lv=0; int c=replay(root,lv); fprintf(stderr,"## 따라가기 %s 본 상자 %llu 푼 자리 %llu 뒤집힘 %llu 막힘 %zu %.1f초 새 상자 %zu\\n",c<0?"?":boxes[c].res?"W":"L",(unsigned long long)rpV,(unsigned long long)rpL,(unsigned long long)rpF,rpS.size(),now()-t0,boxes.size()-kb0); for(auto&z:rpS){ fprintf(stderr,"## 막힌 자리 %d %d :",BY[z.x],(int)boxes[z.x].res); for(int g:z.p) fprintf(stderr," %d",g); fprintf(stderr,"\\n"); } if(c<0&&KF) xkAdd(kb0,boxes.size()); return c; };
+      auto rep=[&](int i,int b,size_t rest){""")
+rp("int c=racerun(run,lim,cntf);","int c=-1; if(REP>0) c=replayStage(good,lim); if(c<0&&REP<2) c=racerun(run,lim,cntf);")
+rp('else if(s=="SLC") SLC=x;','else if(s=="SLC") SLC=x; else if(s=="REP") REP=x; else if(s=="REP1") REP1=x; else if(s=="REP2") REP2=x; else if(s=="REPV") REPV=x;')
+open('lp/coreZ.cpp','w').write(s); print('ok47')
+s=open('lp/coreZ.cpp').read()
+# 48. 규칙 한 번으로 끝낸 상자 펼치기(REPX): 새 단어를 숨긴 옛 판의 답을 길잡이로 한 수씩 펼친다
+rp("double REP=0,REP1=0.3,","double REPM=20,REP3=12,REPX=1,REPO=0.3,REPC=20000; double REP=0,REP1=0.3,")
+rp("function<int(int,int&)> replay=","""u64 rpCap=~0ull,rpX=0,rpN=0; function<int(int,int&)> replay; auto old=[&](int z,double t){ vector<pair<int,int>> hd; for(int g:NEWG){ int c=0; while(fr[g]){ dec(g); c++; } if(c) hd.push_back({g,c}); } int b=leaf(z,t); for(size_t i=hd.size();i-->0;) for(int c=0;c<hd[i].second;c++) inc(hd[i].first); return b; };
+      auto vp=[&](int z){ Mode md(1); int b=vprobe(0,z); if(b<0) b=vprobe(1,z); return b; };
+      auto expand=[&](int yy,int r,int&lv)->int{ rpX++; vector<array<int,3>> cd; vector<int> mv; for(int h:outE[yy]) if(fr[h]) mv.push_back(h);
+        if(r==0){ vector<array<int,2>> td; for(int h:mv){ dec(h); int z=to[h]; int b=vp(z); if(b<0) b=leaf(z,0.01); int ob=b<0?old(z,REPO):-1; if(b<0&&ob<0) b=leaf(z,REP3); inc(h); if(b>=0){ if(boxes[b].res==0){ lv=0; return leaf(yy,REP2); } continue; } if(ob<0||boxes[ob].res==0){ rpP.push_back(h); rpS.push_back({ob<0?-1-z:ob,rpP}); rpP.pop_back(); lv=2; return -1; } td.push_back({h,ob}); }
+          for(auto&q:td){ dec(q[0]); rpP.push_back(q[0]); int l2=0; int c=replay(q[1],l2); rpP.pop_back(); inc(q[0]); if(c<0){ lv=max(l2,1)+1; return -1; } if(boxes[c].res==0) break; } lv=0; int b=leaf(yy,REP2); if(b<0) lv=2; return b; }
+        for(int h:mv){ dec(h); int z=to[h]; int b=vp(z); if(b<0) b=leaf(z,0.01); int ob=b<0?old(z,REPO):-1; inc(h); if(b>=0&&boxes[b].res==0){ lv=0; return leaf(yy,REP2); } if(ob>=0&&boxes[ob].res==0) cd.push_back({boxes[ob].n,h,ob}); } for(double tt=REPO*4;cd.empty()&&tt<REPM&&now()<rpEnd;tt*=4) for(int h:mv){ dec(h); int z=to[h]; int ob=old(z,tt); inc(h); if(ob>=0&&boxes[ob].res==0){ rpN++; cd.push_back({boxes[ob].n,h,ob}); break; } } sort(cd.begin(),cd.end());
+        u64 c0=rpCap; for(double B=30;B<REPC*3&&!cd.empty();B*=6){ if(rpV>=c0||now()>rpEnd) break; for(auto&q:cd){ rpCap=min(c0,rpV+(u64)B); size_t s0=rpS.size(); dec(q[1]); rpP.push_back(q[1]); int l2=0; int c=replay(q[2],l2); rpP.pop_back(); inc(q[1]); bool cap=rpV>=rpCap; rpCap=c0; if(c>=0&&boxes[c].res==0){ rpS.resize(s0); lv=0; return leaf(yy,REP2); } rpS.resize(s0); if(!cap) q[0]=-1; if(rpV>=c0||now()>rpEnd) break; } cd.erase(remove_if(cd.begin(),cd.end(),[](const array<int,3>&q){ return q[0]==-1; }),cd.end()); } lv=rpV>=rpCap||now()>rpEnd?99:2; return -1; };
+      replay=""")
+rp("if(now()>rpEnd){ lv=99; return -1; }","if(now()>rpEnd||rpV>=rpCap){ lv=99; return -1; }")
+rp("if(!fl&&wo>=2){ lv=wo+1; return -1; } int b=leaf(yy,REP1); if(b<0&&(fl||!wo)) b=leaf(yy,REP2);","if(!fl&&wo>=2){ lv=wo+1; return -1; } int b=leaf(yy,REP1); if(b<0&&REPX>0&&!fl&&!wo){ int l2=0; b=expand(yy,r,l2); if(b<0&&l2>=99){ lv=99; return -1; } } if(b<0&&REPX<=0&&(fl||!wo)) b=leaf(yy,REP2);")
+rp("rpV=rpL=rpF=0;","rpV=rpL=rpF=rpX=rpN=0; rpCap=~0ull;")
+rp('새 상자 %zu\\n",','새 상자 %zu 펼침 %llu 규칙수 %llu\\n",'); rp("boxes.size()-kb0); for(auto&z:rpS){","boxes.size()-kb0,(unsigned long long)rpX,(unsigned long long)rpN); for(auto&z:rpS){ if(z.x<0){ fprintf(stderr,\"## 막힌 자리 %d 9 :\",-1-z.x); for(int g:z.p) fprintf(stderr,\" %d\",g); fprintf(stderr,\"\\n\"); continue; }")
+rp('else if(s=="REPV") REPV=x;','else if(s=="REPV") REPV=x; else if(s=="REPX") REPX=x; else if(s=="REP3") REP3=x; else if(s=="REPM") REPM=x; else if(s=="REPO") REPO=x; else if(s=="REPC") REPC=x;')
+open('lp/coreZ.cpp','w').write(s); print('ok48')

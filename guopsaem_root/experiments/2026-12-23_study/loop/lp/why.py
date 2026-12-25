@@ -1,34 +1,19 @@
-"""허용 수로 막은 판에서 정해진 자리의 '바로 닫힘'을 차례를 나눠 계산해, A가 바로 이기는 까닭을 말로 적는다. why.py 수파일 덧붙임 더쓴단어 쓴단어>글자:차례"""
-import sys,json; sys.path[:0]=['.','lp']; from role import *
-mf,ad,F,q=sys.argv[1],set(sys.argv[2].split(',')),[w for w in sys.argv[3].split(',') if w not in ('','-')],sys.argv[4]
-a,y=q.split('>'); y,b=y.split(':'); us=set(NM+G+F)|{w for w in a.split(',') if w}; key=lambda w:(tuple(acc[w]),w[-1]); d=json.load(open(mf)); M={key(w) for c in (d.values() if isinstance(d,dict) else [d]) for w in c}
-al=[w for w in WW if w not in us]; ex=collections.defaultdict(list); [ex[x].append(w) for w in al for x in acc[w]]; S=set(ex)|{w[-1] for w in al}
-v0={}; ch=True
-while ch:
-    ch=False
-    for s in S:
-        if s in v0: continue
-        if any(v0.get(w[-1])=='L' for w in ex[s]): v0[s]='W'; ch=True
-        elif all(v0.get(w[-1])=='W' for w in ex[s]): v0[s]='L'; ch=True
-okB=lambda w: key(w) in M or w in ad or v0.get(w[-1])=='L'
-V={}; why={}; order=[]; ch=True   # V[(s,side)]: 이기는 쪽
-while ch:
-    ch=False
-    for s in S:
-        for side in 'AB':
-            if (s,side) in V: continue
-            o='B' if side=='A' else 'A'; mv=[w for w in ex[s] if side=='A' or okB(w)]; g=[w for w in mv if V.get((w[-1],o))==side]
-            if g: V[s,side]=side; why[s,side]=g[0]; ch=True; order.append((s,side))
-            elif all(V.get((w[-1],o))==o for w in mv): V[s,side]=o; why[s,side]='둘 수 있는 것 '+(','.join(w for w in mv) or '없음')+' | 원래 '+','.join(w for w in ex[s] if w not in mv)[:80]; ch=True; order.append((s,side))
-print(q,'→',V.get((y,b),'안 정해짐')); seen=set()
-def show(s,side,dep):
-    if (s,side) in seen or dep>14: return
-    seen.add((s,side)); print('  '*dep+f'{side} 차례 {s}: {V[s,side]} 승 —',why[s,side]); o='B' if side=='A' else 'A'
-    if V[s,side]==side: show(why[s,side][-1],o,dep+1)
-    else:
-        for w in [w for w in ex[s] if side=='A' or okB(w)]: show(w[-1],o,dep+1)
-if (y,b) in V: show(y,b,0)
-T=json.load(open('lp/ca_4.json')); bad=[s for (s,side) in order if side=='B' and V[s,side]=='A' and T.get('>'+s)=='W']; print('단어 4개 뺀 판에서는 승인데 B가 바로 지는 글자:',bad)
-for s in bad[:12]: print('  ',s,why[s,'B'])
-bad=[s for (s,side) in order if side=='A' and V[s,side]=='A' and T.get('>'+s)=='L']; print('4개 뺀 판에서는 패인데 A가 바로 이기는 글자:',bad)
-for s in bad[:12]: print('  ',s,why[s,'A'])
+"""why.py 바탕 글자 경로파일 초 단어.. : 단어를 살렸을 때 막히면, 그 끝 글자 z에서 나가는 단어 가운데 무엇을 없애면 다시 바로 풀리는지 찾는다"""
+import sys,os,time,subprocess,collections; sys.path[:0]=['.','lp','cross']; import eng; from naive import acc
+bn,y,pf,sec=sys.argv[1:5]; sec=float(sec); ph=open(pf).read().split()
+opt="SEMI 0;LIVE 60000;"+open('lp/Zopt').read().strip().replace('SMP 1','SMP 0').replace('RACE 4','RACE 1').replace('S0 200','S0 0').replace('LT0 40000',f'LT0 {sec}')+";EXPN 0;EXW 0"
+P=subprocess.Popen; eng.subprocess.Popen=lambda *a,**k:P(*a,**dict(k,stderr=open('/dev/null','w'))); e=eng.Eng([],'./lp/coreZ47',secs=100000,tt=6,opts=opt); eng.subprocess.Popen=P
+st=[l.split()[1:] for l in open(f'lp/{bn}.st')]; rest=[int(x) for x in open(f'lp/{bn}.ck.rest').read().split()]; blk=[e.gi[w.split('/')[0]] for i in rest for w in st[i-1]]
+x=sorted({e.gi[w.split('/')[0]] for l in open(f'lp/{bn}.all') for w in l.split()}); e.p.stdin.write(f"-63 {len(x)} {' '.join(map(str,x))}\n"); b0=[e.gi[w] for w in '꾼둑,둑슨,슨몽,몽생미셸,셸락'.split(',')]+[e.gi[w] for w in ph]
+def ask(W,ex,s=sec):
+    c=collections.Counter(b0); bad=[g for g in ex if c[g]>=len(e.g[g])]
+    pp=b0+[g for g in blk for _ in range(len(e.g[g])) if g not in W]+[g for g in ex if g not in b0 and g not in blk for _ in range(len(e.g[g]))]
+    t=time.time(); e.p.stdin.write(f"-60 {e.S.index(y)} {len(pp)} {' '.join(map(str,pp))} 0 {s} 20000\n"); e.p.stdin.flush(); a=e.p.stdout.readline().split()[0]; return a,time.time()-t
+for w in sys.argv[5:]:
+    g=e.gi[w]; z=w[-1]; a=ask({g},[]); r=f'{w} {a[0]} {a[1]:.1f}초'
+    if a[0]=='?':
+        out=[h for h,ws in enumerate(e.g) if z in acc[ws[0]]]; lo=[h for h in out if e.g[h][0][-1]==z]; ot=[h for h in out if h not in lo and h not in blk and h not in b0]; al=ask({g},ot); r+=f' | 고리 뺀 나가는 것 모두 없앰 {al[0]} {al[1]:.1f}'
+        if al[0]!='?': r+=' | 하나만 없애도 됨: '+' '.join(e.g[h][0] for h in ot if ask({g},[h],0.3)[0]!='?')+' | 꼭 없애야 함: '+' '.join(e.g[h][0] for h in ot if ask({g},[x for x in ot if x!=h],0.3)[0]=='?')
+        if lo: q=ask({g},lo); r+=f' | 고리 없앰 {q[0]} {q[1]:.1f}'
+    print(r,flush=True)
+e.p.kill()
