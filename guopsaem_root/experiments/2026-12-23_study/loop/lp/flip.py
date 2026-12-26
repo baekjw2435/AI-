@@ -1,23 +1,15 @@
-"""되돌리면 이기는 판에서, 앞 갈래가 미리 써 버린 단어 1~2개 때문에 답이 뒤집히는(받는 쪽 패) 경우. flip.py 글자들 총초"""
-import sys,itertools,time; sys.path[:0]=['.','lp','cross']; from eng import *; from mkq import *
-Fm=['면'+a for a in AL]; e=Eng(Fm,'./lp/coreP2',tt=10,opts='LIVE 200000;NOISE 3;SEED 1'); e.sett(1.0); T=float(sys.argv[2]); t0=time.time()
-out=collections.defaultdict(list) if 'collections' in globals() else __import__('collections').defaultdict(list)
-for y in sys.argv[1]:
-    # y에서 닿는 미정 글자 안의 단어만 후보
-    seen={y}; st=[y]
-    while st:
-        z=st.pop()
-        for w in WW:
-            if z in acc[w] and w not in Fm:
-                t=w[-1]
-                if t in e.val or t in seen: continue
-                seen.add(t); st.append(t)
-    cand=[w for w in WW if w not in Fm and any(z in seen for z in acc[w])]
-    one=[]; un=[]
-    for w in cand:
-        if time.time()-t0>T: break
-        r=e.ask2(Fm+[w],y)
-        if r=='L': one.append(w)
-        elif r=='?': un.append(w)
-    print(f'{y}: 처음 {e.ask2(Fm,y)} | 닿는 미정 글자 {len(seen)} | 후보 {len(cand)} | 하나 써서 뒤집힘:',' '.join(one),'| 모름',' '.join(un),'%.0f초'%(time.time()-t0),flush=True)
-e.p.kill()
+"""flip.py 이름 초 계단번호.. : 단어 하나에 걸린 자리를 '473묶음 막음 - 그 단어' 판에서 처음부터 풀어 값이 뒤집히는지 본다"""
+import sys,os,subprocess,json
+sys.path[:0]=['.','lp','cross']; import base
+A,T=sys.argv[1],sys.argv[2]; L='lp/'; PRE=os.environ['PRE']; J=json.load(open(L+A+'.lj')); inv={v:k for k,v in J['part'].items()}; B,root,par=base.load(L+os.environ['BASE']+'.ck')
+class P0:
+    def __init__(s,*a,**k): s.stdin=s; s.stdout=s
+    def write(s,x): pass
+    def flush(s): pass
+    def readline(s): return ''
+import eng; _P=eng.subprocess.Popen; eng.subprocess.Popen=P0; e=eng.Eng([],'x',secs=1,tt=6,opts=''); eng.subprocess.Popen=_P
+allb=[g.split('/')[0] for l in open(L+'m1all.st') for g in l.split()[1:]]; P=[]
+for a in sys.argv[3:]:
+    n,w=a.split(':'); x=int(inv[A+'L'+n]); pw=[e.g[g][0] for g in base.path(par,x)]; y=e.S[B[x][0]]; own=('우리' if B[x][1] else '상대')
+    b=','.join(g for g in allb if g not in w.split('+')); nm='fl'+n; P.append((n,w,own,y,nm,subprocess.Popen(['python3',L+'hd2.py',nm,y,','.join(pw),T,'','S0 0'],env=dict(os.environ,BLK=b),stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)))
+for n,w,own,y,nm,p in P: print('L'+n,own+'@'+y,'살린 것',w,'|',p.communicate()[0].strip().replace('\n',' ')[-230:])
