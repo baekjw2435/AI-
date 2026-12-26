@@ -31,9 +31,9 @@ def pick(lim):   # 최근에 풀린 것부터, 파일 크기 합이 lim 을 넘�
         except OSError: continue
         if t+z>lim: continue
         t+=z; o.append(g)
-    return o[::-1][-60:]
+    return o[:200][::-1]
 def fv(sec,rdy=True):
-    b=','.join(x for x in [BX]+pick(600e6) if x); env=dict(E); env['RDY']='1' if rdy else ''; env['OP']=E.get('OP','')
+    b=','.join(x for x in [BX]+pick(700e6) if x); env=dict(E); env['RDY']='1' if rdy else ''; env['OP']=E.get('OP','')
     subprocess.run(['bash','lp/fr.sh',A,CLS,'1',str(int(sec)),b,str(FW)],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     for i in range(FW):
         try: os.remove(f'{L}{A}w{i}.ck')
@@ -81,29 +81,43 @@ def trans(xs):   # 닮은 풀린 자리의 증명을 옮긴다(검사기 통과�
             if g: ok+=1; J['good'].append(n); J['part'].pop(str(x),None)
             log('★ 옮김' if g else '… 못 옮김',n,('우리' if B[x][1] else '상대')+'@'+e.S[B[x][0]],f'{time.time()-t:.0f}초','|',' '.join(e.g[z][0] for z in base.path(par,x))[-80:]); save()
     return ok
+def add():   # lp/자리작업.add 에 적힌 조각(이름 [자리:말,..])을 장부에 넣는다
+    f=f'{L}{A}.add'
+    if os.path.exists(f):
+        for l in open(f).read().split('\n'):
+            w=l.split()
+            if w and w[0]=='!res': J.setdefault('res',{})[w[1]]=[w[2],int(w[3])]; J['st'][w[1]]=2; continue
+            if w and w[0]=='!st1': J['st']={k:min(v,1) for k,v in J.get('st',{}).items() if v<9}; log('조각 횟수 되돌림',len(J['st'])); continue
+            if w and w[0] not in J['good'] and os.path.exists(f'{L}{w[0]}.ck'): J['good'].append(w[0]); log('조각 더함',w[0]); [J.setdefault('st',{}).__setitem__(k,9) for k in w[1:]]
+        os.remove(f); save()
 def subs(tm):   # 막힌 자리에서 모르는 답만 골라, 닮은 풀린 자리의 증명을 작은 조각으로 옮긴다(조각마다 검사기 통과한 것만 쓴다)
     st=J.setdefault('st',{}); ok=0; t1=time.time(); dry=0; stopf=lambda:os.path.exists(f'{L}{A}.lstop')
     while time.time()-t1<tm and time.time()-t0<T and not stopf() and dry<4:
         for f in os.listdir('lp'):
-            if re.fullmatch(re.escape(A)+r'G\d+\.(ck|all)',f): os.remove(L+f)
+            if re.fullmatch(re.escape(A)+r'G\d+s?\.(ck|all|st|ck\.rest)',f): os.remove(L+f)
+        add()
         try: os.remove(f'{L}{A}.need')
         except OSError: pass
         subprocess.run(['timeout','300','python3','-u','lp/need.py',A,'2'],env=dict(E,BLK=','.join(sorted(BLK))),stdout=open(f'{L}{A}.nd','w'),stderr=subprocess.STDOUT)
         if not os.path.exists(f'{L}{A}.need'): log('작은 자리 뽑기 실패'); return ok
         q=[i for i in json.load(open(f'{L}{A}.need')) if len(i)>4]; log('작은 자리',len(q),'개, 이미 옮긴 조각',ok)
+        nx=[l for l in open(f'{L}{A}.nd',errors='replace') if ' 작은 자리 ' in l]; z0=sum(' 작은 자리 0 ' in l for l in nx)
+        zn=[l.split()[0] for l in nx if ' 작은 자리 0 ' in l]; sn=J.setdefault('zseen',[]); nw_=[z for z in zn if z not in sn]; J['zseen']=sn+nw_
+        if nw_: log('새로 다 풀린 자리',len(nw_),'/',len(nx),'다음 바퀴로'); save(); return ok+1
         if not q: return ok+1 if ok else 0
-        q=q[:12]; run={}; got=0
+        q=[i for i in q if not i[3]][:12] or q[:4]; run={}; got=0
         while q or run:
-            if stopf(): q=[]
+            if stopf(): q=[]; run and subprocess.run(['bash','lp/stop.sh']+list(run))
             m=int([l for l in open('/proc/meminfo') if l.startswith('MemAvailable')][0].split()[1])//1024
-            while q and len(run)<4 and m>(3600 if q[0][3] else 2200):
-                x,ex,zs,c,gl=q.pop(0); J['n']+=1; n=f"{A}T{J['n']}"; k=f"{x}:"+','.join(ex)
-                run[n]=(k,c,subprocess.Popen(['python3','lp/nbs.py',A,n,str(x),('150' if c else '40'),('3' if c else '2')],env=dict(E,EXT=','.join(ex),ZL=','.join(map(str,zs)),GL=','.join(g or '' for g in gl),LEND='1' if c else '0',X2='CKS 0'),stdout=open(f'{L}{n}.to','w'),stderr=subprocess.STDOUT),time.time()); m-=2600 if c else 700
+            while q and len(run)<4 and m>(3000 if q[0][3] else 2200):
+                it=q.pop(0); x,ex,zs,c,gl=it[:5]; sg=it[5] if len(it)>5 and not c else ''; J['n']+=1; n=f"{A}T{J['n']}"; k=f"{x}:"+','.join(ex)+('#' if sg else '')
+                run[n]=(k,c,subprocess.Popen((['python3','lp/pl.py',A,n,str(x),'75' if sg else '500'] if c or sg else ['python3','lp/nbs.py',A,n,str(x),'40','2']),env=dict(E,EXT=','.join(ex),ZL=','.join(map(str,zs)),GL=','.join(g or '' for g in gl),LEND='1' if c or sg else '0',SG=sg,SW=','.join(it[6]) if sg else '',X2='LV1 700000' if c else 'CKS 0',OLD=(J.setdefault('res',{}).get(k) or ['',0])[0]),stdout=open(f'{L}{n}.to','w'),stderr=subprocess.STDOUT),time.time()); m-=1600 if c else 700
             time.sleep(1)
             for n in list(run):
                 k,c,p,t=run[n]
                 if p.poll() is None: continue
-                del run[n]; o=(open(f'{L}{n}.to').read() if os.path.exists(f'{L}{n}.to') else 'NO').strip().split('\n'); g=o[-1]=='OK'; st[k]=c+1
+                del run[n]; o=(open(f'{L}{n}.to').read() if os.path.exists(f'{L}{n}.to') else 'NO').strip().split('\n'); g=o[-1]=='OK'; st[k]=c+1; lf=re.findall(r'LEFT (\d+)',' '.join(o)); J.setdefault('res',{}).pop(k,None)
+                if c and not g and lf and os.path.exists(f'{L}{n}.ck'): J['res'][k]=[n,int(lf[-1])]
                 if g: got+=1; J['good'].append(n)
                 log('  ★ 조각' if g else '  … 조각 못 옮김',n,k,f'{time.time()-t:.0f}초'); save()
         ok+=got; dry=0 if got else dry+1
@@ -111,11 +125,13 @@ def subs(tm):   # 막힌 자리에서 모르는 답만 골라, 닮은 풀린 자
 J.setdefault('tt',{})
 log('시작 바탕',BN,'살림',CLS,'막음',len(BLK),'빌림',BX); mt=2.0
 while time.time()-t0<T and not os.path.exists(f'{L}{A}.lstop'):
-    J['rnd']+=1; r=J['rnd']; d=fv(40 if r<=3 else 45,r>1); h=subprocess.run(f"grep 덮임 {L}{A}.hist | tail -1",shell=True,capture_output=True,text=True).stdout.strip()[:170]; log('바퀴',r,h); save()
+    add(); J['rnd']+=1; r=J['rnd']; d=fv(40 if r<=3 else 45,r>1); h=subprocess.run(f"grep 덮임 {L}{A}.hist | tail -1",shell=True,capture_output=True,text=True).stdout.strip()[:170]; log('바퀴',r,h); save()
     if d: log('!!! 뿌리가 덮임',f'{time.time()-t0:.0f}초'); break
     c_=open(f'{L}{A}.cur').read().strip() if os.path.exists(f'{L}{A}.cur') else ''; [os.remove(L+f) for f in os.listdir('lp') if f.startswith(A) and f.endswith('.sbx') and f!=c_+'.sbx']
     xs,lv=hard(mt)
-    if xs and r>=2 and len(xs)<=40 and subs(2400): continue
+    n0=[x for x in xs if J['tt'].get(str(x),0)<1]
+    if n0 and r>=2 and trans(n0[:60]): continue
+    if xs and r>=2 and not os.path.exists(f'{L}{A}.lstop') and subs(2400): continue
     if xs:
         y_=[x for x in xs if J['tt'].get(str(x),0)<3]; y_.sort(key=lambda x:J['tt'].get(str(x),0)); mi=min([J['tt'].get(str(x),0) for x in y_] or [0]); y_=[x for x in y_ if J['tt'].get(str(x),0)==mi]
         if y_ and trans(y_+([root] if J['rnd']%3==1 else [])): continue
