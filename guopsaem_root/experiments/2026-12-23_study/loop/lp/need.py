@@ -2,12 +2,7 @@
 상대 차례면 모르는 답을 모두 보고, 우리 차례면 닮은 풀린 자리에서 이긴 답을 따라간다. 풀이를 한도(기본 2)번 못 한 자리만 한 층 더 내려간다"""
 import sys,os,json; A=sys.argv[1]; LIM=int(sys.argv[2]) if len(sys.argv)>2 else 2; s=open('lp/fv.py').read()
 s=s.replace("sv=f'{A}w{I}'","sv=f'{A}nd'"); a=s.index("import eng\nI,NN="); b=s.index("od,fr=live(); cov=set(OK)")
-J=json.load(open(f'lp/{A}.lj')); pt=set(J['part'].values()); good=[]; sz_=0
-for g in reversed(J['good']):
-    if g in pt or not os.path.exists(f'lp/{g}.ck') or len(good)>=200: continue
-    z_=os.path.getsize(f'lp/{g}.ck')
-    if sz_+z_<=700e6: good.append(g); sz_+=z_
-good.reverse(); ST=J.get('st',{}); RS=J.get('res',{}); RW={}
+J=json.load(open(f'lp/{A}.lj')); sys.path.insert(0,'lp'); import sel as sel_; good=sel_.sel(A,J,1000e6); ST=J.get('st',{}); RS=J.get('res',{}); RW={}
 for k_,(n_,l_) in RS.items():      # 단어 몇 개만 막고 풀린 조각: 그 증명을 빌려 주고, 아래 조각의 밑그림으로도 쓴다
     try: st_=[l.split()[1:] for l in open(f'lp/{n_}.st')]; w_=[g.split('/')[0] for i in open(f'lp/{n_}.ck.rest').read().split() for g in st_[int(i)-1]]
     except Exception: continue

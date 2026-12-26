@@ -9,10 +9,14 @@ while True:
         keep=set(J['good'])|set(J['part'].values())|{v[0] for v in J.get('res',{}).values()}; s=0
         for g in glob.glob(D+A+'[LTM]*'):
             b=os.path.basename(g); q=b.split('.')[0]; m=re.fullmatch(re.escape(A)+r'([LT])(\d+)([zgc]?)',q); mm=re.fullmatch(re.escape(A)+r'M(\w+)',q)
-            if time.time()-os.path.getmtime(g)<3000: continue
+            try:
+                if time.time()-os.path.getmtime(g)<3000: continue
+            except OSError: continue
             if (m and q not in keep and (not m[3] or True)) or (mm and q!=cur and b.endswith(('.ck','.tmp'))):
                 if b.endswith('.to'): continue
-                s+=os.path.getsize(g); os.remove(g)
+                
+                try: s+=os.path.getsize(g); os.remove(g)
+                except OSError: pass
         if s>5e7: open(D+'tidy.log','a').write(time.strftime('%H:%M ',time.gmtime(time.time()+32400))+f'{A} {s>>20}MB 지움\n')
     if subprocess.run(['pgrep','-f','[l]p/pilot.py'],stdout=subprocess.DEVNULL).returncode and time.time()-os.path.getmtime(D+'pilot.log')>1800: break
     time.sleep(300)
