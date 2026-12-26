@@ -1,5 +1,9 @@
 """sel.py : 빌려 줄 풀린 조각 고르기. 막힌 자리의 겉조각(더 큰 조각에 안 들어가는 것)을 먼저, 그다음 최근 것부터 한도까지"""
 import json,os,re
+def keep(N,BK):      # 끝까지 막아 둔 단계는 남은 것으로 적어 둔다
+    try: st=[l.split() for l in open(f'lp/{N}.st')]; r=open(f'lp/{N}.ck.rest').read().split(); a=[l[0] for l in st if len(l)>1 and {w.split('/')[0] for w in l[1:]}<=set(BK) and l[0] not in r]
+    except Exception: return
+    if a: open(f'lp/{N}.ck.rest','w').write('\n'.join(r+a)+'\n')
 def sel(A,J,lim,n=300,L='lp/'):
     pt=set(J['part'].values()); G=[g for g in J['good'] if g not in pt]; key={}; xs=set()
     try:

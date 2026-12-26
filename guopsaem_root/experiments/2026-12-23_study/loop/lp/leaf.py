@@ -82,7 +82,7 @@ def add():   # lp/자리작업.add 에 적힌 조각(이름 [자리:말,..])을 
             w=l.split()
             if w and w[0]=='!res': J.setdefault('res',{})[w[1]]=[w[2],int(w[3])]; J['st'][w[1]]=2; continue
             if w and w[0]=='!st1': J['st']={k:min(v,1) for k,v in J.get('st',{}).items() if v<9}; log('조각 횟수 되돌림',len(J['st'])); continue
-            if w and w[0] not in J['good'] and os.path.exists(f'{L}{w[0]}.ck'): J['good'].append(w[0]); log('조각 더함',w[0]); [J.setdefault('st',{}).__setitem__(k,9) for k in w[1:]]
+            if w and w[0] not in J['good'] and os.path.exists(f'{L}{w[0]}.ck'): J['good'].append(w[0]); log('조각 더함',*w); [J.setdefault('st',{}).__setitem__(k,9) for k in w[1:]]
         os.remove(f); save()
 def subs(tm):   # 막힌 자리에서 모르는 답만 골라, 닮은 풀린 자리의 증명을 작은 조각으로 옮긴다(조각마다 검사기 통과한 것만 쓴다)
     st=J.setdefault('st',{}); ok=0; t1=time.time(); dry=0; stopf=lambda:os.path.exists(f'{L}{A}.lstop')
@@ -99,7 +99,7 @@ def subs(tm):   # 막힌 자리에서 모르는 답만 골라, 닮은 풀린 자
         zn=[l.split()[0] for l in nx if ' 작은 자리 0 ' in l]; sn=J.setdefault('zseen',[]); nw_=[z for z in zn if z not in sn]; J['zseen']=sn+nw_
         if nw_: log('새로 다 풀린 자리',len(nw_),'/',len(nx),'다음 바퀴로'); save(); return ok+1
         if not q: return ok+1 if ok else 0
-        q=[i for i in q if not i[3]][:12] or q[:4]; run={}; got=0
+        cn={}; [cn.__setitem__(i[0],cn.get(i[0],0)+1) for i in q]; q.sort(key=lambda i:cn[i[0]]); q=[i for i in q if not i[3]][:12] or q[:4]; run={}; got=0
         while q or run:
             if stopf(): q=[]; run and subprocess.run(['bash','lp/stop.sh']+list(run))
             m=int([l for l in open('/proc/meminfo') if l.startswith('MemAvailable')][0].split()[1])//1024

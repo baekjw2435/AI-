@@ -39,6 +39,8 @@ if RS: # 이어 하기: 앞 실행의 단계 목록에서 남은 것만
 e.p.stdin.write(f"-62 lp/{nm}.ck\n")
 open(f'lp/{nm}.all','w').write('\n'.join(' '.join(v) for v in ALLW) if RS or BX else '\n'.join(' '.join('/'.join(e.g[g]) for g in s) for s in st))
 open(f'lp/{nm}.st','w').write('\n'.join(f"{i+1} {' '.join('/'.join(e.g[g]) for g in s)}" for i,s in enumerate(st)))
+kp={e.gi[w] for w in os.environ.get('KEEPL','').split(',') if w}      # 끝까지 막아 둘 단어: 뒤쪽 단계에서 빼고 쓴 단어로 둔다(되살리다 증명이 바뀌지 않게)
+while kp and st and set(st[-1])<=kp: u+=[g for g in st[-1] for _ in e.g[g]]; st=st[:-1]
 e.p.stdin.write(f"-60 {e.ix[y]} {len(u)} {' '.join(map(str,u))} {len(st)} {' '.join(str(len(s))+' '+' '.join(map(str,s)) for s in st)} {sec} {pln}\n"); e.p.stdin.flush(); r=e.p.stdout.readline().strip(); print(nm,y,r,flush=True)
 if os.environ.get('DUMP') and 'id -1' not in r:
     i=r.split()[2]; e.p.stdin.write(f"-3 lp/{nm}.box 1 {i}\n"); e.p.stdin.flush(); print(e.p.stdout.readline().strip()); inv={}

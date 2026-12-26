@@ -13,6 +13,7 @@ BLK=set(w for w in subprocess.run(['python3','lp/cls.py',CLS],capture_output=Tru
 pw=[e.g[g][0] for g in base.path(par,x)]+X; u=','.join(E['PRE'].split(',')[5:]+pw); y=X[-1][-1] if X else e.S[B[x][0]]
 hw=[w for w in open(L+E.get('HARD','m1.left')).read().strip().replace('\n',',').split(',') if w and w not in CLS.split(',')]
 env={k:v for k,v in E.items() if k not in ('STF','RESUME','CLS','BASE','PRE','FIRST','LAST','UNB','EXT','BLK')}; env.update(CZ='./lp/coreZ48c',S0='20',CHK=E.get('CHKP','16'),BLKW=','.join(sorted(BLK)),ORD=','.join(w for w in CLS.split(',') if len(w)>1)+','+','.join(hw))
+env['KEEPL']=','.join(sorted(BLK)); import sel as sel_
 if E.get('FR'): env['CLS']=E['FR']; env['S0']='60'
 bx=','.join([g for g in J['good'] if g not in pt and os.path.exists(f'{L}{g}.ck') and os.path.getsize(f'{L}{g}.ck')<40e6][-60:]) if E.get('LEND','1')=='1' else ''
 old=E.get('OLD',''); SG=E.get('SG','')
@@ -33,7 +34,7 @@ while time.time()-t0<T+20:
     time.sleep(1.5); r=rest()
     if r is not None and not r-BLK: ok=True; time.sleep(2); break
     if subprocess.run(['pgrep','-f',f'[l]p/ld.py {N} '],stdout=subprocess.DEVNULL).returncode: time.sleep(1); r=rest(); ok=r is not None and not r-BLK; break
-subprocess.run(['bash','lp/stop.sh',N]); q=[l.split() for l in open(f'{L}{N}.err',errors='replace') if l.startswith('## 묶음')] if os.path.exists(f'{L}{N}.err') else []; r=rest(); print('값',([z[3] for z in q if z[3] in 'WL'] or ['-'])[-1],'단계',len(q),'남은','-' if r is None else len(r-BLK),' '.join(sorted(r-BLK)[:12]) if r else '','LEFT',999 if r is None else len(r-BLK),f'{time.time()-t0:.0f}초',flush=True)
+subprocess.run(['bash','lp/stop.sh',N]); sel_.keep(N,BLK); q=[l.split() for l in open(f'{L}{N}.err',errors='replace') if l.startswith('## 묶음')] if os.path.exists(f'{L}{N}.err') else []; r=rest(); print('값',([z[3] for z in q if z[3] in 'WL'] or ['-'])[-1],'단계',len(q),'남은','-' if r is None else len(r-BLK),' '.join(sorted(r-BLK)[:12]) if r else '','LEFT',999 if r is None else len(r-BLK),f'{time.time()-t0:.0f}초',flush=True)
 if ok:
     r=subprocess.run(['python3','lp/nbck.py',N,str(x)],env=E,capture_output=True,text=True); print(r.stdout[:120].strip(),flush=True); f=f'{L}cv_{N}.cert'; os.path.exists(f) and os.remove(f); ok=' 통과 ' in r.stdout
 print('OK' if ok else 'NO')
