@@ -7,7 +7,7 @@ for k_,(n_,l_) in RS.items():      # 단어 몇 개만 막고 풀린 조각: 그
     try: st_=[l.split()[1:] for l in open(f'lp/{n_}.st')]; w_=[g.split('/')[0] for i in open(f'lp/{n_}.ck.rest').read().split() for g in st_[int(i)-1]]
     except Exception: continue
     w_=[w for w in w_ if w not in os.environ['BLK'].split(',')]
-    if 0<len(w_)<=12 and os.path.exists(f'lp/{n_}.ck'): RW[k_]=w_; good.append(n_)
+    if 0<len(w_)<=20 and os.path.exists(f'lp/{n_}.ck'): RW[k_]=w_; good.append(n_)
 sys.argv=['fv.py','w',A,'0/1','9999',','.join([open(f'lp/{A}.cur').read().strip()]+good)]; exec(s[:s.index("if mode=='m':")]+s[a:b]); od,fr=live()
 XS=[x for x in od if all(z in OK for g,z in B[x][2])]; nx_=len(XS); XS=sorted(XS,key=lambda x:-len(base.path(par,x)))[:40]; print('읽음',f'{time.time()-t0:.0f}초 막힌 자리',nx_,'이번에',len(XS),flush=True); nw=[g[0] for g in e.g]; memo={}; asked=[0]; BI={}
 def ask_(p,y,sec=0.003):
