@@ -3,4 +3,4 @@ cd /tmp/claude-0/s/277957607726/scratchpad/indep/me; w=${X1:-뉘우춤}; python3
 import sys
 L='lp/'; n,b,w=sys.argv[1:]; st=[l.split()[1:] for l in open(L+b+'.st')]; G=[g.split('/')[0] for i in open(L+b+'.ck.rest').read().split() for g in st[int(i)-1]]; assert w in G,G; open(L+n+'.stf','w').write(w+'\n'+' '.join(x for x in G if x!=w)+'\n')
 P
-STF=lp/$1.stf CZ=./lp/coreZ48c bash lp/rp.sh $1 $2 $3 "$4" $5 "$6" 0 "" "LT0 $5"
+STF=lp/$1.stf CZ=./lp/coreZ48c bash lp/rp.sh $1 $2 $3 "$4" $5 "$6" 0 "" "LT0 $5;${X2:-CKS 0}"

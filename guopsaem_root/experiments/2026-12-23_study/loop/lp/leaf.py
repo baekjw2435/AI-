@@ -3,7 +3,7 @@
 lp/이름.lstop 이 있으면 저장하고 멈춤. 다 풀리면 lp/이름.done, 상자는 lp/이름.cur 가 가리키는 파일 + lp/이름.leafs"""
 import sys,os,time,subprocess,pickle,json,struct
 sys.path[:0]=['.','lp','cross']; import base,eng
-A=sys.argv[1]; T=float(sys.argv[2]); BX=sys.argv[3] if len(sys.argv)>3 else ''; E=os.environ; BN,PRE,CLS=E['BASE'],E['PRE'],E['CLS']; W=int(E.get('W','4')); KST=E.get('KST','m1all'); LSEC=float(E.get('LSEC','420')); t0=time.time(); L='lp/'
+A=sys.argv[1]; T=float(sys.argv[2]); BX=sys.argv[3] if len(sys.argv)>3 else ''; E=os.environ; BN,PRE,CLS=E['BASE'],E['PRE'],E['CLS']; W=int(E.get('W','4')); FW=int(E.get('FW',str(W))); KST=E.get('KST','m1all'); LSEC=float(E.get('LSEC','420')); t0=time.time(); L='lp/'
 class P0:
     def __init__(s,*a,**k): s.stdin=s; s.stdout=s
     def write(s,x): pass
@@ -13,15 +13,21 @@ _P=eng.subprocess.Popen; eng.subprocess.Popen=P0; e=eng.Eng([],'x',secs=1,tt=6,o
 BLK=set(w for w in subprocess.run(['python3','lp/cls.py',CLS],capture_output=True,text=True,env=E).stdout.strip().split(',') if w)
 def log(*a): s=time.strftime('%H:%M:%S',time.gmtime(time.time()+9*3600))+' '+' '.join(map(str,a)); open(f'{L}{A}.llog','a').write(s+'\n')
 JF=f'{L}{A}.lj'; J=json.load(open(JF)) if os.path.exists(JF) else dict(n=0,good=[],tried={},rnd=0)
-J.setdefault('part',{})
+J.setdefault('part',{}); J.setdefault('F',{})
+def fails(n):
+    try: st=[l.split()[1:] for l in open(f'{L}{n}.st')]; rr={int(i) for i in open(f'{L}{n}.ck.rest').read().split()}; q=[l.split() for l in open(f'{L}{n}.err',errors='replace') if l.startswith('## 묶음')]; return {g.split('/')[0] for l in q if int(l[2]) in rr and l[3]=='?' for g in st[int(l[2])-1]}
+    except Exception: return set()
+def val(n):
+    try: return next(l.split()[3] for l in open(f'{L}{n}.err',errors='replace') if l.startswith('## 묶음'))
+    except Exception: return '-'
 def save(): json.dump(J,open(JF,'w'),ensure_ascii=False)
 def rest(n):
     try: st=[l.split()[1:] for l in open(f'{L}{n}.st')]; return {g.split('/')[0] for i in open(f'{L}{n}.ck.rest').read().split() for g in st[int(i)-1]}
     except Exception: return None
 def fv(sec,rdy=True):
     b=','.join(x for x in [BX]+J['good'][-60:] if x); env=dict(E); env['RDY']='1' if rdy else ''; env['OP']=E.get('OP','')
-    subprocess.run(['bash','lp/fr.sh',A,CLS,'1',str(int(sec)),b,str(W)],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-    for i in range(W):
+    subprocess.run(['bash','lp/fr.sh',A,CLS,'1',str(int(sec)),b,str(FW)],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    for i in range(FW):
         try: os.remove(f'{L}{A}w{i}.ck')
         except OSError: pass
     return os.path.exists(f'{L}{A}.done')
@@ -34,10 +40,14 @@ def ladder(xs):
         m=int([l for l in open('/proc/meminfo') if l.startswith('MemAvailable')][0].split()[1])//1024
         while q and len(run)<W and m>3000:
             x=q.pop(0); J['n']+=1; n=f"{A}L{J['n']}"; pw=[e.g[g][0] for g in base.path(par,x)]; J['tried'][str(x)]=J['tried'].get(str(x),0)+1
-            u=','.join(PRE.split(',')[5:]+pw); y=e.S[B[x][0]]; env=dict(E,CZ='./lp/coreZ48c',S0='20',CHK='8',BLKW=','.join(sorted(BLK)),ORD=','.join(sorted(set(w for w in CLS.split(',') if len(w)>1)))+','+open(f"{L}{E.get('HARD','m1.left')}").read().strip().replace('\n',',')); [env.pop(k,None) for k in ('STF','RESUME','CLS','BASE','PRE','FIRST','LAST','UNB')]
+            u=','.join(PRE.split(',')[5:]+pw); y=e.S[B[x][0]]; env=dict(E,CZ='./lp/coreZ48c',S0='20',CHK='8',BLKW=','.join(sorted(BLK)),ORD=','.join(sorted(set(w for w in CLS.split(',') if len(w)>1)))+','+','.join(w for w in open(f"{L}{E.get('HARD','m1.left')}").read().strip().replace('\n',',').split(',') if w not in CLS.split(','))); [env.pop(k,None) for k in ('STF','RESUME','CLS','BASE','PRE','FIRST','LAST','UNB')]
             bx=','.join([x_ for x_ in [BX] if x_]+J['good'][-25:]) or BN
             old=J['part'].get(str(x)); lim=LSEC*min(3,J['tried'][str(x)])
-            if old and os.path.exists(f'{L}{old}.ck') and os.path.getsize(f'{L}{old}.ck')>0 and rest(old): (subprocess.run(['python3','lp/stf.py',old,'8',','.join(sorted(BLK)) or '-',f'{L}{n}.stf'],stdout=subprocess.DEVNULL),env.__setitem__('STF',f'{L}{n}.stf'),[env.pop(k,None) for k in ('CHK','BLKW')],subprocess.run(['bash','lp/rp.sh',n,old,y,u,str(int(lim)+60),','.join(z for z in bx.split(',') if z!=old),'0','',f"LT0 {20*J['tried'][str(x)]}"],env=env,stdout=subprocess.DEVNULL))
+            ff=fails(old)-BLK if old else set(); F0=set(J['F'].get(str(x),[])); fresh=bool(old and J['tried'][str(x)]>=3 and ff-F0)
+            if fresh: # 자꾸 걸리는 단어를 처음부터 살려 두고 새로 시작(이기는 쪽이 바뀌는 자리도 이렇게 풀린다)
+                J['F'][str(x)]=sorted(F0|ff); lim=LSEC*3; log('새로 시작',n,'<-',old,'처음부터 살림',' '.join(J['F'][str(x)])[:120])
+                subprocess.run(['bash','lp/pr1.sh',n,y,u,str(int(lim)+60),KST,bx,'LT0 20;REP 1;REP1 0.02;REP2 1;REP3 2;REPM 2;KF 150000'],env=dict(env,CLS=','.join(J['F'][str(x)]),S0='150'),stdout=subprocess.DEVNULL)
+            elif old and os.path.exists(f'{L}{old}.ck') and os.path.getsize(f'{L}{old}.ck')>0 and rest(old): (subprocess.run(['python3','lp/stf.py',old,'8',','.join(sorted(BLK)) or '-',f'{L}{n}.stf'],stdout=subprocess.DEVNULL),env.__setitem__('STF',f'{L}{n}.stf'),[env.pop(k,None) for k in ('CHK','BLKW')],subprocess.run(['bash','lp/rp.sh',n,old,y,u,str(int(lim)+60),','.join(z for z in bx.split(',') if z!=old),'0','',f"LT0 {20*J['tried'][str(x)]}"],env=env,stdout=subprocess.DEVNULL))
             else: subprocess.run(['bash','lp/pr1.sh',n,y,u,str(int(lim)+60),KST,bx,'LT0 15;REP 1;REP1 0.02;REP2 1;REP3 2;REPM 2;KF 150000'],env=env,stdout=subprocess.DEVNULL)
             run[n]=(x,time.time(),y,pw,lim); m-=1200
         time.sleep(3)
@@ -45,14 +55,34 @@ def ladder(xs):
             x,t,y,pw,lim=run[n]; r=rest(n); up=subprocess.run(['pgrep','-f',f'[l]p/ld.py {n} '],stdout=subprocess.DEVNULL).returncode==0; el=time.time()-t; nb=None if r is None else r-BLK
             if (nb is not None and not nb) or not up or el>lim or os.path.exists(f'{L}{A}.lstop'):
                 subprocess.run(['bash','lp/stop.sh',n]); del run[n]; have=os.path.exists(f'{L}{n}.ck') and os.path.getsize(f'{L}{n}.ck')>0
-                g=have and nb is not None and not nb; ok+=bool(g); have and J['good'].append(n); o=J['part'].pop(str(x),None); (o in J['good']) and have and J['good'].remove(o); (have and not g) and J['part'].__setitem__(str(x),n); log(('★' if g else '…'),n,('우리' if B[x][1] else '상대')+'@'+y,f'{el:.0f}초','남은',('-' if nb is None else len(nb)),' '.join(sorted(nb)[:8]) if nb else '','|',' '.join(pw)[-90:]); save()
+                g=have and nb is not None and not nb; ok+=bool(g); have and J['good'].append(n); o=J['part'].pop(str(x),None); (o in J['good']) and have and J['good'].remove(o); (have and not g) and J['part'].__setitem__(str(x),n); (o and not have) and J['part'].__setitem__(str(x),o); log(('★' if g else '…'),n,('우리' if B[x][1] else '상대')+'@'+y,f'{el:.0f}초','값',val(n),'남은',('-' if nb is None else len(nb)),' '.join(sorted(nb)[:8]) if nb else '','|',' '.join(pw)[-90:]); save()
     for n in run: subprocess.run(['bash','lp/stop.sh',n])
     save(); return ok
+def trans(xs):   # 닮은 풀린 자리의 증명을 옮긴다(검사기 통과한 것만 쓴다)
+    q=list(xs); run={}; ok=0
+    while (q or run) and time.time()-t0<T:
+        if os.path.exists(f'{L}{A}.lstop'): q=[]
+        m=int([l for l in open('/proc/meminfo') if l.startswith('MemAvailable')][0].split()[1])//1024
+        while q and len(run)<3 and m>5200:
+            x=q.pop(0); J['n']+=1; n=f"{A}T{J['n']}"; run[n]=(x,subprocess.Popen(['python3','lp/nb.py',A,n,str(x),'40','3'],stdout=open(f'{L}{n}.to','w'),stderr=subprocess.STDOUT),time.time()); m-=2600
+        time.sleep(2)
+        for n in list(run):
+            x,p,t=run[n]
+            if p.poll() is None: continue
+            del run[n]; o=open(f'{L}{n}.to').read().strip().split('\n'); g=o[-1]=='OK'; J['tt'][str(x)]=J['tt'].get(str(x),0)+1
+            if g: ok+=1; J['good'].append(n); J['part'].pop(str(x),None)
+            log('★ 옮김' if g else '… 못 옮김',n,('우리' if B[x][1] else '상대')+'@'+e.S[B[x][0]],f'{time.time()-t:.0f}초','|',' '.join(e.g[z][0] for z in base.path(par,x))[-80:]); save()
+    return ok
+J.setdefault('tt',{})
 log('시작 바탕',BN,'살림',CLS,'막음',len(BLK),'빌림',BX); mt=2.0
 while time.time()-t0<T and not os.path.exists(f'{L}{A}.lstop'):
     J['rnd']+=1; r=J['rnd']; d=fv(40 if r<=3 else 45,r>1); h=subprocess.run(f"grep 덮임 {L}{A}.hist | tail -1",shell=True,capture_output=True,text=True).stdout.strip()[:170]; log('바퀴',r,h); save()
     if d: log('!!! 뿌리가 덮임',f'{time.time()-t0:.0f}초'); break
     xs,lv=hard(mt)
+    if xs:
+        y_=[x for x in xs if J['tt'].get(str(x),0)<2]
+        if y_ and trans(y_): continue
+        if os.path.exists(f'{L}{A}.lstop'): break
     if r>=3 and len(xs)>=1:
         xs.sort(key=lambda x:(J['tried'].get(str(x),0),-len(base.path(par,x)))); ladder(xs[:max(W*2,8)])
 log('끝'); save()

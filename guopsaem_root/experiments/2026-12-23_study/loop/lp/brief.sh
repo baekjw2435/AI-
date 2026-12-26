@@ -1,0 +1,4 @@
+# brief.sh : 확인 한 번에 볼 요약. 새로 묶은 증명은 상자 수, 막은 단어, 큰 줄기까지 보여 빈 증명을 가려낸다
+cd /tmp/claude-0/s/277957607726/scratchpad/indep/me; TZ=Asia/Seoul date +%m-%d\ %T; echo "실행기 $(pgrep -f '[l]p/pilot.py' | wc -l) 계산기 $(pgrep -x coreZ48c | wc -l) 메모리 $(free -m | awk 'NR==2{print $7}')MB 디스크 $(df -h /tmp | tail -1 | awk '{print $4}')"
+grep -v "올리기 push1 ok push2 ok 0" lp/pilot.log | tail -6 | cut -c1-230; f=$(ls -t lp/*.llog | head -1); echo "[$f] ★ $(grep -c ★ $f) 못끝낸 $(grep -c … $f)"; grep 바퀴 $f | tail -3 | cut -c1-190; grep -v 바퀴 $f | tail -3 | cut -c1-150
+n=$(ls -t lp/gp?.ck lp/hp?.ck lp/hq?.ck 2>/dev/null | head -2 | xargs -r -n1 basename | sed 's/.ck//'); for x in $n; do echo "$x 막은 $(wc -l < lp/$x.st): $(awk '{print $2}' lp/$x.st | cut -d/ -f1 | head -12 | paste -sd' ')"; timeout 60 python3 lp/triv.py $x | cut -c1-230; done
