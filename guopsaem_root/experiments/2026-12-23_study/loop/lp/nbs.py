@@ -18,7 +18,7 @@ c=[]
 for z in S['ok']:
     if z!=x and B[z][0]==B[x][0] and B[z][1]==B[x][1]:
         u=ms(z); d=dist(ux,u); d<=8 and c.append((d+0.3*sum(max(0,u[k]-ux.get(k,0)) for k in u),z))
-c.sort(); ZL=[int(v) for v in E.get('ZL','').split(',') if v]; c=[(0,z) for z in ZL] or c; y=X[-1][-1] if X else e.S[B[x][0]]; blk=subprocess.run(['python3','lp/cls.py',E['CLS']],capture_output=True,text=True,env=E).stdout.strip(); fam={g.split('/')[0]:g for l in open(L+E['BASE']+'.st') for g in l.split()[1:]}; b=blk.split(','); u=','.join(PRE.split(',')[5:]+nm(x)); T0=0 if X else int(E.get('T0','60')); T,K=(str(min(int(T),90)),min(K,2)) if X else (T,K); E2={k:v for k,v in E.items() if k not in ('BASE','PRE','CLS','EXT','ZL','GL','LEND')}
+c.sort(); ZL=[int(v) for v in E.get('ZL','').split(',') if v]; c=[(0,z) for z in ZL] or c; y=X[-1][-1] if X else e.S[B[x][0]]; blk=subprocess.run(['python3','lp/cls.py',E['CLS']],capture_output=True,text=True,env=E).stdout.strip(); fam={g.split('/')[0]:g for l in open(L+E['BASE']+'.st') for g in l.split()[1:]}; b=blk.split(','); u=','.join(PRE.split(',')[5:]+nm(x)); T0=0 if X else int(E.get('T0','60')); T,K=(str(min(int(T),int(E.get('TMAX','90')))),min(K,2)) if X else (T,K); E2={k:v for k,v in E.items() if k not in ('BASE','PRE','CLS','EXT','ZL','GL','LEND')}
 import sel as sel_; E['KEEPL']=E2['KEEPL']=blk
 def watch(lim):   # 첫 단계가 끝날 때까지 기다렸다가 멈추고 검사한다
     t=time.time(); q=[]
