@@ -11,6 +11,7 @@ def sel(A,J,lim,n=300,L='lp/'):
             m=re.search(r'★ 조각 (\S+) (\d+:\S+)',l) or re.search(r'조각 더함 (\S+) (\d+:\S+)',l)
             if m: key[m[1]]=m[2].rstrip('#')
     except OSError: pass
+    if os.path.exists(f'{L}{A}.key'): key.update(l.split()[:2] for l in open(f'{L}{A}.key') if len(l.split())>1)
     try: xs={str(i[0]) for i in json.load(open(f'{L}{A}.need'))}
     except Exception: pass
     xs|={k.split(':')[0] for k in list(key.values())[-40:]}
