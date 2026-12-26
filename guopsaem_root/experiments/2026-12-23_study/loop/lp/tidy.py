@@ -6,7 +6,7 @@ while True:
         A=os.path.basename(f)[:-3]
         try: J=json.load(open(f)); cur=open(D+A+'.cur').read().strip()
         except Exception: continue
-        keep=set(J['good'])|set(J['part'].values())|{v[0] for v in J.get('res',{}).values()}; s=0
+        keep=set(J['good'])|set(J.get('good2',[]))|set(J['part'].values())|{v[0] for v in J.get('res',{}).values()}; s=0
         for g in glob.glob(D+A+'[LTM]*'):
             b=os.path.basename(g); q=b.split('.')[0]; m=re.fullmatch(re.escape(A)+r'([LT])(\d+)([zgc]?)',q); mm=re.fullmatch(re.escape(A)+r'M(\w+)',q)
             try:
