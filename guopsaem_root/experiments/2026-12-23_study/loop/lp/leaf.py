@@ -24,16 +24,10 @@ def save(): json.dump(J,open(JF,'w'),ensure_ascii=False)
 def rest(n):
     try: st=[l.split()[1:] for l in open(f'{L}{n}.st')]; return {g.split('/')[0] for i in open(f'{L}{n}.ck.rest').read().split() for g in st[int(i)-1]}
     except Exception: return None
-def pick(lim):   # 최근에 풀린 것부터, 파일 크기 합이 lim 을 넘지 않게
-    o=[]; t=0; pt=set(J['part'].values())
-    for g in reversed([g for g in J['good'] if g not in pt]):
-        try: z=os.path.getsize(f'{L}{g}.ck')
-        except OSError: continue
-        if t+z>lim: continue
-        t+=z; o.append(g)
-    return o[:200][::-1]
+def pick(lim):   # 막힌 자리의 큰 조각부터(sel.py)
+    sys.path.insert(0,'lp'); import sel as sel_; return sel_.sel(A,J,lim)
 def fv(sec,rdy=True):
-    b=','.join(x for x in [BX]+pick(700e6) if x); env=dict(E); env['RDY']='1' if rdy else ''; env['OP']=E.get('OP','')
+    b=','.join(x for x in [BX]+pick(1000e6) if x); env=dict(E); env['RDY']='1' if rdy else ''; env['OP']=E.get('OP','')
     subprocess.run(['bash','lp/fr.sh',A,CLS,'1',str(int(sec)),b,str(FW)],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     for i in range(FW):
         try: os.remove(f'{L}{A}w{i}.ck')
