@@ -3,7 +3,7 @@
 lp/이름.lstop 이 있으면 저장하고 멈춤. 다 풀리면 lp/이름.done, 상자는 lp/이름.cur 가 가리키는 파일 + lp/이름.leafs"""
 import sys,os,time,subprocess,pickle,json,struct
 sys.path[:0]=['.','lp','cross']; import base,eng
-A=sys.argv[1]; T=float(sys.argv[2]); BX=sys.argv[3] if len(sys.argv)>3 else ''; E=os.environ; BN,PRE,CLS=E['BASE'],E['PRE'],E['CLS']; W=int(E.get('W','4')); FW=int(E.get('FW',str(W))); KST=E.get('KST','m1all'); LSEC=float(E.get('LSEC','420')); t0=time.time(); L='lp/'
+A=sys.argv[1]; T=float(sys.argv[2]); BX=sys.argv[3] if len(sys.argv)>3 else ''; E=os.environ; BN,PRE,CLS=E['BASE'],E['PRE'],E['CLS']; W=int(E.get('W','4')); FW=int(E.get('FW',str(min(W,3)))); KST=E.get('KST','m1all'); LSEC=float(E.get('LSEC','420')); t0=time.time(); L='lp/'
 class P0:
     def __init__(s,*a,**k): s.stdin=s; s.stdout=s
     def write(s,x): pass
@@ -24,8 +24,16 @@ def save(): json.dump(J,open(JF,'w'),ensure_ascii=False)
 def rest(n):
     try: st=[l.split()[1:] for l in open(f'{L}{n}.st')]; return {g.split('/')[0] for i in open(f'{L}{n}.ck.rest').read().split() for g in st[int(i)-1]}
     except Exception: return None
+def pick(lim):   # 최근에 풀린 것부터, 파일 크기 합이 lim 을 넘지 않게
+    o=[]; t=0; pt=set(J['part'].values())
+    for g in reversed([g for g in J['good'] if g not in pt]):
+        try: z=os.path.getsize(f'{L}{g}.ck')
+        except OSError: continue
+        if t+z>lim: continue
+        t+=z; o.append(g)
+    return o[::-1][-60:]
 def fv(sec,rdy=True):
-    b=','.join(x for x in [BX]+J['good'][-60:] if x); env=dict(E); env['RDY']='1' if rdy else ''; env['OP']=E.get('OP','')
+    b=','.join(x for x in [BX]+pick(600e6) if x); env=dict(E); env['RDY']='1' if rdy else ''; env['OP']=E.get('OP','')
     subprocess.run(['bash','lp/fr.sh',A,CLS,'1',str(int(sec)),b,str(FW)],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     for i in range(FW):
         try: os.remove(f'{L}{A}w{i}.ck')
@@ -64,7 +72,7 @@ def trans(xs):   # 닮은 풀린 자리의 증명을 옮긴다(검사기 통과�
         if os.path.exists(f'{L}{A}.lstop'): q=[]
         m=int([l for l in open('/proc/meminfo') if l.startswith('MemAvailable')][0].split()[1])//1024
         while q and len(run)<3 and m>5200:
-            x=q.pop(0); J['n']+=1; n=f"{A}T{J['n']}"; run[n]=(x,subprocess.Popen(['python3','lp/nb.py',A,n,str(x),'40','3'],stdout=open(f'{L}{n}.to','w'),stderr=subprocess.STDOUT),time.time()); m-=2600
+            x=q.pop(0); J['n']+=1; n=f"{A}T{J['n']}"; run[n]=(x,subprocess.Popen(['python3','lp/nb.py',A,n,str(x)]+(['1','0'] if x==root else [['40','1'],['60','1'],['120','3']][min(2,J['tt'].get(str(x),0))]),env=dict(E,T0=('240' if x==root else ['60','300','0'][min(2,J['tt'].get(str(x),0))])),stdout=open(f'{L}{n}.to','w'),stderr=subprocess.STDOUT),time.time()); m-=2600
         time.sleep(2)
         for n in list(run):
             x,p,t=run[n]
@@ -80,8 +88,8 @@ while time.time()-t0<T and not os.path.exists(f'{L}{A}.lstop'):
     if d: log('!!! 뿌리가 덮임',f'{time.time()-t0:.0f}초'); break
     xs,lv=hard(mt)
     if xs:
-        y_=[x for x in xs if J['tt'].get(str(x),0)<2]
-        if y_ and trans(y_): continue
+        y_=[x for x in xs if J['tt'].get(str(x),0)<3]; y_.sort(key=lambda x:J['tt'].get(str(x),0)); mi=min([J['tt'].get(str(x),0) for x in y_] or [0]); y_=[x for x in y_ if J['tt'].get(str(x),0)==mi]
+        if y_ and trans(y_+([root] if J['rnd']%3==1 else [])): continue
         if os.path.exists(f'{L}{A}.lstop'): break
     if r>=3 and len(xs)>=1:
         xs.sort(key=lambda x:(J['tried'].get(str(x),0),-len(base.path(par,x)))); ladder(xs[:max(W*2,8)])
