@@ -20,7 +20,9 @@ used={root:()}; q=collections.deque([root]); par=collections.defaultdict(list); 
 for v,(y,r,c,K) in B.items():
     for g,z in K: seen.add(g); g>=0 and z in B and par[z].append((v,g))
     seen.update(c)
-S={e.S[B[v][0]] for v in B}; tr=next(i for i,g in enumerate(e.g) if i not in seen and left[i]==len(g)==1 and not any(c in S for c in eng.acc[g[0]]) and g[0][-1] in S) if hasattr(eng,'acc') else None
+S={e.S[B[v][0]] for v in B}; ends=collections.Counter(g[0][-1] for i,g in enumerate(e.g) if left[i]>0); cz=[(sum(ends[c] for c in eng.acc[g[0]]),i) for i,g in enumerate(e.g) if i not in seen and left[i]==len(g)==1 and not any(c in S for c in eng.acc[g[0]]) and g[0][-1] in S]
+# 가짜 단어는 새 증명에서도 낼 수 없어야 한다(그 글자로 끝나는 남은 단어가 없는 것). 낼 수 있으면 그 단어가 쓰인 뒤에 가짜 상자가 진짜처럼 쓰인다
+tr=min(cz)[1]; print('가짜 단어로 오는 남은 단어 수',min(cz)[0],'후보',len(cz))
 print('가짜 단어',e.g[tr][0],'뿌리 조건',len(B[root][2]))
 cut=[0,0]; bad=set()
 while q:      # 뿌리에서 가는 대표 길에서 원래 조건이 어긋나는 상자만 고른다. 원본 상자는 모두 그대로 둔다(조건이 적혀 있어 늘 맞다)
