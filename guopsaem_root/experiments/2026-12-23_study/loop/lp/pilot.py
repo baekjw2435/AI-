@@ -30,6 +30,7 @@ os.path.exists(R+'gcb16.cert.xz') or save('gcb16','락',C0)
 while subprocess.run(['pgrep','-f','[l]p/leaf.py gcx20'],stdout=subprocess.DEVNULL).returncode==0: time.sleep(20)
 a=go('gcx20','gcb16','면회객',C0,'락','gcb16',5,'gp1'); b=a or 'gcb16'
 c=go('gn1',b,'늠급',C0,'락',b,5,'gp2') or b
+if os.path.exists(L+'hh1M10.ck.xz') and not os.path.exists(L+'hh1M10.ck'): sh('xz -d -k lp/hh1M10.ck.xz',t=900)
 PH=P5+','+HE; k=[x for x in ('k3','k2','k1') if os.path.exists(f'{L}{x}.ck')][:1]
 h=go('hh1','a_he_4','학',PH,'형',','.join(['a_he_4',c]+k),10,'hp1',KST='m1k',W='3',FW='2')
 if h:
