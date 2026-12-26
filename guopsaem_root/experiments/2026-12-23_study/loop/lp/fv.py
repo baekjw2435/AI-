@@ -31,13 +31,21 @@ if mode=='m':
     sys.exit()
 import eng
 I,NN=map(int,sys.argv[3].split('/')); T=float(sys.argv[4]); bxs=[b for b in sys.argv[5].split(',') if b]; BLK=[w for w in os.environ['BLK'].split(',') if w]; sv=f'{A}w{I}'
-opt="SEMI 0;LIVE 60000;"+open('lp/Zopt').read().strip().replace('SMP 1','SMP 0').replace('RACE 4','RACE 1').replace('S0 200','S0 0')+";EXPN 0;EXW 0;"+os.environ.get('OP','')
+opt="SEMI 0;LIVE 60000;"+open('lp/Zopt').read().strip().replace('SMP 1','SMP 0').replace('RACE 4','RACE 1').replace('S0 200','S0 0')+";EXPN 0;EXW 0;LV1 12000000;"+os.environ.get('OP','')
 P=subprocess.Popen; eng.subprocess.Popen=lambda *a,**k:P(*a,**dict(k,stderr=subprocess.DEVNULL)); e=eng.Eng([],'./lp/coreZ48c',secs=100000,tt=6,opts=opt); eng.subprocess.Popen=P; nm=lambda g:'/'.join(e.g[g])
 allw={e.gi[w] for w in BLK}
 for b in [bn]+bxs: allw|={e.gi[w.split('/')[0]] for l in open(f'lp/{b}.all') for w in l.split()}
 x_=sorted(allw); e.p.stdin.write(f"-63 {len(x_)} {' '.join(map(str,x_))}\n")
-for b in bxs:
-    hb=open(f'lp/{b}.ck','rb').read(); m=struct.unpack('<i',hb[:4])[0]; rt=hb[4:12]; t=f'lp/{sv}.bx'; open(t,'wb').write(struct.pack('<i',2)+rt+rt+hb[4+8*m:]); del hb; e.p.stdin.write(f"-61 {t}\n"); e.p.stdin.flush(); e.p.stdout.readline(); os.remove(t)
+def bxf(b):      # 빌려 줄 모양으로 바꾼 파일. 큰 것은 일꾼끼리 하나를 같이 쓴다
+    import bxf; return bxf.share(b)
+    t=f'lp/{b}.{A}.bx'; big=os.path.getsize(f'lp/{b}.ck')>50e6
+    if big and os.path.exists(t): return t,big
+    hb=open(f'lp/{b}.ck','rb').read(); m=struct.unpack('<i',hb[:4])[0]; rt=hb[4:12]; w=f'lp/{sv}.bx'; f=open(w,'wb'); f.write(struct.pack('<i',2)+rt+rt); f.write(memoryview(hb)[4+8*m:]); f.close()
+    if big: os.replace(w,t); return t,big
+    return w,big
+for n_b,b in enumerate(bxs):
+    if os.path.getsize(f'lp/{b}.ck')>50e6: time.sleep(I*(3 if n_b==0 else 0))
+    t,big=bxf(b); e.p.stdin.write(f"-61 {t}\n"); e.p.stdin.flush(); e.p.stdout.readline(); big or os.remove(t)
 PRE=os.environ.get('PRE','꾼둑,둑슨,슨몽,몽생미셸,셸락').split(','); pre=[e.gi[w] for w in PRE]+[g for w in BLK for g in [e.gi[w]] for _ in range(len(e.g[g]))]; ld=time.time()-t0
 def ask(x,s):
     pp=pre+base.path(par,x); e.p.stdin.write(f"-60 {B[x][0]} {len(pp)} {' '.join(map(str,pp))} 0 {s} 20000\n"); e.p.stdin.flush(); a=e.p.stdout.readline().split(); return (a[0],int(a[2])) if a[0] in 'WL' else None

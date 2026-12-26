@@ -25,7 +25,7 @@ if BX: # 상자만 빌리기: 다른 실행들(쉼표로 여럿)의 중간 저�
     for bn in BX.split(','): x|={e.gi[w.split('/')[0]] for l in open(f'lp/{bn}.all') for w in l.split()}
     x=sorted(x); e.p.stdin.write(f"-63 {len(x)} {' '.join(map(str,x))}\n"); ALLW=[['/'.join(e.g[g])] for g in x]
     for bn in BX.split(','):
-        hb=open(f'lp/{bn}.ck','rb').read(); m=struct.unpack('<i',hb[:4])[0]; rt=hb[4:12]; open(f'lp/{nm}.bx','wb').write(struct.pack('<i',2)+rt+rt+hb[4+8*m:]); e.p.stdin.write(f"-61 lp/{nm}.bx\n"); e.p.stdin.flush(); print('상자 빌리기',bn,e.p.stdout.readline().strip(),flush=True); os.remove(f'lp/{nm}.bx')
+        import bxf; t_b,big_b=bxf.share(bn); e.p.stdin.write(f"-61 {t_b}\n"); e.p.stdin.flush(); print('상자 빌리기',bn,e.p.stdout.readline().strip(),flush=True); big_b or os.remove(t_b)
 if RS: # 이어 하기: 앞 실행의 단계 목록에서 남은 것만
     old=[l.split()[1:] for l in open(f'lp/{RS}.st')]; rest=[int(x) for x in open(f'lp/{RS}.ck.rest')]; st=[[e.gi[w.split('/')[0]] for w in old[i-1]] for i in rest]
     fs=set(g for s in fg for g in s) if os.environ.get('REORD') else set(); st=[s for s in fg if s in st]+[s for s in st if s[0] not in fs] if fs else st
