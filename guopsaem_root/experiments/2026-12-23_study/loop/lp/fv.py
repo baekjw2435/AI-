@@ -16,11 +16,15 @@ def live():
     return od,fr
 if mode=='m':
     W=int(sys.argv[3]); n0=len(OK); fl=[]
+    if any(not os.path.exists(f'lp/{A}w{i}.res') for i in range(W)): print('일꾼이 죽어서 이번 바퀴는 버림(장부와 상자는 그대로)',flush=True); sys.exit(1)
+    need=set(live()[1]) if top not in OK else set(); got=set()
     for i in range(W):
         f=f'lp/{A}w{i}.res'
         if not os.path.exists(f): print('일꾼 결과 없음',i); continue
-        r=pickle.load(open(f,'rb')); OK|=r['ok']; fl+=r['fl']
+        r=pickle.load(open(f,'rb')); OK|=set(r['ok']); got|=set(r['ok']); fl+=r['fl']
         for x,t in r['tr'].items(): S['tr'][x]=max(t,S['tr'].get(x,0))
+    lost=need-got; OK-=lost; [S['tr'].pop(x,None) for x in lost]
+    if lost: print('증명이 사라져 장부에서 뺀 자리',len(lost),flush=True)
     S['fl']=set(S.get('fl',()))|set(fl); od,fr=live(); S['need']=fr; S['live']={x for x in od}; pickle.dump(S,open(SF,'wb')); rd=[x for x in od if all(z in OK for g,z in B[x][2])]; c=collections.Counter(round(S['tr'].get(x,0),2) for x in rd)
     print(time.strftime('%H:%M:%S',time.gmtime(time.time()+9*3600)),A,'덮임',len(OK),f'(+{len(OK)-n0})','뒤집힘',len(S['fl']),'남은',len(od),'아래가 다 풀린 것',len(rd),'그 한도별',sorted(c.items()),flush=True)
     if top in OK: open(f'lp/{A}.done','w').write('1'); print('!!! 뿌리가 풀림',flush=True)
@@ -38,13 +42,18 @@ PRE=os.environ.get('PRE','꾼둑,둑슨,슨몽,몽생미셸,셸락').split(',');
 def ask(x,s):
     pp=pre+base.path(par,x); e.p.stdin.write(f"-60 {B[x][0]} {len(pp)} {' '.join(map(str,pp))} 0 {s} 20000\n"); e.p.stdin.flush(); a=e.p.stdout.readline().split(); return (a[0],int(a[2])) if a[0] in 'WL' else None
 od,fr=live(); cov=set(OK); ok={}; fl=[]; tr={}; n=0
-for x in sorted(fr)[I::NN]:
-    a=ask(x,0.001) or ask(x,0.5)
-    if a: ok[x]=a[1]
 def put(x,a): ok[x]=a[1]; cov.add(x); a[0]!='LW'[B[x][1]] and fl.append(x)
 k=len(od); ch=od[I*k//NN:(I+1)*k//NN]; end=t0+T; cnt=collections.Counter()
 if os.environ.get('RDY'):              # 막바지: 아래가 다 풀린 것을 번갈아 나눠 맡는다
     q=[x for x in od if all(z in cov for g,z in B[x][2])]; ch=q[I::NN]+[x for x in od if x not in set(q)][I::NN]
+mine=sorted(fr)[I::NN]
+for x in mine+ch:      # 오래 푸는 동안 빌린 상자가 지워질 수 있으므로, 가진 증명으로 되는 것부터 모두 빠르게 물어 둔다
+    a=ask(x,0.001)
+    if a: (put(x,a) if x not in OK else ok.__setitem__(x,a[1]))
+for x in mine:
+    if x not in ok and time.time()<end:
+        a=ask(x,0.5)
+        if a: ok[x]=a[1]
 for L in (0.02,0.1,0.5,2.5,12,60,300):
     for r in range(3):
         c0=len(cov)
