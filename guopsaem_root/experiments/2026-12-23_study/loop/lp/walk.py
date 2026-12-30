@@ -1,10 +1,10 @@
-"""walk.py 이름 바탕 핵심자리번호 단어,단어,.. : 그 줄기를 따라간 자리의 답들과 값을 보인다"""
-import sys,os; exec(open('lp/dup.py').read().split("for x in sorted(x for x in spl")[0].replace("sys.argv=sys.argv[:3]+['x','1']","AV=sys.argv[:]; sys.argv=sys.argv[:3]+['x','1']"))
-x=int(AV[3]); y=x; g=int(R[x])
-for wd in [t for t in AV[4].split(',') if t]:
-    c=[z for z in K(y) if word(y,z)==wd or (z<n0 and e.g[path(z)[-1]][0]==wd)]
-    if not c: print('없음',wd,[word(y,z) for z in K(y)]); sys.exit()
-    y=c[0]; g=1-g
-print(e.S[Y[y]],'이김을' if g else '짐을','보이기 값',[round(v,1) for v in pq(y)],'상태',st(y),'쓴 단어',len(path(y)))
-for z in sorted(K(y),key=lambda z:(st(z)>=0,-pq(z)[1] if not g else pq(z)[0])):
-    print('  ',word(y,z),{0:'짐',1:'이김',-1:'?'}[st(z)],[round(v,1) for v in pq(z)],'나눔',sub(z) if z in spl else 0)
+"""외길의 모양: 고리 글자들만 남긴 그래프(선택권 상수판)와, 고리 글자 사이의 이어짐"""
+import sys,collections; sys.path[:0]=['lp','cross']; from exp import *
+Sy,ix,g,A=board(); lp=[s for s in Sy if any(w[-1]==s and (w[0]==s or du(s)==w[0]) for w in A)]; print('고리 글자',len(lp),''.join(lp)); print('고리 없는 글자',len(Sy)-len(lp),''.join(s for s in Sy if s not in lp))
+ex=collections.defaultdict(lambda:collections.Counter())
+for k,L in g:
+    for i in k[0]: ex[Sy[i]][Sy[k[1]]]+=len(L)
+for s in lp: print(s,'→','고리:',''.join(t for t in ex[s] if t in lp and t!=s),'| 고리 없음:',''.join(t+(str(n) if n>1 else '') for t,n in ex[s].items() if t not in lp))
+print('---'); 
+for s in Sy:
+    if s not in lp: print(s,'→','고리:',''.join(t+(str(n) if n>1 else '') for t,n in ex[s].items() if t in lp),'| 고리 없음:',''.join(t+(str(n) if n>1 else '') for t,n in ex[s].items() if t not in lp))
