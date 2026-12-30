@@ -11,13 +11,13 @@ al=np.nonzero((LL[:n0]==1)&(V[:n0]<0)&(TR[:n0]>=float(E.get("LO","0"))))[0]; RG=
 for a_,b_ in lo: q=al[(H[al]>=a_)&(H[al]<=b_)]; print('높이',a_,b_,'자리',len(q)); h+=[int(x) for x in RG.sample(q.tolist(),min(K//5,len(q)))]
 RG.shuffle(h)
 Zo=open('lp/Zopt').read().strip().replace('SMP 1','SMP 0').replace('RACE 4','RACE 1').replace('S0 200','S0 0'); opt="SEMI 0;LIVE 60000;"+Zo+";EXPN 0;EXW 0;LV1 12000000;NEAR 0;DN 300000;NDN 300000"
-eng.subprocess.Popen=lambda *a,**k:P(*a,**dict(k,stderr=open('lp/pnx.err','w'))); e2=eng.Eng([],E.get('CZ','./lp/coreZ56'),secs=100000,tt=6,opts=opt); M=e2.p
+eng.subprocess.Popen=lambda *a,**k:P(*a,**dict(k,stderr=open('lp/pnx.err','w'))); e2=eng.Eng([],E.get('CZ','./lp/coreZ60'),secs=100000,tt=6,opts=opt); M=e2.p
 def say(s): M.stdin.write(s+'\n'); M.stdin.flush()
 ld=[str(x) for x in d['lent']]; allw=set(e.gi[w] for w in BLK)
 for b in ld: allw|={e.gi[w.split('/')[0]] for l in open(f'lp/{b}.all') for w in l.split()}
 say(f"-63 {len(allw)} {' '.join(map(str,sorted(allw)))}")
 for b in ld: t,_=bxf.share(b); say(f'-61 {t}'); NB=int(M.stdout.readline().split()[2])
-say(f'-72 lp/{A}.hd {NB}'); M.stdout.readline(); FD=f'/dev/shm/pnx{os.getpid()}'; os.makedirs(FD); kid=[]; print('막는 자리 표본',len(h),flush=True); LIM=float(E.get('LIM','60')); t9=time.time()
+say(f'-72 lp/{A}.hd {NB}'); M.stdout.readline(); E.get('PV') and (say('-75 '+E['PV']),print('배운 것',M.stdout.readline().strip())); FD=f'/dev/shm/pnx{os.getpid()}'; os.makedirs(FD); kid=[]; print('막는 자리 표본',len(h),flush=True); LIM=float(E.get('LIM','60')); t9=time.time()
 for i,op in enumerate(OPS):
     a,b=f'{FD}/{i}i',f'{FD}/{i}o'; os.mkfifo(a); os.mkfifo(b); say(f'-70 {a} {b}'); M.stdout.readline(); w=open(a,'w'); r=open(b); r.readline(); [w.write(f"-20 {z.split()[0]} {z.split()[1]}\n") for z in op.split(';') if z.strip()]; w.flush(); kid.append([w,r,op,0,{},0])
 def nxt(k): x=h[k[3]]; u=pre+path(x); k[0].write(f"-60 {Y[x]} {len(u)} {' '.join(map(str,u))} 0 {T} {20000+int(R[x])}\n"); k[0].flush(); k[5]=time.time()
