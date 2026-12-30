@@ -12,7 +12,7 @@ CLS=E['CLS']; BLK=[w for w in (E['BLK'] if 'BLK' in E else subprocess.run(['pyth
 def log(*a): s=time.strftime('%H:%M:%S',time.gmtime(time.time()+9*3600))+' '+' '.join(map(str,a)); open(f'{L}{A}.hlog','a').write(s+'\n')
 o=nbase.load(f'{L}{BN}.ck'); Zo=open('lp/Zopt').read().strip().replace('SMP 1','SMP 0').replace('RACE 4','RACE 1').replace('S0 200','S0 0')
 opt="SEMI 0;LIVE 60000;"+Zo+";EXPN 0;EXW 0;LV1 12000000;"+E.get('OP','')
-P=subprocess.Popen; eng.subprocess.Popen=lambda *a,**k:P(*a,**dict(k,stderr=subprocess.DEVNULL)); mk=lambda: eng.Eng([],E.get('CZ','./lp/coreZ54'),secs=100000,tt=6,opts=opt); e=mk(); M=e.p
+P=subprocess.Popen; eng.subprocess.Popen=lambda *a,**k:P(*a,**dict(k,stderr=subprocess.DEVNULL)); mk=lambda: eng.Eng([],E.get('CZ','./lp/coreZ56'),secs=100000,tt=6,opts=opt); e=mk(); M=e.p
 SF=f'{L}{A}.hs.npz'; old=np.load(SF,allow_pickle=True) if os.path.exists(SF) else None; ld=[str(x) for x in old['lent']] if old is not None else [BN]+LENT; ld2=[b for b in [BN]+LENT if b not in ld]
 allw={e.gi[w] for w in BLK}
 for b in ld+ld2: allw|={e.gi[w.split('/')[0]] for l in open(f'{L}{b}.all') for w in l.split()}
@@ -29,7 +29,7 @@ N0=NB; n=o.n; VAL=np.full(n,-1,np.int8); ID=np.full(n,-1,np.int64); TR=np.zeros(
 live=[e.gi[w] for w in E.get('REV','').split(',') if w] or [g for g in sorted({e.gi[w.split('/')[0]] for l in open(f'{L}{BN}.all') for w in l.split()}) if g not in pre]
 free=nbase.free(f'{L}{BN}.ck',n,live,[len(e.g[g]) for g in range(len(e.g))]); VAL[free==1]=o.r[free==1]
 if old is not None:
-    TR[:]=old['tr'][:n]; DX=E.get('DROPX')=='1' or 'ow' not in old; f=f'{L}{A}.hd'; say(f'-72 {f} {N0}'); r=M.stdout.readline().split(); assert r[0]=='R' and r[1]=='1',r[:3]; NB=int(r[2]); oids=np.array(r[4:],dtype=np.int64); assert len(old['xs'])==len(oids)
+    TR[:]=old['tr'][:n]; DX=E.get('DROPX')=='1' or 'ow' not in old; TR[:]=0 if E.get('RTR')=='1' else TR; f=f'{L}{A}.hd'; say(f'-72 {f} {N0}'); r=M.stdout.readline().split(); assert r[0]=='R' and r[1]=='1',r[:3]; NB=int(r[2]); oids=np.array(r[4:],dtype=np.int64); assert len(old['xs'])==len(oids)
 for b in ld2: lend(b)      # 새로 빌린 상자는 저장 때 함께 적힌다
 STAMP=np.zeros(n,np.int32); OWN=np.full(n,-1,np.int32); gen=0
 # 부모 쪽 이음(CSR)은 바탕 증명의 것만. 펼친 자리의 이음은 XP 에
@@ -87,14 +87,19 @@ def rank(x,i):      # 긴 물음은 글자마다 하나씩 돌아가며 한다(�
     if i<4: return tp[x]
     k=(oy[x],orr[x],i); RK[k]=RK.get(k,0)+1; return RK[k]
 Q=[]      # (층, 차례, 자리) 아래가 다 풀린 자리
-X0=0.09; X1=float(E.get('X1','0.02')); I0=next(i for i,t in enumerate(TI) if t>=0.4); busyx=set(); pn={}; PQ=[]; MS={}; YS={}; RT=set(); UA=set(old['ua'].tolist()) if old is not None and 'ua' in old else set(); PNW=int(E.get('PNW','4')); nx_=[0,0,1.0]      # 증명수 탐색: 뿌리(어려운 바탕 자리)마다 나무를 펼친다
+X0=float(E.get('X0','2.4')); X1=float(E.get('X1','0.3')); I0=next(i for i,t in enumerate(TI) if t>=0.4); busyx=set(); pn={}; PQ=[]; MS={}; YS={}; RT=set(); UA=set(old['ua'].tolist()) if old is not None and 'ua' in old else set(); PNW=int(E.get('PNW','4')); nx_=[0,0,1.0]      # 증명수 탐색: 뿌리(어려운 바탕 자리)마다 나무를 펼친다
 for g_,y_,r_ in zip(o.kg[o.ptr[:-1][np.diff(o.ptr)>0]].tolist(),o.y[np.diff(o.ptr)>0].tolist(),o.r[np.diff(o.ptr)>0].tolist()):
     if r_==1: a=MS.setdefault(g_,[0,0]); a[0]+=1; a=YS.setdefault(y_,[0,0]); a[0]+=1
 _yt={y:a[0] for y,a in YS.items()}; YS={}      # 바탕 증명에서 그 글자에 그 수를 쓴 비율을 첫 짐작으로
 def prior(g):
     y=e.ix.get(e.g[g][0][0],-1); t=_yt.get(y,0); return 2*MS[g][0]/t if g in MS and t else 0.0
 MS={g:[4*min(1.0,prior(g)),4.0] for g in MS}
+nt_=[0,0]; NM={}; NU=E.get('NU','1')=='1'      # 비슷한 상자와의 어긋남: 자리 -> (어긋남, {수: 어긋남})
 def leafpn(z):
+    if NU:
+        if z in NM: return 0.12*(1+NM[z][0])
+        q=NM.get(par[z])
+        if orr[z]==0 and q is not None and q[1]: return 0.12*(1+q[1][pg[z]]) if pg[z] in q[1] else 0.12*(3+max(q[1].values()))+0.05/((MS.get(pg[z],(0.4,4))[0]+0.2)/(MS.get(pg[z],(0.4,4))[1]+1)+0.05)
     a=MS.get(pg[z],(0.4,4)) if orr[z]==0 else YS.get(oy[z],(2,4)); p=(a[0]+0.2)/(a[1]+1); return 0.1/(p+0.02) if tr[z]<X1*0.98 else 0.4/(p+0.05)
 def upd(x):
     while True:
@@ -237,7 +242,7 @@ def cover2(k,x,v,i):
     if x>=n0: upd(par[x])
     elif x in RT: RT.discard(x); nx_[0]+=1
 def ask(k,x,l):
-    u=pre+path(x); k.w.write(f"-60 {oy[x]} {len(u)} {' '.join(map(str,u))} 0 {l} 20000\n"); k.out.append((x,l,time.time()))
+    u=pre+path(x); k.w.write(f"-60 {oy[x]} {len(u)} {' '.join(map(str,u))} 0 {l} {20000+orr[x]}\n"); k.out.append((x,l,time.time()))
 def feed(k):
     s=0; fp=bool(RT) and (k.n%PNW==0 or nx_[2]<0.35 and k.n%PNW!=1)
     while k.wait is None:
@@ -284,23 +289,26 @@ def reply(k,ln):
     r=ln.split()
     if k.wait=='D': k.wait='R'; return
     x,l,t=k.out.pop(0)
-    q=LQ.setdefault(l,[0,0,0,0.0]); q[r[0] not in (b'W',b'L')]+=1; q[2]+=len(r)-6 if len(r)>6 else 0; q[3]+=float(r[3][:-3]) if l<0.4 and r[3][:-3] else time.time()-t
+    q=LQ.setdefault(l,[0,0,0,0.0]); q[r[0] not in (b'W',b'L')]+=1; q[2]+=len(r)-6 if len(r)>6 and l>=0.09 else 0; q[3]+=float(r[3][:-3]) if l<0.4 and r[3][:-3] else time.time()-t
     ok=r[0] in (b'W',b'L'); pk=x in busyx; busyx.discard(x)
     if x>=n0 and not spl[x] and val[x]<0 and (ok or l>=X1*0.98): note(x,ok and int(r[0]==b'W')==orr[x])
     if ok and l>0.2 and x in UA: nx_[2]=nx_[2]*0.98+0.02
     if ok: val[x]<0 and cover2(k,x,int(r[0]==b'W'),int(r[2])); cnt[min(nt,tier(x))]+=1
     elif val[x]<0:
-        if l>=0.4: k.ext.update(map(int,r[6:]))
+        if l>=0.09: k.ext.update(map(int,r[6:r.index(b'N')] if b'N' in r else r[6:]))
         if need[x]:
             if x in UA: nx_[2]*=0.98
             return
         tr[x]=max(tr[x],l)
+        if b'N' in r:
+            q=r[r.index(b'N')+1:]; g={int(q[2+2*i]):float(q[3+2*i]) for i in range(int(q[1]))}; NM[x]=(min(g.values()) if orr[x] and g else 40.0 if orr[x] else min(40.0,float(q[0])),g if orr[x] else None); nt_[int(q[-1])]+=1
         if spl[x]: l<2.4 and heapq.heappush(Q,(I0 if l<0.4 else I0+1,tp[x],x))
         elif x<n0:
             i=tier(x)
             if tr[x]>=X0: root_(x)
             else: heapq.heappush(Q if i>=2 else k.H,(i,rank(x,i),x))
-        else: upd(x)
+        else:
+            upd(x)
 XL=float(E.get('XL','2.4')); XA=int(E.get('XA','6')); XD=int(E.get('XD','8')); XC=int(float(E.get('XC','120000'))); XO=float(E.get('XO','10')); orx=set(); hard=set(); act={}; nexp=nexpd=0; lrc=time.time(); rcg=0; skipx={}; nog={}
 for x in rd.tolist():
     if TR[x]>=0.4: hard.add(x)
@@ -361,7 +369,7 @@ def stat(tag=''):
     for x in np.nonzero((LV[:n]==1)&(VAL[:n]<0)&(NEED[:n]==0))[0].tolist():
         if tr[x]>=XL: ys[e.S[oy[x]]]=ys.get(e.S[oy[x]],0)+1
         k=round(float(TR[x]),3); c[k]=c.get(k,0)+1
-    nl=int(((LV[:n]==1)&(VAL[:n]<0)).sum()); log(tag,f'{time.time()-t0:.0f}초 남은 {nl} 새로 {ncov} 뒤집힘 {flips} 아래가 풀린 것 {sum(c.values())} 한도별 {sorted(c.items())} 나눔 {nexp} 뿌리 {len(RT)}(푼 {nx_[0]}, 위 {nx_[2]:.2f}) 증명수 {' '.join(f'{v:.0f}' for v in np.percentile([pn[x] for x in RT] or [0],[0,10,50,90]))} 더한 자리 {n-n0} 어려운 글자 {' '.join(f'{a}{b}' for a,b in sorted(ys.items(),key=lambda q:-q[1])[:9])} 상자 {NB} 긴 물음(푼·못푼·중간·초) {' '.join(f'{a}:{b[0]}·{b[1]}·{b[2]}·{b[3]:.0f}' for a,b in sorted(LQ.items()))} 일꾼 쓰임 {busy/max(1e-9,W*(time.time()-t1)):.2f}'); return nl
+    nl=int(((LV[:n]==1)&(VAL[:n]<0)).sum()); log(tag,f'{time.time()-t0:.0f}초 남은 {nl} (바탕 {int(((LV[:n0]==1)&(VAL[:n0]<0)).sum())}) 새로 {ncov} 뒤집힘 {flips} 아래가 풀린 것 {sum(c.values())} 한도별 {sorted(c.items())} 나눔 {nexp} 뿌리 {len(RT)}(푼 {nx_[0]}, 비슷 {nt_[0]}·{nt_[1]}, 위 {nx_[2]:.2f}) 증명수 {' '.join(f'{v:.0f}' for v in np.percentile([pn[x] for x in RT] or [0],[0,10,50,90]))} 더한 자리 {n-n0} 어려운 글자 {' '.join(f'{a}{b}' for a,b in sorted(ys.items(),key=lambda q:-q[1])[:9])} 상자 {NB} 긴 물음(푼·못푼·중간·초) {' '.join(f'{a}:{b[0]}·{b[1]}·{b[2]}·{b[3]:.0f}' for a,b in sorted(LQ.items()))} 일꾼 쓰임 {busy/max(1e-9,W*(time.time()-t1)):.2f}'); return nl
 t1=time.time(); ls=t1; lsv=t1; lt=t1; SV=float(E.get('SV','600')); bg=0; lrb=lh=lw=t1
 try:
     while VAL[root]<0 and time.time()-t0<T and not os.path.exists(f'{L}{A}.hstop'):
