@@ -12,7 +12,7 @@ CLS=E['CLS']; BLK=[w for w in (E['BLK'] if 'BLK' in E else subprocess.run(['pyth
 def log(*a): s=time.strftime('%H:%M:%S',time.gmtime(time.time()+9*3600))+' '+' '.join(map(str,a)); open(f'{L}{A}.hlog','a').write(s+'\n')
 o=nbase.load(f'{L}{BN}.ck'); Zo=open('lp/Zopt').read().strip().replace('SMP 1','SMP 0').replace('RACE 4','RACE 1').replace('S0 200','S0 0')
 opt="SEMI 0;LIVE 60000;"+Zo+";EXPN 0;EXW 0;LV1 12000000;"+E.get('OP','')
-P=subprocess.Popen; eng.subprocess.Popen=lambda *a,**k:P(*a,**dict(k,stderr=subprocess.DEVNULL)); mk=lambda: eng.Eng([],E.get('CZ','./lp/coreZ60'),secs=100000,tt=6,opts=opt); e=mk(); M=e.p
+P=subprocess.Popen; eng.subprocess.Popen=lambda *a,**k:P(*a,**dict(k,stderr=subprocess.DEVNULL)); mk=lambda: eng.Eng([],E.get('CZ','./lp/coreZ62'),secs=100000,tt=6,opts=opt); e=mk(); M=e.p
 SF=f'{L}{A}.hs.npz'; old=np.load(SF,allow_pickle=True) if os.path.exists(SF) else None; ld=[str(x) for x in old['lent']] if old is not None else [BN]+LENT; ld2=[b for b in [BN]+LENT if b not in ld]
 allw={e.gi[w] for w in BLK}
 for b in ld+ld2: allw|={e.gi[w.split('/')[0]] for l in open(f'{L}{b}.all') for w in l.split()}
@@ -29,7 +29,7 @@ N0=NB; n=o.n; VAL=np.full(n,-1,np.int8); ID=np.full(n,-1,np.int64); TR=np.zeros(
 live=[e.gi[w] for w in E.get('REV','').split(',') if w] or [g for g in sorted({e.gi[w.split('/')[0]] for l in open(f'{L}{BN}.all') for w in l.split()}) if g not in pre]
 free=nbase.free(f'{L}{BN}.ck',n,live,[len(e.g[g]) for g in range(len(e.g))]); VAL[free==1]=o.r[free==1]
 if old is not None:
-    TR[:]=old['tr'][:n]; DX=E.get('DROPX')=='1' or 'ow' not in old; TR[:]=0 if E.get('RTR')=='1' else TR; f=f'{L}{A}.hd'; say(f'-72 {f} {N0}'); r=M.stdout.readline().split(); assert r[0]=='R' and r[1]=='1',r[:3]; NB=int(r[2]); oids=np.array(r[4:],dtype=np.int64); assert len(old['xs'])==len(oids)
+    TR[:]=old['tr'][:n]; DX=E.get('DROPX')=='1' or 'ow' not in old; TR[:]=0 if E.get('RTR')=='1' else TR; TR[:]=np.minimum(TR,0.45) if E.get('RTR')=='5' else TR; f=f'{L}{A}.hd'; say(f'-72 {f} {N0}'); r=M.stdout.readline().split(); assert r[0]=='R' and r[1]=='1',r[:3]; NB=int(r[2]); oids=np.array(r[4:],dtype=np.int64); assert len(old['xs'])==len(oids)
 for b in ld2: lend(b)      # 새로 빌린 상자는 저장 때 함께 적힌다
 STAMP=np.zeros(n,np.int32); OWN=np.full(n,-1,np.int32); gen=0
 # 부모 쪽 이음(CSR)은 바탕 증명의 것만. 펼친 자리의 이음은 XP 에
@@ -222,11 +222,16 @@ log('시작 바탕',BN,'살림',CLS,'막음',len(BLK),'빌림',','.join(ld+ld2)[
 class Kid: pass
 def pvl():
     if E.get('PV') and os.path.exists(E['PV']): say('-75 '+E['PV']); log('배운 확률',M.stdout.readline().strip())
+NBx=0
+def idx():      # 상자 색인을 (다시) 만든다
+    global NBx
+    f=E.get('PV','')+'.ur'
+    if os.path.exists(f): say(f'-76 {f} 1000 48'); NBx=NB; log('색인',M.stdout.readline().strip())
 pvp=None
 def pvt():      # 저장할 때마다 새로 푼 자리까지 넣어 다시 배운다
     global pvp
     if E.get('PV') and pvp is None: pvp=subprocess.Popen(['nice','-n','5',sys.executable,'lp/pv.py',A,BN,E['PV'],'8000'],env=dict(E,OPENBLAS_NUM_THREADS='1',BLK=','.join(BLK)),stdout=open(f'{L}{A}.pvo','w'),stderr=subprocess.STDOUT)
-kids=[]; ser=0; pvl()
+kids=[]; ser=0; pvl(); idx()
 def spawn():
     global ser
     ser+=1; k=Kid(); a,b=f'{FD}/{ser}i',f'{FD}/{ser}o'; os.mkfifo(a); os.mkfifo(b); say(f'-70 {a} {b}'); r=M.stdout.readline().split(); assert r[0]=='K',r; k.pid=int(r[1]); k.w=open(a,'w'); k.r=open(b,'rb',buffering=0); os.unlink(a); os.unlink(b); k.buf=b''; k.out=[]; k.new=[]; k.ext=set(); k.gen=gen; k.base=int(r[2]); k.t=time.time(); k.H=[]; k.n=ser; k.wait=None; k.hi=False
@@ -396,7 +401,7 @@ def avail(): return int([l for l in open('/proc/meminfo') if l.startswith('MemAv
 def rebirth():
     """쓸모없는 상자가 쌓이면 저장한 것만 가지고 M 을 새로 낳는다"""
     global M,NB,gen,ld2
-    r=save(); M.kill(); M.wait(); M=mk().p; say(f"-63 {len(allw)} {' '.join(map(str,sorted(allw)))}"); [lend(b) for b in ld]; assert NB==N0,(NB,N0); say(f'-72 {L}{A}.hd {N0}'); q=M.stdout.readline().split(); assert q[1]=='1'; NB=int(q[2]); pvl(); xs=np.load(SF)['xs']; ID[:]=-1; ID[xs]=np.array(q[4:],dtype=np.int64); log('M 새로 낳음',r,f'상자 {NB} 남은 메모리 {avail():.1f}GB')
+    r=save(); M.kill(); M.wait(); M=mk().p; say(f"-63 {len(allw)} {' '.join(map(str,sorted(allw)))}"); [lend(b) for b in ld]; assert NB==N0,(NB,N0); say(f'-72 {L}{A}.hd {N0}'); q=M.stdout.readline().split(); assert q[1]=='1'; NB=int(q[2]); pvl(); idx(); xs=np.load(SF)['xs']; ID[:]=-1; ID[xs]=np.array(q[4:],dtype=np.int64); log('M 새로 낳음',r,f'상자 {NB} 남은 메모리 {avail():.1f}GB')
 def save(fin=False):
     global LV
     relive(); kk=np.nonzero(LV[:n])[0]; fr=kidsof(kk) if len(kk) else np.array([root]); fr=fr[(VAL[fr]>=0)&(ID[fr]>=0)&(OWN[fr]<0)]; f=f'{L}{A}.hd'
@@ -436,7 +441,7 @@ try:
         else: time.sleep(0.02)
         if nw-ls>float(E.get('ST','30')): relive(); stat(); ls=time.time()
         if nw-lsv>SV: log('저장',*save()); lsv=time.time(); pvt()
-        if pvp is not None and pvp.poll() is not None: pvp=None; pvl(); log('다시 배움',open(f'{L}{A}.pvo').read()[:60].split(chr(10))[0])
+        if pvp is not None and pvp.poll() is not None: pvp=None; pvl(); NB>1.12*NBx and idx(); log('다시 배움',open(f'{L}{A}.pvo').read()[:60].split(chr(10))[0])
         if NB-N0>1500000 and avail()<float(E.get('MB','4.5')) and nw-lrb>240: bg=1
         if bg:      # 모두 넘긴 다음 새로 낳는다
             for k in list(kids):

@@ -6,4 +6,4 @@ python3 lp/ckpipe.py $N 락 W "$PRE" "$X" > lp/ckp_$N.log 2>&1; r=$(tail -1 lp/c
 cp lp/${A}R.all lp/$N.all; i=0; : > lp/$N.st; : > lp/$N.ck.rest; for w in $(echo "$X" | tr , ' '); do i=$((i+1)); echo "$i $w" >> lp/$N.st; echo $i >> lp/$N.ck.rest; done
 if [ -n "$4" ]; then
   B2=$(echo "$X" | tr , '\n' | grep -vx "$5" | paste -sd, -); BLK="$B2" REV=$5 OPENBLAS_NUM_THREADS=1 python3 lp/pv.py $4 $N lp/$4.pv 6000 > lp/$4.pvo 2>&1; lg "배우기 $(head -1 lp/$4.pvo)"
-  export PV=lp/$4.pv TL=0.06 PM=0.3 RS=10 OP='NEAR 0;DN 300000;NDN 300000;PNS 1;PNQ 2000;PVL 1;PVN 0.1' BASE=$N CLS=$5 REV=$5 W=4 ST=20; setsid nohup python3 lp/hub5.py $4 20000 > lp/$4.o 2>&1 & lg "$4 시작 ($5 살리기)"; fi
+  export PV=lp/$4.pv TL=0.06 PM=0.3 RS=10 OP='NEAR 0;DN 300000;NDN 300000;PNS 1;PNQ 2000;PVL 1;PVN 0' BASE=$N CLS=$5 REV=$5 W=4 ST=20; setsid nohup python3 lp/hub5.py $4 20000 > lp/$4.o 2>&1 & lg "$4 시작 ($5 살리기)"; fi
