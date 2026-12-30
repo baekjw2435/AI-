@@ -119,7 +119,7 @@ PNV=dict(zip(old['pvk'].tolist(),old['pvv'].tolist())) if old is not None and 'p
 HF={int(a):tuple(b) for a,b in zip(old['hfk'],old['hfv'].tolist())} if old is not None and 'hfk' in old and not DX else {}      # 갈래마다 잰 것: 안쪽 증명수, 원하는 답까지 거리, 반대 답까지 거리
 import math
 ZE=[[2.6,-2.1,-1.4,0.2]+[0.0]*256,[-0.2,0.35,-0.2,-0.6]+[0.0]*256,[2.8,-1.2,-1.0,0.13]+[0.0]*256,[-1.6,1.25,-0.06,-0.9]+[0.0]*256]
-ZT=None; KT=float(E.get('KT','1'))
+ZT=None; KT=float(E.get('KT','1')); ZK=float(E.get('ZK','1.5')); ZS=float(E.get('ZS','1'))      # 고른 갈래는 운 좋게 싸 보인 것이 섞여 예측보다 덜 맞는다(60%로 본 것이 짧은 물음에서는 25%). 그만큼 낮추고 가파르게 한다
 def zcl():      # 식을 다시 맞춘 것이 있으면 읽는다(calfit.py)
     global ZE,ZT
     if os.path.exists(f'{L}{A}.ze.npy'): ZE=np.load(f'{L}{A}.ze.npy').tolist()
@@ -133,7 +133,7 @@ def eff_(r_,a,w,o_,y_=0):      # (짐 값, 이김 값): 다음 물음에 그 답
 def cost_(r_,a,w,o_,y_=0):      # 위의 값에 "실제 답이 그쪽일 확률"의 -ln 을 더한다
     p,q=eff_(r_,a,w,o_,y_)
     if ZT is None: return p,q
-    c=ZT[r_]; z=c[0]+c[1]*math.log1p(min(a,1e3))+c[2]*min(w,6)+c[3]*max(0,min(w,30)-6)+c[4]*min(o_,6)+c[5]*max(0,min(o_,30)-6)+c[6+y_]; z=max(-12.0,min(12.0,z)); t=KT*math.log1p(math.exp(-z)); f=KT*math.log1p(math.exp(z))      # t: 주장이 맞다고 볼 때, f: 반대일 때
+    c=ZT[r_]; z=c[0]+c[1]*math.log1p(min(a,1e3))+c[2]*min(w,6)+c[3]*max(0,min(w,30)-6)+c[4]*min(o_,6)+c[5]*max(0,min(o_,30)-6)+c[6+y_]; z=max(-12.0,min(12.0,ZK*(z-ZS))); t=KT*math.log1p(math.exp(-z)); f=KT*math.log1p(math.exp(z))      # t: 주장이 맞다고 볼 때, f: 반대일 때
     return (p+f,q+t) if r_ else (p+t,q+f)
 ZM=float(E.get('ZM','12')); FAR=float(E.get('FAR','0.6')); PNV={x:cost_(orr[x],*v[:3],oy[x]) for x,v in HF.items() if val[x]<0}; pL={}; pW={}      # 자리마다 짐을 보이는 데 드는 값, 이김을 보이는 데 드는 값
 def leaf2(x):      # (짐 값, 이김 값). 다음 물음에 이미 실패한 갈래는 나눠야 하므로 조금 더 비싸다
@@ -230,7 +230,7 @@ def pick():
         if r is not None: break
     for q in keep: heapq.heappush(PQ,q)
     return r
-mrg=[0,0]; CAL=[]; M0=float(E.get('M0','0.012'))      # 갈래를 재는 시간
+EV=[]; mrg=[0,0]; CAL=[]; M0=float(E.get('M0','0.012'))      # 갈래를 재는 시간
 def split(x):
     """자리 하나를 모든 다음 수로 나눈다"""
     global nexp
@@ -361,6 +361,7 @@ cnt=[0]*(nt+1); ncov=0; flips=0; busy=0.0; deferred=[]; LQ={}; LR={};
 def cover(k,x,v,i):
     global ncov,flips
     val[x]=v; ident[x]=i; own[x]=k.n; k.new.append(x); ncov+=1; flips+=v!=orr[x]
+    if x>=n0: EV.append((x,v,int(spl[x]),int(time.time()-t1)))      # 풀린 자리 기록(값 매기기 시험용)
     if x in HF: CAL.append((orr[x],)+tuple(HF[x])+(int(v==orr[x]),oy[x],tr[x]))      # 잰 값과 실제 답을 모아 둔다
     for p in list(parents(x)):
         if need[p]<=0: continue
@@ -568,6 +569,7 @@ try:
             a_,b_=open(f'{L}{A}.dbg').read().split(); os.replace(f'{L}{A}.dbg',f'{L}{A}.dbg.old'); say(f'-70 {a_} {b_}'); log('살펴보기',M.stdout.readline().strip())
         if nw-lsv>SV:
             log('저장',*save()); lsv=time.time(); pvt()
+            if EV: np.array(EV,np.int32).tofile(open(f'{L}{A}.ev','ab')); EV.clear()
             if CAL: open(f'{L}{A}.cal','a').write(''.join(' '.join(f'{v:.4g}' for v in c)+'\n' for c in CAL)); CAL.clear(); zcl(); fit_()
         if pvp is not None and pvp.poll() is not None: pvp=None; pvl(); NB>1.12*NBx and idx(); log('다시 배움',open(f'{L}{A}.pvo').read()[:60].split(chr(10))[0])
         if NB-N0>1500000 and avail()<float(E.get('MB','3.2'))-(1.0 if pvp is not None else 0) and nw-lrb>240 or PB[0]>7.3e9: bg=1
