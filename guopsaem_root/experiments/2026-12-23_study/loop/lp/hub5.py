@@ -591,7 +591,7 @@ try:
             if EV: np.array(EV,np.int32).tofile(open(f'{L}{A}.ev2','ab')); EV.clear()
             if CAL: open(f'{L}{A}.cal','a').write(''.join(' '.join(f'{v:.4g}' for v in c)+'\n' for c in CAL)); CAL.clear(); zcl(); fit_()
         if pvp is not None and pvp.poll() is not None: pvp=None; pvl(); NB>1.12*NBx and idx(); log('다시 배움',open(f'{L}{A}.pvo').read()[:60].split(chr(10))[0])
-        if NB-N0>1500000 and nw-lrb>240 and (av_:=avail())<float(E.get('MB','3.2'))-(1.0 if pvp is not None else 0) and (NB>1.15*NBr[0] or av_<1.2 and nw-lrb>1800) or PB[0]>7.3e9: bg=1      # 버릴 상자가 쌓였을 때만 새로 낳는다. 아니면 비지도 않으면서 5분마다 헛돈다
+        if NB-N0>1500000 and nw-lrb>240 and (av_:=avail())<float(E.get('MB','3.2'))-(1.0 if pvp is not None else 0) and (NB>1.15*NBr[0] or av_<2.5) or PB[0]>7.3e9: bg=1      # 버릴 상자가 쌓였을 때만 새로 낳는다. 아니면 비지도 않으면서 5분마다 헛돈다. 한도(14.3GB)는 기계 전체(16GB)보다 작아 여유가 1.7GB쯤 남아 보일 때 이미 꺼진다: 2.5GB 아래면 그래도 새로 낳는다
         if bg:      # 모두 넘긴 다음 새로 낳는다
             for k in list(kids):
                 if not k.out: recycle(k)
