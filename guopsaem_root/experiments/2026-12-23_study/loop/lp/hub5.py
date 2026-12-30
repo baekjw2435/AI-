@@ -140,7 +140,7 @@ def leaf2(x):      # (짐 값, 이김 값). 다음 물음에 이미 실패한 �
     if x in PNV: a,b=PNV[x]; c=PC0+(0.5 if tr[x]>=X1*0.98 else 0); return c+a,c+b
     return (PC0+3.0,PC0+1.3) if orr[x] else (PC0+1.3,PC0+3.0)
 def leafpn(x): a=leaf2(x); pL[x],pW[x]=a; return min(a)
-fixd=[0]; UPN=int(float(E.get('UPN','3500'))); UPF=int(E.get('UPF','150')); UPOK=[0,0]
+DOM={}; LSZ={}; NRT=set(); ldm=[0.0]; SZM=float(E.get('SZM','40')); RTT={}; CLT=float(E.get('CLT','900')); fixd=[0]; UPN=int(float(E.get('UPN','3500'))); UPF=int(E.get('UPF','150')); UPOK=[0,0]
 def mid(x): return spl[x] or UPOK[0] and x<n0 and need[x]>0      # 아래 답들로 값을 셈하는 자리
 def upd(x0,up=True):      # 받는 쪽이 이기려면 지는 답 하나, 지려면 모든 답이 이김이어야 한다
     st_=[x0]
@@ -156,7 +156,7 @@ def upd(x0,up=True):      # 받는 쪽이 이기려면 지는 답 하나, 지려
             q=[z for z in (kn[j] for j in range(ks[x],ks[x]+kl[x])) if val[z]<0]; a=sum(pW.get(z,1.5) for z in q)+(3 if orr[x] else 0); b=min(pL.get(z,1.5) for z in q) if q else 0.02
         else: a,b=leaf2(x)
         w=(pL.get(x),pW.get(x)); pL[x]=a; pW[x]=b; pn[x]=v=min(a,b)
-        if x<n0 and val[x]<0 and x in RT: heapq.heappush(PQ,(v,x))
+        if x<n0 and val[x]<0 and x in RT: heapq.heappush(PQ,(v-LSZ.get(x,0.),x))
         if not up or w[0] is not None and abs(w[0]-a)<1e-9 and abs(w[1]-b)<1e-9: continue
         if x<n0 and not UPOK[0]: st_.extend({p for p in parents(x) if lv[p] and val[p]<0 and spl[p]}); continue      # 나눈 위 자리까지만 올린다
         if x<n0: st_.extend({p for p in parents(x) if lv[p] and val[p]<0 and mid(p)}); continue
@@ -210,22 +210,25 @@ def leaves(x):
         sn.add(y)
         if spl[y]: s+=[z for z in (kn[j] for j in range(ks[y],ks[y]+kl[y]))]
         else: yield y
-def again(x):      # 뿌리 하나가 풀리면 같은 무리의 나머지에 바로 대 본다
+AGo=set(); AGr=[0,0,150]
+def again(x):      # 뿌리 하나가 풀리면 같은 무리의 나머지에 바로 대 본다. 갈래는 뿌리마다 AGr[2] 개까지만(성공률을 보고 늘리고 줄인다)
+    if AGr[0]>=2000: AGr[2]=min(1500,AGr[2]*2) if AGr[1]>0.03*AGr[0] else max(10,AGr[2]//2) if AGr[1]<0.01*AGr[0] else AGr[2]; log('  닮은 뿌리의 갈래: 푼 것/물은 것',AGr[1],AGr[0],'뿌리마다',AGr[2]); AGr[:2]=[0,0]
     for y in [y for y in RT if oy[y]==oy[x]][:12]:
         if y!=x and oy[y]==oy[x] and orr[y]==orr[x] and val[y]<0 and lv[y]:
             heapq.heappush(Q,(I0+1.5,tp[y],y))
-            if spl[y]: [heapq.heappush(Q,(-1,tp[z],z)) for z in leaves(y) if z not in busyx]
+            if spl[y]:
+                q=[z for z in leaves(y) if z not in busyx and z not in AGo]; q=rnd.sample(q,AGr[2]) if len(q)>AGr[2] else q; AGo.update(q); [heapq.heappush(Q,(-1,tp[z],z)) for z in q]
     ACT.pop((oy[x],orr[x]),None)
 def pick():
     keep=[]; r=None; seen=set()
     while PQ and len(keep)<3000:
         v,x=heapq.heappop(PQ)
-        if x in seen or val[x]>=0 or pn.get(x)!=v or x not in RT: continue
+        if x in seen or val[x]>=0 or x not in RT or pn.get(x,1e9)-LSZ.get(x,0.)!=v: continue
         seen.add(x); keep.append((v,x))
         if not lv[x]: keep.pop(); continue
         if GRP:      # 닮은 뿌리(받은 글자와 승패가 같음)는 한 번에 하나만 푼다
             g=(oy[x],orr[x]); a=ACT.get(g)
-            if a is not None and a!=x and val[a]<0 and lv[a] and a in RT and pn.get(a,9)<=1.5*v+0.5: continue      # 훨씬 싼 뿌리가 있으면 그쪽으로 옮긴다
+            if a is not None and a!=x and val[a]<0 and lv[a] and a in RT and pn.get(a,9)<=1.5*pn[x]+0.5: continue      # 훨씬 싼 뿌리가 있으면 그쪽으로 옮긴다
             ACT[g]=x
         r=desc(x)
         if r is not None: break
@@ -264,6 +267,39 @@ def split(x):
 OUT={}
 for g_ in range(len(e.g)):
     for y_ in eng.acc[e.g[g_][0]]: OUT.setdefault(y_,[]).append(g_)
+def domsz():
+    """산 바탕 자리마다, 그 자리가 풀리면 함께 사라지는 산 자리의 수(지배 나무에서 밑에 달린 수)를 센다. 많이 사라지는 자리는 다른 답을 펼쳐 답마다 따로 묻고(chlong), 뿌리는 (값 - ln 수)가 작은 것부터 푼다"""
+    ldm[0]=time.time(); b=np.nonzero((LV[:n0]==1)&(VAL[:n0]<0))[0].tolist()
+    if val[root]>=0 or not b or UPN and len(b)<=UPN: return
+    pa={x:[] for x in b}; ch={}
+    for x in b:
+        q=ch[x]=[z for z in (kn[j] for j in range(ks[x],ks[x]+kl[x])) if z in pa]
+        for z in q: pa[z].append(x)
+    ind={x:len(q) for x,q in pa.items()}; qu=[root]; od=[]
+    while qu:
+        x=qu.pop(); od.append(x)
+        for z in ch[x]:
+            ind[z]-=1
+            if not ind[z]: qu.append(z)
+    ix={x:i for i,x in enumerate(od)}; im={root:root}
+    for x in od[1:]:
+        d_=None
+        for p in pa[x]:
+            if p not in im: continue
+            if d_ is None: d_=p; continue
+            a=p
+            while a!=d_:
+                while ix[a]>ix[d_]: a=im[a]
+                while ix[d_]>ix[a]: d_=im[d_]
+        im[x]=d_
+    sz=dict.fromkeys(od,1)
+    for x in reversed(od[1:]): sz[im[x]]+=sz[x]
+    DOM.clear(); DOM.update(sz); LSZ.clear(); LSZ.update((x,round(math.log(v),4)) for x,v in sz.items() if v>1); k_=0
+    for x in sorted((x for x in od if sz[x]>=SZM and orr[x]==1 and not spl[x] and need[x]>0),key=lambda x:-sz[x])[:40]: k_+=split(x)!=False
+    NRT.clear(); NRT.update(x for x in od if sz[x]>=SZM and orr[x]==1 and spl[x])
+    for x in NRT: RT.discard(x)
+    PQ[:]=[(pn[x]-LSZ.get(x,0.),x) for x in RT if val[x]<0 and x in pn]; heapq.heapify(PQ)
+    log('  함께 사라지는 수: 많은 자리',len(NRT),'새로 펼친 것',k_,'뿌리',len(RT),f'{time.time()-ldm[0]:.1f}초')
 def openup():
     """버티는 자리를 정면으로만 풀지 않는다: 그 위에서 이겨야 하는 쪽 차례의 바탕 자리를 모든 수로 나눠, 다른 수로 이기는 길을 함께 찾는다"""
     b=np.nonzero((LV[:n0]==1)&(VAL[:n0]<0))[0]
@@ -275,15 +311,29 @@ def openup():
             if orr[x]!=1 or spl[x] or need[x]<=0: continue
             q=[z for z in (kn[j] for j in range(ks[x],ks[x]+kl[x])) if val[z]<0]
             if q and all(need[z]==0 or z in RT or spl[z] for z in q): c.append(x)
-        rnd.shuffle(c); k_=0; d_=0; r_=0
+        rnd.shuffle(c); k_=0; d_=0; r_=0; u_=0; now_=time.time()
+        # 오르기: CLT 초 넘게 안 풀리는 뿌리는 그 위에서 이겨야 하는 쪽 차례의 자리까지 올라가 모든 답을 펼친다(쟁볕 말고 쟁첩으로 이기는 자리가 54개 가운데 13개였다)
+        S_=[x for x in RT if x<n0 and val[x]<0 and lv[x] and spl[x] and need[x]>0]
+        t_0=now_
+        for x in S_: RTT.setdefault(x,t_0)
+        S_=[x for x in S_ if now_-RTT[x]>CLT]; rnd.shuffle(S_)
+        for x in S_:
+            if u_>=UPF: break
+            RTT[x]=now_
+            for p in [x] if orr[x]==0 else [p for p in list(parents(x)) if lv[p] and val[p]<0]:
+                q=[z for z in list(parents(p)) if lv[z] and val[z]<0 and orr[z]==1]
+                if not q: continue
+                if not spl[p] and need[p]>0 and split(p): RT.add(p); upd(p); RTT[p]=now_
+                for z in q:
+                    if not spl[z] and need[z]>0 and split(z): RT.add(z); RTT[z]=now_; u_+=1; upd(z)
         for x in c[:UPF]:
             if split(x): RT.add(x); k_+=1; upd(x)
         for x in b.tolist():
             if not spl[x]: continue
             q=[p for p in parents(x) if lv[p] and val[p]<0]; a=bool(q) and all(spl[p] for p in q)
-            if a and x in RT and orr[x]==0: RT.discard(x); d_+=1; [upd(p) for p in q]
-            elif not a and x not in RT: RT.add(x); upd(x); r_+=1
-        if k_ or d_ or r_: log('  깨진 자리 위 열기',k_,'/',len(c),'위에 맡긴 것',d_,'되돌린 것',r_,'뿌리',len(RT))
+            if a and x in RT: RT.discard(x); d_+=1; [upd(p) for p in q]
+            elif not a and x not in RT and x not in NRT: RT.add(x); upd(x); r_+=1
+        if k_ or d_ or r_ or u_ or CHo: log('  깨진 자리 위 열기',k_,'/',len(c),'오르기',u_,'/',len(S_),'답마다 묻기',CHr[1],'/',CHr[0],'위에 맡긴 것',d_,'되돌린 것',r_,'뿌리',len(RT))
         return
     if not UPOK[0]: [RT.add(x) for x in b.tolist() if spl[x]]
     b=b[np.argsort(TP[b])].tolist()
@@ -405,6 +455,7 @@ SWP=float(E.get('SWP','480')); SWc={}; SWn=[[0,0],[0,0],[0,0],[0,0]]; SWk=[4000,
 def sweep():
     """그 사이 쌓인 상자로 못 풀던 자리를 짧게(TL초) 다시 묻는다: 0 아직 안 연 바탕 자리, 1 연 바탕 자리, 2 나눈 자리. 성공률이 좋은 종류만 다음에 더 묻는다"""
     global lsw
+    if CHw: log('  답마다 성공률:',' '.join(f'{e.S[y]}-{e.g[g][0]}({"큰 "*B_}{CHL[i]:g}초 {b}/{a})' for (y,g,i,B_),(a,b) in sorted(CHw.items(),key=lambda t:-t[1][1])[:14]))
     lsw=time.time(); t=[]
     for c in range(3):
         a,b=SWn[c]
@@ -465,6 +516,7 @@ def feed(k):
                 break
             busyx.add(x); ask(k,x,X1); s=1; break
         l=KL_[q[0]] if q[0] in KL_ else 0.003 if q[0]==-1 else M0 if q[0]==-2 else TI[q[0]] if q[0]==int(q[0]) else TI[int(q[0]-0.5)]/8
+        if q[0] in KCH and all(val[p_]>=0 for p_ in parents(q[2])): CHo.pop(q[2],None); continue
         if q[0]>=0 and q[0]!=0.5 and need[q[2]]==0 and l<=tr[q[2]]*1.001: continue
         if q[0]==int(q[0]) and need[q[2]]: continue
         if c and l>0.25: heapq.heappush(Q2 if q[0] in KK[1:] else k.H,q); break
@@ -478,6 +530,11 @@ def reply(k,ln):
     x,l,t=k.out.pop(0)
     q=LQ.setdefault(l,[0,0,0,0.0]); q[r[0] not in (b'W',b'L')]+=1; q[2]+=len(r)-6 if len(r)>6 and l>=0.09 else 0; q[3]+=float(r[3][:-3]) if l<0.4 and r[3][:-3] else time.time()-t
     ok=r[0] in (b'W',b'L')
+    if x in CHo and l>=CHL[CHo[x][0]]*0.99:
+        i_,k_=CHo.pop(x); chq[1]+=l; chq[2]=chq[2]*.98+1; chq[3]=chq[3]*.98+(r[0]==b'L')
+        for a_ in (CHw.setdefault(k_,[0,0]),CHc.setdefault((i_,k_[3]),[0,0])): a_[0]+=1; a_[1]+=r[0]==b'L'
+        CHr[0]+=1; CHr[1]+=r[0]==b'L'
+    if x in AGo and l<0.0035: AGo.discard(x); AGr[0]+=1; AGr[1]+=ok
     if l>=1 and x in RLo: RLo.discard(x); RLr[0]+=1; RLr[1]+=ok
     pk=x in busyx; busyx.discard(x)
     if SWc and l<=TL*1.01 and x in SWc:
@@ -494,7 +551,7 @@ def reply(k,ln):
         if need[x]:
             if x in UA: nx_[2]*=0.98
             if spl[x]:
-                if l>=1: tr[x]=max(tr[x],l)
+                if l>=0.4: tr[x]=max(tr[x],l)
                 return
             if x in TDT and x not in tdo:
                 b_=EB[hb(x)]
@@ -532,7 +589,7 @@ def node(y,r,pa,g,like,box=-1):
     x=n; n+=1; oy[x]=y; orr[x]=r; par[x]=pa; pg[x]=g; tp[x]=tp[like]; ed[x]=ed[like]+1; born[x]=gen; lv[x]=1; stamp[x]=gen; ks[x]=ne; kl[x]=0
     if box>=0: val[x]=r; ident[x]=box
     return x
-RLs=set(); RLo=set(); RLr=[0,0]; RLt=[0.0,1]; RLM=float(E.get('RLM','0.08'))
+RLs=set(); RLo=set(); RLr=[0,0]; RLt=[0.0,1]; RLM=float(E.get('RLM','0.03'))
 def rootlong():
     """나눈 뿌리를 통째로 LS[0] 초씩 한 번 묻는다(나누기만 한 뿌리는 긴 물음을 받은 적이 없었다). 한 바퀴의 성공률이 RLM 을 넘으면 4분 뒤 다시, 아니면 40분 뒤 다시"""
     now_=time.time(); [RLo.discard(x) for x in list(RLo) if val[x]>=0 or not lv[x]]
@@ -545,10 +602,50 @@ def rootlong():
     if not RLt[0]: RLt[0]=now_
     q.sort(key=lambda x:pn.get(x,9.))
     for x in q[:40-len(RLo)]: RLs.add(x); RLo.add(x); longq(x)
+CHo={}; CHr=[0,0,0]; CHL=[float(x) for x in E.get('CHL','0.5,2,6').split(',')]; CHM=float(E.get('CHM','0.02')); CHw={}; CHc={}; KCH=[round(I0+1.05+0.01*i,2) for i in range(len(CHL))]; KL_.update(zip(KCH,CHL)); lch=[0.0,2.0]; chq=[time.time(),0.0,0.0,0.0]      # 처음 켠 때, 쓴 초, 최근 물은 수, 최근 푼 수
+if os.path.exists(f'{L}{A}.chw'):      # 답마다의 성공률은 다시 켜도 잊지 않는다
+    for k,v in json.load(open(f'{L}{A}.chw')):
+        CHw[tuple(k)]=v; u_=CHc.setdefault((k[2],k[3]),[0,0]); u_[0]+=v[0]; u_[1]+=v[1]
+def chlong():
+    """이겨야 하는 쪽 차례의 나눈 뿌리는 답마다 따로 묻는다. 뿌리를 통째로 물으면 답들에 힘이 흩어져 쟁첩처럼 0.5초면 풀리는 답도 놓친다.
+    (받은 글자, 답)마다 성공률을 배워 잘 되는 답부터 묻고, 0.5초에 잘 풀리던 답은 남은 자리를 2초씩 다시 묻는다. 성공률이 CHM 아래인 답은 그만 묻는다"""
+    for z in [z for z in CHo if val[z]>=0 or not lv[z]]: del CHo[z]
+    if len(CHo)>=40 or time.time()-lch[0]<lch[1]: return
+    if chq[1]>60+.12*W*(time.time()-chq[0]) and chq[3]<.03*chq[2]: return      # 잘 안 풀리면 일꾼 시간의 12% 까지만 쓴다
+    t_=time.time(); c=[]; m={}; ou={}
+    for z,(i,k_) in CHo.items(): ou[k_]=ou.get(k_,0)+1
+    # 뿌리만이 아니라 그 아래에 나눠 둔 바탕 자리까지 본다(쟁 자리는 위로 오른 뒤 뿌리에서 빠져 있었다)
+    for x in np.nonzero((LV[:n0]==1)&(VAL[:n0]<0)&(SPL[:n0]>0)&(NEED[:n0]>0)&(RR[:n0]==1))[0].tolist():
+        y=oy[x]; d_=DOM.get(x,1); B_=int(d_>=SZM); V_=40+d_
+        for j in range(ks[x],ks[x]+kl[x]):
+            z=kn[j]
+            if z<n0 or val[z]>=0 or z in CHo: continue      # 이미 나눈 답도 통째로 물어본다(쟁첩은 대개 먼저 나뉘어 있었다)
+            i=next((i for i,t in enumerate(CHL) if tr[z]<t*0.99),None)
+            if i is None: continue
+            a=CHw.get((y,pg[z],i,B_)); b=CHw.get((y,pg[z],i-1,B_),(0,0)) if i else None
+            u_=CHc.get((i,B_),(0,0))
+            if u_[0]>=150 and u_[1]<0.004*u_[0] and not a: continue      # 이 무리는 물어도 안 풀린다: 새 답은 그만 묻는다
+            g_=.01 if b is None else .5*b[1]/max(b[0],1);      # 처음 보는 답은 1%로 본다(쟁첩 같은 몇 답만 잘 풀린다)
+            r=(a[1]+8*g_)/(a[0]+8) if a else g_; k_=(y,pg[z],i,B_); m[k_]=m.get(k_,0)+1
+            c.append((r,V_/(CHL[i]*.8),pL.get(z,9.),z,i,k_))
+    q=[]
+    for r,w_,v,z,i,k_ in c:      # 아직 몇 번 안 물어본 답은 걸린 자리가 많을수록 먼저 시험한다
+        a=CHw.get(k_,(0,0)); o_=a[0]+ou.get(k_,0); r=(r+(2e-4*m[k_] if o_<8 else 0))*w_
+        if r>1: q.append((-r,v,z,i,o_<8,k_))
+    q.sort(key=lambda t:t[:2]); g_=[]
+    for t in q:
+        if len(g_)+len(CHo)>=80: break
+        if t[4]:
+            if ou.get(t[5],0)>=8: continue
+            ou[t[5]]=ou.get(t[5],0)+1
+        g_.append(t)
+    lch[0]=time.time(); lch[1]=max(2.0,8*(lch[0]-t_))
+    for r,_,z,i,_,k_ in g_: CHo[z]=(i,k_); CHr[2]+=1; heapq.heappush(Q,(KCH[i],CHr[2],z))
 GD={}; GL={}; GS={}
 def harder():
     """상자가 늘었으면 어려운 뿌리들을 빠르게 다시 물어 본다"""
-    if RLM<1: rootlong()
+    if CHM<1: chlong()
+    if RLM<1 and len(CHo)<20: rootlong()
     global lrc,rcg
     nw_=time.time()
     for g_ in [g_ for g_,t_ in GD.items() if nw_-t_>15 and nw_-GL.get(g_,0)>60]:      # 닮은 자리(글자와 승패가 같음)가 풀렸으면 나머지도 짧게 다시 묻는다
@@ -631,6 +728,8 @@ try:
         if nw-ls>float(E.get('ST','30')):
             relive(); z_=np.nonzero((LV[:n]==1)&(VAL[:n]<0)&(NEED[:n]==0)&(SPL[:n]>0))[0].tolist(); fixd[0]=len(z_); [heapq.heappush(Q,(-2,tp[x],x)) for x in z_]      # 답이 정해졌는데 남은 자리(길이 끊겼다가 다시 이어진 것)는 다시 묻는다
             openup(); stat(); ls=time.time()
+            if ls-ldm[0]>300 and not bg: domsz()
+            if CHw: json.dump([[list(k),v] for k,v in CHw.items()],open(f'{L}{A}.chw.t','w')); os.replace(f'{L}{A}.chw.t',f'{L}{A}.chw')
             if SWP and ls-lsw>SWP and not bg: sweep()
         if os.path.exists(f'{L}{A}.dbg') and not bg:      # 살펴보기용으로 M 을 하나 갈라 준다: 파일에 적힌 두 파이프로 말을 주고받는다
             a_,b_=open(f'{L}{A}.dbg').read().split(); os.replace(f'{L}{A}.dbg',f'{L}{A}.dbg.old'); say(f'-70 {a_} {b_}'); log('살펴보기',M.stdout.readline().strip())
