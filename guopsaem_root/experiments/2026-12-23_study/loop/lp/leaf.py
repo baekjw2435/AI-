@@ -119,7 +119,7 @@ def subs(tm):   # 막힌 자리에서 모르는 답만 골라, 닮은 풀린 자
 J.setdefault('tt',{})
 log('시작 바탕',BN,'살림',CLS,'막음',len(BLK),'빌림',BX); mt=2.0
 while time.time()-t0<T and not os.path.exists(f'{L}{A}.lstop'):
-    add(); J['rnd']+=1; r=J['rnd']; d=fv(40 if r<=3 else 45,r>1); h=subprocess.run(f"grep 덮임 {L}{A}.hist | tail -1",shell=True,capture_output=True,text=True).stdout.strip()[:170]; log('바퀴',r,h); save()
+    add(); J['rnd']+=1; r=J['rnd']; d=fv(float(E.get('FS','40' if r<=3 else '45')),r>1); h=subprocess.run(f"grep 덮임 {L}{A}.hist | tail -1",shell=True,capture_output=True,text=True).stdout.strip()[:170]; log('바퀴',r,h); save()
     if d: log('!!! 뿌리가 덮임',f'{time.time()-t0:.0f}초'); break
     c_=open(f'{L}{A}.cur').read().strip() if os.path.exists(f'{L}{A}.cur') else ''; [os.remove(L+f) for f in os.listdir('lp') if f.startswith(A) and f.endswith('.sbx') and f!=c_+'.sbx']
     xs,lv=hard(mt)
