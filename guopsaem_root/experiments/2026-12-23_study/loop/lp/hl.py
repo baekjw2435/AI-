@@ -8,7 +8,7 @@ class P0:
 def load(A,BN):
     eng.subprocess.Popen=P0; e=eng.Eng([],'x',secs=1,tt=6,opts=''); E=os.environ; BLK=[w for w in E['BLK'].split(',') if w]; o=nbase.load(f'lp/{BN}.ck'); pre=[e.gi[w] for w in E['PRE'].split(',')]+[g for w in BLK for g in [e.gi[w]] for _ in e.g[g]]; av=[len(g) for g in e.g]
     for g in pre: av[g]-=1
-    nbase.legal(o,av); d=np.load(f'lp/{A}.hs.npz',allow_pickle=True); n0=o.n; m=len(d['xy']); n=n0+m; Y=np.concatenate([o.y,d['xy']]); R=np.concatenate([o.r,d['xr']]); PAR=np.concatenate([o.par,d['xpar']]); PG=np.concatenate([o.pg,d['xpg']]); KS=np.concatenate([o.ptr[:-1],d['xks']]); KL=np.concatenate([np.diff(o.ptr),d['xkl']]); KN=np.concatenate([o.kn,d['kn2']]); KS[d['ox']]=d['oks']; KL[d['ox']]=d['okl']; TR=np.concatenate([d['tr'][:n0],d['xtr']]); V=np.full(n,-1,np.int8); V[:n0][nbase.free(f'lp/{BN}.ck',n0,[e.gi[w] for w in E['REV'].split(',')],[len(g) for g in e.g])==1]=1; V[d['xs']]=1
+    nbase.legal(o,av); d=np.load(f'lp/{A}.hs.npz',allow_pickle=True); n0=o.n; m=len(d['xy']); n=n0+m; Y=np.concatenate([o.y,d['xy']]); R=np.concatenate([o.r,d['xr']]); PAR=np.concatenate([o.par,d['xpar']]); PG=np.concatenate([o.pg,d['xpg']]); KS=np.concatenate([o.ptr[:-1],d['xks']]); KL=np.concatenate([np.diff(o.ptr),d['xkl']]); KN=np.concatenate([o.kn,d['kn2']]); KS[d['ox']]=d['oks']; KL[d['ox']]=d['okl']; TR=np.concatenate([d['tr'][:n0],d['xtr']]); V=np.full(n,-1,np.int8); fr_=np.nonzero(nbase.free(f'lp/{BN}.ck',n0,[e.gi[w] for w in E['REV'].split(',')],[len(g) for g in e.g])==1)[0]; V[fr_]=R[fr_]; V[d['xs']]=d['vs']
     L=np.zeros(n,np.int8); fr=[o.root]; L[o.root]=1
     while fr:
         q=[]

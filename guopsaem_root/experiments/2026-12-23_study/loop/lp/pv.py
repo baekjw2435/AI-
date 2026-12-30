@@ -9,19 +9,19 @@ else:      # 아직 저장본이 없으면 바탕 증명의 답만으로 배운�
     for w_ in os.environ['BLK'].split(','):
         if w_: av[e.gi[w_]]=0
     nbase.legal(o,av); Y,R=o.y,o.r; V=np.full(o.n,-1,np.int8); d=dict(xpar=np.zeros(0,o.par.dtype),xpg=np.zeros(0,o.pg.dtype))
-PAR=np.concatenate([o.par,d['xpar']]); PG=np.concatenate([o.pg,d['xpg']]); n=len(PAR); lab=np.where(V>=0,V,R).astype(np.int8); W0=np.where(V>=0,1.0,0.5); W0[(V>=0)&(V!=R)]=3.0; rng=np.random.default_rng(1); G=len(e.g)
+PAR=np.concatenate([o.par,d['xpar']]); PG=np.concatenate([o.pg,d['xpg']]); n=len(PAR); lab=np.where(V>=0,V,R).astype(np.int8); W0=np.where(V>=0,1.0,0.5); xs_=np.zeros(n,bool); xs_[d['xs'] if 'xs' in d else []]=True; W0[xs_]=3.0; rng=np.random.default_rng(1); G=len(e.g)
 ok=np.ones(n,bool); ok[(PAR<0)&(np.arange(n)!=o.root)]=False; f=open(OUT+'.t','w'); av=[len(g) for g in e.g]
 for w_ in os.environ['PRE'].split(','): av[e.gi[w_]]-=1
 for w_ in os.environ['BLK'].split(','):
     if w_: av[e.gi[w_]]=0
 f.write(' '.join(map(str,av))+'\n'); nl=0; acc=[]; tot=0
-order=np.argsort(Y,kind='stable'); st=np.searchsorted(Y[order],np.arange(len(e.S)+1)); fl=(V>=0)&(V!=R)
+order=np.argsort(Y,kind='stable'); st=np.searchsorted(Y[order],np.arange(len(e.S)+1)); fl=xs_
 for y in range(len(e.S)):
     s=order[st[y]:st[y+1]]; s=s[ok[s]]
     if len(s)<40: continue
     w=s[lab[s]==1]; l=s[lab[s]==0]
     if len(w)<10 or len(l)<10: f.write(f"{y} {np.log((len(w)+1)/(len(l)+1))*0.5:.3f} 0\n"); nl+=1; continue
-    w=rng.permutation(w)[:NS]; l=rng.permutation(l)[:NS]; s=rng.permutation(np.concatenate([w,l])); m=len(s); cur=s.copy(); rows=np.arange(m); I=[]; J=[]
+    w=rng.permutation(w); l=rng.permutation(l); w=w[np.argsort(~xs_[w],kind='stable')][:NS]; l=l[np.argsort(~xs_[l],kind='stable')][:NS]; s=rng.permutation(np.concatenate([w,l])); m=len(s); cur=s.copy(); rows=np.arange(m); I=[]; J=[]
     while len(cur):
         k=PAR[cur]>=0; cur=cur[k]; rows=rows[k]; I.append(rows); J.append(PG[cur]); cur=PAR[cur]
     I=np.concatenate(I); J=np.concatenate(J).astype(np.int64); X=sp.csr_matrix((np.ones(len(I)),(I,J)),shape=(m,G)); c=np.asarray((X>0).sum(0)).ravel(); use=np.nonzero((c>=5)&(c<=m-5))[0]; X=X[:,use].tocsr(); t=lab[s].astype(float)*2-1; q=W0[s]; r=(q[t>0].sum()/q[t<0].sum())**0.5; q=np.where(t>0,q/r,q); tr=np.arange(m)<m*0.85; XT=X[tr].T.tocsr(); Xa=X[tr]; ta=t[tr]; qa=q[tr]/q[tr].sum(); lam=0.3/tr.sum()
