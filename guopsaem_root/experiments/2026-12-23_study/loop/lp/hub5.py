@@ -119,21 +119,28 @@ PNV=dict(zip(old['pvk'].tolist(),old['pvv'].tolist())) if old is not None and 'p
 HF={int(a):tuple(b) for a,b in zip(old['hfk'],old['hfv'].tolist())} if old is not None and 'hfk' in old and not DX else {}      # 갈래마다 잰 것: 안쪽 증명수, 원하는 답까지 거리, 반대 답까지 거리
 import math
 ZE=[[2.6,-2.1,-1.4,0.2]+[0.0]*256,[-0.2,0.35,-0.2,-0.6]+[0.0]*256,[2.8,-1.2,-1.0,0.13]+[0.0]*256,[-1.6,1.25,-0.06,-0.9]+[0.0]*256]
+ZT=None; KT=float(E.get('KT','1'))
 def zcl():      # 식을 다시 맞춘 것이 있으면 읽는다(calfit.py)
-    global ZE
+    global ZE,ZT
     if os.path.exists(f'{L}{A}.ze.npy'): ZE=np.load(f'{L}{A}.ze.npy').tolist()
+    if os.path.exists(f'{L}{A}.zt.npy'): ZT=np.load(f'{L}{A}.zt.npy').tolist()
 def fit_(): return subprocess.Popen([sys.executable,'lp/calfit.py',A]+E.get('CALX','gr1' if A!='gr1' else '').split(),stdout=open(f'{L}{A}.zco','w'),stderr=subprocess.STDOUT)
 fit_().wait(); zcl()
-def cost_(r_,a,w,o_,y_=0):      # (짐 값, 이김 값): 다음 물음에 그 답으로 풀릴 확률의 -ln
+def eff_(r_,a,w,o_,y_=0):      # (짐 값, 이김 값): 다음 물음에 그 답으로 풀릴 확률의 -ln
     a=math.log1p(min(a,1e3)); f1=FAR*max(0,min(w,30)-6); f2=FAR*max(0,min(o_,30)-6); w=min(w,6.0); o_=min(o_,6.0); q=[]      # 거리 6 이 넘는 갈래는 바라는 답으로 풀린 적이 없다(5300개 가운데 0)
     for c in ZE[2*r_:2*r_+2]: z=c[0]+c[1]*a+c[2]*w+c[3]*o_+c[4+y_]; q.append(min(ZM,math.log1p(math.exp(-z)) if z>-30 else ZM))
     q[0]+=f1; q[1]+=f2; return (q[1],q[0]) if r_ else (q[0],q[1])
+def cost_(r_,a,w,o_,y_=0):      # 위의 값에 "실제 답이 그쪽일 확률"의 -ln 을 더한다
+    p,q=eff_(r_,a,w,o_,y_)
+    if ZT is None: return p,q
+    c=ZT[r_]; z=c[0]+c[1]*math.log1p(min(a,1e3))+c[2]*min(w,6)+c[3]*max(0,min(w,30)-6)+c[4]*min(o_,6)+c[5]*max(0,min(o_,30)-6)+c[6+y_]; z=max(-12.0,min(12.0,z)); t=KT*math.log1p(math.exp(-z)); f=KT*math.log1p(math.exp(z))      # t: 주장이 맞다고 볼 때, f: 반대일 때
+    return (p+f,q+t) if r_ else (p+t,q+f)
 ZM=float(E.get('ZM','12')); FAR=float(E.get('FAR','0.6')); PNV={x:cost_(orr[x],*v[:3],oy[x]) for x,v in HF.items() if val[x]<0}; pL={}; pW={}      # 자리마다 짐을 보이는 데 드는 값, 이김을 보이는 데 드는 값
 def leaf2(x):      # (짐 값, 이김 값). 다음 물음에 이미 실패한 갈래는 나눠야 하므로 조금 더 비싸다
     if x in PNV: a,b=PNV[x]; c=PC0+(0.5 if tr[x]>=X1*0.98 else 0); return c+a,c+b
     return (PC0+3.0,PC0+1.3) if orr[x] else (PC0+1.3,PC0+3.0)
 def leafpn(x): a=leaf2(x); pL[x],pW[x]=a; return min(a)
-fixd=[0]; UPN=int(float(E.get('UPN','0'))); UPOK=[0,0]
+fixd=[0]; UPN=int(float(E.get('UPN','3500'))); UPOK=[0,0]
 def mid(x): return spl[x] or UPOK[0] and x<n0 and need[x]>0      # 아래 답들로 값을 셈하는 자리
 def upd(x0,up=True):      # 받는 쪽이 이기려면 지는 답 하나, 지려면 모든 답이 이김이어야 한다
     st_=[x0]
@@ -296,11 +303,11 @@ def tdp(x):
     else: RQ[x]=need[x]; heapq.heappush(Q,(0.5,tp[x],x))
 def tdopen(x):
     for z in [kn[j] for j in range(ks[x],ks[x]+kl[x])]:
-        if val[z]<0 and z not in TDT: TDT.add(z); tdp(z)
+        if z<n0 and val[z]<0 and z not in TDT: TDT.add(z); tdp(z)      # 새로 나눈 갈래는 훑지 않는다
     x in tdo or tdo.add(x)
 tdo=set()
 if old is not None and 'tdo' in old:
-    tdo=set(old['tdo'].tolist()); TB=set(old['tdb'].tolist()); TDT|=tdo
+    tdo={x for x in old['tdo'].tolist() if x<n0}; TB=set(old['tdb'].tolist()); TDT|=tdo
     for x in list(tdo): tdopen(x)
 else: tdp(root)
 for x in list(TDT):
@@ -375,7 +382,11 @@ def cover2(k,x,v,i):
         if UPOK[0]: [upd(p) for p in list(parents(x)) if lv[p] and val[p]<0 and mid(p)]
 def ask(k,x,l):
     u=pre+path(x); k.w.write(f"-60 {oy[x]} {len(u)} {' '.join(map(str,u))} 0 {l} {20000+orr[x]}\n"); k.out.append((x,l,time.time()))
-nopick=[0]
+nopick=[0]; SKP=float(E.get('SKP','0.04')); nlow=[0,0]
+def low(x):
+    if x<n0 or x not in PNV: return False
+    if x not in HF: return False
+    a,b=eff_(orr[x],*HF[x][:3],oy[x]); r=math.exp(-a)+math.exp(-b)<SKP and rnd.random()>0.06; nlow[r]+=1; return r
 def feed(k):
     nopick[0]=0
     s=0; fp=bool(RT) and k.n%PNW==0
@@ -403,7 +414,7 @@ def feed(k):
             if deferred and time.time()-k.t>HI and (k.new or k.gen<gen): k.hi=True; break
             for _ in range(12):
                 x=pick()
-                if x is None or tr[x]<X1*0.98: break
+                if x is None or tr[x]<X1*0.98 and not low(x): break      # 풀릴 가망이 거의 없는 갈래는 묻지 않고 바로 나눈다
                 if not split(x): x=None; break
                 x=None
                 if len(Q)>40: break
@@ -523,7 +534,7 @@ def stat(tag=''):
     for x in np.nonzero((LV[:n]==1)&(VAL[:n]<0)&(NEED[:n]==0))[0].tolist():
         if tr[x]>=XL: ys[e.S[oy[x]]]=ys.get(e.S[oy[x]],0)+1
         k=round(float(TR[x]),3); c[k]=c.get(k,0)+1
-    nl=int(((LV[:n]==1)&(VAL[:n]<0)).sum()); log('  바로잡은 자리',fixd[0],'일꾼 갈이: 번·낳기 초·내보내기 초·받기 초·MB·상자',*(round(v,1) for v in TM),f'지난 {time.time()-t0:.0f}초'); log(tag,f'{time.time()-t0:.0f}초 남은 {nl} (바탕 {int(((LV[:n0]==1)&(VAL[:n0]<0)).sum())}) 새로 {ncov} 뒤집힘 {flips} 아래가 풀린 것 {sum(c.values())} 한도별 {sorted(c.items())} 나눔 {nexp} 겹침 {mrg[0]}/{mrg[1]} 뿌리 {len(RT)}(본 자리 {len(TDT)} 산 {sum(val[x]<0 and lv[x] for x in TDT)} 연 {len(tdo)}, 위에서 푼 {td_[0]} 못 푼 {td_[1]}; 높이별 5초 {' '.join(f'{b[2]}·{b[3]}·{b[4]:.0f}' for b in EB)}) (푼 {nx_[0]}, 비슷 {nt_[0]}·{nt_[1]}, 위 {nx_[2]:.2f}) 뒤집힐 쪽 {sum(pn.get(x,9)<9 and (pW.get(x,1)<=pL.get(x,1))!=bool(orr[x]) for x in RT if val[x]<0)} 증명수 {' '.join(f'{v:.0f}' for v in np.percentile([pn[x] for x in RT] or [0],[0,10,50,90]))} 더한 자리 {n-n0} 어려운 글자 {' '.join(f'{a}{b}' for a,b in sorted(ys.items(),key=lambda q:-q[1])[:9])} 상자 {NB} 긴 물음(푼·못푼·중간·초) {' '.join(f'{a}:{b[0]}·{b[1]}·{b[2]}·{b[3]:.0f}' for a,b in sorted(LQ.items()))} 일꾼 쓰임 {busy/max(1e-9,W*(time.time()-t1)):.2f}'); return nl
+    nl=int(((LV[:n]==1)&(VAL[:n]<0)).sum()); log('  바로잡은 자리',fixd[0],'물은 것·바로 나눈 것',*nlow,'일꾼 갈이: 번·낳기 초·내보내기 초·받기 초·MB·상자',*(round(v,1) for v in TM),f'지난 {time.time()-t0:.0f}초'); log(tag,f'{time.time()-t0:.0f}초 남은 {nl} (바탕 {int(((LV[:n0]==1)&(VAL[:n0]<0)).sum())}) 새로 {ncov} 뒤집힘 {flips} 아래가 풀린 것 {sum(c.values())} 한도별 {sorted(c.items())} 나눔 {nexp} 겹침 {mrg[0]}/{mrg[1]} 뿌리 {len(RT)}(본 자리 {len(TDT)} 산 {sum(val[x]<0 and lv[x] for x in TDT)} 연 {len(tdo)}, 위에서 푼 {td_[0]} 못 푼 {td_[1]}; 높이별 5초 {' '.join(f'{b[2]}·{b[3]}·{b[4]:.0f}' for b in EB)}) (푼 {nx_[0]}, 비슷 {nt_[0]}·{nt_[1]}, 위 {nx_[2]:.2f}) 뒤집힐 쪽 {sum(pn.get(x,9)<9 and (pW.get(x,1)<=pL.get(x,1))!=bool(orr[x]) for x in RT if val[x]<0)} 증명수 {' '.join(f'{v:.0f}' for v in np.percentile([pn[x] for x in RT] or [0],[0,10,50,90]))} 더한 자리 {n-n0} 어려운 글자 {' '.join(f'{a}{b}' for a,b in sorted(ys.items(),key=lambda q:-q[1])[:9])} 상자 {NB} 긴 물음(푼·못푼·중간·초) {' '.join(f'{a}:{b[0]}·{b[1]}·{b[2]}·{b[3]:.0f}' for a,b in sorted(LQ.items()))} 일꾼 쓰임 {busy/max(1e-9,W*(time.time()-t1)):.2f}'); return nl
 t1=time.time(); ls=t1; lsv=t1; lt=t1; SV=float(E.get('SV','300')); bg=0; lrb=lh=lw=t1
 try:
     while VAL[root]<0 and time.time()-t0<T and not os.path.exists(f'{L}{A}.hstop'):
