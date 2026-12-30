@@ -140,7 +140,7 @@ def leaf2(x):      # (짐 값, 이김 값). 다음 물음에 이미 실패한 �
     if x in PNV: a,b=PNV[x]; c=PC0+(0.5 if tr[x]>=X1*0.98 else 0); return c+a,c+b
     return (PC0+3.0,PC0+1.3) if orr[x] else (PC0+1.3,PC0+3.0)
 def leafpn(x): a=leaf2(x); pL[x],pW[x]=a; return min(a)
-fixd=[0]; UPN=int(float(E.get('UPN','3500'))); UPOK=[0,0]
+fixd=[0]; UPN=int(float(E.get('UPN','3500'))); UPF=int(E.get('UPF','150')); UPOK=[0,0]
 def mid(x): return spl[x] or UPOK[0] and x<n0 and need[x]>0      # 아래 답들로 값을 셈하는 자리
 def upd(x0,up=True):      # 받는 쪽이 이기려면 지는 답 하나, 지려면 모든 답이 이김이어야 한다
     st_=[x0]
@@ -157,7 +157,8 @@ def upd(x0,up=True):      # 받는 쪽이 이기려면 지는 답 하나, 지려
         else: a,b=leaf2(x)
         w=(pL.get(x),pW.get(x)); pL[x]=a; pW[x]=b; pn[x]=v=min(a,b)
         if x<n0 and val[x]<0 and x in RT: heapq.heappush(PQ,(v,x))
-        if not up or x<n0 and not UPOK[0] or w[0] is not None and abs(w[0]-a)<1e-9 and abs(w[1]-b)<1e-9: continue
+        if not up or w[0] is not None and abs(w[0]-a)<1e-9 and abs(w[1]-b)<1e-9: continue
+        if x<n0 and not UPOK[0]: st_.extend({p for p in parents(x) if lv[p] and val[p]<0 and spl[p]}); continue      # 나눈 위 자리까지만 올린다
         if x<n0: st_.extend({p for p in parents(x) if lv[p] and val[p]<0 and mid(p)}); continue
         st_.extend(set(XP.get(x,()))or(par[x],))
 def note(x,ok):
@@ -219,7 +220,7 @@ def pick():
     keep=[]; r=None; seen=set()
     while PQ and len(keep)<3000:
         v,x=heapq.heappop(PQ)
-        if x in seen or val[x]>=0 or pn.get(x)!=v: continue
+        if x in seen or val[x]>=0 or pn.get(x)!=v or x not in RT: continue
         seen.add(x); keep.append((v,x))
         if not lv[x]: keep.pop(); continue
         if GRP:      # 닮은 뿌리(받은 글자와 승패가 같음)는 한 번에 하나만 푼다
@@ -266,7 +267,25 @@ for g_ in range(len(e.g)):
 def openup():
     """버티는 자리를 정면으로만 풀지 않는다: 그 위에서 이겨야 하는 쪽 차례의 바탕 자리를 모든 수로 나눠, 다른 수로 이기는 길을 함께 찾는다"""
     b=np.nonzero((LV[:n0]==1)&(VAL[:n0]<0))[0]
-    if not UPN or len(b)>UPN: return
+    if not UPN or len(b)>UPN:
+        if not UPF or UPOK[0]: return
+        # 바탕의 답이 깨진 자리(아래 답은 다 풀렸는데 새 수 때문에 안 덮이는 것)의 바로 위에서 다른 수를 펼친다. 깨진 자리의 답을 따로 증명하지 않고 위 자리에서 싼 길을 고른다
+        c=[]
+        for x in b.tolist():
+            if orr[x]!=1 or spl[x] or need[x]<=0: continue
+            q=[z for z in (kn[j] for j in range(ks[x],ks[x]+kl[x])) if val[z]<0]
+            if q and all(need[z]==0 or z in RT or spl[z] for z in q): c.append(x)
+        rnd.shuffle(c); k_=0; d_=0; r_=0
+        for x in c[:UPF]:
+            if split(x): RT.add(x); k_+=1; upd(x)
+        for x in b.tolist():
+            if not spl[x]: continue
+            q=[p for p in parents(x) if lv[p] and val[p]<0]; a=bool(q) and all(spl[p] for p in q)
+            if a and x in RT and orr[x]==0: RT.discard(x); d_+=1; [upd(p) for p in q]
+            elif not a and x not in RT: RT.add(x); upd(x); r_+=1
+        if k_ or d_ or r_: log('  깨진 자리 위 열기',k_,'/',len(c),'위에 맡긴 것',d_,'되돌린 것',r_,'뿌리',len(RT))
+        return
+    if not UPOK[0]: [RT.add(x) for x in b.tolist() if spl[x]]
     b=b[np.argsort(TP[b])].tolist()
     if not UPOK[0]: UPOK[0]=1; [upd(x,False) for x in b]
     c=[x for x in b if orr[x]==1 and need[x]>0 and not spl[x]]; rnd.shuffle(c)
@@ -363,6 +382,7 @@ def cover(k,x,v,i):
     val[x]=v; ident[x]=i; own[x]=k.n; k.new.append(x); ncov+=1; flips+=v!=orr[x]
     if x>=n0: EV.append((x,v,int(spl[x]),int(time.time()-t1))+(tuple(int(round(min(t_,1e4)*1000)) for t_ in HF[x]) if x in HF else (-1,-1,-1,-1)))      # 풀린 자리 기록(값 매기기 시험용)
     if x in HF: CAL.append((orr[x],)+tuple(HF[x])+(int(v==orr[x]),oy[x],tr[x]))      # 잰 값과 실제 답을 모아 둔다
+    if x<n0 and spl[x]: GD.setdefault((oy[x],orr[x]),time.time())
     for p in list(parents(x)):
         if need[p]<=0: continue
         if spl[p] and not ow[p] and v==0: need[p]=1      # 상대가 이기는 답이 나왔다
@@ -381,7 +401,7 @@ def cover2(k,x,v,i):
     else:
         if x in RT: RT.discard(x); nx_[0]+=1; GRP and again(x)
         if UPOK[0]: [upd(p) for p in list(parents(x)) if lv[p] and val[p]<0 and mid(p)]
-SWP=float(E.get('SWP','480')); SWc={}; SWn=[[0,0],[0,0],[0,0]]; SWk=[4000,600,300]; LQS=set(); lsw=time.time()
+SWP=float(E.get('SWP','480')); SWc={}; SWn=[[0,0],[0,0],[0,0],[0,0]]; SWk=[4000,600,300]; LQS=set(); lsw=time.time()
 def sweep():
     """그 사이 쌓인 상자로 못 풀던 자리를 짧게(TL초) 다시 묻는다: 0 아직 안 연 바탕 자리, 1 연 바탕 자리, 2 나눈 자리. 성공률이 좋은 종류만 다음에 더 묻는다"""
     global lsw
@@ -390,6 +410,7 @@ def sweep():
         a,b=SWn[c]
         if a>=60: SWk[c]=min(6000,SWk[c]*2) if b>0.05*a else max(150,SWk[c]//2) if b<0.02*a else SWk[c]
         SWn[c][:]=[0,0]; t.append(f'{b}/{a}')
+    t.append('닮은 자리 '+'/'.join(map(str,SWn[3][::-1]))); SWn[3][:]=[0,0]
     g=lambda x: x<n0 and val[x]<0 and lv[x] and need[x]>0 and not spl[x]
     z=[[x for x in TDT if x not in tdo and g(x)],[x for x in tdo if g(x)],np.nonzero((LV[:n]==1)&(VAL[:n]<0)&(NEED[:n]>0)&(SPL[:n]>0))[0].tolist()]; m=[]
     for c in range(3):
@@ -456,8 +477,12 @@ def reply(k,ln):
     if k.wait=='D': k.wait='R'; return
     x,l,t=k.out.pop(0)
     q=LQ.setdefault(l,[0,0,0,0.0]); q[r[0] not in (b'W',b'L')]+=1; q[2]+=len(r)-6 if len(r)>6 and l>=0.09 else 0; q[3]+=float(r[3][:-3]) if l<0.4 and r[3][:-3] else time.time()-t
-    ok=r[0] in (b'W',b'L'); pk=x in busyx; busyx.discard(x)
-    if SWc and l<=TL*1.01 and x in SWc: c_=SWn[SWc.pop(x)]; c_[0]+=1; c_[1]+=ok
+    ok=r[0] in (b'W',b'L')
+    if l>=1 and x in RLo: RLo.discard(x); RLr[0]+=1; RLr[1]+=ok
+    pk=x in busyx; busyx.discard(x)
+    if SWc and l<=TL*1.01 and x in SWc:
+        y_=SWc.pop(x); c_=SWn[y_]; c_[0]+=1; c_[1]+=ok
+        if y_==3: c_=GS.setdefault((oy[x],orr[x]),[0,0,40]); c_[0]+=1; c_[1]+=ok
     if x>=n0 and not spl[x] and val[x]<0 and (ok or l>=X1*0.98): note(x,ok and int(r[0]==b'W')==orr[x])
     if ok and l>0.2 and x in UA: nx_[2]=nx_[2]*0.98+0.02
     if ok and x in TDT and need[x]:
@@ -468,7 +493,9 @@ def reply(k,ln):
         if l>=0.09: k.ext.update(map(int,r[6:r.index(b'N')] if b'N' in r else r[6:]))
         if need[x]:
             if x in UA: nx_[2]*=0.98
-            if spl[x]: return
+            if spl[x]:
+                if l>=1: tr[x]=max(tr[x],l)
+                return
             if x in TDT and x not in tdo:
                 b_=EB[hb(x)]
                 if l>=1: b_[0]*=0.97; b_[1]=b_[1]*0.97+1; b_[3]+=1; b_[4]+=time.time()-t; TB.add(x)
@@ -505,9 +532,30 @@ def node(y,r,pa,g,like,box=-1):
     x=n; n+=1; oy[x]=y; orr[x]=r; par[x]=pa; pg[x]=g; tp[x]=tp[like]; ed[x]=ed[like]+1; born[x]=gen; lv[x]=1; stamp[x]=gen; ks[x]=ne; kl[x]=0
     if box>=0: val[x]=r; ident[x]=box
     return x
+RLs=set(); RLo=set(); RLr=[0,0]; RLt=[0.0,1]; RLM=float(E.get('RLM','0.08'))
+def rootlong():
+    """나눈 뿌리를 통째로 LS[0] 초씩 한 번 묻는다(나누기만 한 뿌리는 긴 물음을 받은 적이 없었다). 한 바퀴의 성공률이 RLM 을 넘으면 4분 뒤 다시, 아니면 40분 뒤 다시"""
+    now_=time.time(); [RLo.discard(x) for x in list(RLo) if val[x]>=0 or not lv[x]]
+    if len(RLo)>=24: return
+    q=[x for x in RT if x<n0 and val[x]<0 and lv[x] and spl[x] and need[x]>0 and x not in RLs and x not in RLo and (RLt[1]>1 or tr[x]<LS[0]*0.99)]
+    if not q:
+        if RLo or now_-RLt[0]<(240 if RLr[1]>RLM*max(RLr[0],1) else 2400): return
+        if RLr[0] or RLt[0]: log('  뿌리 통째로 묻기: 지난 바퀴에 푼 것/물은 것',RLr[1],'/',RLr[0],'새 바퀴',RLt[1]+1)
+        RLt[0]=now_; RLt[1]+=1; RLs.clear(); RLr[:]=[0,0]; return
+    if not RLt[0]: RLt[0]=now_
+    q.sort(key=lambda x:pn.get(x,9.))
+    for x in q[:40-len(RLo)]: RLs.add(x); RLo.add(x); longq(x)
+GD={}; GL={}; GS={}
 def harder():
     """상자가 늘었으면 어려운 뿌리들을 빠르게 다시 물어 본다"""
+    if RLM<1: rootlong()
     global lrc,rcg
+    nw_=time.time()
+    for g_ in [g_ for g_,t_ in GD.items() if nw_-t_>15 and nw_-GL.get(g_,0)>60]:      # 닮은 자리(글자와 승패가 같음)가 풀렸으면 나머지도 짧게 다시 묻는다
+        GD.pop(g_); GL[g_]=nw_; q=[x for x in np.nonzero((LV[:n0]==1)&(VAL[:n0]<0)&(SPL[:n0]>0)&(NEED[:n0]>0))[0].tolist() if (oy[x],orr[x])==g_]
+        c_=GS.setdefault(g_,[0,0,40])      # 물은 것, 푼 것, 이번에 물을 수: 5% 넘게 풀리면 두 배, 2% 못 되면 반(적어도 10)
+        if c_[0]>=10: c_[2]=min(800,c_[2]*2) if c_[1]>0.05*c_[0] else max(10,c_[2]//2) if c_[1]<0.02*c_[0] else c_[2]; c_[0]=c_[1]=0
+        for x in rnd.sample(q,min(len(q),c_[2])): SWc[x]=3; heapq.heappush(Q,(0.5,tp[x],x))
     if RT and gen>rcg and time.time()-lrc>max(20,0.03*len(RT)):
         rcg=gen; lrc=time.time()
         for x in list(RT):
