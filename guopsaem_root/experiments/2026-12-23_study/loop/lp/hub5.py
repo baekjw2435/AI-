@@ -12,7 +12,7 @@ CLS=E['CLS']; BLK=[w for w in (E['BLK'] if 'BLK' in E else subprocess.run(['pyth
 def log(*a): s=time.strftime('%H:%M:%S',time.gmtime(time.time()+9*3600))+' '+' '.join(map(str,a)); open(f'{L}{A}.hlog','a').write(s+'\n')
 o=nbase.load(f'{L}{BN}.ck'); Zo=open('lp/Zopt').read().strip().replace('SMP 1','SMP 0').replace('RACE 4','RACE 1').replace('S0 200','S0 0')
 opt="SEMI 0;LIVE 60000;"+Zo+";EXPN 0;EXW 0;LV1 12000000;"+E.get('OP','')
-P=subprocess.Popen; eng.subprocess.Popen=lambda *a,**k:P(*a,**dict(k,stderr=subprocess.DEVNULL)); mk=lambda: eng.Eng([],E.get('CZ','./lp/coreZ62'),secs=100000,tt=6,opts=opt); e=mk(); M=e.p
+P=subprocess.Popen; eng.subprocess.Popen=lambda *a,**k:P(*a,**dict(k,stderr=subprocess.DEVNULL)); mk=lambda: eng.Eng([],E.get('CZ','./lp/coreZ63'),secs=100000,tt=6,opts=opt); e=mk(); M=e.p
 SF=f'{L}{A}.hs.npz'; old=np.load(SF,allow_pickle=True) if os.path.exists(SF) else None; ld=[str(x) for x in old['lent']] if old is not None else [BN]+LENT; ld2=[b for b in [BN]+LENT if b not in ld]
 allw={e.gi[w] for w in BLK}
 for b in ld+ld2: allw|={e.gi[w.split('/')[0]] for l in open(f'{L}{b}.all') for w in l.split()}
@@ -196,13 +196,14 @@ for x in np.nonzero((np.arange(n)>=n0)&(VAL[:n]<0)&(SPL[:n]==0))[0].tolist(): pn
 for x in sorted(rl,key=lambda x:-ed[x]):
     pn.setdefault(x,1.0)
 for x in sorted(rl,key=lambda x:-ed[x]): upd(x); x<n0 and val[x]<0 and RT.add(x)
-LS=[float(x) for x in E.get('LS','5,15,45').split(',')]; KL_={0.5:float(E.get('TL','0.2'))}; [KL_.__setitem__(round(I0+0.1*(i+1),1),t) for i,t in enumerate(LS)]; KK=sorted(KL_)[1:]
+LS=[float(x) for x in E.get('LS','2,6,18,54').split(',')]; KL_={0.5:float(E.get('TL','0.2'))}; [KL_.__setitem__(round(I0+0.1*(i+1),1),t) for i,t in enumerate(LS)]; KK=sorted(KL_)[1:]
 HT=np.zeros(CN,np.int32); t_=np.nonzero((LV[:n0]==1)&(VAL[:n0]<0))[0]
 for x in t_[np.argsort(TP[t_])].tolist():
     for p_ in parents(x): HT[p_]=max(HT[p_],HT[x]+1)
 hb=lambda x: min(7,int(HT[x]).bit_length()) if x<n0 else 0
 EB=[[1.0,2.0,0,0,0.0] for _ in range(8)]; TB=set(); rnd=__import__('random').Random(7)      # 높이 묶음마다 5초 물음의 성공률
-def longq(x,j=0): heapq.heappush(Q,(KK[j],hb(x)*4+rnd.random()*6,x))
+Q2=[]      # 바닥 자리의 긴 물음(둘째 단계부터): 일꾼 하나가 먼저 맡는다
+def longq(x,j=0): heapq.heappush(Q2 if j else Q,(KK[j],hb(x)*4+rnd.random()*6,x))
 TL=float(E.get('TL','0.2')); TDT={root}; RQ={}; td_=[0,0]      # 위에서 아래로: 뿌리부터 묻고, 못 푼 자리만 바탕 증명의 자식으로 내려간다
 def tdp(x):
     if need[x]==0: push(x)
@@ -222,6 +223,7 @@ log('시작 바탕',BN,'살림',CLS,'막음',len(BLK),'빌림',','.join(ld+ld2)[
 class Kid: pass
 def pvl():
     if E.get('PV') and os.path.exists(E['PV']): say('-75 '+E['PV']); log('배운 확률',M.stdout.readline().strip())
+PB=[os.path.getsize(f'{L}{A}.hd') if os.path.exists(f'{L}{A}.hd') else 0]      # 새 상자가 차지한 크기: 계산기의 칸(8.4GB)이 차기 전에 새로 낳는다
 NBx=0
 def idx():      # 상자 색인을 (다시) 만든다
     global NBx
@@ -286,7 +288,10 @@ def feed(k):
         q=None
         while k.H and (val[k.H[0][2]]>=0 or not lv[k.H[0][2]]): heapq.heappop(k.H)
         while Q and (val[Q[0][2]]>=0 or not lv[Q[0][2]]): heapq.heappop(Q)
-        if k.H and (not Q or k.H[0][0]<=Q[0][0]): q=heapq.heappop(k.H)
+        while Q2 and (val[Q2[0][2]]>=0 or not lv[Q2[0][2]]): heapq.heappop(Q2)
+        if Q2 and not c and (not Q and not k.H or k.n%4==2 and (not k.H or k.H[0][0]>=0)): q=heapq.heappop(Q2)
+        if q is not None: pass
+        elif k.H and (not Q or k.H[0][0]<=Q[0][0]): q=heapq.heappop(k.H)
         elif Q and not (fp and not c and Q[0][0]>0):
             if Q[0][0]<=0:      # 처음 훑기: 이어진 자리를 한 덩어리로 맡아야 아래위가 한 일꾼 안에서 이어진다
                 for _ in range(400):
@@ -315,8 +320,8 @@ def feed(k):
         l=KL_[q[0]] if q[0] in KL_ else 0.003 if q[0]==-1 else 0.05 if q[0]==-2 else TI[q[0]] if q[0]==int(q[0]) else TI[int(q[0]-0.5)]/8
         if q[0]>=0 and q[0]!=0.5 and need[q[2]]==0 and l<=tr[q[2]]*1.001: continue
         if q[0]==int(q[0]) and need[q[2]]: continue
-        if c and l>0.25: heapq.heappush(k.H,q); break
-        if l>=2.4 and (k.new or k.ext) or l>0.04 and deferred and time.time()-k.t>2 and (k.new or k.gen<gen): heapq.heappush(Q,q); k.hi=True; break
+        if c and l>0.25: heapq.heappush(Q2 if q[0] in KK[1:] else k.H,q); break
+        if l>=2.4 and (k.new or k.ext) or l>0.04 and deferred and time.time()-k.t>2 and (k.new or k.gen<gen): heapq.heappush(Q2 if q[0] in KK[1:] else Q,q); k.hi=True; break
         ask(k,q[2],l); s=1
     if s: k.w.flush()
 def reply(k,ln):
@@ -382,7 +387,7 @@ def recycle(k):
             c=os.read(k.r.fileno(),4096)
             if not c: raise RuntimeError('일꾼이 죽음')
             b+=c
-        say(f'-72 {f} {k.base}'); r=M.stdout.readline().split(); os.remove(f); ok=r[0]=='R' and r[1]=='1' and int(r[3])==len(al); assert ok,r[:4]; NB=int(r[2]); gen+=1
+        say(f'-72 {f} {k.base}'); r=M.stdout.readline().split(); PB[0]+=os.path.getsize(f); os.remove(f); ok=r[0]=='R' and r[1]=='1' and int(r[3])==len(al); assert ok,r[:4]; NB=int(r[2]); gen+=1
         for x,i in zip(k.new,r[4:]): ident[x]=int(i); own[x]=-1; stamp[x]=gen
     for q in k.H: heapq.heappush(Q,q)
     kill(k)
@@ -401,7 +406,7 @@ def avail(): return int([l for l in open('/proc/meminfo') if l.startswith('MemAv
 def rebirth():
     """쓸모없는 상자가 쌓이면 저장한 것만 가지고 M 을 새로 낳는다"""
     global M,NB,gen,ld2
-    r=save(); M.kill(); M.wait(); M=mk().p; say(f"-63 {len(allw)} {' '.join(map(str,sorted(allw)))}"); [lend(b) for b in ld]; assert NB==N0,(NB,N0); say(f'-72 {L}{A}.hd {N0}'); q=M.stdout.readline().split(); assert q[1]=='1'; NB=int(q[2]); pvl(); idx(); xs=np.load(SF)['xs']; ID[:]=-1; ID[xs]=np.array(q[4:],dtype=np.int64); log('M 새로 낳음',r,f'상자 {NB} 남은 메모리 {avail():.1f}GB')
+    r=save(); M.kill(); M.wait(); M=mk().p; say(f"-63 {len(allw)} {' '.join(map(str,sorted(allw)))}"); [lend(b) for b in ld]; assert NB==N0,(NB,N0); say(f'-72 {L}{A}.hd {N0}'); q=M.stdout.readline().split(); assert q[1]=='1'; NB=int(q[2]); PB[0]=os.path.getsize(f'{L}{A}.hd'); pvl(); idx(); xs=np.load(SF)['xs']; ID[:]=-1; ID[xs]=np.array(q[4:],dtype=np.int64); log('M 새로 낳음',r,f'상자 {NB} 남은 메모리 {avail():.1f}GB')
 def save(fin=False):
     global LV
     relive(); kk=np.nonzero(LV[:n])[0]; fr=kidsof(kk) if len(kk) else np.array([root]); fr=fr[(VAL[fr]>=0)&(ID[fr]>=0)&(OWN[fr]<0)]; f=f'{L}{A}.hd'
@@ -413,7 +418,7 @@ def stat(tag=''):
         if tr[x]>=XL: ys[e.S[oy[x]]]=ys.get(e.S[oy[x]],0)+1
         k=round(float(TR[x]),3); c[k]=c.get(k,0)+1
     nl=int(((LV[:n]==1)&(VAL[:n]<0)).sum()); log(tag,f'{time.time()-t0:.0f}초 남은 {nl} (바탕 {int(((LV[:n0]==1)&(VAL[:n0]<0)).sum())}) 새로 {ncov} 뒤집힘 {flips} 아래가 풀린 것 {sum(c.values())} 한도별 {sorted(c.items())} 나눔 {nexp} 뿌리 {len(RT)}(본 자리 {len(TDT)} 산 {sum(val[x]<0 and lv[x] for x in TDT)} 연 {len(tdo)}, 위에서 푼 {td_[0]} 못 푼 {td_[1]}; 높이별 5초 {' '.join(f'{b[2]}·{b[3]}·{b[4]:.0f}' for b in EB)}) (푼 {nx_[0]}, 비슷 {nt_[0]}·{nt_[1]}, 위 {nx_[2]:.2f}) 증명수 {' '.join(f'{v:.0f}' for v in np.percentile([pn[x] for x in RT] or [0],[0,10,50,90]))} 더한 자리 {n-n0} 어려운 글자 {' '.join(f'{a}{b}' for a,b in sorted(ys.items(),key=lambda q:-q[1])[:9])} 상자 {NB} 긴 물음(푼·못푼·중간·초) {' '.join(f'{a}:{b[0]}·{b[1]}·{b[2]}·{b[3]:.0f}' for a,b in sorted(LQ.items()))} 일꾼 쓰임 {busy/max(1e-9,W*(time.time()-t1)):.2f}'); return nl
-t1=time.time(); ls=t1; lsv=t1; lt=t1; SV=float(E.get('SV','600')); bg=0; lrb=lh=lw=t1
+t1=time.time(); ls=t1; lsv=t1; lt=t1; SV=float(E.get('SV','300')); bg=0; lrb=lh=lw=t1
 try:
     while VAL[root]<0 and time.time()-t0<T and not os.path.exists(f'{L}{A}.hstop'):
         nw=time.time(); busy+=(nw-lt)*sum(bool(k.out) for k in kids); lt=nw
@@ -424,13 +429,13 @@ try:
         while len(kids)<W: undefer(); spawn()
         for k in list(kids):
             if not k.out and len(kids)>W: recycle(k); continue
-            if not k.out and not k.H and not Q and not RT and (k.new or k.ext or k.gen<gen) : recycle(k); continue
+            if not k.out and not k.H and not Q and not Q2 and not RT and (k.new or k.ext or k.gen<gen) : recycle(k); continue
             if not k.out and nw-k.t>RS and (k.new or k.ext or k.gen<gen or deferred): recycle(k); continue
             if k.hi:
                 if not k.out: recycle(k)
             elif nw-k.t<=RS or not (k.new or k.ext or k.gen<gen): feed(k)
         if nw-lh>1: harder(); lh=nw
-        if not Q and not RT and not any(k.out or k.H or k.new for k in kids) and not deferred: log('더 할 것이 없음'); break
+        if not Q and not Q2 and not RT and not any(k.out or k.H or k.new for k in kids) and not deferred: log('더 할 것이 없음'); break
         R=[k.r for k in kids if k.out]
         if R:
             for r in select.select(R,[],[],0.2)[0]:
@@ -442,7 +447,7 @@ try:
         if nw-ls>float(E.get('ST','30')): relive(); stat(); ls=time.time()
         if nw-lsv>SV: log('저장',*save()); lsv=time.time(); pvt()
         if pvp is not None and pvp.poll() is not None: pvp=None; pvl(); NB>1.12*NBx and idx(); log('다시 배움',open(f'{L}{A}.pvo').read()[:60].split(chr(10))[0])
-        if NB-N0>1500000 and avail()<float(E.get('MB','4.5')) and nw-lrb>240: bg=1
+        if NB-N0>1500000 and avail()<float(E.get('MB','4.5')) and nw-lrb>240 or PB[0]>7.3e9: bg=1
         if bg:      # 모두 넘긴 다음 새로 낳는다
             for k in list(kids):
                 if not k.out: recycle(k)
