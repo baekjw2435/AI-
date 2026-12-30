@@ -12,7 +12,7 @@ CLS=E['CLS']; BLK=[w for w in (E['BLK'] if 'BLK' in E else subprocess.run(['pyth
 def log(*a): s=time.strftime('%H:%M:%S',time.gmtime(time.time()+9*3600))+' '+' '.join(map(str,a)); open(f'{L}{A}.hlog','a').write(s+'\n')
 o=nbase.load(f'{L}{BN}.ck'); Zo=open('lp/Zopt').read().strip().replace('SMP 1','SMP 0').replace('RACE 4','RACE 1').replace('S0 200','S0 0')
 opt="SEMI 0;LIVE 60000;"+Zo+";EXPN 0;EXW 0;LV1 12000000;"+E.get('OP','')
-P=subprocess.Popen; eng.subprocess.Popen=lambda *a,**k:P(*a,**dict(k,stderr=subprocess.DEVNULL)); mk=lambda: eng.Eng([],E.get('CZ','./lp/coreZ67'),secs=100000,tt=6,opts=opt); e=mk(); M=e.p
+P=subprocess.Popen; eng.subprocess.Popen=lambda *a,**k:P(*a,**dict(k,stderr=subprocess.DEVNULL)); mk=lambda: eng.Eng([],E.get('CZ','./lp/coreZ68'),secs=100000,tt=6,opts=opt); e=mk(); M=e.p
 SF=f'{L}{A}.hs.npz'; old=np.load(SF,allow_pickle=True) if os.path.exists(SF) else None; ld=[str(x) for x in old['lent']] if old is not None else [BN]+LENT; ld2=[b for b in [BN]+LENT if b not in ld]
 allw={e.gi[w] for w in BLK}
 for b in ld+ld2: allw|={e.gi[w.split('/')[0]] for l in open(f'{L}{b}.all') for w in l.split()}
@@ -115,37 +115,43 @@ def prior(g):
     y=e.ix.get(e.g[g][0][0],-1); t=_yt.get(y,0); return 2*MS[g][0]/t if g in MS and t else 0.0
 MS={g:[4*min(1.0,prior(g)),4.0] for g in MS}
 nt_=[0,0]; NM={}; NU=E.get('NU','1')=='1'      # 비슷한 상자와의 어긋남: 자리 -> (어긋남, {수: 어긋남})
-PNV=dict(zip(old['pvk'].tolist(),old['pvv'].tolist())) if old is not None and 'pvk' in old else {}; PV0=float(E.get('PV0','3')); PNU=E.get('PNU','1')=='1'; PC0=float(E.get('PC0','0.5')); HW=float(E.get('HW','1')); PW=float(E.get('PW','0.15'))      # 안쪽 탐색이 못 풀고 남긴 증명수
+PNV=dict(zip(old['pvk'].tolist(),old['pvv'].tolist())) if old is not None and 'pvk' in old else {}; PV0=float(E.get('PV0','3')); PNU=E.get('PNU','1')=='1'; PC0=float(E.get('PC0','0.1')); HW=float(E.get('HW','1')); PW=float(E.get('PW','0.15'))      # 안쪽 탐색이 못 풀고 남긴 증명수
 HF={int(a):tuple(b) for a,b in zip(old['hfk'],old['hfv'].tolist())} if old is not None and 'hfk' in old and not DX else {}      # 갈래마다 잰 것: 안쪽 증명수, 원하는 답까지 거리, 반대 답까지 거리
 import math
-ZC=[[float(v) for v in q.split(',')]+[0.0]*256 for q in E.get('ZC','3.9,-2.56,-1.03,0.67;3.27,-2.16,-0.64,1.19').split(';')]
+ZE=[[2.6,-2.1,-1.4,0.2]+[0.0]*256,[-0.2,0.35,-0.2,-0.6]+[0.0]*256,[2.8,-1.2,-1.0,0.13]+[0.0]*256,[-1.6,1.25,-0.06,-0.9]+[0.0]*256]
 def zcl():      # 식을 다시 맞춘 것이 있으면 읽는다(calfit.py)
-    global ZC
-    if os.path.exists(f'{L}{A}.zc.npy'): ZC=np.load(f'{L}{A}.zc.npy').tolist()
-subprocess.run([sys.executable,'lp/calfit.py',A]+E.get('CALX','gr1' if A!='gr1' else '').split(),stdout=open(f'{L}{A}.zco','w'),stderr=subprocess.STDOUT); zcl()
-def cost_(r_,a,w,o_,y_=0):      # "이김"일 것 같은 정도(양수면 이김 쪽): 실제로 풀린 답과 견주어 맞춘 식
-    c=ZC[r_]; z=c[0]+c[1]*math.log1p(min(a,1e3))+c[2]*w+c[3]*min(o_,10)+c[4+y_]; z=max(-ZM,min(ZM,z)); return z if r_ else -z
-ZM=float(E.get('ZM','8')); PNV={x:cost_(orr[x],*v[:3],oy[x]) for x,v in HF.items() if val[x]<0}; pL={}; pW={}      # 자리마다 짐을 보이는 데 드는 값, 이김을 보이는 데 드는 값
-def lp_(z): return math.log1p(math.exp(-z))
-def leaf2(x):      # (짐 값, 이김 값)
-    if x in PNV: z=PNV[x]; return PC0+lp_(-z),PC0+lp_(z)
-    return (PC0+2.0,PC0+1.0) if orr[x] else (PC0+1.0,PC0+2.0)
+    global ZE
+    if os.path.exists(f'{L}{A}.ze.npy'): ZE=np.load(f'{L}{A}.ze.npy').tolist()
+def fit_(): return subprocess.Popen([sys.executable,'lp/calfit.py',A]+E.get('CALX','gr1' if A!='gr1' else '').split(),stdout=open(f'{L}{A}.zco','w'),stderr=subprocess.STDOUT)
+fit_().wait(); zcl()
+def cost_(r_,a,w,o_,y_=0):      # (짐 값, 이김 값): 다음 물음에 그 답으로 풀릴 확률의 -ln
+    a=math.log1p(min(a,1e3)); f1=FAR*max(0,min(w,30)-6); f2=FAR*max(0,min(o_,30)-6); w=min(w,6.0); o_=min(o_,6.0); q=[]      # 거리 6 이 넘는 갈래는 바라는 답으로 풀린 적이 없다(5300개 가운데 0)
+    for c in ZE[2*r_:2*r_+2]: z=c[0]+c[1]*a+c[2]*w+c[3]*o_+c[4+y_]; q.append(min(ZM,math.log1p(math.exp(-z)) if z>-30 else ZM))
+    q[0]+=f1; q[1]+=f2; return (q[1],q[0]) if r_ else (q[0],q[1])
+ZM=float(E.get('ZM','12')); FAR=float(E.get('FAR','0.6')); PNV={x:cost_(orr[x],*v[:3],oy[x]) for x,v in HF.items() if val[x]<0}; pL={}; pW={}      # 자리마다 짐을 보이는 데 드는 값, 이김을 보이는 데 드는 값
+def leaf2(x):      # (짐 값, 이김 값). 다음 물음에 이미 실패한 갈래는 나눠야 하므로 조금 더 비싸다
+    if x in PNV: a,b=PNV[x]; c=PC0+(0.5 if tr[x]>=X1*0.98 else 0); return c+a,c+b
+    return (PC0+3.0,PC0+1.3) if orr[x] else (PC0+1.3,PC0+3.0)
 def leafpn(x): a=leaf2(x); pL[x],pW[x]=a; return min(a)
-def upd(x0):      # 받는 쪽이 이기려면 지는 답 하나, 지려면 모든 답이 이김이어야 한다
+fixd=[0]; UPN=int(float(E.get('UPN','0'))); UPOK=[0,0]
+def mid(x): return spl[x] or UPOK[0] and x<n0 and need[x]>0      # 아래 답들로 값을 셈하는 자리
+def upd(x0,up=True):      # 받는 쪽이 이기려면 지는 답 하나, 지려면 모든 답이 이김이어야 한다
     st_=[x0]
     while st_:
         x=st_.pop()
         if val[x]>=0: a=b=0.0
         elif spl[x]:
             q=[z for z in (kn[j] for j in range(ks[x],ks[x]+kl[x])) if val[z]<0] if need[x] else ()
+            if need[x] and (not q or any(val[kn[j]]==0 for j in range(ks[x],ks[x]+kl[x]))): need[x]=0; orc[x]=0; q=(); heapq.heappush(Q,(-2,tp[x],x))      # 아래로 답이 정해졌는데 셈이 어긋나 남아 있던 자리
             if q: a=sum(pW.get(z,1.5) for z in q); b=min(pL.get(z,1.5) for z in q)
             else: a=b=0.02
+        elif UPOK[0] and x<n0 and need[x]>0:      # 바탕의 중간 자리: 바탕에 있는 답들만 안다
+            q=[z for z in (kn[j] for j in range(ks[x],ks[x]+kl[x])) if val[z]<0]; a=sum(pW.get(z,1.5) for z in q)+(3 if orr[x] else 0); b=min(pL.get(z,1.5) for z in q) if q else 0.02
         else: a,b=leaf2(x)
         w=(pL.get(x),pW.get(x)); pL[x]=a; pW[x]=b; pn[x]=v=min(a,b)
-        if x<n0:
-            if val[x]<0: heapq.heappush(PQ,(v,x))
-            continue
-        if w[0] is not None and abs(w[0]-a)<1e-9 and abs(w[1]-b)<1e-9: continue
+        if x<n0 and val[x]<0 and x in RT: heapq.heappush(PQ,(v,x))
+        if not up or x<n0 and not UPOK[0] or w[0] is not None and abs(w[0]-a)<1e-9 and abs(w[1]-b)<1e-9: continue
+        if x<n0: st_.extend({p for p in parents(x) if lv[p] and val[p]<0 and mid(p)}); continue
         st_.extend(set(XP.get(x,()))or(par[x],))
 def note(x,ok):
     a=MS.setdefault(pg[x],[0.4,4]) if orr[x]==0 else YS.setdefault(oy[x],[2,4]); a[0]=a[0]*0.98+ok; a[1]=a[1]*0.98+1
@@ -156,7 +162,7 @@ def root_(x):
         if 0 and val[p]<0 and lv[p] and p not in UA: UA.add(p); heapq.heappush(Q,(I0+1.5,tp[p],p))
 def desc(x,g=None):      # g: 보이려는 답(1 이김, 0 짐). 없으면 싼 쪽
     if val[x]>=0 or x in busyx: return None
-    if not spl[x]: return x
+    if not mid(x): return x if x>=n0 or x in RT else None      # 바탕 자리는 제 차례의 물음이 끝난 것만
     if need[x]==0: return None
     if g is None: g=int(pW.get(x,1.5)<=pL.get(x,1.5))
     P_=pL if g else pW; q=sorted((P_.get(z,1.5),z) for z in (kn[j] for j in range(ks[x],ks[x]+kl[x])) if val[z]<0)
@@ -179,7 +185,7 @@ def why():
     def go(x,d,sh,g=None):
         if val[x]>=0: return 'v'
         if x in busyx: return 'busy'
-        if not spl[x]: return 'leaf'
+        if not mid(x): return 'leaf'
         if need[x]==0: return f'need0(tr{tr[x]:.2f})'
         q=[z for z in (kn[j] for j in range(ks[x],ks[x]+kl[x])) if val[z]<0]
         if not q: return f'nokid(ow{ow[x]},need{need[x]},orc{orc[x]})'
@@ -189,14 +195,15 @@ def why():
     log('  막힘 살핌',c,'PQ',len(PQ),'Q',len(Q),'미룸',len(deferred),'바쁨',len(busyx),'일꾼',[(len(k.out),len(k.H),len(k.new),k.gen==gen) for k in kids])
 GRP=E.get('GRP','1')=='1'; ACT={}
 def leaves(x):
-    s=[x]
-    while s:
+    s=[x]; sn=set()
+    while s and len(sn)<1500:
         y=s.pop()
-        if val[y]>=0: continue
+        if val[y]>=0 or y in sn or y<n0 and not spl[y]: continue
+        sn.add(y)
         if spl[y]: s+=[z for z in (kn[j] for j in range(ks[y],ks[y]+kl[y]))]
         else: yield y
 def again(x):      # 뿌리 하나가 풀리면 같은 무리의 나머지에 바로 대 본다
-    for y in list(RT):
+    for y in [y for y in RT if oy[y]==oy[x]][:12]:
         if y!=x and oy[y]==oy[x] and orr[y]==orr[x] and val[y]<0 and lv[y]:
             heapq.heappush(Q,(I0+1.5,tp[y],y))
             if spl[y]: [heapq.heappush(Q,(-1,tp[z],z)) for z in leaves(y) if z not in busyx]
@@ -224,8 +231,9 @@ def split(x):
     for g in u: c[g]=c.get(g,0)+1
     y=e.S[oy[x]]; gs=[g for g in OUT.get(y,()) if c.get(g,0)<len(e.g[g])]
     if not gs: tr[x]=max(tr[x],0.1); return False
-    h0=hof(x); zs=[]
+    h0=hof(x); zs=[]; be={int(o.kg[j]):kn[j] for j in range(ks[x],ks[x]+kl[x]) if val[kn[j]]<0} if x<n0 and not ov[x] else {}
     for g in gs:
+        if g in be: zs.append(be[g]); continue      # 바탕에 있던 답은 그 자리를 그대로 쓴다
         k=((h0+ZG[g])&((1<<62)-1),e.ix[e.g[g][0][-1]]); z=HX.get(k); mrg[1]+=1
         if z is None:
             z=node(k[1],1-orr[x],x,g,x); HX[k]=z; HK[z]=k[0]; born[z]=0; pn[z]=leafpn(z); heapq.heappush(Q,(-1,tp[z],z))
@@ -248,6 +256,16 @@ def split(x):
 OUT={}
 for g_ in range(len(e.g)):
     for y_ in eng.acc[e.g[g_][0]]: OUT.setdefault(y_,[]).append(g_)
+def openup():
+    """버티는 자리를 정면으로만 풀지 않는다: 그 위에서 이겨야 하는 쪽 차례의 바탕 자리를 모든 수로 나눠, 다른 수로 이기는 길을 함께 찾는다"""
+    b=np.nonzero((LV[:n0]==1)&(VAL[:n0]<0))[0]
+    if not UPN or len(b)>UPN: return
+    b=b[np.argsort(TP[b])].tolist()
+    if not UPOK[0]: UPOK[0]=1; [upd(x,False) for x in b]
+    c=[x for x in b if orr[x]==1 and need[x]>0 and not spl[x]]; rnd.shuffle(c)
+    for x in c[:int(E.get('UPT','60'))]:
+        if split(x): RT.add(x); UPOK[1]+=1; upd(x)
+    if c: log('  위쪽 자리 열기',min(len(c),60),'/',len(c),'모두 연 것',UPOK[1],'바탕',len(b))
 def push(x):
     if spl[x]: heapq.heappush(Q,(-2,tp[x],x)); return
     i=tier(x)
@@ -263,7 +281,7 @@ for x in sorted(rl,key=lambda x:-ed[x]):
     pn.setdefault(x,1.0)
 if PNU:
     for x in np.nonzero((np.arange(n)>=n0)&(VAL[:n]<0)&(SPL[:n]==0)&(LV[:n]==1))[0].tolist(): x not in PNV and heapq.heappush(Q,(-2,tp[x],x))
-for x in sorted(rl,key=lambda x:-ed[x]): upd(x); x<n0 and val[x]<0 and RT.add(x)
+for x in sorted(rl,key=lambda x:-ed[x]): x<n0 and val[x]<0 and RT.add(x); upd(x)
 LS=[float(x) for x in E.get('LS','2,6').split(',')]; KL_={0.5:float(E.get('TL','0.2'))}; [KL_.__setitem__(round(I0+0.1*(i+1),1),t) for i,t in enumerate(LS)]; KK=sorted(KL_)[1:]
 HT=np.zeros(CN,np.int32); t_=np.nonzero((LV[:n0]==1)&(VAL[:n0]<0))[0]
 for x in t_[np.argsort(TP[t_])].tolist():
@@ -307,12 +325,12 @@ pvp=None
 def pvt():      # 저장할 때마다 새로 푼 자리까지 넣어 다시 배운다
     global pvp
     if E.get('PV') and pvp is None: pvp=subprocess.Popen(['nice','-n','5',sys.executable,'lp/pv.py',A,BN,E['PV'],'8000'],env=dict(E,OPENBLAS_NUM_THREADS='1',BLK=','.join(BLK)),stdout=open(f'{L}{A}.pvo','w'),stderr=subprocess.STDOUT)
-kids=[]; ser=0; pvl(); idx()
+HI=float(E.get('HI','4')); TM=[0.0]*6; kids=[]; ser=0; pvl(); idx()
 def spawn():
     global ser
-    ser+=1; k=Kid(); a,b=f'{FD}/{ser}i',f'{FD}/{ser}o'; os.mkfifo(a); os.mkfifo(b); say(f'-70 {a} {b}'); r=M.stdout.readline().split(); assert r[0]=='K',r; k.pid=int(r[1]); k.w=open(a,'w'); k.r=open(b,'rb',buffering=0); os.unlink(a); os.unlink(b); k.buf=b''; k.out=[]; k.new=[]; k.ext=set(); k.gen=gen; k.base=int(r[2]); k.t=time.time(); k.H=[]; k.n=ser; k.wait=None; k.hi=False
+    t_=time.time(); ser+=1; k=Kid(); a,b=f'{FD}/{ser}i',f'{FD}/{ser}o'; os.mkfifo(a); os.mkfifo(b); say(f'-70 {a} {b}'); r=M.stdout.readline().split(); assert r[0]=='K',r; k.pid=int(r[1]); k.w=open(a,'w'); k.r=open(b,'rb',buffering=0); os.unlink(a); os.unlink(b); k.buf=b''; k.out=[]; k.new=[]; k.ext=set(); k.gen=gen; k.base=int(r[2]); k.t=time.time(); k.H=[]; k.n=ser; k.wait=None; k.hi=False
     while b'\n' not in k.buf: k.buf+=os.read(k.r.fileno(),4096)
-    k.buf=k.buf.split(b'\n',1)[1]; kids.append(k); return k
+    k.buf=k.buf.split(b'\n',1)[1]; kids.append(k); TM[0]+=1; TM[1]+=time.time()-t_; return k
 def kill(k):
     try: os.kill(k.pid,9)
     except OSError: pass
@@ -352,7 +370,9 @@ def cover(k,x,v,i):
 def cover2(k,x,v,i):
     cover(k,x,v,i)
     if x>=n0: [upd(p) for p in (set(XP.get(x,()))or(par[x],))]
-    elif x in RT: RT.discard(x); nx_[0]+=1; GRP and again(x)
+    else:
+        if x in RT: RT.discard(x); nx_[0]+=1; GRP and again(x)
+        if UPOK[0]: [upd(p) for p in list(parents(x)) if lv[p] and val[p]<0 and mid(p)]
 def ask(k,x,l):
     u=pre+path(x); k.w.write(f"-60 {oy[x]} {len(u)} {' '.join(map(str,u))} 0 {l} {20000+orr[x]}\n"); k.out.append((x,l,time.time()))
 nopick=[0]
@@ -380,7 +400,7 @@ def feed(k):
             if q[0]==int(q[0]) and not vis(k,q[2]): deferred.append(q[2]); continue
         if q is None:
             if c: break
-            if deferred and time.time()-k.t>2 and (k.new or k.gen<gen): k.hi=True; break
+            if deferred and time.time()-k.t>HI and (k.new or k.gen<gen): k.hi=True; break
             for _ in range(12):
                 x=pick()
                 if x is None or tr[x]<X1*0.98: break
@@ -392,14 +412,14 @@ def feed(k):
                 if fp: fp=False; continue
                 if Q: continue
                 why()
-                if k.gen<gen or k.new: k.hi=time.time()-k.t>2
+                if k.gen<gen or k.new: k.hi=time.time()-k.t>HI
                 break
             busyx.add(x); ask(k,x,X1); s=1; break
         l=KL_[q[0]] if q[0] in KL_ else 0.003 if q[0]==-1 else M0 if q[0]==-2 else TI[q[0]] if q[0]==int(q[0]) else TI[int(q[0]-0.5)]/8
         if q[0]>=0 and q[0]!=0.5 and need[q[2]]==0 and l<=tr[q[2]]*1.001: continue
         if q[0]==int(q[0]) and need[q[2]]: continue
         if c and l>0.25: heapq.heappush(Q2 if q[0] in KK[1:] else k.H,q); break
-        if l>=2.4 and (k.new or k.ext) or l>0.04 and deferred and time.time()-k.t>2 and (k.new or k.gen<gen): heapq.heappush(Q2 if q[0] in KK[1:] else Q,q); k.hi=True; break
+        if l>=2.4 and (k.new or k.ext) or l>0.04 and deferred and time.time()-k.t>HI and (k.new or k.gen<gen): heapq.heappush(Q2 if q[0] in KK[1:] else Q,q); k.hi=True; break
         ask(k,q[2],l); s=1
     if s: k.w.flush()
 def reply(k,ln):
@@ -429,6 +449,7 @@ def reply(k,ln):
         tr[x]=max(tr[x],l)
         if b'N' in r:
             q=r[r.index(b'N')+1:]
+            if x in HF and x>=n0 and HF[x][3]<0.03 and l>=X1*0.98: CAL.append((orr[x],)+tuple(HF[x])+(-1,oy[x],l))      # 다음 물음에 못 풂
             if q[1]==b'-1' and len(q)>3: HF[x]=(min(float(q[0]),1e3),float(q[2]),float(q[3]),l)
             if q[1]==b'-1': PNV[x]=cost_(orr[x],float(q[0]),float(q[2]),float(q[3]),oy[x]); nt_[0]+=1      # 가장 가까운 증명까지의 거리 + 안쪽 탐색이 남긴 증명수
         if b'N' in r and q[1]!=b'-1':
@@ -465,13 +486,14 @@ def harder():
 def recycle(k):
     """제가 만든 상자를 M 에 넘기고 새 일꾼으로 바꾼다"""
     global gen,NB
+    t_=time.time()
     if k.new or k.ext:
         al=[ident[x] for x in k.new]; al+=sorted(k.ext-set(al)); f=f'{FD}/d{k.n}'; k.w.write(f"-71 {f} {k.base} {len(al)} {' '.join(map(str,al))}\n"); k.w.flush(); b=b''
         while b'\n' not in b:
             c=os.read(k.r.fileno(),4096)
             if not c: raise RuntimeError('일꾼이 죽음')
             b+=c
-        say(f'-72 {f} {k.base}'); r=M.stdout.readline().split(); PB[0]+=os.path.getsize(f); os.remove(f); ok=r[0]=='R' and r[1]=='1' and int(r[3])==len(al); assert ok,r[:4]; NB=int(r[2]); gen+=1
+        TM[2]+=time.time()-t_; t_=time.time(); say(f'-72 {f} {k.base}'); r=M.stdout.readline().split(); TM[3]+=time.time()-t_; TM[4]+=os.path.getsize(f)/1e6; TM[5]+=len(al); PB[0]+=os.path.getsize(f); os.remove(f); ok=r[0]=='R' and r[1]=='1' and int(r[3])==len(al); assert ok,r[:4]; NB=int(r[2]); gen+=1
         for x,i in zip(k.new,r[4:]): ident[x]=int(i); own[x]=-1; stamp[x]=gen
     for q in k.H: heapq.heappush(Q,q)
     kill(k)
@@ -494,14 +516,14 @@ def rebirth():
 def save(fin=False):
     global LV
     relive(); kk=np.nonzero(LV[:n])[0]; fr=kidsof(kk) if len(kk) else np.array([root]); fr=fr[(VAL[fr]>=0)&(ID[fr]>=0)&(OWN[fr]<0)]; f=f'{L}{A}.hd'
-    say(f"-71 {f}.t {N0} {len(fr)} {' '.join(map(str,ID[fr]))}"); M.stdout.readline(); ox=np.nonzero(OV[:n0])[0]; sx=np.nonzero(SPL[:n])[0]; np.savez(f'{L}{A}.hs.t.npz',hfk=np.array(list(HF),np.int64),hfv=np.array(list(HF.values()),np.float32).reshape(len(HF),-1),pvk=np.array([z for z in PNV if val[z]<0],np.int64),pvv=np.array([PNV[z] for z in PNV if val[z]<0],np.float64),tr=TR[:n],xy=YY[n0:n],xr=RR[n0:n],xpar=PAR[n0:n],xpg=PG[n0:n],xtp=TP[n0:n],xed=ED[n0:n],xtr=TR[n0:n],xks=KS[n0:n],xkl=KL[n0:n],kn2=KN[len(o.kn):ne],ox=ox,oks=KS[ox],okl=KL[ox],sx=sx,sv=SPL[sx],ow=np.nonzero(OW[:n])[0],tdo=np.array(sorted(tdo),dtype=np.int64),tdb=np.array(sorted(TB),dtype=np.int64),ua=np.array(sorted(UA),dtype=np.int64),xs=fr,vs=VAL[fr],lent=np.array(ld)); os.replace(f+'.t',f); os.replace(f'{L}{A}.hs.t.npz',SF); return len(kk),len(fr),os.path.getsize(f)/1e6
+    say(f"-71 {f}.t {N0} {len(fr)} {' '.join(map(str,ID[fr]))}"); M.stdout.readline(); ox=np.nonzero(OV[:n0])[0]; sx=np.nonzero(SPL[:n])[0]; np.savez(f'{L}{A}.hs.t.npz',hfk=np.array(list(HF),np.int64),hfv=np.array(list(HF.values()),np.float32).reshape(len(HF),-1),pvk=np.array([z for z in PNV if val[z]<0],np.int64),pvv=np.array([leaf2(z) for z in PNV if val[z]<0],np.float64).reshape(-1,2),tr=TR[:n],xy=YY[n0:n],xr=RR[n0:n],xpar=PAR[n0:n],xpg=PG[n0:n],xtp=TP[n0:n],xed=ED[n0:n],xtr=TR[n0:n],xks=KS[n0:n],xkl=KL[n0:n],kn2=KN[len(o.kn):ne],ox=ox,oks=KS[ox],okl=KL[ox],sx=sx,sv=SPL[sx],ow=np.nonzero(OW[:n])[0],tdo=np.array(sorted(tdo),dtype=np.int64),tdb=np.array(sorted(TB),dtype=np.int64),ua=np.array(sorted(UA),dtype=np.int64),xs=fr,vs=VAL[fr],lent=np.array(ld)); os.replace(f+'.t',f); os.replace(f'{L}{A}.hs.t.npz',SF); return len(kk),len(fr),os.path.getsize(f)/1e6
 def stat(tag=''):
     c={}; 
     ys={}
     for x in np.nonzero((LV[:n]==1)&(VAL[:n]<0)&(NEED[:n]==0))[0].tolist():
         if tr[x]>=XL: ys[e.S[oy[x]]]=ys.get(e.S[oy[x]],0)+1
         k=round(float(TR[x]),3); c[k]=c.get(k,0)+1
-    nl=int(((LV[:n]==1)&(VAL[:n]<0)).sum()); log(tag,f'{time.time()-t0:.0f}초 남은 {nl} (바탕 {int(((LV[:n0]==1)&(VAL[:n0]<0)).sum())}) 새로 {ncov} 뒤집힘 {flips} 아래가 풀린 것 {sum(c.values())} 한도별 {sorted(c.items())} 나눔 {nexp} 겹침 {mrg[0]}/{mrg[1]} 뿌리 {len(RT)}(본 자리 {len(TDT)} 산 {sum(val[x]<0 and lv[x] for x in TDT)} 연 {len(tdo)}, 위에서 푼 {td_[0]} 못 푼 {td_[1]}; 높이별 5초 {' '.join(f'{b[2]}·{b[3]}·{b[4]:.0f}' for b in EB)}) (푼 {nx_[0]}, 비슷 {nt_[0]}·{nt_[1]}, 위 {nx_[2]:.2f}) 뒤집힐 쪽 {sum(pn.get(x,9)<9 and (pW.get(x,1)<=pL.get(x,1))!=bool(orr[x]) for x in RT if val[x]<0)} 증명수 {' '.join(f'{v:.0f}' for v in np.percentile([pn[x] for x in RT] or [0],[0,10,50,90]))} 더한 자리 {n-n0} 어려운 글자 {' '.join(f'{a}{b}' for a,b in sorted(ys.items(),key=lambda q:-q[1])[:9])} 상자 {NB} 긴 물음(푼·못푼·중간·초) {' '.join(f'{a}:{b[0]}·{b[1]}·{b[2]}·{b[3]:.0f}' for a,b in sorted(LQ.items()))} 일꾼 쓰임 {busy/max(1e-9,W*(time.time()-t1)):.2f}'); return nl
+    nl=int(((LV[:n]==1)&(VAL[:n]<0)).sum()); log('  바로잡은 자리',fixd[0],'일꾼 갈이: 번·낳기 초·내보내기 초·받기 초·MB·상자',*(round(v,1) for v in TM),f'지난 {time.time()-t0:.0f}초'); log(tag,f'{time.time()-t0:.0f}초 남은 {nl} (바탕 {int(((LV[:n0]==1)&(VAL[:n0]<0)).sum())}) 새로 {ncov} 뒤집힘 {flips} 아래가 풀린 것 {sum(c.values())} 한도별 {sorted(c.items())} 나눔 {nexp} 겹침 {mrg[0]}/{mrg[1]} 뿌리 {len(RT)}(본 자리 {len(TDT)} 산 {sum(val[x]<0 and lv[x] for x in TDT)} 연 {len(tdo)}, 위에서 푼 {td_[0]} 못 푼 {td_[1]}; 높이별 5초 {' '.join(f'{b[2]}·{b[3]}·{b[4]:.0f}' for b in EB)}) (푼 {nx_[0]}, 비슷 {nt_[0]}·{nt_[1]}, 위 {nx_[2]:.2f}) 뒤집힐 쪽 {sum(pn.get(x,9)<9 and (pW.get(x,1)<=pL.get(x,1))!=bool(orr[x]) for x in RT if val[x]<0)} 증명수 {' '.join(f'{v:.0f}' for v in np.percentile([pn[x] for x in RT] or [0],[0,10,50,90]))} 더한 자리 {n-n0} 어려운 글자 {' '.join(f'{a}{b}' for a,b in sorted(ys.items(),key=lambda q:-q[1])[:9])} 상자 {NB} 긴 물음(푼·못푼·중간·초) {' '.join(f'{a}:{b[0]}·{b[1]}·{b[2]}·{b[3]:.0f}' for a,b in sorted(LQ.items()))} 일꾼 쓰임 {busy/max(1e-9,W*(time.time()-t1)):.2f}'); return nl
 t1=time.time(); ls=t1; lsv=t1; lt=t1; SV=float(E.get('SV','300')); bg=0; lrb=lh=lw=t1
 try:
     while VAL[root]<0 and time.time()-t0<T and not os.path.exists(f'{L}{A}.hstop'):
@@ -528,12 +550,16 @@ try:
                 k.buf+=c; *z,k.buf=k.buf.split(b'\n')
                 for l_ in z: reply(k,l_)
         else: time.sleep(0.02)
-        if nw-ls>float(E.get('ST','30')): relive(); stat(); ls=time.time()
+        if nw-ls>float(E.get('ST','30')):
+            relive(); z_=np.nonzero((LV[:n]==1)&(VAL[:n]<0)&(NEED[:n]==0)&(SPL[:n]>0))[0].tolist(); fixd[0]=len(z_); [heapq.heappush(Q,(-2,tp[x],x)) for x in z_]      # 답이 정해졌는데 남은 자리(길이 끊겼다가 다시 이어진 것)는 다시 묻는다
+            openup(); stat(); ls=time.time()
+        if os.path.exists(f'{L}{A}.dbg') and not bg:      # 살펴보기용으로 M 을 하나 갈라 준다: 파일에 적힌 두 파이프로 말을 주고받는다
+            a_,b_=open(f'{L}{A}.dbg').read().split(); os.replace(f'{L}{A}.dbg',f'{L}{A}.dbg.old'); say(f'-70 {a_} {b_}'); log('살펴보기',M.stdout.readline().strip())
         if nw-lsv>SV:
             log('저장',*save()); lsv=time.time(); pvt()
-            if CAL: open(f'{L}{A}.cal','a').write(''.join(' '.join(f'{v:.4g}' for v in c)+'\n' for c in CAL)); CAL.clear(); zcl(); subprocess.Popen([sys.executable,'lp/calfit.py',A]+E.get('CALX','gr1' if A!='gr1' else '').split(),stdout=open(f'{L}{A}.zco','w'),stderr=subprocess.STDOUT)
+            if CAL: open(f'{L}{A}.cal','a').write(''.join(' '.join(f'{v:.4g}' for v in c)+'\n' for c in CAL)); CAL.clear(); zcl(); fit_()
         if pvp is not None and pvp.poll() is not None: pvp=None; pvl(); NB>1.12*NBx and idx(); log('다시 배움',open(f'{L}{A}.pvo').read()[:60].split(chr(10))[0])
-        if NB-N0>1500000 and avail()<float(E.get('MB','3.2')) and nw-lrb>240 or PB[0]>7.3e9: bg=1
+        if NB-N0>1500000 and avail()<float(E.get('MB','3.2'))-(1.0 if pvp is not None else 0) and nw-lrb>240 or PB[0]>7.3e9: bg=1
         if bg:      # 모두 넘긴 다음 새로 낳는다
             for k in list(kids):
                 if not k.out: recycle(k)
