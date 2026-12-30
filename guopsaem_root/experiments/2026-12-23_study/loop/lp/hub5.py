@@ -317,7 +317,7 @@ class Kid: pass
 def pvl():
     if E.get('PV') and os.path.exists(E['PV']): say('-75 '+E['PV']); log('배운 확률',M.stdout.readline().strip())
 PB=[os.path.getsize(f'{L}{A}.hd') if os.path.exists(f'{L}{A}.hd') else 0]      # 새 상자가 차지한 크기: 계산기의 칸(8.4GB)이 차기 전에 새로 낳는다
-NBx=0
+NBx=0; NBr=[0]
 def idx():      # 상자 색인을 (다시) 만든다
     global NBx
     f=E.get('PV','')+'.ur'
@@ -361,7 +361,7 @@ cnt=[0]*(nt+1); ncov=0; flips=0; busy=0.0; deferred=[]; LQ={}; LR={};
 def cover(k,x,v,i):
     global ncov,flips
     val[x]=v; ident[x]=i; own[x]=k.n; k.new.append(x); ncov+=1; flips+=v!=orr[x]
-    if x>=n0: EV.append((x,v,int(spl[x]),int(time.time()-t1)))      # 풀린 자리 기록(값 매기기 시험용)
+    if x>=n0: EV.append((x,v,int(spl[x]),int(time.time()-t1))+(tuple(int(round(min(t_,1e4)*1000)) for t_ in HF[x]) if x in HF else (-1,-1,-1,-1)))      # 풀린 자리 기록(값 매기기 시험용)
     if x in HF: CAL.append((orr[x],)+tuple(HF[x])+(int(v==orr[x]),oy[x],tr[x]))      # 잰 값과 실제 답을 모아 둔다
     for p in list(parents(x)):
         if need[p]<=0: continue
@@ -381,7 +381,23 @@ def cover2(k,x,v,i):
     else:
         if x in RT: RT.discard(x); nx_[0]+=1; GRP and again(x)
         if UPOK[0]: [upd(p) for p in list(parents(x)) if lv[p] and val[p]<0 and mid(p)]
+SWP=float(E.get('SWP','480')); SWc={}; SWn=[[0,0],[0,0],[0,0]]; SWk=[4000,600,300]; LQS=set(); lsw=time.time()
+def sweep():
+    """그 사이 쌓인 상자로 못 풀던 자리를 짧게(TL초) 다시 묻는다: 0 아직 안 연 바탕 자리, 1 연 바탕 자리, 2 나눈 자리. 성공률이 좋은 종류만 다음에 더 묻는다"""
+    global lsw
+    lsw=time.time(); t=[]
+    for c in range(3):
+        a,b=SWn[c]
+        if a>=60: SWk[c]=min(6000,SWk[c]*2) if b>0.05*a else max(150,SWk[c]//2) if b<0.02*a else SWk[c]
+        SWn[c][:]=[0,0]; t.append(f'{b}/{a}')
+    g=lambda x: x<n0 and val[x]<0 and lv[x] and need[x]>0 and not spl[x]
+    z=[[x for x in TDT if x not in tdo and g(x)],[x for x in tdo if g(x)],np.nonzero((LV[:n]==1)&(VAL[:n]<0)&(NEED[:n]>0)&(SPL[:n]>0))[0].tolist()]; m=[]
+    for c in range(3):
+        q=z[c] if len(z[c])<=SWk[c] else rnd.sample(z[c],SWk[c]); m.append(f'{len(q)}/{len(z[c])}')
+        for x in q: SWc[x]=c; heapq.heappush(Q,(0.5,tp[x],x))
+    log('  다시 훑기: 지난번 푼 것/물은 것(안 연·연·나눈)',*t,'이번에 물을 것',*m)
 def ask(k,x,l):
+    if l>=1: LQS.discard(x)
     u=pre+path(x); k.w.write(f"-60 {oy[x]} {len(u)} {' '.join(map(str,u))} 0 {l} {20000+orr[x]}\n"); k.out.append((x,l,time.time()))
 nopick=[0]; SKP=float(E.get('SKP','0.04')); nlow=[0,0]
 def low(x):
@@ -441,6 +457,7 @@ def reply(k,ln):
     x,l,t=k.out.pop(0)
     q=LQ.setdefault(l,[0,0,0,0.0]); q[r[0] not in (b'W',b'L')]+=1; q[2]+=len(r)-6 if len(r)>6 and l>=0.09 else 0; q[3]+=float(r[3][:-3]) if l<0.4 and r[3][:-3] else time.time()-t
     ok=r[0] in (b'W',b'L'); pk=x in busyx; busyx.discard(x)
+    if SWc and l<=TL*1.01 and x in SWc: c_=SWn[SWc.pop(x)]; c_[0]+=1; c_[1]+=ok
     if x>=n0 and not spl[x] and val[x]<0 and (ok or l>=X1*0.98): note(x,ok and int(r[0]==b'W')==orr[x])
     if ok and l>0.2 and x in UA: nx_[2]=nx_[2]*0.98+0.02
     if ok and x in TDT and need[x]:
@@ -455,7 +472,8 @@ def reply(k,ln):
             if x in TDT and x not in tdo:
                 b_=EB[hb(x)]
                 if l>=1: b_[0]*=0.97; b_[1]=b_[1]*0.97+1; b_[3]+=1; b_[4]+=time.time()-t; TB.add(x)
-                if l<1 and x not in TB and (b_[0]/b_[1]>float(E.get('PM','0.15')) or rnd.random()<0.07): longq(x)
+                if l<1 and x not in TB and (b_[0]/b_[1]>float(E.get('PM','0.15')) or rnd.random()<0.07):
+                    if x not in LQS: LQS.add(x); longq(x)
                 else: td_[1]+=1; tdopen(x)
             return
         tr[x]=max(tr[x],l)
@@ -524,7 +542,7 @@ def avail(): return int([l for l in open('/proc/meminfo') if l.startswith('MemAv
 def rebirth():
     """쓸모없는 상자가 쌓이면 저장한 것만 가지고 M 을 새로 낳는다"""
     global M,NB,gen,ld2
-    r=save(); M.kill(); M.wait(); M=mk().p; say(f"-63 {len(allw)} {' '.join(map(str,sorted(allw)))}"); [lend(b) for b in ld]; assert NB==N0,(NB,N0); say(f'-72 {L}{A}.hd {N0}'); q=M.stdout.readline().split(); assert q[1]=='1'; NB=int(q[2]); PB[0]=os.path.getsize(f'{L}{A}.hd'); pvl(); idx(); xs=np.load(SF)['xs']; ID[:]=-1; ID[xs]=np.array(q[4:],dtype=np.int64); log('M 새로 낳음',r,f'상자 {NB} 남은 메모리 {avail():.1f}GB')
+    r=save(); M.kill(); M.wait(); M=mk().p; say(f"-63 {len(allw)} {' '.join(map(str,sorted(allw)))}"); [lend(b) for b in ld]; assert NB==N0,(NB,N0); say(f'-72 {L}{A}.hd {N0}'); q=M.stdout.readline().split(); assert q[1]=='1'; NB=int(q[2]); PB[0]=os.path.getsize(f'{L}{A}.hd'); pvl(); idx(); xs=np.load(SF)['xs']; ID[:]=-1; ID[xs]=np.array(q[4:],dtype=np.int64); NBr[0]=NB; log('M 새로 낳음',r,f'상자 {NB} 남은 메모리 {avail():.1f}GB')
 def save(fin=False):
     global LV
     relive(); kk=np.nonzero(LV[:n])[0]; fr=kidsof(kk) if len(kk) else np.array([root]); fr=fr[(VAL[fr]>=0)&(ID[fr]>=0)&(OWN[fr]<0)]; f=f'{L}{A}.hd'
@@ -536,7 +554,7 @@ def stat(tag=''):
         if tr[x]>=XL: ys[e.S[oy[x]]]=ys.get(e.S[oy[x]],0)+1
         k=round(float(TR[x]),3); c[k]=c.get(k,0)+1
     nl=int(((LV[:n]==1)&(VAL[:n]<0)).sum()); log('  바로잡은 자리',fixd[0],'물은 것·바로 나눈 것',*nlow,'일꾼 갈이: 번·낳기 초·내보내기 초·받기 초·MB·상자',*(round(v,1) for v in TM),f'지난 {time.time()-t0:.0f}초'); log(tag,f'{time.time()-t0:.0f}초 남은 {nl} (바탕 {int(((LV[:n0]==1)&(VAL[:n0]<0)).sum())}) 새로 {ncov} 뒤집힘 {flips} 아래가 풀린 것 {sum(c.values())} 한도별 {sorted(c.items())} 나눔 {nexp} 겹침 {mrg[0]}/{mrg[1]} 뿌리 {len(RT)}(본 자리 {len(TDT)} 산 {sum(val[x]<0 and lv[x] for x in TDT)} 연 {len(tdo)}, 위에서 푼 {td_[0]} 못 푼 {td_[1]}; 높이별 5초 {' '.join(f'{b[2]}·{b[3]}·{b[4]:.0f}' for b in EB)}) (푼 {nx_[0]}, 비슷 {nt_[0]}·{nt_[1]}, 위 {nx_[2]:.2f}) 뒤집힐 쪽 {sum(pn.get(x,9)<9 and (pW.get(x,1)<=pL.get(x,1))!=bool(orr[x]) for x in RT if val[x]<0)} 증명수 {' '.join(f'{v:.0f}' for v in np.percentile([pn[x] for x in RT] or [0],[0,10,50,90]))} 더한 자리 {n-n0} 어려운 글자 {' '.join(f'{a}{b}' for a,b in sorted(ys.items(),key=lambda q:-q[1])[:9])} 상자 {NB} 긴 물음(푼·못푼·중간·초) {' '.join(f'{a}:{b[0]}·{b[1]}·{b[2]}·{b[3]:.0f}' for a,b in sorted(LQ.items()))} 일꾼 쓰임 {busy/max(1e-9,W*(time.time()-t1)):.2f}'); return nl
-t1=time.time(); ls=t1; lsv=t1; lt=t1; SV=float(E.get('SV','300')); bg=0; lrb=lh=lw=t1
+NBr[0]=NB; t1=time.time(); ls=t1; lsv=t1; lt=t1; SV=float(E.get('SV','300')); bg=0; lrb=lh=lw=t1
 try:
     while VAL[root]<0 and time.time()-t0<T and not os.path.exists(f'{L}{A}.hstop'):
         nw=time.time(); busy+=(nw-lt)*sum(bool(k.out) for k in kids); lt=nw
@@ -565,14 +583,15 @@ try:
         if nw-ls>float(E.get('ST','30')):
             relive(); z_=np.nonzero((LV[:n]==1)&(VAL[:n]<0)&(NEED[:n]==0)&(SPL[:n]>0))[0].tolist(); fixd[0]=len(z_); [heapq.heappush(Q,(-2,tp[x],x)) for x in z_]      # 답이 정해졌는데 남은 자리(길이 끊겼다가 다시 이어진 것)는 다시 묻는다
             openup(); stat(); ls=time.time()
+            if SWP and ls-lsw>SWP and not bg: sweep()
         if os.path.exists(f'{L}{A}.dbg') and not bg:      # 살펴보기용으로 M 을 하나 갈라 준다: 파일에 적힌 두 파이프로 말을 주고받는다
             a_,b_=open(f'{L}{A}.dbg').read().split(); os.replace(f'{L}{A}.dbg',f'{L}{A}.dbg.old'); say(f'-70 {a_} {b_}'); log('살펴보기',M.stdout.readline().strip())
         if nw-lsv>SV:
             log('저장',*save()); lsv=time.time(); pvt()
-            if EV: np.array(EV,np.int32).tofile(open(f'{L}{A}.ev','ab')); EV.clear()
+            if EV: np.array(EV,np.int32).tofile(open(f'{L}{A}.ev2','ab')); EV.clear()
             if CAL: open(f'{L}{A}.cal','a').write(''.join(' '.join(f'{v:.4g}' for v in c)+'\n' for c in CAL)); CAL.clear(); zcl(); fit_()
         if pvp is not None and pvp.poll() is not None: pvp=None; pvl(); NB>1.12*NBx and idx(); log('다시 배움',open(f'{L}{A}.pvo').read()[:60].split(chr(10))[0])
-        if NB-N0>1500000 and avail()<float(E.get('MB','3.2'))-(1.0 if pvp is not None else 0) and nw-lrb>240 or PB[0]>7.3e9: bg=1
+        if NB-N0>1500000 and nw-lrb>240 and (av_:=avail())<float(E.get('MB','3.2'))-(1.0 if pvp is not None else 0) and (NB>1.15*NBr[0] or av_<1.2 and nw-lrb>1800) or PB[0]>7.3e9: bg=1      # 버릴 상자가 쌓였을 때만 새로 낳는다. 아니면 비지도 않으면서 5분마다 헛돈다
         if bg:      # 모두 넘긴 다음 새로 낳는다
             for k in list(kids):
                 if not k.out: recycle(k)

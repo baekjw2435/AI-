@@ -1,0 +1,6 @@
+# w8.sh 초 : 하나가 끝나거나, 첫 계산이 멈추거나, 메모리·디스크가 모자라거나, 시간이 지나면 끝난다(지우는 일 없음)
+cd /tmp/claude-0/s/277957607726/scratchpad/indep/me; t0=$(date +%s); H0=$(ls lp/gr[0-9].hdone lp/tr8.hdone lp/rc*.hdone 2>/dev/null | wc -l)
+while [ $(( $(date +%s)-t0 )) -lt $1 ]; do sleep 10; [ $(ls lp/gr[0-9].hdone lp/tr8.hdone lp/rc*.hdone 2>/dev/null | wc -l) -gt $H0 ] && { echo 단계하나끝남; break; }
+if ! pgrep -f "[l]p/hub5.py gr" >/dev/null; then sleep 90; pgrep -f "[l]p/hub5.py gr" >/dev/null || { echo 첫계산멈춤; break; }; fi
+[ $(df --output=avail -m /tmp | tail -n 1) -lt 1200 ] && { echo 디스크모자람; break; }; [ $(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo) -lt 900 ] && { echo 메모리모자람; break; }; done
+TZ=Asia/Seoul date +%T; ls lp/*.hdone; tail -n 3 lp/chain8.log lp/nextw.log 2>/dev/null; for a in $(pgrep -af "[l]p/hub5.py" | awk '{print $4}'); do echo "== $a"; grep "한도별" lp/$a.hlog | awk '{split($1,t,":"); h=t[1]*60+t[2]; if(h>=n||h<n-60){print; n=h+8}}' | tail -n 8 | grep -o "^[0-9:]*\|바탕 [0-9]*\|나눔 [0-9]*\|산 [0-9]*\|뿌리 [0-9]*\|2.0:[0-9·]*" | tr '\n' ' ' | sed 's/ \([0-9][0-9]:[0-9][0-9]:\)/\n\1/g'; echo; grep "다시 훑기" lp/$a.hlog | tail -n 4 | cut -c1-160; tail -n 1 lp/$a.o | cut -c1-90; done; free -m | sed -n 2p; df -h /tmp | tail -n 1
