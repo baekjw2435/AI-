@@ -6,7 +6,7 @@ sys.setrecursionlimit(10000); mem={}; from math import log1p,exp
 def two(x):      # (짐 값, 이김 값)
     if V[x]>=0: return (0.0,0.0)
     if x in mem: return mem[x]
-    if x not in spl: r=(0.5+log1p(exp(P[x])),0.5+log1p(exp(-P[x]))) if x in P else ((2.5,1.5) if R[x] else (1.5,2.5))
+    if x not in spl: r=tuple(P[x]) if x in P else ((3.1,1.4) if R[x] else (1.4,3.1))
     else:
         q=[two(z) for z in K(x) if V[z]<0]; r=(sum(b for a,b in q),min(a for a,b in q)) if q else (0,0)
     mem[x]=r; return r
