@@ -12,7 +12,7 @@ CLS=E['CLS']; BLK=[w for w in (E['BLK'] if 'BLK' in E else subprocess.run(['pyth
 def log(*a): s=time.strftime('%H:%M:%S',time.gmtime(time.time()+9*3600))+' '+' '.join(map(str,a)); open(f'{L}{A}.hlog','a').write(s+'\n')
 o=nbase.load(f'{L}{BN}.ck'); Zo=open('lp/Zopt').read().strip().replace('SMP 1','SMP 0').replace('RACE 4','RACE 1').replace('S0 200','S0 0')
 opt="SEMI 0;LIVE 60000;"+Zo+";EXPN 0;EXW 0;LV1 12000000;"+E.get('OP','')
-P=subprocess.Popen; eng.subprocess.Popen=lambda *a,**k:P(*a,**dict(k,stderr=subprocess.DEVNULL)); mk=lambda: eng.Eng([],E.get('CZ','./lp/coreZ63'),secs=100000,tt=6,opts=opt); e=mk(); M=e.p
+P=subprocess.Popen; eng.subprocess.Popen=lambda *a,**k:P(*a,**dict(k,stderr=subprocess.DEVNULL)); mk=lambda: eng.Eng([],E.get('CZ','./lp/coreZ64'),secs=100000,tt=6,opts=opt); e=mk(); M=e.p
 SF=f'{L}{A}.hs.npz'; old=np.load(SF,allow_pickle=True) if os.path.exists(SF) else None; ld=[str(x) for x in old['lent']] if old is not None else [BN]+LENT; ld2=[b for b in [BN]+LENT if b not in ld]
 allw={e.gi[w] for w in BLK}
 for b in ld+ld2: allw|={e.gi[w.split('/')[0]] for l in open(f'{L}{b}.all') for w in l.split()}
@@ -95,7 +95,9 @@ def prior(g):
     y=e.ix.get(e.g[g][0][0],-1); t=_yt.get(y,0); return 2*MS[g][0]/t if g in MS and t else 0.0
 MS={g:[4*min(1.0,prior(g)),4.0] for g in MS}
 nt_=[0,0]; NM={}; NU=E.get('NU','1')=='1'      # 비슷한 상자와의 어긋남: 자리 -> (어긋남, {수: 어긋남})
+PNV=dict(zip(old['pvk'].tolist(),old['pvv'].tolist())) if old is not None and 'pvk' in old else {}; PV0=float(E.get('PV0','3')); PNU=E.get('PNU','1')=='1'      # 안쪽 탐색이 못 풀고 남긴 증명수
 def leafpn(z):
+    if PNU: return PNV[z] if z in PNV else PV0 if tr[z]<0.9 else 4*PV0
     if NU:
         if z in NM: return 0.12*(1+NM[z][0])
         q=NM.get(par[z])
@@ -155,6 +157,20 @@ def why():
         r=[go(z,d+1,sh) for z in (sorted(q,key=lambda z:pn[z])[:1] if ow[x] else q)]; return 'leaf' if 'leaf' in r else r[0]
     for v,x in a: k=go(x,0,0); c[k]=c.get(k,0)+1
     log('  막힘 살핌',c,'PQ',len(PQ),'Q',len(Q),'미룸',len(deferred),'바쁨',len(busyx),'일꾼',[(len(k.out),len(k.H),len(k.new),k.gen==gen) for k in kids])
+GRP=E.get('GRP','1')=='1'; ACT={}
+def leaves(x):
+    s=[x]
+    while s:
+        y=s.pop()
+        if val[y]>=0: continue
+        if spl[y]: s+=[z for z in (kn[j] for j in range(ks[y],ks[y]+kl[y]))]
+        else: yield y
+def again(x):      # 뿌리 하나가 풀리면 같은 무리의 나머지에 바로 대 본다
+    for y in list(RT):
+        if y!=x and oy[y]==oy[x] and orr[y]==orr[x] and val[y]<0 and lv[y]:
+            heapq.heappush(Q,(I0+1.5,tp[y],y))
+            if spl[y]: [heapq.heappush(Q,(-1,tp[z],z)) for z in leaves(y) if z not in busyx]
+    ACT.pop((oy[x],orr[x]),None)
 def pick():
     keep=[]; r=None; seen=set()
     while PQ and len(keep)<3000:
@@ -162,6 +178,10 @@ def pick():
         if x in seen or val[x]>=0 or pn.get(x)!=v: continue
         seen.add(x); keep.append((v,x))
         if not lv[x]: keep.pop(); continue
+        if GRP:      # 닮은 뿌리(받은 글자와 승패가 같음)는 한 번에 하나만 푼다
+            g=(oy[x],orr[x]); a=ACT.get(g)
+            if a is not None and a!=x and val[a]<0 and lv[a] and a in RT: continue
+            ACT[g]=x
         r=desc(x)
         if r is not None: break
     for q in keep: heapq.heappush(PQ,q)
@@ -195,6 +215,8 @@ rl=[x for x in np.nonzero((LV[:n]==1)&(SPL[:n]>0))[0].tolist()]
 for x in np.nonzero((np.arange(n)>=n0)&(VAL[:n]<0)&(SPL[:n]==0))[0].tolist(): pn[x]=leafpn(x)
 for x in sorted(rl,key=lambda x:-ed[x]):
     pn.setdefault(x,1.0)
+if PNU:
+    for x in np.nonzero((np.arange(n)>=n0)&(VAL[:n]<0)&(SPL[:n]==0)&(LV[:n]==1))[0].tolist(): x not in PNV and heapq.heappush(Q,(-2,tp[x],x))
 for x in sorted(rl,key=lambda x:-ed[x]): upd(x); x<n0 and val[x]<0 and RT.add(x)
 LS=[float(x) for x in E.get('LS','2,6,18,54').split(',')]; KL_={0.5:float(E.get('TL','0.2'))}; [KL_.__setitem__(round(I0+0.1*(i+1),1),t) for i,t in enumerate(LS)]; KK=sorted(KL_)[1:]
 HT=np.zeros(CN,np.int32); t_=np.nonzero((LV[:n0]==1)&(VAL[:n0]<0))[0]
@@ -277,10 +299,12 @@ def cover(k,x,v,i):
 def cover2(k,x,v,i):
     cover(k,x,v,i)
     if x>=n0: upd(par[x])
-    elif x in RT: RT.discard(x); nx_[0]+=1
+    elif x in RT: RT.discard(x); nx_[0]+=1; GRP and again(x)
 def ask(k,x,l):
     u=pre+path(x); k.w.write(f"-60 {oy[x]} {len(u)} {' '.join(map(str,u))} 0 {l} {20000+orr[x]}\n"); k.out.append((x,l,time.time()))
+nopick=[0]
 def feed(k):
+    nopick[0]=0
     s=0; fp=bool(RT) and k.n%PNW==0
     while k.wait is None:
         c=len(k.out); ex=sum(q[1] for q in k.out)
@@ -289,7 +313,7 @@ def feed(k):
         while k.H and (val[k.H[0][2]]>=0 or not lv[k.H[0][2]]): heapq.heappop(k.H)
         while Q and (val[Q[0][2]]>=0 or not lv[Q[0][2]]): heapq.heappop(Q)
         while Q2 and (val[Q2[0][2]]>=0 or not lv[Q2[0][2]]): heapq.heappop(Q2)
-        if Q2 and not c and (not Q and not k.H or k.n%4==2 and (not k.H or k.H[0][0]>=0)): q=heapq.heappop(Q2)
+        if Q2 and not c and not (RT and k is kids[0] and len(kids)>1 and not nopick[0]) and (not Q and not k.H or k.n%4==2 and (not k.H or k.H[0][0]>=0)): q=heapq.heappop(Q2)      # 뿌리(나눠 푸는 자리)가 있으면 첫 일꾼은 그쪽만 본다
         if q is not None: pass
         elif k.H and (not Q or k.H[0][0]<=Q[0][0]): q=heapq.heappop(k.H)
         elif Q and not (fp and not c and Q[0][0]>0):
@@ -311,6 +335,7 @@ def feed(k):
                 x=None
                 if len(Q)>40: break
             if x is None:
+                if RT and Q2 and k is kids[0] and not nopick[0]: nopick[0]=1; continue      # 나눌 것이 없으면 긴 물음을 돕는다
                 if fp: fp=False; continue
                 if Q: continue
                 why()
@@ -341,6 +366,7 @@ def reply(k,ln):
         if l>=0.09: k.ext.update(map(int,r[6:r.index(b'N')] if b'N' in r else r[6:]))
         if need[x]:
             if x in UA: nx_[2]*=0.98
+            if spl[x]: return
             if x in TDT and x not in tdo:
                 b_=EB[hb(x)]
                 if l>=1: b_[0]*=0.97; b_[1]=b_[1]*0.97+1; b_[3]+=1; b_[4]+=time.time()-t; TB.add(x)
@@ -349,13 +375,17 @@ def reply(k,ln):
             return
         tr[x]=max(tr[x],l)
         if b'N' in r:
-            q=r[r.index(b'N')+1:]; g={int(q[2+2*i]):float(q[3+2*i]) for i in range(int(q[1]))}; NM[x]=(min(g.values()) if orr[x] and g else 40.0 if orr[x] else min(40.0,float(q[0])),g if orr[x] else None); nt_[int(q[-1])]+=1
+            q=r[r.index(b'N')+1:]
+            if q[1]==b'-1': PNV[x]=min(float(q[0]),1e4); nt_[0]+=1
+        if b'N' in r and q[1]!=b'-1':
+            g={int(q[2+2*i]):float(q[3+2*i]) for i in range(int(q[1]))}; NM[x]=(min(g.values()) if orr[x] and g else 40.0 if orr[x] else min(40.0,float(q[0])),g if orr[x] else None); nt_[int(q[-1])]+=1
         if spl[x]: l<2.4 and heapq.heappush(Q,(I0 if l<0.4 else I0+1,tp[x],x))
         elif x<n0:
             i=tier(x)
             if tr[x]>=0.4: push(x)
             else: heapq.heappush(Q if i>=2 else k.H,(i,rank(x,i),x))
         else:
+            if PNU and x not in PNV and spl[par[x]]: heapq.heappush(Q,(-2,tp[x],x))
             upd(x)
 XL=float(E.get('XL','2.4')); XA=int(E.get('XA','6')); XD=int(E.get('XD','8')); XC=int(float(E.get('XC','120000'))); XO=float(E.get('XO','10')); orx=set(); hard=set(); act={}; nexp=nexpd=0; lrc=time.time(); rcg=0; skipx={}; nog={}
 for x in rd.tolist():
@@ -410,7 +440,7 @@ def rebirth():
 def save(fin=False):
     global LV
     relive(); kk=np.nonzero(LV[:n])[0]; fr=kidsof(kk) if len(kk) else np.array([root]); fr=fr[(VAL[fr]>=0)&(ID[fr]>=0)&(OWN[fr]<0)]; f=f'{L}{A}.hd'
-    say(f"-71 {f}.t {N0} {len(fr)} {' '.join(map(str,ID[fr]))}"); M.stdout.readline(); ox=np.nonzero(OV[:n0])[0]; sx=np.nonzero(SPL[:n])[0]; np.savez(f'{L}{A}.hs.t.npz',tr=TR[:n],xy=YY[n0:n],xr=RR[n0:n],xpar=PAR[n0:n],xpg=PG[n0:n],xtp=TP[n0:n],xed=ED[n0:n],xtr=TR[n0:n],xks=KS[n0:n],xkl=KL[n0:n],kn2=KN[len(o.kn):ne],ox=ox,oks=KS[ox],okl=KL[ox],sx=sx,sv=SPL[sx],ow=np.nonzero(OW[:n])[0],tdo=np.array(sorted(tdo),dtype=np.int64),tdb=np.array(sorted(TB),dtype=np.int64),ua=np.array(sorted(UA),dtype=np.int64),xs=fr,vs=VAL[fr],lent=np.array(ld)); os.replace(f+'.t',f); os.replace(f'{L}{A}.hs.t.npz',SF); return len(kk),len(fr),os.path.getsize(f)/1e6
+    say(f"-71 {f}.t {N0} {len(fr)} {' '.join(map(str,ID[fr]))}"); M.stdout.readline(); ox=np.nonzero(OV[:n0])[0]; sx=np.nonzero(SPL[:n])[0]; np.savez(f'{L}{A}.hs.t.npz',pvk=np.array([z for z in PNV if val[z]<0],np.int64),pvv=np.array([PNV[z] for z in PNV if val[z]<0],np.float64),tr=TR[:n],xy=YY[n0:n],xr=RR[n0:n],xpar=PAR[n0:n],xpg=PG[n0:n],xtp=TP[n0:n],xed=ED[n0:n],xtr=TR[n0:n],xks=KS[n0:n],xkl=KL[n0:n],kn2=KN[len(o.kn):ne],ox=ox,oks=KS[ox],okl=KL[ox],sx=sx,sv=SPL[sx],ow=np.nonzero(OW[:n])[0],tdo=np.array(sorted(tdo),dtype=np.int64),tdb=np.array(sorted(TB),dtype=np.int64),ua=np.array(sorted(UA),dtype=np.int64),xs=fr,vs=VAL[fr],lent=np.array(ld)); os.replace(f+'.t',f); os.replace(f'{L}{A}.hs.t.npz',SF); return len(kk),len(fr),os.path.getsize(f)/1e6
 def stat(tag=''):
     c={}; 
     ys={}
