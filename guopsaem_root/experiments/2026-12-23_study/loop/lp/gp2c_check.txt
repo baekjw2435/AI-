@@ -1,0 +1,2 @@
+boxes 3907138 ok 3907138 fail 0 : (odd>1) 12 closure 497598 door 424336 loop 28585 move 2870563 term 86056
+queries 1 proved 1 (W 1 L 0) ALL PROVED
