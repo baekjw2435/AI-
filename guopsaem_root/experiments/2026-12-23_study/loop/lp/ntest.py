@@ -24,7 +24,9 @@ w.flush()
 for x in Z[:int(os.environ.get('NM','12'))]:
     if time.time()-T0>float(os.environ.get('TT','90')): break
     u=pre+[int(t) for t in path(x)]; y=int(Y[x]); rr=int(R[x])
-    if WD!='-': g=e.gi[WD]; u=u+[g]; y=e.ix[e.g[g][0][-1]]
+    if WD!='-':
+        for w_ in WD.split(','): g=e.gi[w_]; u=u+[g]; y=e.ix[e.g[g][0][-1]]
+        rr=0
     cu=collections.Counter(u)
     if any(c>cap[g] for g,c in cu.items()): res+='x'; continue
     t=time.time(); w.write(f"-60 {y} {len(u)} {' '.join(map(str,u))} 0 {LM} {20000+(1 if WD=='-' and rr else 0)}\n"); w.flush(); q_=r.readline().split(); a=q_[0] if q_ else '!'; res+=a[0]; ts.append(time.time()-t); print(e.S[Y[x]]+'LW'[rr],a[0],f'{ts[-1]:.1f}',end=' ',flush=True)
