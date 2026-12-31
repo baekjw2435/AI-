@@ -1,20 +1,15 @@
-"""lk.py 이름 바탕 글자 뒤따를단어들(쉼표) 초 : 버티는 자리 몇 곳에서 그 단어들을 낸 다음 자리의 '남은 답마다' 이기고 지는지 묻는다"""
-import sys,os,time,random,collections; import numpy as np; sys.path[:0]=['.','lp','cross']; import hl,eng
-A,BN,G_,WD,LM=sys.argv[1:6]; LM=float(LM); e,o,n0,Y,R,KS,KL,KN,TR,V,L,rd,path=hl.load(A,BN); random.seed(int(os.environ.get('SEED','1'))); cap=[len(g) for g in e.g]; yy=e.ix[G_]; rr=int(os.environ.get('RR','1'))
-Z=[x for x in range(n0) if Y[x]==yy and R[x]==rr and L[x] and V[x]<0]; random.shuffle(Z); pre=[e.gi[w] for w in os.environ['PRE'].split(',')]+[g for w in os.environ.get('BLK','').split(',') if w for g in [e.gi[w]] for _ in e.g[g]]
-D=f'/tmp/claude-0/s/277957607726/scratchpad/indep/me/lp/dbg_{os.getpid()}'; os.mkfifo(D+'i'); os.mkfifo(D+'o'); open(f'lp/{A}.dbg.t','w').write(f'{D}i {D}o\n'); os.replace(f'lp/{A}.dbg.t',f'lp/{A}.dbg')
-w=open(D+'i','w'); r=open(D+'o'); os.unlink(D+'i'); os.unlink(D+'o'); r.readline(); T0=time.time(); c=collections.defaultdict(lambda:[0,0,0,0.]); ns=0
-if os.environ.get('NEAR')=='1': w.write(f'-20 PNS 0\n-20 NEAR 1\n-20 NRT {LM}\n')
-for x in Z[:int(os.environ.get('NM','8'))]:
-    if time.time()-T0>float(os.environ.get('TT','90')): break
-    u=pre+[int(t) for t in path(x)]; y=yy
-    for q in WD.split(',') if WD!='-' else []: g=e.gi[q]; u=u+[g]; y=e.ix[e.g[g][0][-1]]
-    cu=collections.Counter(u)
-    if any(v>cap[g] for g,v in cu.items()): continue
-    ns+=1; row=''
-    for g,ws in enumerate(e.g):
-        if cu[g]>=cap[g] or e.S[y] not in eng.acc[ws[0]]: continue
-        t=time.time(); w.write(f"-60 {e.ix[ws[0][-1]]} {len(u)+1} {' '.join(map(str,u+[g]))} 0 {LM} 20000\n"); w.flush(); a=r.readline().split()[0]; q=c[ws[0]]; q[0]+=1; q[1]+=a=='L'; q[2]+=a=='W'; q[3]+=time.time()-t
-        if a!='W': row+=f' {ws[0]}:{a}'
-    print('자리',ns,'상대가 이기지 않는 답:',row,flush=True)
-w.close(); [print('  ',k,'물음',a[0],'이 답으로 이김',a[1],'짐',a[2],'초',round(a[3],1)) for k,a in sorted(c.items(),key=lambda t:-t[1][3])[:14]]
+"""lk.py 글자 묶음,.. : 묶음에서 글자가 이기는 상자들의 이기는 수 분포와, 조건이 적은(일반적인) 상자들"""
+import sys,os
+y0,libs=sys.argv[1],sys.argv[2]; os.environ['LIB']=libs; sys.argv=['x','lkz','1','sa_0','1','zz','lp/rsh.txt']
+s=open('lp/climb14.py').read(); s=s[:s.index("if __name__=='__main__':")]; exec(s)
+NB=set(ev('NB','').split(',')); OFF=0; seed(); S=list(B.S); y=B.ix[y0]; pc=gi['팡청현']; print('상자',len(Lib.Y)); mv=collections.Counter(); best=[]
+av=cap.copy()
+for w in ev('BLOCK').split(','):
+    if w in gi: av[gi[w]]-=1
+for i in range(len(Lib.Y)):
+    if Lib.Y[i]!=y or (Lib.R[i]&1)!=int(ev('RR','1')): continue
+    k=Lib.KD[i]; cs=struct.unpack(f'<{len(Lib.CS[i])//4}I',bytes(Lib.CS[i])); u={c&0xffff:(c>>16&255,c>>24) for c in cs}
+    m=B.g[k[0]][0] if len(k) else '규칙'; free_=not(pc in u and u[pc][1]==0); mv[m,free_]+=1
+    if free_: need=[(g,av[g]-hi) for g,(lo,hi) in u.items() if hi!=255 and hi<av[g]]; (not (NB&{B.g[g][0] for g,_ in need})) and best.append((sum(n for _,n in need),m,[B.g[g][0] for g,_ in need],[B.g[g][0] for g,(lo,hi) in u.items() if lo>0]))
+print('이기는 수(팡청현이 살아 있어도 되는가)',mv.most_common(20)); best.sort(key=lambda z:z[0]); [print(n,m,'| 쓰여 있어야:',' '.join(u),'| 남아 있어야:',len(l),' '.join(l)[:160]) for n,m,u,l in best[:14]]
+import collections as c2; q=sorted(b[0] for b in best); print('쓰여 있어야 하는 단어 수 분포',q[:5],q[len(q)//2] if q else None,len(q))

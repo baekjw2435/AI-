@@ -1,22 +1,17 @@
-"""srcs.py 이름 바탕 : 바탕 증명에서 '아래에 못 푼 바탕 자리가 없는' 못 푼 자리(샘)를 글자별로 세고, 샘 하나가 풀릴 때 따라 풀릴 자리 수를 어림한다"""
-import sys,collections; import numpy as np; sys.path[:0]=['.','lp','cross']; import hl
-A,BN=sys.argv[1:3]; e,o,n0,Y,R,KS,KL,KN,TR,V,L,rd,path=hl.load(A,BN); P=o.ptr; K0=o.kn
-nm=lambda x:e.S[Y[x]]+('W' if R[x] else 'L')
-Z=[x for x in range(n0) if L[x] and V[x]<0]; zs=set(Z); ch={x:[int(z) for z in K0[P[x]:P[x+1]] if V[z]<0] for x in Z}
-src=[x for x in Z if not ch[x]]; print('남은',len(Z),'샘',len(src),collections.Counter(map(nm,src)).most_common(25))
-tp={int(x):i for i,x in enumerate(o.topo[o.topo>=0])}; Z.sort(key=lambda x:-len(path(x))); lay={}
-for x in Z: lay[x]=1+max((lay.get(z,0) for z in ch[x]),default=-1)
-print('층별',sorted(collections.Counter(lay.values()).items()))
-for h in range(0,9): print(h,collections.Counter(nm(x) for x in Z if lay[x]==h).most_common(12))
-import random; random.seed(3)
-for x in random.sample(src,min(8,len(src))): print(nm(x),len(path(x)),'…'+' '.join(e.g[g][0] for g in path(x)[-8:]))
-par=collections.defaultdict(list)
-for x in Z:
-    for z in ch[x]: par[z].append(x)
-def up(x):      # 이 샘만 있어도 막히는 위 자리 수
-    s={x}; q=[x]
-    while q:
-        for p in par[q.pop()]:
-            if p not in s: s.add(p); q.append(p)
-    return len(s)
-print('샘마다 위에 매달린 수',sorted((up(x) for x in src),reverse=True)[:30])
+"""srcs.py 증명 단어 글자(답 W/L 붙임) : 그 단어를 막아야만 서는 뿌리샘 상자의 속(자식, 조건 수)을 보인다"""
+import sys,struct,collections; sys.path[:0]=['.','lp','cross']; import eng
+class P0:
+    def __init__(s,*a,**k): s.stdin=s; s.stdout=s
+    def write(s,x): pass
+    def flush(s): pass
+    def readline(s): return ''
+eng.subprocess.Popen=P0; e=eng.Eng([],'x',secs=1,tt=6,opts=''); fn,w,Y=sys.argv[1:4]; W=e.gi[w]
+d=open(fn,'rb').read(); m=struct.unpack_from('<i',d,0)[0]; p=4+8*m; n=struct.unpack_from('<i',d,p)[0]; p+=4; B={}
+for _ in range(n):
+    x,y,r,k=struct.unpack_from('<4i',d,p); p+=16; cs=[struct.unpack_from('<HBB',d,p+4*i) for i in range(k)]; p+=4*k; q=struct.unpack_from('<i',d,p)[0]; p+=4; K=struct.unpack_from(f'<{2*q}i',d,p); p+=8*q; B[x]=(y,r,cs,list(zip(K[::2],K[1::2])))
+T={x:any(g==W and u<len(e.g[W]) for g,l,u in b[2]) for x,b in B.items()}; c=0; C=collections.Counter()
+for x,(y,r,cs,ks) in B.items():
+    if T[x] and not any(T[z] for g,z in ks if z in T):
+        C[e.S[y]+'LW'[r]+str(len(ks))]+=1
+        if e.S[y]+'LW'[r]==Y and c<6: c+=1; print(x,Y,'조건',len(cs),'자식',[((e.g[g][0] if g>=0 else g),e.S[B[z][0]]+'LW'[B[z][1]] if z in B else z) for g,z in ks][:12])
+print(sum(C.values()),C.most_common(25))
