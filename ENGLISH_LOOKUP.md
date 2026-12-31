@@ -60,7 +60,11 @@
 - 검증: 무작위로 뽑은 165개 단어·보호막의 증명 전체를 규칙만 아는 별도 검사기로 따라가 모두 확인했다.
 
 보호막전 검색기 HTML(`tools/english_kkutu_search_shield.html`)은 같은 규칙으로 화면에서 직접 읽는다.
-수순에서 쓴 단어까지 반영하는 대신, 시간 안에 못 읽은 수는 예전 표로 추정해 `?`를 붙인다.
+제시어에서 시작하는 첫 수는 `english_exact.bin`과 같은 자료(HTML 안에 들어 있음)로 바로 답하고, 수순 중간에는
+쓴 단어까지 빼고 그 자리에서 다시 읽는다. 시간 안에 못 읽은 수는 자료로 추정해 `?`를 붙인다.
+`english_exact.bin`을 다시 만들면 HTML의 `<script id="exact">` 내용도 바꿔야 한다.
+
+사이트용 파일은 `python tools/build_english_site.py [나갈 폴더]`로 만든다(`index.html`, `words.csv`, `exact.json`).
 
 2글자 단어의 다음 연결은 끝 2글자만 사용하도록 적용한다.
 
