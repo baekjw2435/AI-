@@ -204,7 +204,7 @@ def root_(x):
         if 0 and val[p]<0 and lv[p] and p not in UA: UA.add(p); heapq.heappush(Q,(I0+1.5,tp[p],p))
 def desc(x,g=None):      # g: 보이려는 답(1 이김, 0 짐). 없으면 싼 쪽
     if val[x]>=0 or x in busyx: return None
-    if not mid(x): return x if x>=n0 or x in RT else None      # 바탕 자리는 제 차례의 물음이 끝난 것만
+    if not mid(x): return x if x>=n0 or x in RT or tr[x]>=0.4 else None      # 바탕 자리는 제 차례의 물음이 끝난 것만
     if need[x]==0: return None
     if g is None: g=int(pW.get(x,1.5)<=pL.get(x,1.5))
     P_=pL if g else pW; q=sorted((P_.get(z,1.5),z) for z in (kn[j] for j in range(ks[x],ks[x]+kl[x])) if val[z]<0)
@@ -255,7 +255,95 @@ def again(x):      # 뿌리 하나가 풀리면 같은 무리의 나머지에 �
             if spl[y]:
                 q=[z for z in leaves(y) if z not in busyx and z not in AGo]; q=rnd.sample(q,AGr[2]) if len(q)>AGr[2] else q; AGo.update(q); [heapq.heappush(Q,(-1,tp[z],z)) for z in q]
     ACT.pop((oy[x],orr[x]),None)
+PK2=[0,0,{},time.time()]
+FOC=E.get('FOC','1')=='1'; FMX=int(E.get('FMX','700')); FLV=[float(t) for t in E.get('FLV','0.5,2').split(',')]; KFO=[round(0.65+0.01*i,2) for i in range(len(FLV))]; fo=dict(x=-1,s=set(),b=[],t=0.0,t0=0.0,n=0,e=0,st=[[0,0,0.0] for _ in FLV],done=[])
+def under(x,cap=10**9):
+    s=[x]; sn={x}
+    while s and len(sn)<cap:
+        y=s.pop()
+        for j in range(ks[y],ks[y]+kl[y]):
+            z=kn[j]
+            if val[z]<0 and z not in sn: sn.add(z); s.append(z)
+    return sn
+FTM=float(E.get('FTM','180')); fcd={}; crn=[0,0,0.0]
+def crits():
+    """길목: 바탕의 답만 따라갈 때 뿌리를 풀려면 꼭 뚫어야 하는 자리. 우리 차례는 바탕의 답 하나(걸린 길목이 가장 적은 것), 상대 차례는 모두. 더 내려갈 바탕 자식이 없는 자리가 길목이다"""
+    ny=e.ix.get('뉘',-1); w={}; st=[(root,0)]
+    def ch(x): return [z for z in (kn[j] for j in range(ks[x],ks[x]+kl[x])) if val[z]<0 and z<n0]
+    while st:
+        x,f=st.pop()
+        if x in w and not f: continue
+        k=() if oy[x]==ny and orr[x]==1 else ch(x)
+        if not k: w[x]=1; continue
+        if not f:
+            w[x]=1; st.append((x,1)); st.extend((z,0) for z in k if z not in w); continue
+        w[x]=min(w[z] for z in k) if orr[x] else min(10**9,sum(w[z] for z in k))
+    c=set(); sn={root}; s=[root]
+    while s:
+        x=s.pop(); k=() if oy[x]==ny and orr[x]==1 else ch(x)
+        if not k: c.add(x); continue
+        for z in ([min(k,key=lambda z:w[z])] if orr[x] else k):
+            if z not in sn: sn.add(z); s.append(z)
+    crn[:]=[len(c),sum(oy[x]==ny for x in c),time.time()]; return c
+def unit(c):      # 길목에서 위로, 외길인 동안 올라간다(쟁첩처럼 길목을 피하는 답까지 함께 보려고)
+    x=c
+    while True:
+        q=[p for p in parents(x) if p<n0 and val[p]<0 and lv[p]]
+        if len(q)!=1 or q[0]==root or len(under(q[0],FMX+1))>FMX: return x
+        x=q[0]
+def focus():
+    """한 곳 모으기: 맨 위에서 내려가며, 상대 차례에서는 남은 자리가 가장 적은 답을, 우리 차례에서는 바탕의 답(없으면 가장 싼 답)을 따라가 FMX 자리 이하인 곳을 고른다. 그 아래의 일만 먼저 한다.
+    증명은 상대의 답을 모두 막아야 끝나므로 순서는 자유다. 작은 가지부터 끝내면 그 상자를 다른 가지가 빌려 쓰고, 길목 하나에 드는 값도 잴 수 있다"""
+    nw=time.time()
+    if nw-fo['t']<4: return
+    fo['t']=nw; x=fo['x']
+    if not FOC or not os.path.exists(f'{L}{A}.foc'):
+        if fo['s']: fo.update(x=-1,s=set(),b=[]); busyf.clear()
+        if nw-crn[2]>300: c=crits(); q=sorted(pn.get(z,9.) for z in c); log('  길목',crn[0],'(뉘',str(crn[1])+')','싼 길목의 값',[round(v,2) for v in q[:8]],'가운데',round(q[len(q)//2],2) if q else '')
+        return
+    if x>=0 and val[x]<0 and lv[x] and nw-fo['t0']>FTM*2**fcd.get(x,0): fcd[x]=fcd.get(x,0)+1; log('  모은 곳을 넘김',' '.join(e.g[g][0] for g in path(x))[-60:],f"{nw-fo['t0']:.0f}초",'값',round(pn.get(x,-1),2)); x=-1
+    if x>=0 and (val[x]>=0 or not lv[x]):
+        log('  !! 모은 곳이 '+(f'풀림 {"LW"[val[x]]}' if val[x]>=0 else '필요 없어짐'),' '.join(e.g[g][0] for g in path(x)),f"{nw-fo['t0']:.0f}초",'고른 수',fo['n']); fo['done'].append(x); x=-1
+    if x<0:
+        c=crits(); u={unit(z) for z in c}
+        if not u: return
+        x=min(u,key=lambda z:(fcd.get(z,0),pn.get(z,9.)+.004*len(under(z,FMX+1)))); fo['u']=len(u)
+        fo.update(x=x,t0=nw,n=0,e=0,st=[[0,0,0.0] for _ in FLV]); log('  길목',crn[0],'(뉘',str(crn[1])+')','묶음',fo['u'],'넘긴 곳',len(fcd),'한 곳 모으기: 고른 곳',' '.join(e.g[g][0] for g in path(x)))
+    f=fo['s']=under(x); fo['b']=[z for z in f if z<n0]
+    for i,t in enumerate(FLV):      # 잎을 짧은 시간부터 차례로 올려 묻는다
+        c=[z for z in f if val[z]<0 and not mid(z) and z not in busyx and z not in busyf and tr[z]<t*0.99]
+        if not c: continue
+        c.sort(key=lambda z:pn.get(z,9.))
+        for z in c[:max(0,24-len(busyf))]: busyf[z]=i; heapq.heappush(Q,(KFO[i],pn.get(z,9.),z))
+        break
+    for z in [z for z in busyf if val[z]>=0 or not lv[z] or tr[z]>=FLV[busyf[z]]*0.99 or z not in f]: busyf.pop(z,None)
+    if nw-fo.get('l',0)>60:
+        fo['l']=nw; lf=[z for z in f if not mid(z)]; log('  한 곳 모으기:',' '.join(e.g[g][0] for g in path(x))[-60:],'산 자리',len(f),'바탕',len(fo['b']),'잎',len(lf),'고른 수',fo['n'],'빈손',fo['e'],'잎 물은 것·푼 것·초',*(f'{t:g}:{a}/{b}/{c:.0f}' for t,(a,b,c) in zip(FLV,fo['st'])),'값',round(pn.get(x,-1),2),f"{nw-fo['t0']:.0f}초",'끝낸 곳',len(fo['done']))
+busyf={}
+def dead(x,g=None):      # desc 가 빈손으로 돌아온 까닭
+    for _ in range(80):
+        if val[x]>=0: return '풀림'
+        if x in busyx: return '바쁨'
+        if not mid(x): return '새 잎' if x>=n0 else '바탕 잎(뿌리)' if x in RT else f'바탕 잎(뿌리 아님, 물은 {tr[x]:.1f}초)'
+        if need[x]==0: return f'정해졌는데 안 굳음'
+        g=int(pW.get(x,1.5)<=pL.get(x,1.5)) if g is None else g; P_=pL if g else pW; q=sorted((P_.get(z,1.5),z) for z in (kn[j] for j in range(ks[x],ks[x]+kl[x])) if val[z]<0)
+        if not q: return '산 자식 없음'
+        x=q[0 if g else -1][1]; g=1-g
+    return '깊음'
 def pick():
+    """먼저 닮은 무리마다 하나씩만 본다. 무리의 대표가 길이 막혀 있으면 그 무리가 통째로 서 버리므로, 빈손이면 무리 규칙 없이 한 번 더 본다"""
+    if fo['s']:
+        for x in sorted((x for x in fo['b'] if val[x]<0 and lv[x] and need[x]>0),key=lambda x:pn.get(x,9.)):
+            r=desc(x)
+            if r is not None: fo['n']+=1; return r
+        fo['e']+=1
+    r=pick_(GRP)
+    if r is None and GRP and RT:
+        for a in {a for a in ACT.values() if a is not None and val[a]<0 and lv[a] and a in RT}: w=dead(a); PK2[2][w]=PK2[2].get(w,0)+1
+        ACT.clear(); r=pick_(False); PK2[r is None]+=1
+        if time.time()-PK2[3]>60: PK2[3]=time.time(); log('  무리 규칙 없이 다시 고름: 찾은 것',PK2[0],'못 찾은 것',PK2[1],'대표가 막힌 까닭',dict(sorted(PK2[2].items(),key=lambda t:-t[1])[:6])); PK2[2].clear()
+    return r
+def pick_(GRP):
     keep=[]; r=None; seen=set()
     while PQ and len(keep)<3000:
         v,x=heapq.heappop(PQ)
@@ -271,13 +359,17 @@ def pick():
     for q in keep: heapq.heappush(PQ,q)
     return r
 EV=[]; mrg=[0,0]; CAL=[]; M0=float(E.get('M0','0.012'))      # 갈래를 재는 시간
+nosp=[0]
 def split(x):
     """자리 하나를 모든 다음 수로 나눈다"""
     global nexp
     u=pre+path(x); c={}
     for g in u: c[g]=c.get(g,0)+1
     y=e.S[oy[x]]; gs=[g for g in OUT.get(y,()) if c.get(g,0)<len(e.g[g])]
-    if not gs: tr[x]=max(tr[x],0.1); return False
+    if not gs:
+        tr[x]=max(tr[x],0.1); nosp[0]+=1
+        if nosp[0]%200==1: log('  낼 단어가 없어 못 나눈 자리',nosp[0],x,x<n0,oy[x],orr[x],round(tr[x],2))
+        return False
     h0=hof(x); zs=[]; be={int(o.kg[j]):kn[j] for j in range(ks[x],ks[x]+kl[x]) if val[kn[j]]<0} if x<n0 and not ov[x] else {}
     for g in gs:
         if g in be: zs.append(be[g]); continue      # 바탕에 있던 답은 그 자리를 그대로 쓴다
@@ -449,7 +541,7 @@ hb=lambda x: min(7,int(HT[x]).bit_length()) if x<n0 else 0
 EB=[[1.0,2.0,0,0,0.0] for _ in range(8)]; TB=set(); rnd=__import__('random').Random(7)      # 높이 묶음마다 5초 물음의 성공률
 Q2=[]      # 바닥 자리의 긴 물음(둘째 단계부터): 일꾼 하나가 먼저 맡는다
 def longq(x,j=0): heapq.heappush(Q2 if j else Q,(KK[j],hb(x)*4+rnd.random()*6,x))
-KL_.update(zip(KHB,HBL))
+KL_.update(zip(KHB,HBL)); KL_.update(zip(KFO,FLV))
 TL=float(E.get('TL','0.2')); TDT={root}; RQ={}; td_=[0,0]      # 위에서 아래로: 뿌리부터 묻고, 못 푼 자리만 바탕 증명의 자식으로 내려간다
 def tdp(x):
     if need[x]==0: push(x)
@@ -625,6 +717,8 @@ def reply(k,ln):
         for a_ in (CHw.setdefault(k_,[0,0]),CHc.setdefault((i_,k_[3]),[0,0])): a_[0]+=1; a_[1]+=r[0]==b'L'
         CHr[0]+=1; CHr[1]+=r[0]==b'L'
     if l in HBL and x>=n0 and HB.get(x)==orr[x]: q=hbq[HBL.index(l)]; q[0]+=1; q[1]+=ok; q[2]+=time.time()-t
+    if x in glo and l>=GLV[glo[x]]*0.99: q=gls[glo.pop(x)]; q[0]+=1; q[3]+=time.time()-t; ok and (q.__setitem__(1,q[1]+1) if int(r[0]==b'W')==orr[x] else q.__setitem__(2,q[2]+1))
+    if x in busyf and l>=FLV[busyf[x]]*0.99: q=fo['st'][busyf.pop(x)]; q[0]+=1; q[1]+=ok; q[2]+=time.time()-t
     if x in AGo and l<0.0035: AGo.discard(x); AGr[0]+=1; AGr[1]+=ok
     if l>=1 and x in RLo: RLo.discard(x); RLr[0]+=1; RLr[1]+=ok
     if 0.05<l<1: q=NMs.setdefault((l,x in NRm,x<n0),[0,0,0.0]); q[0]+=1; q[1]+=ok; q[2]+=float(r[3][:-3]) if r[3][:-3] else 0
@@ -696,7 +790,7 @@ def rootlong():
     """나눈 뿌리를 통째로 LS[0] 초씩 한 번 묻는다(나누기만 한 뿌리는 긴 물음을 받은 적이 없었다). 한 바퀴의 성공률이 RLM 을 넘으면 4분 뒤 다시, 아니면 40분 뒤 다시"""
     now_=time.time(); [RLo.discard(x) for x in list(RLo) if val[x]>=0 or not lv[x]]
     if len(RLo)>=24: return
-    q=[x for x in RT if x<n0 and val[x]<0 and lv[x] and spl[x] and need[x]>0 and x not in RLs and x not in RLo and (RLt[1]>1 or tr[x]<LS[0]*0.99)]
+    q=[x for x in (fo['b'] if fo['s'] else RT) if x<n0 and val[x]<0 and lv[x] and spl[x] and need[x]>0 and x not in RLs and x not in RLo and (RLt[1]>1 or tr[x]<LS[0]*0.99)]
     if not q:
         if RLo or now_-RLt[0]<(240 if RLr[1]>RLM*max(RLr[0],1) else 2400): return
         if RLr[0] or RLt[0]: log('  뿌리 통째로 묻기: 지난 바퀴에 푼 것/물은 것',RLr[1],'/',RLr[0],'새 바퀴',RLt[1]+1)
@@ -713,12 +807,13 @@ def chlong():
     (받은 글자, 답)마다 성공률을 배워 잘 되는 답부터 묻고, 0.5초에 잘 풀리던 답은 남은 자리를 2초씩 다시 묻는다. 성공률이 CHM 아래인 답은 그만 묻는다"""
     for z in [z for z in CHo if val[z]>=0 or not lv[z]]: del CHo[z]
     if len(CHo)>=40 or time.time()-lch[0]<lch[1]: return
-    if chq[1]>60+.12*W*(time.time()-chq[0]) and chq[3]<.03*chq[2]: return      # 잘 안 풀리면 일꾼 시간의 12% 까지만 쓴다
+    if chq[1]>60+(.3 if NRG else .12)*W*(time.time()-chq[0]) and chq[3]<.03*chq[2]: return      # 잘 안 풀리면 일꾼 시간의 12% 까지만 쓴다
     t_=time.time(); c=[]; m={}; ou={}
     for z,(i,k_) in CHo.items(): ou[k_]=ou.get(k_,0)+1
     # 뿌리만이 아니라 그 아래에 나눠 둔 바탕 자리까지 본다(쟁 자리는 위로 오른 뒤 뿌리에서 빠져 있었다)
     for x in np.nonzero((LV[:n0]==1)&(VAL[:n0]<0)&(SPL[:n0]>0)&(NEED[:n0]>0)&(RR[:n0]==1))[0].tolist():
-        y=oy[x]; d_=DOM.get(x,1); B_=int(d_>=SZM); V_=100+d_
+        if fo['s'] and x not in fo['s']: continue
+        y=oy[x]; d_=DOM.get(x,1); B_=int(d_>=SZM); V_=(100+d_)*(6 if x in gset[0] else 1)      # 길목을 피하는 답은 더 오래(20초, 60초) 물어볼 값어치가 있다
         for j in range(ks[x],ks[x]+kl[x]):
             z=kn[j]
             if z<n0 or val[z]>=0 or z in CHo: continue      # 이미 나눈 답도 통째로 물어본다(쟁첩은 대개 먼저 나뉘어 있었다)
@@ -785,9 +880,46 @@ def nrfit():
                 if h!=f: q=q*M_[h][F[h]]
             M_[f]=(np.bincount(F[f],ok,Z_[f])+KS_[f]*PR[f])/(np.bincount(F[f],np.minimum(q,0.95),Z_[f])+KS_[f])
     NRM[:]=[b]+M_
+NRG=int(E.get('NRG','0')); gset=[set(),0.0]
+def goal():      # 길목과 그 위 세 수까지의 바탕 자리(길목을 피하는 답이 있는 자리까지)
+    c=crits(); g=set(c); f=list(c)
+    for _ in range(3): f=[p for x in f for p in parents(x) if p<n0 and p not in g and val[p]<0 and lv[p] and p!=root]; g.update(f)
+    gset[:]=[g,time.time()]; log('  길목',crn[0],'(뉘',str(crn[1])+')','긴 물음의 과녁',len(g),'60초로 안 물은 것',sum(NRs.get(x,0)<=3 for x in g))
+GLW=int(E.get('GLW','0')); GLV=[float(t) for t in E.get('GLV','6,20,60').split(',')]; KGL=[round(I0+1.2+0.01*i,2) for i in range(len(GLV))]; KL_.update(zip(KGL,GLV)); glo={}; gls=[[0,0,0,0.0] for _ in GLV]; gll=[0.0,0.0,[]]
+def lakpairs():
+    """길목 '우리 뉘'마다 뒤따르는 두 락 자리: 뉘우춤 → 춤가락 → 우리 락, 뉘뉘 → 뉘우춤 → 춤가락 → 상대 락. 둘 중 하나만 바라는 답으로 풀리면 길목이 풀린다"""
+    ny,ch,lk=e.ix['뉘'],e.ix['춤'],e.ix['락']; r=[]
+    for c in [x for x in gset[0] if x<n0 and oy[x]==ny and orr[x]==1 and val[x]<0 and lv[x]]:
+        s=[(c,0)]; sn=set()
+        while s:
+            x,d=s.pop()
+            for j in range(ks[x],ks[x]+kl[x]):
+                z=kn[j]
+                if val[z]>=0 or z in sn: continue
+                sn.add(z)
+                if oy[z]==lk: r.append((z,c))
+                elif d<5 and oy[z] in (ny,ch): s.append((z,d+1))
+    return r
+def glfeed():
+    if not GLW: return
+    nw=time.time()
+    for x in [x for x in glo if val[x]>=0 or not lv[x]]: del glo[x]
+    if nw-gll[0]>60 and gset[0]:
+        gll[0]=nw; q=lakpairs(); m={}
+        for z,c in q: m[z]=m.get(z,0)+1
+        gll[2]=[(i,-dpt(z),z) for z in m for i in [next((i for i,t in enumerate(GLV) if tr[z]<t*0.99),None)] if i is not None]; gll[2].sort(reverse=True)
+        if nw-gll[1]>240: gll[1]=nw; log('  길목 뒤의 락 자리',len(m),'물을 것',len(gll[2]),'한도별 물은 것·바라던 답·반대 답·초',*(f'{t:g}:{a}/{b}/{c_}/{d:.0f}' for t,(a,b,c_,d) in zip(GLV,gls)))
+    while gll[2] and len(glo)<GLW:
+        i,_,z=gll[2].pop()
+        if val[z]>=0 or not lv[z] or z in glo or tr[z]>=GLV[i]*0.99: continue
+        glo[z]=i; heapq.heappush(Q,(KGL[i],-dpt(z),z))
 def nrrank():
     """못 푼 바탕 자리마다 (값 x 풀릴 확률 / 걸리는 시간)이 가장 큰 시간을 고르고, 큰 것부터 늘어놓는다"""
-    z=np.nonzero((LV[:n0]==1)&(VAL[:n0]<0)&(NEED[:n0]>0))[0]; zl=z.tolist(); b,mf,md,mn,mg_=NRM; nl=len(NRL)
+    z=np.nonzero((LV[:n0]==1)&(VAL[:n0]<0)&(NEED[:n0]>0))[0]; z=z[[t in fo['s'] for t in z.tolist()]] if fo['s'] else z
+    if NRG and not fo['s']:
+        if time.time()-gset[1]>180: goal()
+        z=z[[t in gset[0] for t in z.tolist()]]
+    zl=z.tolist(); b,mf,md,mn,mg_=NRM; nl=len(NRL)
     if not zl: NRV.clear(); return
     f=YY[z]*2+RR[z]; d=np.array([min(11,dpt(x)//4) for x in zl]); c=np.array([ncl(NRd.get(x,99)) for x in zl]); s0=np.array([NRs.get(x,0) for x in zl]); v=np.minimum(2.5,1+0.25*np.log(np.array([max(1,DOM.get(x,1)) for x in zl],float))) if DOM else np.ones(len(zl))
     m=mf[f]*md[d]*mn[c]; best=np.zeros(len(zl)); bi=np.full(len(zl),-1)
@@ -825,6 +957,7 @@ LZ={}; GD={}; GL={}; GS={}
 def harder():
     """상자가 늘었으면 어려운 뿌리들을 빠르게 다시 물어 본다"""
     if NRL: nrfeed()
+    glfeed()
     if CHM<1 and len(NRo)<2: chlong()
     if RLM<1 and len(CHo)<20 and len(NRo)<2: rootlong()
     global lrc,rcg
@@ -900,6 +1033,7 @@ try:
             elif nw-k.t<=RS or not (k.new or k.ext or k.gen<gen): feed(k)
         if nw-lh>1: harder(); lh=nw
         if HINT and not bg: hints()
+        if not bg: focus()
         if not Q and not Q2 and not RT and not any(k.out or k.H or k.new for k in kids) and not deferred: log('더 할 것이 없음'); break
         R=[k.r for k in kids if k.out]
         if R:
