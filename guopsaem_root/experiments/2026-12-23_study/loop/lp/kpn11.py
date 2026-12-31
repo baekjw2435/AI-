@@ -1,0 +1,323 @@
+"""kpn5.py 이름 바탕 길목 초 : 열쇠 말 사다리(여러 일꾼). kpn4 를 새로 쓴 것.
+마디 = '이 자리의 답이 want 인가'. 펼치기: 빼면 바로 풀리는 말(묶음) G 를 찾고, G 를 뺀 판의 증명을 온전한 판에서 걸어 G 가 쓰인 뒤의 자리만 숙제로 단다.
+굳히기(settle): 한 갈래의 숙제가 다 풀리면, 그 증명을 개수 한도 없이 처음부터 다시 걸으며 아래 자리부터 하나씩 계산기에 물어 진짜 상자로 남긴다. 빠진 답이 있으면 새 숙제로 붙는다. 굳히기를 마친 마디만 풀린 것으로 친다.
+일꾼끼리는 상자 파일로 주고받는다(-71/-72). TT 에는 계산기가 직접 답한 것만, PLAN 에는 마디마다 통한 열쇠를 적어 이어 하기에 쓴다. 환경 LN PT W KM DC ORD LG SH TT"""
+import sys,threading,pickle,random,tempfile; A,BN,NM,LM=sys.argv[1:5]; sys.argv=['amp3.py',A,BN,NM,LM]; src_=open('lp/amp3.py').read(); exec(src_[:src_.index("if __name__=='__main__':")])
+E_=os.environ.get; LM=float(LM); PT=float(E_('PT','50')); NW=int(E_('W','3')); KM=int(E_('KM','9')); RA=float(E_('RA','1')); LV=int(E_('LV','6')); LG=float(E_('LG','60')); ORD=E_('ORD','max'); DC=float(E_('DC','5')); SH=int(E_('SH','4')); LP=len(pre); sys.setrecursionlimit(10**5); threading.stack_size(64<<20); INF=10**9
+NRO='PNS 0;NEAR 1'; hub={ix[c] for c in '면쟁락틀객급탁첩름억겅칭벚긍휼균궤뻑웅형팡' if c in ix}; GL=[e.gi[t] for t in '뻑하면,첩첩,첩혈쌍웅,늠균,겅겅,쟁첩,면쟁,면긍,휼방지쟁,틀기름,형성면'.split(',')]; P2=[g for g in range(N) if to[g] in hub and any(m in hub for m in src[g])]
+st=collections.Counter(); tm_=collections.Counter(); KC=collections.Counter(); TT={}; PLAN={}; ND={}; box=[]; fno=[0]; live={}; lk=threading.RLock(); lkS=threading.Lock(); B0=float(E_('B0','45')); BR=float(E_('BR','2')); done=[0]; T0=time.time(); SHM=tempfile.mkdtemp(prefix='kpn_',dir='/dev/shm'); TF=E_('TT',f'lp/{A}.k5tt')
+key=lambda y,b:np.array([y]+sorted(b),np.int16).tobytes(); over=lambda: time.time()-T0>PT or done[0]; CM=E_('CM','deep'); LM=float(E_('LMW',LM)); WB=int(E_('WB','3')); TM=float(E_('TM','5'))      # 걸을 때 한 번 묻는 초 / 우리 차례에서 걸어 볼 답의 수 / 걷기 한 번의 한도 초
+def lc(b,y=None,hard=False):
+    """잎 값. deep: 깊을수록 싸다(kpn5) / flat: 모두 1 / mob: 남은 답의 수로 매기고, 1초 물어도 모르면 갑절"""
+    if CM=='deep': return max(.15,2.**((66-(len(b)-LP))/DC))
+    if CM=='flat' or y is None: return 1.
+    return (.5+.25*len(kids(y,b)))*(2. if hard else 1.)
+def kids(y,b):
+    a=np.array(cap); np.subtract.at(a,b,1); return [g for g in range(N) if a[g]>0 and y in src[g]]
+EP=[0]
+def pipe2(D,ask):
+    """이름 붙은 두 관을 만들고 상대가 열 때까지 기다린다. ask() 는 열어 달라는 부탁(덮였을 수 있어 40초마다 다시)"""
+    os.mkfifo(D+'i'); os.mkfifo(D+'o'); t=time.time(); fd=-1
+    while fd<0:
+        ask(D+'i',D+'o'); u=time.time()
+        while fd<0 and time.time()-u<40:
+            try: fd=os.open(D+'i',os.O_WRONLY|os.O_NONBLOCK)
+            except OSError: time.sleep(.1)
+        if time.time()-t>900: raise SystemExit('본 계산기가 답하지 않음')
+    os.set_blocking(fd,True); w=os.fdopen(fd,'w'); r=open(D+'o'); os.unlink(D+'i'); os.unlink(D+'o'); return w,r,r.readline().split()
+def joinall():
+    """일꾼 모두를 같은 순간의 본 계산기에서 갈라져 나오게 한다(0번을 얻고, 0번에서 나머지를 바로 가른다).
+    그래야 갈라질 때의 상자 수(base)가 모두 같아, 일꾼끼리 주고받는 상자 파일 속 번호가 어긋나지 않는다. lkS 를 쥔 채로 부른다"""
+    EP[0]+=1; D=f'/tmp/claude-0/s/277957607726/scratchpad/indep/me/lp/dbg_{os.getpid()}_{EP[0]}_'
+    def hubask(a,b): open(f'lp/{A}.dbg.{os.getpid()}','w').write(f'{a} {b}\n'); os.replace(f'lp/{A}.dbg.{os.getpid()}',f'lp/{A}.dbg')
+    w,r,q=pipe2(D+'0',hubask); base=int(q[2]); gen=int(open(f'/proc/{q[1]}/stat').read().rsplit(')',1)[1].split()[1]); new=[(w,r)]; one=[0]
+    for i in range(1,len(S_)):
+        def ask(a,b): one[0]==i or (one.__setitem__(0,i),w.write(f'-70 {a} {b}\n'),w.flush())
+        w2,r2,q2=pipe2(D+str(i),ask); p=r.readline().split(); assert p[0]=='K' and int(q2[2])==base,(p,q2,base); new.append((w2,r2))
+    for s,(w2,r2) in zip(S_,new): w2.write('-20 PNS 0\n-20 NEAR 1\n'); w2.flush(); s.new=(w2,r2,base,gen,EP[0])
+class Ses:
+    def __init__(s,i): s.i=i; s.got=set(); s.id={}; s.last=[]; s.w=s.r=s.new=None; s.ep=0; s.base=s.gen=-1
+    def adopt(s): s.w,s.r,s.base,s.gen,s.ep=s.new; s.new=None; s.id.clear(); s.got.clear()
+    def say1(s,m):
+        """한 줄 묻고 한 줄 받기. 그사이 다시 이었으면(또는 끊겨서 다시 이으면) 예전 번호가 든 말은 보내지 않고 None"""
+        if s.new is not None:
+            with lkS: s.adopt()
+            return None
+        try: s.w.write(m); s.w.flush(); q=s.r.readline()
+        except (BrokenPipeError,OSError): q=''
+        if q: return q.split()
+        st['다시 이음']+=1; print('끊겨서 다시 잇기',s.i,f'{time.time()-T0:.0f}초',flush=True)
+        with lkS:
+            if s.new is None: joinall()
+            s.adopt()
+        return None
+    def raw(s,y,v,sec):
+        for _ in range(8):
+            q=s.say1(f"-60 {y} {len(v)} {' '.join(map(str,v))} 0 {sec} 20000\n"); st['물음']+=1
+            if q: s.last=q; return q[0]
+        return '!'
+    def ak(s,y,b,l=None):
+        k=key(y,b); v=TT.get(k)
+        if v: return v
+        q=s.raw(y,b,l or LM)
+        if q in 'LW': TT[k]=q; s.id[k]=s.last[2]
+        return q
+    def give(s,n):
+        """풀린 마디의 증명 상자를 파일로 적어 둔다. 다른 일꾼은 필요할 때만 읽는다"""
+        i_=s.id.get(key(n.y,n.b)); t=time.time()
+        if i_ is None or NW<2: return
+        with lk: fno[0]+=1; f=f'{SHM}/{fno[0]}'
+        if s.say1(f"-71 {f} {s.base} 1 {i_}\n") is None or not os.path.exists(f): return
+        z=os.path.getsize(f)//1024; st['적은 KB']+=z
+        with lk: n.file=(s.i,f,s.ep); live[f]=z
+        tm_['주고받기']+=time.time()-t
+    def load(s,n):
+        w=n.file
+        if w is None or w[0]==s.i or w[2]!=s.ep or w[1] in s.got: return False
+        t=time.time(); s.got.add(w[1])
+        with lk:
+            if not os.path.exists(w[1]): return False
+            g=SHM+f'/r{s.i}'; os.link(w[1],g+'n'); os.replace(g+'n',g)
+        q=s.say1(f'-72 {g} {s.base}\n') or []; ok=q[:2]==['R','1']; st['받은 묶음' if ok else '받기 실패!!']+=1; ok or print('받기 실패',q[:5],os.path.getsize(g),flush=True); tm_['주고받기']+=time.time()-t; return ok
+    def walk(s,y,b,want,G,bx=False,lim=12,tm=None,tb=150,wb=0):
+        """돌려줌: 숙제 {열쇠:(글자,쓴 말,바라는 답)} / {} 다 풀림 / None 이 길로는 안 됨. bx: 굳히기"""
+        memo={}; t0=time.time(); a=np.array(cap); np.subtract.at(a,b,1); GG=[]; b0_=list(b); L0_=len(b)
+        for g in G:
+            if g<N: GG+=[g]*int(a[g])
+            elif g<2*N: GG.append(g-N)
+            else: b0_.remove(g-2*N)
+        ga=np.array(cap); np.subtract.at(ga,b0_+GG,1); ga=ga.tolist(); gl=lambda b2:b0_+b2[L0_:]+GG; ng=lambda h,b2:ga[h]-b2[L0_:].count(h)<=0      # gl: 길잡이 판에서 쓴 말, ng: 길잡이 판에는 없는 말인가
+        tm=tm or TM
+        if bx: lim=INF; tm=tb
+        def harden(y,b,k,want):
+            for l in (.1,.5,2.):
+                q=s.raw(y,b,l)
+                if q in 'LW': break
+            st['상자 됨' if q==want else '상자 반대!!' if q in 'LW' else '상자 안 됨']+=1
+            if q==want: TT[k]=q; s.id[k]=s.last[2]
+        def f(y,b,want):
+            k=key(y,b)
+            if k in memo: return memo[k]
+            v=TT.get(k)
+            if bx and time.time()-t0>tm: memo[k]={} if k in s.id and v==want else {k:(y,b,want)}; return memo[k]
+            if bx:
+                if v and v!=want: memo[k]=None; return None
+                if k in s.id: memo[k]={}; return {}
+                n=ND.get((k,want)); n is not None and n.v==1 and s.load(n); q=s.raw(y,b,.1)
+                if q not in 'LW' and (v or n is not None and n.v==1): q=s.raw(y,b,1.5)
+                if q in 'LW': TT[k]=q; s.id[k]=s.last[2]
+            else: q=v or s.ak(y,b)
+            if q in 'LW': memo[k]={} if q==want else None; return memo[k]
+            if time.time()-t0>tm: return {k:(y,b,want)}
+            K=kids(y,b); r=None
+            if want=='W':
+                kn=[h for h in K if TT.get(key(to[h],b+[h]))=='L']; c=[h for h in K if h not in kn and not ng(h,b) and s.ak(to[h],gl(b+[h]))=='L']; c.sort(key=lambda h:len(kids(to[h],b+[h])))
+                for h in kn+c[:wb or (3 if bx else WB)]:
+                    z=f(to[h],b+[h],'L')
+                    if z is not None and (r is None or len(z)<len(r)): r=z
+                    if r is not None and not r: break
+                if r is None or r:
+                    for h in K:
+                        if h not in kn and ng(h,b):
+                            q=s.ak(to[h],b+[h])
+                            if q=='L': r=f(to[h],b+[h],'L') if bx else {}; r={} if r is None else r; break
+                            if q!='W' and (r is None or len(r)>1): r={key(to[h],b+[h]):(to[h],b+[h],'L')}
+                if r is None and not c and not kn: r={k:(y,b,want)}
+            else:
+                r={}
+                for h in K:
+                    if ng(h,b):
+                        q=s.ak(to[h],b+[h])
+                        if q=='L': r=None; break
+                        if q!='W' or bx:
+                            n=ND.get((key(to[h],b+[h]),'W'))
+                            if bx and (q=='W' or n is not None and n.v==1): z=f(to[h],b+[h],'W')
+                            else: z={key(to[h],b+[h]):(to[h],b+[h],'W')}
+                            if z is None: r=None; break
+                            r.update(z)
+                        continue
+                    z=f(to[h],b+[h],'W')
+                    if z is None: r=None; break
+                    r.update(z)
+                    if len(r)>lim: r={k:(y,b,want)}; st['너무 많음']+=1; break      # 다 세지 못했으면 이 자리 자체를 숙제로 남긴다
+            memo[k]=r
+            if bx and r=={}: harden(y,b,k,want)
+            return r
+        return f(y,b,want)
+    def keysets(s,y,b,want,hint):
+        a=np.array(cap); np.subtract.at(a,b,1); full=lambda G:b+[g for g in G for _ in range(int(a[g]))]; P=[h for h in dict.fromkeys(hint+GL) if a[h]>0]; r=[(h,) for h in P if s.ak(y,full([h]),.06)==want]; r.sort(key=lambda G:-KC[y,want,G[0]])
+        if r: return r
+        for pool in (P,[g for g in P2 if a[g]>0]):
+            if not pool or s.ak(y,full(pool),.4)!=want: continue
+            for rev in (0,1):
+                G=list(pool)
+                for h in (list(G) if rev else list(reversed(G))):
+                    if over(): break
+                    q=[z for z in G if z!=h]
+                    if q and s.ak(y,full(q),.06)==want: G=q
+                if len(G)<len(pool) or len(G)<=4: r.append(tuple(sorted(G)))
+            if r: return list(dict.fromkeys(r))
+        return r
+class Nd: __slots__=('y','b','want','alt','par','v','dep','busy','c','nm','hint','ff','st','file','foc','sp','sub')
+def nd(y,b,want,dep,par,nmz,hint):
+    k=(key(y,b),want); n=ND.get(k)
+    if n is None:
+        n=Nd(); n.y=y; n.b=b; n.want=want; n.alt=None; n.par=[]; n.v=None; n.dep=dep; n.busy=False; n.c=lc(b,y); n.nm=nmz; n.hint=hint; n.ff=False; n.st=False; n.file=None; n.foc=-1; n.sp=0.; n.sub=0.; ND[k]=n; q=TT.get(k[0]); q and setv(n,q==want)
+    if par is not None and par not in n.par: n.par.append(par)
+    return n
+def setv(n,ok): n.v=1 if ok else 0; n.c=0. if ok else INF
+def ready(n): return next((G for G,ch in n.alt or () if all(c.v==1 for c in ch)),None) if n.v is None else None
+def settle(s,n):
+    """n 의 값을 다시 셈하고 위로 올린다. 숙제가 다 풀린 갈래가 있으면 굳힌다"""
+    q=[n]
+    while q:
+        n=q.pop()
+        with lk:
+            if n.v is not None: q.extend(n.par) if n.v in (0,1) and any(p.v is None for p in n.par) and not n.st else None; n.st=n.v is not None; continue
+            if n.alt is None: continue
+            n.alt=[(G,ch) for G,ch in n.alt if all(c.v!=0 for c in ch)]; G=ready(n)
+            if G is not None:
+                if n.st: continue
+                n.st=True
+        if G is None:
+            with lk:
+                o_=n.c
+                if n.alt: n.c=min(sum(c.c for c in ch)+.05*(len(ch)-1)+.02*len(G) for G,ch in n.alt)
+                elif not n.ff: n.alt=None; n.ff=True; n.c=3.*lc(n.b,n.y,True)
+                else: setv(n,False); st['반대로 정해진 마디']+=1
+                if n.c!=o_: q.extend(n.par)
+            continue
+        t=time.time(); r=s.walk(n.y,n.b,n.want,G,bx=True); tm_['굳히기']+=time.time()-t; k=key(n.y,n.b)
+        with lk:
+            if r is None: n.alt=[(g_,ch) for g_,ch in n.alt if g_!=G]; st['굳히다 뒤집힘!!']+=1; n.st=False; q.append(n); continue
+            z=[nd(y2,b2,w2,n.dep+1,n,' '.join(nm(h) for h in b2[len(n.b):]),n.hint) for y2,b2,w2 in r.values() if key(y2,b2)!=k]
+            if r and any(c.v!=1 for c in z) or k in r:
+                if k in r: n.alt=[(g_,ch) for g_,ch in n.alt if g_!=G]; st['굳히기 시간 넘김']+=1
+                else: n.alt=[(g_,list(dict.fromkeys(ch+z)) if g_==G else ch) for g_,ch in n.alt]; st['굳히다 찾은 빠진 숙제']+=len(z)
+                n.st=False; q.append(n); continue
+            setv(n,True); PLAN[k]=G; KC[n.y,n.want,G[0] if G else -1]+=1; st['풀린 마디']+=1; q.extend(n.par); n.dep<=SH+2 and print('  '*n.dep+'!!',n.nm,Sy[n.y],'=',n.want,'상자' if k in s.id else '상자 없음',f'{time.time()-T0:.0f}초',flush=True)
+        s.give(n); clean([c for G_,ch in n.alt for c in ch])
+def clean(ch):      # 윗자리가 모두 정해진 마디의 상자 파일은 더 쓸 일이 없다(내가 만든 임시 파일)
+    with lk:
+        for c in ch:
+            if c.file and c.par and all(p.v is not None for p in c.par): live.pop(c.file[1],None); os.path.exists(c.file[1]) and os.remove(c.file[1]); c.file=None
+def pick(root,me=-1):
+    """root 아래에서 다음에 펼칠 잎. 다른 일꾼이 붙어 있는 마디 아래로는 가지 않는다"""
+    n=root
+    while True:
+        if n.alt is None: return None if n.busy or n.v is not None else n
+        best=None
+        for G,ch in n.alt:
+            o_=[c for c in ch if c.v is None]; v=sum(c.c for c in ch)*(1+.5*sum(bool(c.busy or c.foc>=0 and c.foc!=me) for c in o_))
+            if o_ and (best is None or v<best[0]): best=(v,o_)
+        if best is None: return None
+        o_=[c for c in best[1] if not (c.alt is None and c.busy) and not (c.foc>=0 and c.foc!=me)]
+        if not o_: return None
+        n=(max if ORD=='max' else min)(o_,key=lambda c:c.c*(1+random.random()*.2))
+def helpleaf(root):
+    """붙을 숙제가 없어 노는 일꾼이 도울 잎: 누가 붙어 있든 상관없이, 싼 갈래부터 차례로 뒤져 아무도 안 만지는 첫 잎. 싼 갈래가 다 바쁘면 다음 갈래(다른 열쇠)를 미리 파 본다"""
+    seen=set(); q=[root]; cnt=0
+    while q and cnt<4000:
+        n=q.pop(); cnt+=1
+        if id(n) in seen or n.v is not None: continue
+        seen.add(id(n))
+        if n.alt is None:
+            if not n.busy: return n
+            continue
+        A_=sorted(((sum(c.c for c in ch),i) for i,(G,ch) in enumerate(n.alt)),reverse=True)      # 맨 뒤에 넣은 것이 먼저 나온다
+        for v,i in A_: q.extend(sorted((c for c in n.alt[i][1] if c.v is None),key=lambda c:c.c))
+    return None
+def focus(root,me):
+    """다음에 붙을 숙제와 시간. 뿌리에서 가장 싼 갈래로 내려가며 (가) 아직 B0 초를 받지 못했거나 (나) 아래 숙제들에 쓴 시간이 내가 받은 시간의 BR 배를 넘은 첫 숙제에 붙는다.
+    (나) 덕분에 아래가 풀리고 나면 위 숙제가 갑절씩 늘어난 시간으로 다시 차례를 받는다. 깊은 데로만 빠지는 것을 막는다"""
+    n=root; pth=[]; seen=set()
+    while True:
+        if n.alt is None: return (n,B0,pth) if n.foc<0 and not n.busy and n.v is None else None
+        A_=sorted((sum(c.c for c in ch)*(1+.3*sum(c.foc>=0 for c in ch)),i) for i,(G,ch) in enumerate(n.alt) if any(c.v is None for c in ch)); nx=None
+        for v,i in A_:
+            o_=[c for c in n.alt[i][1] if c.v is None and c.foc<0 and id(c) not in seen]
+            if o_: nx=min(o_,key=lambda c:(c.sp+c.sub,random.random())); break
+        if nx is None: return None
+        seen.add(id(nx)); n=nx
+        if n.sp<B0: return n,B0,pth
+        if n.sub>BR*n.sp: return n,max(B0,n.sp),pth
+        pth.append(n)
+def expand(s,n):
+    b,y,want=n.b,n.y,n.want; k=key(y,b); t=time.time(); q=s.ak(y,b,RA); tm_['직접']+=time.time()-t
+    if q in 'LW':
+        with lk: setv(n,q==want); st['바로 풀린 숙제' if q==want else '반대인 숙제']+=1
+        if q==want: s.give(n)
+        return
+    al=[]; h_=n.hint
+    if not n.ff:
+        t=time.time(); K=[PLAN[k]] if k in PLAN else s.keysets(y,b,want,n.hint); tm_['열쇠 찾기']+=time.time()-t; h_=list(dict.fromkeys([g for G in K for g in G if g<N]+n.hint))[:16]; bad=0
+        for G in K[:KM]:
+            if over(): return
+            t=time.time(); o_=s.walk(y,b,want,G); t=time.time()-t; g0=G[0] if G else -1
+            if o_ is None: st['안 되는 열쇠']+=1; tm_['걷기 헛됨']+=t; KC[y,want,g0]-=.5; bad+=1; continue
+            if k in o_: st['제자리 열쇠']+=1; tm_['걷기 헛됨']+=t; bad+=1; continue
+            tm_['걷기 됨']+=t; al.append((G,o_))
+            if len(o_)<=2 or len(al)>=2: break
+        st['숙제 수']+=sum(len(o) for G,o in al); st['열쇠로 펼침' if al else '열쇠 없음']+=1
+    if not al:
+        o_={h:s.ak(to[h],b+[h],.3) for h in kids(y,b)}; st['답으로 펼침']+=1
+        if want=='W': al=[((h,),{} if q=='L' else {key(to[h],b+[h]):(to[h],b+[h],'L')}) for h,q in o_.items() if q!='W']
+        else: al=[] if any(q=='L' for q in o_.values()) else [((),{key(to[h],b+[h]):(to[h],b+[h],'W') for h,q in o_.items() if q!='W'})]
+        n.ff=True
+    with lk:
+        n.alt=[(G,[nd(y2,b2,w2,n.dep+1,n,' '.join(nm(h) for h in b2[len(b):]),h_) for y2,b2,w2 in o_.values()]) for G,o_ in al]
+        if n.dep<=SH: print('  '*n.dep+f"{n.nm} {Sy[y]} {want}?",'| 갈래',[('+'.join(nm(g) for g in G) or '모든 답',len(ch)) for G,ch in n.alt][:6],f'{time.time()-T0:.0f}초',flush=True)
+def work(i):
+    s=S_[i]; f=None; tf=ts=0.; pth=[]
+    def drop(f):
+        with lk:
+            f.foc=-1; f.sp+=time.time()-ts
+            for p in pth: p.sub+=time.time()-ts
+        st['집중 풂' if f.v==1 else '집중 반대' if f.v==0 else '집중 못 풂']+=1
+    try:
+        while not over() and root.v is None:
+            if f is not None and (f.v is not None or time.time()>tf and (f is not root or f.alt is not None)): drop(f); f=None
+            with lk:
+                if f is None:
+                    z=(root,B0,[]) if NW==1 and B0>1e5 or root.alt is None and not root.busy else focus(root,i)
+                    if z is not None: f,tf,pth=z; f.foc=i; ts=time.time(); tf=ts+(tf if f is not root or NW==1 else 0)
+                n=pick(f,i) if f is not None else helpleaf(root)
+                if n is not None and f is None: st['도움']+=1
+                if n is not None: n.busy=True
+            if n is None:
+                if f is not None and f.alt is not None: tf=min(tf,time.time()+2)
+                time.sleep(.05); tm_['쉼']+=.05; continue
+            expand(s,n)
+            with lk: n.busy=False
+            settle(s,n)
+            if root.v is not None: done[0]=1
+    except Exception:
+        import traceback; traceback.print_exc(file=sys.stdout); sys.stdout.flush(); done[0]=1
+def save():
+    with lk: d=dict(TT); p=dict(PLAN)      # 열쇠가 짧은 바이트라 메모리가 예전의 1/4
+    pickle.dump((d,p),open(f'{TF}.{os.getpid()}','wb'),4); os.replace(f'{TF}.{os.getpid()}',TF)
+def tops():
+    """뿌리에서 깊이 3까지의 숙제가 얼마나 풀렸는지"""
+    c=collections.Counter()
+    for n in list(ND.values()): n.dep<=6 and c.update([(n.dep,{1:'풂',0:'반대',None:'남음'}[n.v])])
+    return ' '.join(f'{d}:{c[d,"풂"]}/{c[d,"반대"]}/{c[d,"남음"]}' for d in range(1,7))
+def rep(): return f"{time.time()-T0:.0f}초 깊이별 풂/반대/남음 {tops()} 뿌리 값 {root.c:.1f} 마디 {len(ND)} 산 잎 {sum(n.alt is None and n.v is None for n in list(ND.values()))} 깊은 {max(n.dep for n in list(ND.values()))} {dict(st)} 파일 {sum(live.values())//1024}MB 초 { {k:round(v) for k,v in tm_.items()} }"
+if __name__=='__main__':
+    x=int(NM); L_=[e.gi[t] for t in E_('LN','').split(',') if t]; b=pre+[int(t) for t in path(x)]+L_; y=to[L_[-1]] if L_ else int(Y[x]); want='W' if bool(R[x])==(len(L_)%2==0) else 'L'; S_=[]
+    for i in range(NW): S_.append(Ses(i))
+    with lkS: joinall()
+    for s in S_: s.adopt()
+    print('같은 판에서 갈라짐',S_[0].base,'본 계산기',S_[0].gen,flush=True)
+    if os.path.exists(TF): TT,PLAN=pickle.load(open(TF,'rb')); [TT.pop(k,None) for k in PLAN]; print('이어 쓰는 답',len(TT),'통한 열쇠',len(PLAN),flush=True)
+    T0=time.time(); TT.pop(key(y,b),None); root=nd(y,b,want,0,None,'',[]); print(x,'깊이',len(b)-len(pre),'일꾼',NW,flush=True); th=[threading.Thread(target=work,args=(i,),daemon=True) for i in range(NW)]; [t.start() for t in th]; nx=LG
+    while any(t.is_alive() for t in th):
+        time.sleep(.5)
+        if time.time()-T0>nx: nx+=LG; save(); print('---',rep(),flush=True)
+        if time.time()-T0>PT+170: break
+    save(); print(x,'답',{1:want,0:'반대',None:'모름'}[root.v],rep(),flush=True); pickle.dump([(n.y,n.b,n.want,n.dep,n.nm) for n in ND.values() if n.alt is None and n.v is None],open(f'{TF}.leaf','wb'),4)
+    if root.v==1:
+        for s in S_:
+            s.load(root); q=s.raw(y,b,20); print('  다시 물어 상자로:',q,s.last[:4],flush=True)
+            if q in 'LW': f=os.path.abspath(f'lp/{A}.kpnbox{x}'); q=s.say1(f'-71 {f} {s.base} 1 {s.last[2]}\n'); print('  상자 내보내기',f,s.base,s.gen,q,os.path.getsize(f)//1024,'KB',flush=True); break
+    for s in S_: s.w.close()
+    import shutil; shutil.rmtree(SHM,ignore_errors=True)
