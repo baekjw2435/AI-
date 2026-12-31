@@ -145,9 +145,34 @@ def cost_(r_,a,w,o_,y_=0):      # 위의 값에 "실제 답이 그쪽일 확률"
     c=ZT[r_]; z=c[0]+c[1]*math.log1p(min(a,1e3))+c[2]*min(w,6)+c[3]*max(0,min(w,30)-6)+c[4]*min(o_,6)+c[5]*max(0,min(o_,30)-6)+c[6+y_]; z=max(-12.0,min(12.0,ZK*(z-ZS))); t=KT*math.log1p(math.exp(-z)); f=KT*math.log1p(math.exp(z))      # t: 주장이 맞다고 볼 때, f: 반대일 때
     return (p+f,q+t) if r_ else (p+t,q+f)
 ZM=float(E.get('ZM','12')); FAR=float(E.get('FAR','0.6')); PNV={x:cost_(orr[x],*v[:3],oy[x]) for x,v in HF.items() if val[x]<0}; pL={}; pW={}      # 자리마다 짐을 보이는 데 드는 값, 이김을 보이는 데 드는 값
-def leaf2(x):      # (짐 값, 이김 값). 다음 물음에 이미 실패한 갈래는 나눠야 하므로 조금 더 비싸다
-    if x in PNV: a,b=PNV[x]; c=PC0+(0.5 if tr[x]>=X1*0.98 else 0); return c+a,c+b
-    return (PC0+3.0,PC0+1.3) if orr[x] else (PC0+1.3,PC0+3.0)
+# 바탕 길잡이: 되살린 말을 아직 쓰지 않은 새 자리를, 그 말을 막은 바탕판에 비춰 본다(M 의 -78, 가진 상자로 덮이는지만 본다). HB[x] = 바탕의 승패(모르면 -1, 볼 수 없으면 -2). 답은 정하지 않고 순서만 정한다
+HINT=int(E.get('HINT','1')); HB={}; HBC=float(E.get('HBC','25')); HBL=[float(t) for t in E.get('HBL','0.3,1,3').split(',')]; KHB=[round(0.61+0.01*i,2) for i in range(len(HBL))]; HBG=set(live); HBX=[g for g in live for _ in e.g[g]]; hbp=[0,0.0,0.0]; hbs={}; hbq=[[0,0,0.0] for _ in HBL]
+def leaf2(x):      # (짐 값, 이김 값). 다음 물음에 이미 실패한 갈래는 나눠야 하므로 조금 더 비싸다. 바탕에서 반대로 나온 답은 훨씬 비싸게 본다
+    if x in PNV: a,b=PNV[x]; c=PC0+(0.5 if tr[x]>=X1*0.98 else 0); a+=c; b+=c
+    elif orr[x]: a,b=PC0+3.0,PC0+1.3
+    else: a,b=PC0+1.3,PC0+3.0
+    h=HB.get(x,-1); return (a,b+HBC) if h==0 else (a+HBC,b) if h==1 else (a,b)
+def hbpush(x):
+    i=next((i for i,t in enumerate(HBL) if t>tr[x]*1.01),None)
+    if i is not None: heapq.heappush(Q,(KHB[i],tp[x],x))
+def hints():
+    t_=time.time(); b=[]; x=max(hbp[0],n0)
+    while x<n and len(b)<300:
+        if val[x]<0 and lv[x] and not spl[x] and x not in HB:
+            q=path(x)
+            if HBG.isdisjoint(q): b.append((x,q))
+            else: HB[x]=-2
+        x+=1
+    hbp[0]=x
+    if x>=n and t_-hbp[1]>60: hbp[0]=n0; hbp[1]=t_      # 나중에 산 자리가 된 것까지 다시 훑는다
+    if not b: return
+    say(f"-78 {len(b)} "+' '.join(f"{oy[x]} {len(pre)+len(q)+len(HBX)} {' '.join(map(str,pre+q+HBX))}" for x,q in b)); r=M.stdout.readline().split(); assert r[0]=='C' and len(r[1])==len(b),r[:1]
+    for (x,_),c in zip(b,r[1]):
+        h=HB[x]=-1 if c=='?' else int(c); k_='모름' if h<0 else '맞음' if h==orr[x] else '반대'; hbs[k_]=hbs.get(k_,0)+1
+        if h>=0:
+            upd(x)
+            if h==orr[x]: hbpush(x)
+    hbp[2]+=time.time()-t_
 def leafpn(x): a=leaf2(x); pL[x],pW[x]=a; return min(a)
 DOM={}; LSZ={}; NRT=set(); ldm=[0.0]; SZM=float(E.get('SZM','40')); RTT={}; CLT=float(E.get('CLT','900')); fixd=[0]; UPN=int(float(E.get('UPN','3500'))); UPF=int(E.get('UPF','150')); UPOK=[0,0]
 def mid(x): return spl[x] or UPOK[0] and x<n0 and need[x]>0      # 아래 답들로 값을 셈하는 자리
@@ -381,6 +406,7 @@ hb=lambda x: min(7,int(HT[x]).bit_length()) if x<n0 else 0
 EB=[[1.0,2.0,0,0,0.0] for _ in range(8)]; TB=set(); rnd=__import__('random').Random(7)      # 높이 묶음마다 5초 물음의 성공률
 Q2=[]      # 바닥 자리의 긴 물음(둘째 단계부터): 일꾼 하나가 먼저 맡는다
 def longq(x,j=0): heapq.heappush(Q2 if j else Q,(KK[j],hb(x)*4+rnd.random()*6,x))
+KL_.update(zip(KHB,HBL))
 TL=float(E.get('TL','0.2')); TDT={root}; RQ={}; td_=[0,0]      # 위에서 아래로: 뿌리부터 묻고, 못 푼 자리만 바탕 증명의 자식으로 내려간다
 def tdp(x):
     if need[x]==0: push(x)
@@ -554,6 +580,7 @@ def reply(k,ln):
         i_,k_=CHo.pop(x); chq[1]+=l; chq[2]=chq[2]*.98+1; chq[3]=chq[3]*.98+(r[0]==b'L')
         for a_ in (CHw.setdefault(k_,[0,0]),CHc.setdefault((i_,k_[3]),[0,0])): a_[0]+=1; a_[1]+=r[0]==b'L'
         CHr[0]+=1; CHr[1]+=r[0]==b'L'
+    if l in HBL and x>=n0 and HB.get(x)==orr[x]: q=hbq[HBL.index(l)]; q[0]+=1; q[1]+=ok; q[2]+=time.time()-t
     if x in AGo and l<0.0035: AGo.discard(x); AGr[0]+=1; AGr[1]+=ok
     if l>=1 and x in RLo: RLo.discard(x); RLr[0]+=1; RLr[1]+=ok
     if 0.05<l<1: q=NMs.setdefault((l,x in NRm,x<n0),[0,0,0.0]); q[0]+=1; q[1]+=ok; q[2]+=float(r[3][:-3]) if r[3][:-3] else 0
@@ -606,6 +633,7 @@ def reply(k,ln):
         else:
             if PNU and x not in PNV and spl[par[x]]: heapq.heappush(Q,(-2,tp[x],x))
             upd(x)
+            if HB.get(x)==orr[x]: hbpush(x)
 XL=float(E.get('XL','2.4')); XA=int(E.get('XA','6')); XD=int(E.get('XD','8')); XC=int(float(E.get('XC','120000'))); XO=float(E.get('XO','10')); orx=set(); hard=set(); act={}; nexp=nexpd=0; lrc=time.time(); rcg=0; skipx={}; nog={}
 for x in rd.tolist():
     if TR[x]>=0.4: hard.add(x)
@@ -807,6 +835,7 @@ def stat(tag=''):
     for x in np.nonzero((LV[:n]==1)&(VAL[:n]<0)&(NEED[:n]==0))[0].tolist():
         if tr[x]>=XL: ys[e.S[oy[x]]]=ys.get(e.S[oy[x]],0)+1
         k=round(float(TR[x]),3); c[k]=c.get(k,0)+1
+    HINT and log('  바탕 길잡이: 비춰 본 것',hbs,f'{hbp[2]:.0f}초','한도별 물은 것·푼 것·초',*(f'{t:g}:{a}/{b}/{c:.0f}' for t,(a,b,c) in zip(HBL,hbq)))
     nl=int(((LV[:n]==1)&(VAL[:n]<0)).sum()); log('  바로잡은 자리',fixd[0],'물은 것·바로 나눈 것',*nlow,'일꾼 갈이: 번·낳기 초·내보내기 초·받기 초·MB·상자',*(round(v,1) for v in TM),f'지난 {time.time()-t0:.0f}초'); log(tag,f'{time.time()-t0:.0f}초 남은 {nl} (바탕 {int(((LV[:n0]==1)&(VAL[:n0]<0)).sum())}) 새로 {ncov} 뒤집힘 {flips} 아래가 풀린 것 {sum(c.values())} 한도별 {sorted(c.items())} 나눔 {nexp} 겹침 {mrg[0]}/{mrg[1]} 뿌리 {len(RT)}(본 자리 {len(TDT)} 산 {sum(val[x]<0 and lv[x] for x in TDT)} 연 {len(tdo)}, 위에서 푼 {td_[0]} 못 푼 {td_[1]}; 높이별 5초 {' '.join(f'{b[2]}·{b[3]}·{b[4]:.0f}' for b in EB)}) (푼 {nx_[0]}, 비슷 {nt_[0]}·{nt_[1]}, 위 {nx_[2]:.2f}) 뒤집힐 쪽 {sum(pn.get(x,9)<9 and (pW.get(x,1)<=pL.get(x,1))!=bool(orr[x]) for x in RT if val[x]<0)} 증명수 {' '.join(f'{v:.0f}' for v in np.percentile([pn[x] for x in RT] or [0],[0,10,50,90]))} 더한 자리 {n-n0} 어려운 글자 {' '.join(f'{a}{b}' for a,b in sorted(ys.items(),key=lambda q:-q[1])[:9])} 상자 {NB} 긴 물음(푼·못푼·중간·초) {' '.join(f'{a}:{b[0]}·{b[1]}·{b[2]}·{b[3]:.0f}' for a,b in sorted(LQ.items()))} 일꾼 쓰임 {busy/max(1e-9,W*(time.time()-t1)):.2f}'); return nl
 NRL and nrinit(); NBr[0]=NB; t1=time.time(); ls=t1; lsv=t1; lt=t1; SV=float(E.get('SV','300')); bg=0; lrb=lh=lw=t1
 try:
@@ -825,6 +854,7 @@ try:
                 if not k.out: recycle(k)
             elif nw-k.t<=RS or not (k.new or k.ext or k.gen<gen): feed(k)
         if nw-lh>1: harder(); lh=nw
+        if HINT and not bg: hints()
         if not Q and not Q2 and not RT and not any(k.out or k.H or k.new for k in kids) and not deferred: log('더 할 것이 없음'); break
         R=[k.r for k in kids if k.out]
         if R:
