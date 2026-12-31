@@ -1,0 +1,17 @@
+# nightk2.sh 끝시각(epoch) 초 : 길목 목록을 풀 때마다 새로 뽑아, 아직 안 해 본 것 가운데 가장 깊은 길목부터 kpn9 로 푼다. 풀리면 바로 본 계산기에 넘긴다(impk.sh).
+# 못 푼 길목은 다른 것을 다 해 본 다음 다시. 본 계산기가 끝나 있으면 저장본에서 다시 켠다. 지우는 일은 하지 않는다
+cd /tmp/claude-0/s/277957607726/scratchpad/indep/me; . lp/envh.sh; export BLK=늠급 REV=뉘우춤; END=$1; T=${2:-1200}; lg() { echo "$(TZ=Asia/Seoul date '+%m-%d %T') $*" >> lp/night2.log; }; touch lp/n2.try lp/n2.ok
+while pgrep -f "^bash lp/nightk.sh" >/dev/null; do sleep 3; done; lg 시작
+while [ $(( $(date +%s)+T )) -lt $END ] && [ ! -e lp/night2.stop ]; do
+  if ! pgrep -f "^python3 lp/[h]ub6.py gr2" >/dev/null; then [ -e lp/gr2.hdone ] && { lg "gr2 끝남"; break; }; lg "본 계산기 다시 켬"; echo 1 > lp/gr2.hw; NRG=0 NRW=0 GLW=0 PNW=2 bash lp/gogr2.sh; sleep 100; fi
+  [ $(df --output=avail -m /tmp | tail -n 1) -lt 2000 ] && { lg 디스크모자람; break; }
+  timeout 100 bash lp/lim.sh python3 lp/critls.py gr2 gp2c > lp/n2.o 2>&1
+  x=$(python3 -c "
+import collections
+C=[l.split() for l in open('lp/gr2.crits')]; ok=set(open('lp/n2.ok').read().split()); t=collections.Counter(open('lp/n2.try').read().split()); Z=[(t[c[0]],-int(c[3]),int(c[0])) for c in C if c[0] not in ok]
+print(min(Z)[2] if Z else '')"); [ -z "$x" ] && { lg "해 볼 길목 없음"; sleep 60; continue; }
+  I=$(grep "^$x " lp/gr2.crits | cut -d' ' -f2-); echo $x >> lp/n2.try; [ -e lp/kG.$x.out ] && mv lp/kG.$x.out lp/kG.$x.$(date +%s).out
+  LIMKB=4500000 KP=kpn9 CM=mob ORD=max RA=0.3 B0=60 N=$x SH=0 LG=120 bash lp/runk.sh $x $T kG > lp/night.o 2>&1; r=""
+  if grep -q "^$x 답 [WL]" lp/kG.$x.out; then r=$(bash lp/impk.sh $x lp/kG.$x.out 2>&1); case "$r" in 넘김*) echo $x >> lp/n2.ok;; esac; fi
+  lg "$x $I | 길목 $(wc -l < lp/gr2.crits) | $(grep -E "^$x 답" lp/kG.$x.out | cut -d' ' -f2-3) | ${r:0:12}"
+done; lg 끝
