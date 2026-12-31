@@ -347,7 +347,7 @@ def openup():
             for (d,i_),q in NRst.items(): b=a.setdefault((ncl(d),i_),[0,0,0.0]); b[0]+=q[0]; b[1]+=q[1]; b[2]+=q[2]
             log('  배워서 묻기: 기록',len(NRlog),'묻는 중',len(NRo),'(이웃 거리,초) 푼 것/물은 것·초',' '.join(f'({("4","6","8","멂")[b]},{NRL[c]:g}) {q[1]}/{q[0]}·{q[2]:.0f}' for (b,c),q in sorted(a.items())),'| 방식별: 증명수',f'{NMS[0][1]}/{NMS[0][0]}·{NMS[0][2]:.0f}초','이웃',f'{NMS[1][1]}/{NMS[1][0]}·{NMS[1][2]:.0f}초')
             if NRM[0] is not None:
-                b,mf,md,mn=NRM; o_=np.argsort(-mf); w_=lambda k: e.S[k//2]+'LW'[k%2]+f'{mf[k]:.1f}'; log('    기본 확률',' '.join(f'{t:.2f}' for t in b),'글자 배수 큰 것',' '.join(map(w_,o_[:8])),'작은 것',' '.join(map(w_,o_[::-1][:8])),'깊이(4개씩)',' '.join(f'{t:.1f}' for t in md),'거리',' '.join(f'{t:.1f}' for t in mn),'첫머리',f'{NRV[-1][0]:.4f}' if NRV else '-')
+                b,mf,md,mn,mg_=NRM; o_=np.argsort(-mf); w_=lambda k: e.S[k//2]+'LW'[k%2]+f'{mf[k]:.1f}'; log('    기본 확률',' '.join(f'{t:.2f}' for t in b),'글자 배수 큰 것',' '.join(map(w_,o_[:8])),'작은 것',' '.join(map(w_,o_[::-1][:8])),'깊이(4개씩)',' '.join(f'{t:.1f}' for t in md),'거리',' '.join(f'{t:.1f}' for t in mn),'이웃 실패(0,1,2+)',' '.join(f'{t:.1f}' for t in mg_),'첫머리',f'{NRV[-1][0]:.4f}' if NRV else '-')
         if k_ or d_ or r_ or u_ or CHo: log('  깨진 자리 위 열기',k_,'/',len(c),'오르기',u_,'/',len(S_),'답마다 묻기',CHr[1],'/',CHr[0],'위에 맡긴 것',d_,'되돌린 것',r_,'뿌리',len(RT))
         return
     if not UPOK[0]: [RT.add(x) for x in b.tolist() if spl[x]]
@@ -560,8 +560,11 @@ def reply(k,ln):
     if l>=1: q=NMS[x in NRm]; q[0]+=1; q[1]+=ok; q[2]+=time.time()-t
     if x in NRo and l>=NRL[NRo[x][0]]*0.99:
         i_,d_=NRo.pop(x); q=NRst.setdefault((d_,i_),[0,0,0.0]); q[0]+=1; q[1]+=ok; q[2]+=time.time()-t
-        NRlog.append((oy[x]*2+orr[x],min(11,dpt(x)//4),d_,i_,int(ok),round(time.time()-t,1)))
-        if not ok: NRs[x]=i_+1
+        NRlog.append((oy[x]*2+orr[x],min(11,dpt(x)//4),d_,i_,int(ok),round(time.time()-t,1),min(2,NF.get((x,i_),0))))
+        if not ok:
+            NRs[x]=i_+1
+            for y_ in nearby(x,4):
+                for j_ in range(i_+1): NF[y_,j_]=NF.get((y_,j_),0)+1      # 이웃이 이 시간에 못 풀었다
     if ok and l>=0.05 and val[x]<0: NRw.append(x)
     pk=x in busyx; busyx.discard(x)
     if SWc and l<=TL*1.01 and x in SWc:
@@ -694,31 +697,36 @@ def wave(x):      # 답이 바탕과 달라진 자리라도 이웃 역시 달라
         if v<=NRd.get(y,99): NRs[y]=max(0,NRs.get(y,0)-1)      # 더 가깝거나 같은 이웃이 새로 풀리면 한 단계 낮춰 다시 묻는다
         NRd[y]=min(v,NRd.get(y,99)); c_+=1
     return c_
-DPT={}; NRlog=[]; NRM=[None,None,None,None]; tnr=[0.0,0.0]; NRV=[]; P0=[0.05,0.06,0.15,0.2]
+DPT={}; NRlog=[]; NRM=[None]*5; tnr=[0.0,0.0]; NRV=[]; P0=[0.05,0.06,0.15,0.2]
 def dpt(x):
     if x not in DPT: DPT[x]=len(path(x))
     return DPT[x]
 def ncl(d): return 0 if d<=4 else 1 if d<=6 else 2 if d<=8 else 3
 def nrfit():
     """물어본 기록에서 풀릴 확률을 배운다: 시간별 기본 확률 x 글자 배수 x 쓴 단어 수 배수 x 풀린 이웃까지의 거리 배수(모두 모자란 기록은 1 쪽으로 당긴다)"""
-    a=np.array([t[:5] for t in NRlog[-6000:]],float).reshape(-1,5); nl=len(NRL); lv_=a[:,3].astype(int); ok=a[:,4]
-    b=np.array([(ok[lv_==i].sum()+12*P0[min(i,3)])/((lv_==i).sum()+12) for i in range(nl)]); F=[a[:,0].astype(int),a[:,1].astype(int),np.array([ncl(d) for d in a[:,2]],int)]; Z_=[2*len(e.S),12,4]; PR=[np.ones(Z_[0]),np.array([.03,.03,.05,.08,.15,.3,.5,.9,1.5,2.2,2.6,2.6]),np.array([1.6,1.2,1,.9])]; KS_=[1.5,2.5,8]; M_=[z.copy() for z in PR]      # 첫 짐작: 단어를 많이 쓴 자리일수록 잘 풀린다
+    a=np.array([tuple(t[:5])+(t[6] if len(t)>6 else 0,) for t in NRlog[-6000:]],float).reshape(-1,6); nl=len(NRL); lv_=a[:,3].astype(int); ok=a[:,4]
+    b=np.array([(ok[lv_==i].sum()+12*P0[min(i,3)])/((lv_==i).sum()+12) for i in range(nl)]); F=[a[:,0].astype(int),a[:,1].astype(int),np.array([ncl(d) for d in a[:,2]],int),a[:,5].astype(int)]; Z_=[2*len(e.S),12,4,3]; PR=[np.ones(Z_[0]),np.array([.03,.03,.05,.08,.15,.3,.5,.9,1.5,2.2,2.6,2.6]),np.array([1.6,1.2,1,.9]),np.array([1.1,.7,.4])]; KS_=[1.5,2.5,8,4]; M_=[z.copy() for z in PR]      # 첫 짐작: 단어를 많이 쓴 자리일수록 잘 풀린다
     for _ in range(8):
-        for f in range(3):
+        for f in range(4):
             q=b[lv_]
-            for h in range(3):
+            for h in range(4):
                 if h!=f: q=q*M_[h][F[h]]
             M_[f]=(np.bincount(F[f],ok,Z_[f])+KS_[f]*PR[f])/(np.bincount(F[f],np.minimum(q,0.95),Z_[f])+KS_[f])
     NRM[:]=[b]+M_
 def nrrank():
     """못 푼 바탕 자리마다 (값 x 풀릴 확률 / 걸리는 시간)이 가장 큰 시간을 고르고, 큰 것부터 늘어놓는다"""
-    z=np.nonzero((LV[:n0]==1)&(VAL[:n0]<0)&(NEED[:n0]>0))[0]; zl=z.tolist(); b,mf,md,mn=NRM; nl=len(NRL)
+    z=np.nonzero((LV[:n0]==1)&(VAL[:n0]<0)&(NEED[:n0]>0))[0]; zl=z.tolist(); b,mf,md,mn,mg_=NRM; nl=len(NRL)
     if not zl: NRV.clear(); return
     f=YY[z]*2+RR[z]; d=np.array([min(11,dpt(x)//4) for x in zl]); c=np.array([ncl(NRd.get(x,99)) for x in zl]); s0=np.array([NRs.get(x,0) for x in zl]); v=np.minimum(2.5,1+0.25*np.log(np.array([max(1,DOM.get(x,1)) for x in zl],float))) if DOM else np.ones(len(zl))
     m=mf[f]*md[d]*mn[c]; best=np.zeros(len(zl)); bi=np.full(len(zl),-1)
     for i in range(nl):
-        p_=np.minimum(0.9,b[i]*m); g=np.where(s0<=i,v*p_/(NRL[i]*(1-0.6*p_)),0); u=g>best; best[u]=g[u]; bi[u]=i
-    o_=np.argsort(-best)[:60][::-1]; NRV[:]=[(float(best[k]),zl[k],int(bi[k])) for k in o_ if bi[k]>=0]
+        p_=np.minimum(0.9,b[i]*m*mg_[np.array([min(2,NF.get((x,i),0)) for x in zl])]); g=np.where(s0<=i,v*p_/(NRL[i]*(1-0.6*p_)),0); u=g>best; best[u]=g[u]; bi[u]=i
+    o_=np.argsort(-best)[:400][::-1]; NRV[:]=[(float(best[k]),zl[k],int(bi[k])) for k in o_ if bi[k]>=0]
+NF={}
+def nearby(x,dm):
+    f=VF.get((oy[x],orr[x]))
+    if f is None: return []
+    u=uv(x); d=f[2]+len(u)-2*f[1][:,u].sum(1); return [f[0][i] for i in np.nonzero(d<=dm)[0].tolist() if f[0][i]!=x]
 def nrfeed():
     nw=time.time()
     if not VF or nw-tvf[0]>120: vfam()
@@ -729,11 +737,13 @@ def nrfeed():
     while NRV and len(NRo)<6:
         s_,y,i=NRV.pop()
         if val[y]>=0 or not lv[y] or need[y]<=0 or y in NRo or NRs.get(y,0)>i: continue
+        c_=set(NRo)
+        if c_ and any(oy[z]==oy[y] and orr[z]==orr[y] for z in c_) and c_ & set(nearby(y,6)): continue      # 거의 같은 자리를 지금 묻고 있으면 그 답을 기다린다
         NRo[y]=(i,NRd.get(y,99)); heapq.heappush(Q,(KNR[i],-s_,y))
 def nrinit():      # 켤 때: 지금까지 애써 푼 자리들에서 번지기를 시작한다
     vfam(); c_=0; f_=f'{L}{A}.nrb'
     if os.path.exists(f_):      # 지난번에 물어본 것을 이어받는다
-        a=json.load(open(f_)); NRs.update({int(k):v for k,v in a[0].items()}); NRd.update({int(k):v for k,v in a[1].items()}); NRlog.extend(tuple(t) for t in (a[3] if len(a)>3 else []))
+        a=json.load(open(f_)); NRs.update({int(k):v for k,v in a[0].items()}); NRd.update({int(k):v for k,v in a[1].items()}); NF.update({(q_[0],q_[1]):q_[2] for q_ in a[2] if len(q_)==3}); NRlog.extend(tuple(t) for t in (a[3] if len(a)>3 else []))
         log('번지기 이어받음: 물어본 자리',len(NRs),'가까운 자리',len(NRd),'기다림',len(NRq)); return
     q=[int(x) for x in old['xs'] if TR[int(x)]>=0.25] if old is not None else []; q=q if len(q)<8000 else rnd.sample(q,8000); t_=time.time()
     for x in q: c_+=wave(x)
@@ -831,7 +841,7 @@ try:
             if y_: log('  아래가 다 풀린 바탕 자리',len(z_),'다시 묻는 것',len(y_),'연 것',sum(x in tdo for x in y_))
             openup(); stat(); ls=time.time()
             if ls-ldm[0]>300 and not bg: domsz()
-            if NRd: json.dump([{k:v for k,v in NRs.items() if val[k]<0},{k:v for k,v in NRd.items() if val[k]<0},[],NRlog[-6000:]],open(f'{L}{A}.nrb.t','w')); os.replace(f'{L}{A}.nrb.t',f'{L}{A}.nrb')
+            if NRd: json.dump([{k:v for k,v in NRs.items() if val[k]<0},{k:v for k,v in NRd.items() if val[k]<0},[[a_,b_,c_] for (a_,b_),c_ in NF.items() if val[a_]<0],NRlog[-6000:]],open(f'{L}{A}.nrb.t','w')); os.replace(f'{L}{A}.nrb.t',f'{L}{A}.nrb')
             if CHw: json.dump([[list(k),v] for k,v in CHw.items()],open(f'{L}{A}.chw.t','w')); os.replace(f'{L}{A}.chw.t',f'{L}{A}.chw')
             if SWP and ls-lsw>SWP and not bg: sweep()
         if os.path.exists(f'{L}{A}.dbg') and not bg:      # 살펴보기용으로 M 을 하나 갈라 준다: 파일에 적힌 두 파이프로 말을 주고받는다
