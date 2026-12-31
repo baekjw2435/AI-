@@ -1055,6 +1055,13 @@ try:
             if SWP and ls-lsw>SWP and not bg: sweep()
         if os.path.exists(f'{L}{A}.dbg') and not bg:      # 살펴보기용으로 M 을 하나 갈라 준다: 파일에 적힌 두 파이프로 말을 주고받는다
             a_,b_=open(f'{L}{A}.dbg').read().split(); os.replace(f'{L}{A}.dbg',f'{L}{A}.dbg.old'); say(f'-70 {a_} {b_}'); log('살펴보기',M.stdout.readline().strip())
+        if os.path.exists(f'{L}{A}.add') and not bg:      # 밖에서(kpn) 푼 상자를 받는다: 줄마다 '상자파일 갈라질 때의 상자 수'
+            for q_ in open(f'{L}{A}.add').read().split('\n'):
+                if q_.strip():
+                    f_,b_=q_.split(); say(f'-72 {f_} {b_}'); r_=M.stdout.readline().split()
+                    if r_[:2]==['R','1']: NB=int(r_[2]); gen+=1
+                    log('밖에서 푼 상자 받기',f_,r_[:4])
+            os.replace(f'{L}{A}.add',f'{L}{A}.add.old'); sweep(); [heapq.heappush(Q,(0.5,tp[x],x)) for x in crits() if x<n0 and val[x]<0 and lv[x] and need[x]>0]
         if nw-lsv>SV:
             log('저장',*save()); lsv=time.time(); pvt()
             if EV: np.array(EV,np.int32).tofile(open(f'{L}{A}.ev2','ab')); EV.clear()
