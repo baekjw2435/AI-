@@ -24,7 +24,7 @@ class Ses:
                 except OSError: pass
             s.nc+=1; D=f'/tmp/claude-0/s/277957607726/scratchpad/indep/me/lp/dbg_{os.getpid()}_{s.i}_{s.nc}'; os.mkfifo(D+'i'); os.mkfifo(D+'o'); t=time.time()
             while True:      # 여는 쪽이 올 때까지 기다린다. 부탁이 덮였을 수 있으니 40초마다 다시 부탁한다
-                open(f'lp/{A}.dbg.t','w').write(f'{D}i {D}o\n'); os.replace(f'lp/{A}.dbg.t',f'lp/{A}.dbg'); u=time.time(); fd=-1
+                open(f'lp/{A}.dbg.{os.getpid()}','w').write(f'{D}i {D}o\n'); os.replace(f'lp/{A}.dbg.{os.getpid()}',f'lp/{A}.dbg'); u=time.time(); fd=-1
                 while fd<0 and time.time()-u<40:
                     try: fd=os.open(D+'i',os.O_WRONLY|os.O_NONBLOCK)
                     except OSError: time.sleep(.2)
@@ -193,6 +193,19 @@ def pick(root,me=-1):
         o_=[c for c in best[1] if not (c.alt is None and c.busy) and not (c.foc>=0 and c.foc!=me)]
         if not o_: return None
         n=(max if ORD=='max' else min)(o_,key=lambda c:c.c*(1+random.random()*.2))
+def helpleaf(root):
+    """붙을 숙제가 없어 노는 일꾼이 도울 잎: 누가 붙어 있든 상관없이, 싼 갈래부터 차례로 뒤져 아무도 안 만지는 첫 잎. 싼 갈래가 다 바쁘면 다음 갈래(다른 열쇠)를 미리 파 본다"""
+    seen=set(); q=[root]; cnt=0
+    while q and cnt<4000:
+        n=q.pop(); cnt+=1
+        if id(n) in seen or n.v is not None: continue
+        seen.add(id(n))
+        if n.alt is None:
+            if not n.busy: return n
+            continue
+        A_=sorted(((sum(c.c for c in ch),i) for i,(G,ch) in enumerate(n.alt)),reverse=True)      # 맨 뒤에 넣은 것이 먼저 나온다
+        for v,i in A_: q.extend(sorted((c for c in n.alt[i][1] if c.v is None),key=lambda c:c.c))
+    return None
 def focus(root,me):
     """다음에 붙을 숙제와 시간. 뿌리에서 가장 싼 갈래로 내려가며 (가) 아직 B0 초를 받지 못했거나 (나) 아래 숙제들에 쓴 시간이 내가 받은 시간의 BR 배를 넘은 첫 숙제에 붙는다.
     (나) 덕분에 아래가 풀리고 나면 위 숙제가 갑절씩 늘어난 시간으로 다시 차례를 받는다. 깊은 데로만 빠지는 것을 막는다"""
@@ -247,7 +260,8 @@ def work(i):
                 if f is None:
                     z=(root,B0,[]) if NW==1 and B0>1e5 or root.alt is None and not root.busy else focus(root,i)
                     if z is not None: f,tf,pth=z; f.foc=i; ts=time.time(); tf=ts+(tf if f is not root or NW==1 else 0)
-                n=pick(f,i) if f is not None else None
+                n=pick(f,i) if f is not None else helpleaf(root)
+                if n is not None and f is None: st['도움']+=1
                 if n is not None: n.busy=True
             if n is None:
                 if f is not None and f.alt is not None: tf=min(tf,time.time()+2)
