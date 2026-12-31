@@ -5,3 +5,5 @@ M=$(for p in $(pgrep -f "coreZ69 100000"); do [ "$(ps -o ppid= -p $p | tr -d ' '
 [ "$M" = "$gen" ] || { echo "본 계산기가 바뀜: 지금 $M, 상자 $gen"; exit 2; }
 [ -e lp/gr2.add ] && { echo "앞선 부탁이 남아 있음"; exit 3; }
 echo "$f $base" > lp/gr2.add.t && mv lp/gr2.add.t lp/gr2.add && echo "넘김 $f $base $gen"
+# 본 계산기의 옛 일꾼이 새 상자를 모른 채 물어보고 지나칠 수 있다: 일꾼이 바뀐 다음 두 번 더 묻게 한다(빈 부탁은 상자 없이 길목만 다시 묻는다)
+(setsid nohup bash -c 'for i in 1 2; do sleep 30; [ -e lp/gr2.add ] || { echo > lp/gr2.add.t; mv lp/gr2.add.t lp/gr2.add; }; done' > /dev/null 2>&1 &)

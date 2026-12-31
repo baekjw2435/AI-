@@ -1060,8 +1060,14 @@ try:
                 if q_.strip():
                     f_,b_=q_.split(); say(f'-72 {f_} {b_}'); r_=M.stdout.readline().split()
                     if r_[:2]==['R','1']: NB=int(r_[2]); gen+=1
+                    x=int(''.join(c for c in f_.rsplit('kpnbox',1)[-1] if c.isdigit()) or -1); v_='-'      # 파일 이름의 자리: M 에게 가진 상자로 덮이는지 확인하고(-78) 바로 풀린 것으로 적는다
+                    if r_[:2]==['R','1'] and 0<=x<n and len(r_)==5 and int(r_[4])>=0 and val[x]<0:
+                        u=pre+path(x); say(f"-78 1 {oy[x]} {len(u)} {' '.join(map(str,u))}"); v_=M.stdout.readline().split()[1]
+                        if v_ in '01':
+                            z_=type('Z',(),{})(); z_.n=-7; z_.gen=gen; z_.H=[]; z_.new=[]; cover2(z_,x,int(v_),int(r_[4])); own[x]=-1; stamp[x]=gen; [heapq.heappush(Q,q) for q in z_.H]
+                    log('  넘겨받은 자리',x,'산 자리' if 0<=x<n and lv[x] else '죽은 자리','덮는 상자의 답',v_)
                     log('밖에서 푼 상자 받기',f_,r_[:4])
-            os.replace(f'{L}{A}.add',f'{L}{A}.add.old'); sweep(); [heapq.heappush(Q,(0.5,tp[x],x)) for x in crits() if x<n0 and val[x]<0 and lv[x] and need[x]>0]
+            os.replace(f'{L}{A}.add',f'{L}{A}.add.old'); [setattr(k,'hi',True) for k in kids]; sweep(); [heapq.heappush(Q,(0.5,tp[x],x)) for x in crits() if x<n0 and val[x]<0 and lv[x] and need[x]>0]
         if nw-lsv>SV:
             log('저장',*save()); lsv=time.time(); pvt()
             if EV: np.array(EV,np.int32).tofile(open(f'{L}{A}.ev2','ab')); EV.clear()

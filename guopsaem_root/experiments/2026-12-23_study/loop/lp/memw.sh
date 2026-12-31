@@ -1,0 +1,2 @@
+# memw.sh 횟수 : 10초마다 남은 메모리와 프로세스마다 저만 쓰는 메모리(MB)를 lp/memw.log 에 적는다
+cd /tmp/claude-0/s/277957607726/scratchpad/indep/me; for i in $(seq $1); do echo "$(TZ=Asia/Seoul date +%T) 남음 $(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo) | $(for p in $(pgrep -f 'coreZ69 100000|^python3 lp/(kpn|hub6|critls|ndist|onex)'); do awk -v p=$p '/^Private_Dirty/{d=$2} /^Anonymous/{a=$2} END{printf "%s:%d ", p, d/1024}' /proc/$p/smaps_rollup 2>/dev/null; done)" >> lp/memw.log; sleep 10; done
