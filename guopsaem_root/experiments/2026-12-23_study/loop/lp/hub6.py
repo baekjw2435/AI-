@@ -210,8 +210,10 @@ def desc(x,g=None):      # g: 보이려는 답(1 이김, 0 짐). 없으면 싼 �
     P_=pL if g else pW; q=sorted((P_.get(z,1.5),z) for z in (kn[j] for j in range(ks[x],ks[x]+kl[x])) if val[z]<0)
     if not q: return None
     if g:
-        m=q[0][0]
+        m=None
         for v,z in q:
+            if spl[z] and need[z]==0: continue      # 정해졌는데 굳지 않은 자리에 걸려 다른 답까지 못 보는 일이 없게 한다
+            if m is None: m=v
             if v>4*m+0.2: break
             r=desc(z,0)
             if r is not None: return r
@@ -298,6 +300,45 @@ def split(x):
     if orr[x]: ow[x]=1; orc[x]=u_; need[x]=1
     if dn: need[x]=0; orc[x]=0; heapq.heappush(Q,(-2,tp[x],x))
     upd(x); return True
+fxk=[0,0,0]
+def exact(x,g,h0):      # x 에서 g 를 낸 뒤의 판(쓴 단어까지 그대로)인 자리. 없으면 만든다
+    k=((h0+ZG[g])&((1<<62)-1),e.ix[e.g[g][0][-1]]); z=HX.get(k)
+    if z is None:
+        z=node(k[1],1-orr[x],x,g,x); HX[k]=z; HK[z]=k[0]; born[z]=0; pn[z]=leafpn(z); heapq.heappush(Q,(-1,tp[z],z)); return z
+    z in pL or pn.__setitem__(z,leafpn(z)); s_=[z]
+    while s_:
+        y_=s_.pop()
+        if val[y_]>=0 or lv[y_]: continue
+        lv[y_]=1
+        if spl[y_]: s_+=[kn[j] for j in range(ks[y_],ks[y_]+kl[y_])]
+        elif y_ not in busyx: heapq.heappush(Q,(-1,tp[y_],y_))
+    return z
+def fixkids(xs):
+    """나눈 바탕 자리는 바탕의 자식 자리를 그대로 빌려 쓴다. 그런데 바탕 증명은 쓴 단어가 조금 다른 판들이 한 자식을 함께 쓰므로, 그 자식이 풀려도 이 판에서는 그 상자가 통하지 않을 수 있다.
+    그러면 아래가 다 풀렸는데 굳지 않는 자리가 되어 탐색이 멈춘다. 빌려 쓴 풀린 자식마다 이 판의 다음 자리를 상자로 확인해서, 통하지 않으면 꼭 맞는 새 자리로 바꾼다"""
+    b=[]
+    for x in xs:
+        if x>=n0 or not spl[x] or val[x]>=0: continue
+        gk={}; [gk.setdefault(int(o.kn[j]),[]).append(int(o.kg[j])) for j in range(int(o.ptr[x]),int(o.ptr[x+1]))]; u=pre+path(x)      # 한 자식으로 가는 단어가 둘 이상일 수 있다
+        for j in range(ks[x],ks[x]+kl[x]):
+            z=kn[j]
+            if z<n0 and gk.get(z):
+                g=gk[z].pop(0)
+                if val[z]>=0 and own[z]<0: b.append((x,j,z,g,u))
+    for i in range(0,len(b),200):
+        q=b[i:i+200]; say(f"-78 {len(q)} "+' '.join(f"{oy[z]} {len(u)+1} {' '.join(map(str,u))} {g}" for x,j,z,g,u in q)); r=M.stdout.readline().split(); assert r[0]=='C' and len(r[1])==len(q)
+        for (x,j,z,g,u),c in zip(q,r[1]):
+            fxk[0]+=1
+            if c==str(val[z]): continue
+            z2=exact(x,g,hof(x)); kn[j]=z2; XP.setdefault(z2,[]).append(x); fxk[1]+=1; fxs.add(x)
+    for x in list(fxs):
+        zs=[kn[j] for j in range(ks[x],ks[x]+kl[x])]; u_=sum(val[z]<0 for z in zs); need[x]=u_
+        if ow[x] or orr[x]: ow[x]=1; orc[x]=u_; need[x]=1
+        if any(val[z]==0 for z in zs) or not u_: need[x]=0; orc[x]=0
+        elif x in pL: fxk[2]+=1
+        upd(x)
+    if fxs: log('  빌려 쓴 자식 바로잡기: 살핀 자식',fxk[0],'바꾼 것',fxk[1],'다시 열린 자리',fxk[2]); fxs.clear()
+fxs=set()
 OUT={}
 for g_ in range(len(e.g)):
     for y_ in eng.acc[e.g[g_][0]]: OUT.setdefault(y_,[]).append(g_)
@@ -865,7 +906,7 @@ try:
                 for l_ in z: reply(k,l_)
         else: time.sleep(0.02)
         if nw-ls>float(E.get('ST','30')):
-            relive(); z_=np.nonzero((LV[:n]==1)&(VAL[:n]<0)&(NEED[:n]==0)&(SPL[:n]>0))[0].tolist(); fixd[0]=len(z_); [heapq.heappush(Q,(-2,tp[x],x)) for x in z_]      # 답이 정해졌는데 남은 자리(길이 끊겼다가 다시 이어진 것)는 다시 묻는다
+            relive(); z_=np.nonzero((LV[:n]==1)&(VAL[:n]<0)&(NEED[:n]==0)&(SPL[:n]>0))[0].tolist(); fixd[0]=len(z_); not bg and z_ and fixkids(z_); z_=[x for x in z_ if need[x]==0]; [heapq.heappush(Q,(-2,tp[x],x)) for x in z_]      # 답이 정해졌는데 남은 자리(길이 끊겼다가 다시 이어진 것)는 다시 묻는다
             z_=[x for x in np.nonzero((LV[:n0]==1)&(VAL[:n0]<0)&(NEED[:n0]==0)&(SPL[:n0]==0))[0].tolist() if x in TDT and x not in busyx]; y_=[x for x in z_ if nw-LZ.get(x,-1e9)>240]      # 아래가 다 풀렸는데 아무도 묻지 않는 바탕 자리(길이 끊겼을 때 풀린 것): 다시 묻는다
             for x in y_: LZ[x]=nw; heapq.heappush(Q,(-2,tp[x],x)); push(x)
             if y_: log('  아래가 다 풀린 바탕 자리',len(z_),'다시 묻는 것',len(y_),'연 것',sum(x in tdo for x in y_))
