@@ -5,6 +5,7 @@ import unittest
 from unittest.mock import AsyncMock, patch
 
 import english_bot as bot
+import english_engine as engine
 from english_engine import CLASSIC, KKUTU, EnglishDictionary, normalize_word
 
 
@@ -92,16 +93,19 @@ class DatasetTests(unittest.TestCase):
         cls.index = EnglishDictionary.from_file()
 
     def test_snapshot_contains_short_words_without_dictionary_fragments(self):
-        self.assertEqual(len(self.index.words), 99152)
-        self.assertEqual(sum(len(w) == 2 for w in self.index.words), 152)
-        self.assertIn("ft", self.index.words)
+        self.assertEqual(len(self.index.words), 99151)
+        self.assertEqual(sum(len(w) == 2 for w in self.index.words), 151)
+        self.assertNotIn("ft", self.index.words)       # 게임 기본 설정에서 못 쓰는 약어
         self.assertIn("smorrebrod", self.index.words)
         self.assertNotIn("rrebr", self.index.words)
 
     def test_crawl_and_short_word_regressions(self):
         self.assertEqual(self.index.replies("crawl"), ("awl",))
         self.assertEqual(self.index.replies("awl"), ("awl",))
-        self.assertEqual(self.index.replies("gift"), ("ft",))
+        for word in ("gift", "lift", "shift", "tuft"):  # ft 를 못 쓰므로 한방
+            self.assertEqual(self.index.replies(word), ())
+            self.assertEqual(self.index.strategy_tier(word), "KILL")
+        self.assertEqual(self.index.replies("hawaii"), ("ii",))
         self.assertEqual(self.index.reply_count("jazz"), 0)
         self.assertEqual(self.index.reply_count("quiz"), 4)
 
@@ -208,14 +212,40 @@ def brute_shield(index, prefix, shield):
     out = {}
     for word in index.starting(prefix):
         n = n_after(word, set())
-        if n < shield:
-            out[word] = (False, n, 0, "BELOW")
+        if n < min(shield, 10):
+            out[word] = (False, n, 0)
             continue
-        k = sum(1 for x in follows(word) - {word} if n_after(x, {word}) >= nxt)
-        status = index.position_status(word[-3:], nxt)
-        tier = "KILL" if k == 0 else {"LOSS": "GOOD", "WIN": "BAD"}.get(status, "DRAW")
-        out[word] = (True, n, k, tier)
+        out[word] = (True, n, sum(1 for x in follows(word) - {word} if n_after(x, {word}) >= min(nxt, 10)))
     return out
+
+
+class TooLong(Exception):
+    pass
+
+
+def next_player_wins(index, word, shield, limit, follows):
+    """word 를 막 낸 뒤 다음 사람이 보호막 shield 로 둘 때 이기는지, 규칙만 보고 끝까지 따라간다 (엔진·자료와 독립)."""
+    steps = [0]
+
+    def after(last):                       # follows: 끝 글자 → 이을 수 있는 단어 (여러 번 부를 때 함께 쓴다)
+        key = last if len(last) == 2 else last[-3:]
+        if key not in follows:
+            follows[key] = frozenset(index.replies(last))
+        return follows[key]
+
+    def wins(last, shield, used):
+        steps[0] += 1
+        if steps[0] > limit:
+            raise TooLong
+        moves = []
+        for x in after(last) - used:
+            found = after(x)
+            n = len(found) - sum(1 for u in used | {x} if u in found)
+            if n >= min(shield, 10):
+                moves.append((n, x))
+        return any(not wins(x, max(0, shield - 1), used | {x}) for _, x in sorted(moves))
+
+    return wins(word, shield, frozenset({word}))
 
 
 class ShieldTests(unittest.TestCase):
@@ -224,12 +254,29 @@ class ShieldTests(unittest.TestCase):
         words = ["abcd", "cdab", "cdx", "cdy", "abqq", "qqa", "qqb", "aba", "ba", "bab"]
         index = EnglishDictionary(words)
         for shield in range(0, 4):
-            got = {m.word: (m.legal, m.n, m.k, m.tier) for m in index.shield_moves("ab", shield)}
+            got = {m.word: (m.legal, m.n, m.k) for m in index.shield_moves("ab", shield)}
             self.assertEqual(got, brute_shield(index, "ab", shield), shield)
+            # 수읽기 자료가 없는 사전은 즉사·미달 말고는 모두 추정
+            self.assertTrue(all(m.sure == (m.tier in ("KILL", "BELOW")) for m in index.shield_moves("ab", shield)))
         self.assertEqual(index.follow_count("abcd"), 3)     # cd… : cdab, cdx, cdy
         self.assertEqual(index.follow_count("aba"), 2)      # aba…·ba… : aba, ba, bab 중 aba 자신 제외
         with self.assertRaises(ValueError):
             index.shield_moves("ab", 13)
+
+    def test_ten_replies_are_enough_above_shield_ten(self):
+        words = ["abxyz", "abpqr"] + [f"xyz{c}k" for c in "abcdefghij"] + [f"pqr{c}k" for c in "abcdefghi"]
+        index = EnglishDictionary(words)
+        for shield, legal in ((9, {"abxyz", "abpqr"}), (10, {"abxyz"}), (11, {"abxyz"}), (12, {"abxyz"})):
+            self.assertEqual({m.word for m in index.shield_moves("ab", shield) if m.legal}, legal, shield)
+
+    def test_exact_data_round_trip_and_word_list_check(self):
+        words = ("abcd", "cdx", "cdy")
+        blob = engine.encode_exact(words, [1, 6, 2**48 - 1])
+        self.assertEqual(list(engine.decode_exact(blob, words)), [1, 6, 2**48 - 1])
+        with self.assertRaises(ValueError):
+            engine.decode_exact(blob, ("abcd", "cdx", "cdz"))
+        with self.assertRaises(ValueError):
+            engine.encode_exact(words, [1])
 
 
 class ShieldDatasetTests(unittest.TestCase):
@@ -240,24 +287,54 @@ class ShieldDatasetTests(unittest.TestCase):
     def test_known_values_from_the_research(self):
         moves = self.index.shield_moves("sa", 12)
         self.assertEqual(len(moves), 1010)
-        self.assertEqual(sum(m.legal for m in moves), 962)
-        self.assertTrue(all(m.tier == "GOOD" for m in moves if m.legal))
+        self.assertEqual(sum(m.legal for m in moves), 971)      # 이을 단어 10개면 된다 (12개 기준이면 962)
         kills = sorted(m.word for m in self.index.shield_moves("sa", 0) if m.tier == "KILL")
         self.assertEqual(kills, ["safelight", "salesgirl", "salpinx", "saltchuck"])
-        self.assertEqual(self.index.dead_positions, 169)
-        self.assertEqual(self.index.loop_fixes, 65)
+        self.assertEqual(self.index.dead_positions, 171)
+        self.assertEqual(self.index.loop_fixes, 66)
         for shield in (7, 9, 11):
             self.assertTrue(all(self.index.position_status(p, shield) == "LOSS" for p in ("lly", "ing", "ven", "en")))
         self.assertEqual(self.index.position_status("lly", 2), "WIN")
         self.assertEqual(self.index.strategy_tier("hawaii"), "BAD")   # aii 뒤 ii 는 자기만 이어지는 단어
-        self.assertEqual(self.index.strategy_tier("ft"), "KILL")
+        self.assertEqual(self.index.strategy_tier("ii"), "KILL")
         self.assertEqual(self.index.follow_count("seven"), 822)
 
     def test_engine_matches_brute_force_definition(self):
-        for prefix, shield in (("sa", 12), ("sa", 2), ("ft", 0), ("ft", 1), ("aa", 3),
+        for prefix, shield in (("sa", 12), ("sa", 11), ("sa", 2), ("ii", 0), ("ii", 1), ("aa", 3),
                                ("ly", 2), ("zy", 5), ("in", 1), ("xi", 6)):
-            got = {m.word: (m.legal, m.n, m.k, m.tier) for m in self.index.shield_moves(prefix, shield)}
+            got = {m.word: (m.legal, m.n, m.k) for m in self.index.shield_moves(prefix, shield)}
             self.assertEqual(got, brute_shield(self.index, prefix, shield), (prefix, shield))
+
+    def test_shipped_results_cover_low_shields_completely(self):
+        self.assertTrue(self.index.has_exact)
+        for prefix in ("sa", "ess", "ly", "co"):
+            for shield in (0, 1, 2, 3, 4, 5, 7):
+                for move in self.index.shield_moves(prefix, shield):
+                    self.assertTrue(move.sure, (prefix, shield, move))
+
+    def test_shipped_results_agree_with_an_independent_search(self):
+        checked, decided, follows = {}, set(), {}
+        narrow = [w for w in self.index.words if 5 <= self.index.follow_count(w) <= 100]   # 갈래가 적은 단어로 빠르게
+        for shield in range(5):
+            for word in narrow[shield::len(narrow) // 25]:
+                move = [m for m in self.index.shield_moves(word, shield) if m.word == word][0]
+                try:
+                    wins = next_player_wins(self.index, word, max(0, shield - 1), 400, follows)
+                except TooLong:
+                    continue
+                self.assertEqual(move.tier in ("KILL", "GOOD"), not wins, (word, shield, move))
+                checked[shield] = checked.get(shield, 0) + 1
+                decided.add(wins)
+        self.assertTrue(all(checked.get(shield, 0) >= 5 for shield in range(4)), checked)
+        self.assertEqual(decided, {True, False})
+
+    def test_missing_or_stale_results_fall_back_to_estimates(self):
+        with patch("builtins.print") as printed:
+            index = EnglishDictionary.from_file(excluded=())
+        self.assertIn("맞지 않음", printed.call_args.args[0])
+        self.assertFalse(index.has_exact)
+        self.assertIn("ft", index.words)
+        self.assertTrue(all(not m.sure for m in index.shield_moves("ess", 4) if m.tier != "KILL"))
 
     def test_shield_pages_fit_discord_and_list_every_word_once(self):
         for command, query, shield in (("!공격", "sa", 12), ("!공격", "co", 12), ("!공격", "sa", 0),
@@ -283,9 +360,16 @@ class ShieldDatasetTests(unittest.TestCase):
         self.assertNotRegex(bot.build_result(self.index, KKUTU, "!공격", "sa", 1, 3).summary, r"보호막 \d+을")
         result = bot.build_result(self.index, KKUTU, "!공격", "sa", 1, 12)
         self.assertIn("보호막 12", result.title)
-        self.assertIn("962", result.summary)
-        good = [name for name, _ in result.groups if name.startswith("👍")][0]
-        self.assertIn("962", good)
+        self.assertIn("971", result.summary)
+        self.assertIn("어떤 단어를 내도 낸 사람이 유리한", result.summary)
+        self.assertIn("어떤 단어를 내도 다음 사람이 유리한",
+                      bot.build_result(self.index, KKUTU, "!공격", "sa", 1, 11).summary)
+        self.assertIn("10개 미만", [name for name, _ in result.groups if name.startswith("🚫")][0])
+        result = bot.build_result(self.index, KKUTU, "!공격", "ess", 1, 4)
+        self.assertNotIn("추정", result.summary)
+        self.assertTrue(result.groups[0][0].startswith("👍 이기는 수"))
+        lost = bot.build_result(self.index, KKUTU, "!공격", "ess", 1, 5)
+        self.assertIn("이기는 수가 없습니다", lost.summary)
 
 
 class DiscordTests(unittest.IsolatedAsyncioTestCase):

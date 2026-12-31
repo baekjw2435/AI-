@@ -1,14 +1,22 @@
 """English dictionary lookup; no match history or remote dictionary requests."""
+from array import array
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+import json
 from pathlib import Path
 import re
+import sys
 import unicodedata
+import zlib
 
 
 CLASSIC = "영어 끝말잇기"
 KKUTU = "영어 끄투"
 DEFAULT_PATH = Path(__file__).with_name("english_words.txt")
+EXACT_PATH = Path(__file__).with_name("english_exact.bin")
+# 게임 기본 설정(약어 꺼짐)에서 낼 수 없는 단어. ft 가 안 되므로 ~ift 가 한방이다.
+# 바꾸면 scripts/build_english_exact.py 로 english_exact.bin 을 다시 만들어야 한다.
+EXCLUDED_WORDS = frozenset({"ft"})
 _LATIN = str.maketrans({"ø": "o", "ł": "l", "ß": "ss", "œ": "oe",
                        "æ": "ae", "ð": "d", "þ": "th"})
 
@@ -31,6 +39,55 @@ def long_first(word):
 
 
 SHIELD_MAX = 12
+SHIELD_CAP = 10          # 보호막이 10을 넘어도 이을 단어가 10개면 낼 수 있다
+
+
+def required(shield):
+    """보호막 shield 에서 낼 수 있으려면 필요한 ·N."""
+    return min(shield, SHIELD_CAP)
+
+
+# ----------------------------------------------------------------------
+# english_exact.bin: 끝까지 수읽기한 결과 (scripts/build_english_exact.py)
+#   JSON 한 줄 + zlib. 단어마다 64비트, 단어 순서는 EnglishDictionary.words 와 같다.
+#   S 번째 4비트 = 그 단어를 막 냈고 쓴 단어가 그것뿐일 때 다음 사람이 보호막 S 로 둔 결과:
+#   0 없음, 1 다음 사람 승, 2 다음 사람 패. 4가 더해져 있으면(5, 6) 아래층 결과로 미룬 추정.
+# ----------------------------------------------------------------------
+EXACT_FORMAT = "english-exact/2"
+EXACT_LAYERS = SHIELD_MAX
+NEXT_WINS, NEXT_LOSES, GUESS = 1, 2, 4
+
+
+def word_list_crc(words):
+    return zlib.crc32("\n".join(words).encode())
+
+
+def encode_exact(words, codes):
+    data = array("Q", codes)
+    if len(data) != len(words):
+        raise ValueError(f"{len(data)} results for {len(words)} words")
+    if sys.byteorder == "big":
+        data.byteswap()
+    header = {"format": EXACT_FORMAT, "words": len(words), "crc32": word_list_crc(words),
+              "layers": EXACT_LAYERS}
+    return json.dumps(header).encode() + b"\n" + zlib.compress(data.tobytes(), 9)
+
+
+def decode_exact(blob, words):
+    """단어 목록이 만들 때와 다르면 ValueError (엉뚱한 단어에 결과를 붙이지 않도록)."""
+    head, _, body = blob.partition(b"\n")
+    header = json.loads(head)
+    if header.get("format") != EXACT_FORMAT or header.get("layers") != EXACT_LAYERS:
+        raise ValueError("알 수 없는 수읽기 자료 형식")
+    if header["words"] != len(words) or header["crc32"] != word_list_crc(words):
+        raise ValueError("수읽기 자료가 지금 단어 목록과 맞지 않음")
+    data = array("Q")
+    data.frombytes(zlib.decompress(body))
+    if sys.byteorder == "big":
+        data.byteswap()
+    if len(data) != len(words):
+        raise ValueError("수읽기 자료 길이가 맞지 않음")
+    return data
 
 
 @dataclass(frozen=True)
@@ -41,6 +98,7 @@ class ShieldMove:
     k: int          # 다음 사람이 보호막을 지키며 낼 수 있는 단어 수
     m: int          # 다음 사람이 이을 수 있는 단어 수
     tier: str       # KILL / GOOD / DRAW / BAD / BELOW
+    sure: bool = True   # 끝까지 읽어 확정했으면 True, 승패표 추정이면 False
 
 
 @dataclass(frozen=True)
@@ -52,7 +110,7 @@ class AttackGroups:
 
 
 class EnglishDictionary:
-    def __init__(self, words):
+    def __init__(self, words, exact=None):
         self.words = tuple(sorted({w for raw in words if (w := normalize_word(raw))}))
         heads, tails = defaultdict(list), defaultdict(list)
         for word in self.words:
@@ -62,13 +120,15 @@ class EnglishDictionary:
         self.heads = {k: tuple(v) for k, v in heads.items()}
         self.tails = {k: tuple(v) for k, v in tails.items()}
         self._build_tables()
+        self._exact = decode_exact(exact, self.words) if exact is not None else None
 
     # ------------------------------------------------------------------
     # 영어 끄투 승패 분석 (보호막전 검색기 HTML과 같은 계산)
     #   위치 = 단어의 끝 3글자(2글자 단어는 그 단어). 3글자 이상 위치 뒤에는 끝 3글자 또는 끝 2글자로,
     #   2글자 위치 뒤에는 그 2글자로 시작하는 단어를 잇는다.
     #   ·N(w) = w 뒤에 이을 수 있는 단어 수에서 w 자신을 뺀 값 (w 는 이미 냈으니까).
-    #   보호막 H 에서는 ·N ≥ H 인 단어만 낼 수 있고, 한 수마다 보호막이 1씩 줄어 0에서 멈춘다.
+    #   보호막 H 에서는 ·N ≥ min(H, 10) 인 단어만 낼 수 있고, 한 수마다 보호막이 1씩 줄어 0에서 멈춘다.
+    #   이 승패표는 한 번 쓴 단어를 다시 못 쓴다는 점을 몰라서 자주 틀린다. 수읽기 자료(_exact)가 없을 때만 쓴다.
     # ------------------------------------------------------------------
     def _position_replies(self, pos):
         if len(pos) == 2:
@@ -167,7 +227,7 @@ class EnglishDictionary:
                         self.loop_fixes += 1
                         changed = True
 
-        # ② 보호막 1~12: 보호막 h 에서는 ·N ≥ h 인 단어만, 낸 뒤 상대는 보호막 h-1.
+        # ② 보호막 1~12: 보호막 h 에서는 ·N ≥ required(h) 인 단어만, 낸 뒤 상대는 보호막 h-1.
         best = []                            # 위치별 {목적지: 그 목적지로 가는 단어 중 가장 큰 ·N}
         for p in range(P):
             b = {}
@@ -192,7 +252,8 @@ class EnglishDictionary:
                 for p, n in into[d]:
                     if n > target[p]:
                         target[p] = n
-            cur = [1 if lose_n[p] >= h else (0 if draw_n[p] >= h else -1) for p in range(P)]
+            need = required(h)
+            cur = [1 if lose_n[p] >= need else (0 if draw_n[p] >= need else -1) for p in range(P)]
             cur.append(-1)
             layers.append(cur)
         self._layers = layers
@@ -207,11 +268,34 @@ class EnglishDictionary:
         return self._deg[self._tail[i]] - self._loop[i]
 
     def position_status(self, tail, shield=0):
-        """그 끝 글자 자리에서 보호막 shield 로 둘 사람 기준 승패: 'WIN' / 'LOSS' / 'DRAW'."""
+        """그 끝 글자 자리에서 보호막 shield 로 둘 사람 기준 승패표 추정: 'WIN' / 'LOSS' / 'DRAW'."""
         p = self._pos_index.get(tail)
         if p is None:
             return "DRAW"
         return {1: "WIN", -1: "LOSS"}.get(self._layers[shield][p], "DRAW")
+
+    @property
+    def has_exact(self):
+        return self._exact is not None
+
+    def _tier_after(self, i, shield):
+        """단어 i 를 낸 뒤 다음 사람이 보호막 shield 로 둘 때의 (등급, 확정 여부)."""
+        if self._exact is not None and shield < EXACT_LAYERS:
+            code = self._exact[i] >> (4 * shield) & 15
+            if code:
+                return ("BAD" if code & 3 == NEXT_WINS else "GOOD"), not code & GUESS
+        return {-1: "GOOD", 1: "BAD"}.get(self._layers[shield][self._tail[i]], "DRAW"), False
+
+    def raise_layer(self, below, shield):
+        """층 shield-1 결과(단어마다 NEXT_WINS/NEXT_LOSES)로 층 shield 를 미룬다.
+
+        다음 사람이 보호막 shield 에서 낼 수 있는 단어 중 NEXT_LOSES 인 단어가 있으면 다음 사람 승.
+        두 수 앞서 쓴 단어의 영향만 빠진 추정이라, 확정된 단어들로 재면 99.99% 넘게 맞는다.
+        """
+        need = required(shield)
+        wins = [[x for x in r if below[x] == NEXT_LOSES and self._deg[self._tail[x]] - self._loop[x] >= need][:2]
+                for r in self._replies_by_pos]
+        return [NEXT_WINS if any(x != i for x in wins[t]) else NEXT_LOSES for i, t in enumerate(self._tail)]
 
     def _holders(self, word):
         """word 가 '이을 수 있는 단어'로 들어가는 위치들."""
@@ -228,20 +312,21 @@ class EnglishDictionary:
     def shield_moves(self, prefix, shield):
         """prefix 로 시작하는 단어를 보호막 shield 에서 낼 때 (사전 기준, 사용 이력 없음).
 
-        단어마다 ShieldMove: legal(·N ≥ 보호막), n(·N), k(다음 사람이 보호막 shield-1 을
-        지키며 낼 수 있는 단어 수), m(다음 사람이 이을 수 있는 단어 수), tier.
+        단어마다 ShieldMove: legal(·N ≥ required(보호막)), n(·N), k(다음 사람이 보호막 shield-1 을
+        지키며 낼 수 있는 단어 수), m(다음 사람이 이을 수 있는 단어 수), tier, sure(확정 여부).
         tier: KILL(k=0, 바로 승리) / GOOD(다음 사람 패 자리) / DRAW / BAD(다음 사람 승 자리) / BELOW(미달).
         """
         if not 0 <= shield <= SHIELD_MAX:
             raise ValueError(f"보호막은 0~{SHIELD_MAX} 사이로 입력해 주세요.")
         nxt = max(0, shield - 1)
+        need, nxt_need = required(shield), required(nxt)
         cache = {}
         result = []
         for word in self.starting(prefix):
             i = self._word_index[word]
             t = self._tail[i]
             n = self._deg[t] - self._loop[i]
-            if n < shield:
+            if n < need:
                 result.append(ShieldMove(word, False, n, 0, n, "BELOW"))
                 continue
             if nxt == 0:
@@ -251,33 +336,37 @@ class EnglishDictionary:
                     at_least, exact = 0, Counter()
                     for x in self._replies_by_pos[t]:
                         nx = self._deg[self._tail[x]] - self._loop[x]
-                        if nx >= nxt:
+                        if nx >= nxt_need:
                             at_least += 1
-                        if nx == nxt:
+                        if nx == nxt_need:
                             exact[self._tail[x]] += 1
                     cache[t] = (at_least, exact)
                 at_least, exact = cache[t]
                 k = at_least
-                own = self._loop[i] and n >= nxt
+                own = self._loop[i] and n >= nxt_need
                 if own:                               # word 자신은 이미 냈으니 다음 사람 후보에서 빠진다
                     k -= 1
-                # word 를 이을 수 있던 단어들은 ·N이 1 줄어든다: 딱 nxt 이던 단어는 보호막 미달이 된다
+                # word 를 이을 수 있던 단어들은 ·N이 1 줄어든다: 딱 nxt_need 이던 단어는 보호막 미달이 된다
                 k -= sum(exact.get(p, 0) for p in self._holders(word))
-                if own and n == nxt:                  # word 자신을 위에서 두 번 뺀 경우 되돌림
+                if own and n == nxt_need:                  # word 자신을 위에서 두 번 뺀 경우 되돌림
                     k += 1
             if k == 0:
-                tier = "KILL"
+                tier, sure = "KILL", True
             else:
-                tier = {-1: "GOOD", 1: "BAD"}.get(self._layers[nxt][t], "DRAW")
-            result.append(ShieldMove(word, True, n, k, n, tier))
+                tier, sure = self._tier_after(i, nxt)
+            result.append(ShieldMove(word, True, n, k, n, tier, sure))
         return result
 
     @classmethod
-    def from_file(cls, path=DEFAULT_PATH):
+    def from_file(cls, path=DEFAULT_PATH, exact_path=EXACT_PATH, excluded=EXCLUDED_WORDS):
         with Path(path).open(encoding="utf-8-sig") as stream:
-            result = cls(stream)
+            result = cls(line for line in stream if normalize_word(line) not in excluded)
         if not result.words:
             raise ValueError("영어 단어 목록이 비어 있습니다.")
+        try:
+            result._exact = decode_exact(Path(exact_path).read_bytes(), result.words)
+        except (OSError, ValueError, KeyError, zlib.error) as exc:
+            print(f"[경고] 영어 끝까지 수읽기 자료를 쓰지 못해 추정만 보여 줍니다: {exc}")
         return result
 
     def starting(self, prefix):
@@ -328,11 +417,14 @@ class EnglishDictionary:
                             key=short_first))
 
     def strategy_tier(self, word):
-        """기본(보호막 없는) 등급: KILL(·N 0) / GOOD(다음 사람 패 자리) / DRAW / BAD(다음 사람 승 자리)."""
+        """기본(보호막 없는) 등급: KILL(·N 0) / GOOD(다음 사람 패) / DRAW / BAD(다음 사람 승)."""
         word = word.lower()
         if self.follow_count(word) == 0:
             return "KILL"
-        return {"LOSS": "GOOD", "WIN": "BAD"}.get(self.position_status(word[-3:]), "DRAW")
+        i = self._word_index.get(word)
+        if i is None:
+            return {"LOSS": "GOOD", "WIN": "BAD"}.get(self.position_status(word[-3:]), "DRAW")
+        return self._tier_after(i, 0)[0]
 
     def attacks(self, prefix):
         kills, attacks, lures = [], [], []

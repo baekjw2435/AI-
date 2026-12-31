@@ -4,7 +4,8 @@ import re
 
 import discord
 
-from english_engine import CLASSIC, KKUTU, SHIELD_MAX, EnglishDictionary, long_first, short_first
+from english_engine import (CLASSIC, KKUTU, SHIELD_MAX, EnglishDictionary, long_first, required,
+                            short_first)
 
 
 CHANNEL_MODES = {1553662302371319891: CLASSIC, 1553662388752883792: KKUTU}
@@ -18,7 +19,8 @@ DICTIONARY = None
 def load_dictionary():
     global DICTIONARY
     DICTIONARY = EnglishDictionary.from_file()
-    print(f"[로드] 영어 사전 {len(DICTIONARY.words):,}단어 (2글자 이상)")
+    print(f"[로드] 영어 사전 {len(DICTIONARY.words):,}단어 (2글자 이상, 끝까지 수읽기 자료 "
+          f"{'있음' if DICTIONARY.has_exact else '없음'})")
 
 
 def chunks(lines, *, limit=3500, size=30):
@@ -80,15 +82,15 @@ def help_embed(mode):
     if mode == KKUTU:
         text += ("\n\n**분류**\n"
                  "⚡ 한방: 이을 수 있는 단어 0개 (그 단어 자신은 빼고 셈)\n"
-                 "🗡️ 공격: 유리한 연결로 판정된 단어 중 유도를 제외한 단어\n"
+                 "🗡️ 공격: 양쪽이 끝까지 잘 둘 때 이기는 단어 중 한방·유도를 제외한 단어\n"
                  "🎣 유도: 이을 수 있는 단어 1~5개\n"
                  "🔄 돌림: 검색한 글자로 다시 끝나는 단어\n"
                  "이을 수 있는 단어는 끝 2·3글자로 시작하는 단어를 합쳐 찾으며, 사용 이력을 반영하지 않은 사전 기준입니다.\n"
                  "2글자 단어도 포함합니다. 공격이나 유도에 해당하면서 돌림인 단어는 함께 표시합니다.\n\n"
                  "**🛡 보호막전** — 글자 뒤에 보호막(0~12)을 붙여 씁니다. 예: `!공격 sa12`\n"
-                 "보호막 H에서는 이을 수 있는 단어가 H개 이상인 단어만 낼 수 있고, 한 수마다 1씩 줄어 0에서 멈춥니다.\n"
-                 "💀 즉사: 다음 사람이 보호막 H-1을 지키며 낼 단어 0개 · 👍 유리: 다음 사람 패 자리 · "
-                 "무 · 👎 불리: 다음 사람 승 자리 · 🚫 미달: 이을 수 있는 단어가 H개보다 적음\n"
+                 "보호막 H에서는 이을 수 있는 단어가 H개(11·12는 10개) 이상인 단어만 낼 수 있고, 한 수마다 1씩 줄어 0에서 멈춥니다.\n"
+                 "💀 즉사: 다음 사람이 보호막 H-1을 지키며 낼 단어 0개 · 👍 이기는 수 · 👎 지는 수 · 🚫 미달: 낼 수 없는 단어\n"
+                 "👍👎는 양쪽이 끝까지 잘 둔다고 보고 끝까지 수읽기한 결과이며, `?`가 붙으면 다 읽지 못한 추정입니다.\n"
                  "`k/m` = 그 단어를 내면 다음 사람이 이을 수 있는 m개 중 보호막을 지키며 낼 수 있는 k개.\n"
                  "`!한방 sa2` 는 💀 즉사만 보여 줍니다. 페이지는 `!공격 sa12 2` 처럼 뒤에 붙입니다.")
     embed = discord.Embed(title=f"🔤 {mode} 검색 도움말", description=text, color=0x5AC8FA)
@@ -134,59 +136,72 @@ def parse_request(content, mode):
     return command, query, number, shield
 
 
-SHIELD_GROUPS = (
-    ("KILL", "💀 즉사 · 다음 사람이 낼 단어 0개"),
-    ("GOOD", "👍 유리 · 다음 사람 패 자리"),
-    ("DRAW", "무 · 무승부"),
-    ("BAD", "👎 불리 · 다음 사람 승 자리"),
-    ("BELOW", "🚫 미달"),
+SHIELD_GROUPS = (          # (등급, 확정 여부), 이름
+    (("KILL", True), "💀 즉사 · 다음 사람이 낼 단어 0개"),
+    (("GOOD", True), "👍 이기는 수 · 끝까지 확인"),
+    (("GOOD", False), "👍? 유리해 보이는 수 · 추정"),
+    (("DRAW", False), "무? · 추정"),
+    (("BAD", False), "👎? 불리해 보이는 수 · 추정"),
+    (("BAD", True), "👎 지는 수 · 끝까지 확인"),
+    (("BELOW", True), "🚫 미달"),
 )
 
 
 def build_shield_result(dictionary, mode, command, query, shield):
-    """보호막전 검색: 보호막 shield 에서 query 로 시작하는 단어 (HTML 보호막전 탭과 같은 계산)."""
-    nxt = max(0, shield - 1)
+    """보호막전 검색: 보호막 shield 에서 query 로 시작하는 단어 (HTML 보호막전 탭과 같은 규칙)."""
+    nxt, need = max(0, shield - 1), required(shield)
     moves = dictionary.shield_moves(query, shield)
-    by_tier = {tier: [] for tier, _ in SHIELD_GROUPS}
+    groups = {key: [] for key, _ in SHIELD_GROUPS}
     for move in moves:
-        by_tier[move.tier].append(move)
-    for tier, items in by_tier.items():
+        groups[move.tier, move.sure].append(move)
+    for (tier, _), items in groups.items():
         if tier == "BELOW":
             items.sort(key=lambda m: (-m.n, len(m.word), m.word))
         else:
             items.sort(key=lambda m: (m.k, len(m.word), m.word))
-    counts = {tier: len(items) for tier, items in by_tier.items()}
-    legal = len(moves) - counts["BELOW"]
+    counts = {key: len(items) for key, items in groups.items()}
+    kills, wins = counts["KILL", True], counts["GOOD", True]
+    losses, below = counts["BAD", True], counts["BELOW", True]
+    legal = len(moves) - below
+    guesses = {tier: counts[tier, False] for tier in ("GOOD", "DRAW", "BAD")}
+    guessed = sum(guesses.values())
 
     def line(move):
         if not move.legal:
-            return f"`{move.word}` · 이을 수 있는 단어 **{move.n}개** < {shield}"
+            return f"`{move.word}` · 이을 수 있는 단어 **{move.n}개** < {need}"
         return f"`{move.word}` · 이을 수 있는 단어 {move.n}개 · 다음 **{move.k}**/{move.m}"
 
-    shown = ("KILL",) if command == "!한방" else tuple(tier for tier, _ in SHIELD_GROUPS)
+    shown = (("KILL", True),) if command == "!한방" else tuple(key for key, _ in SHIELD_GROUPS)
     labels = dict(SHIELD_GROUPS)
-    labels["BELOW"] = f"🚫 미달 · 이을 수 있는 단어 {shield}개 미만"
-    fields = tuple((f"{labels[tier]} · {counts[tier]:,}개", chunks(map(line, by_tier[tier]), limit=900, size=20))
-                   for tier in shown if by_tier[tier])
-    summary = (f"보호막 **{shield}**에서 낼 수 있는 단어 **{legal:,}개** · 🚫 미달 **{counts['BELOW']:,}개**"
+    labels["BELOW", True] = f"🚫 미달 · 이을 수 있는 단어 {need}개 미만"
+    fields = tuple((f"{labels[key]} · {counts[key]:,}개", chunks(map(line, groups[key]), limit=900, size=20))
+                   for key in shown if groups[key])
+    summary = (f"보호막 **{shield}**에서 낼 수 있는 단어 **{legal:,}개** · 🚫 미달 **{below:,}개**"
                f" · 다음 사람 보호막 {nxt}\n"
-               f"💀 즉사 **{counts['KILL']:,}** · 👍 유리 **{counts['GOOD']:,}** · "
-               f"무 **{counts['DRAW']:,}** · 👎 불리 **{counts['BAD']:,}**")
+               f"💀 즉사 **{kills:,}** · 👍 이기는 수 **{wins:,}** · 👎 지는 수 **{losses:,}**")
+    if guessed:
+        summary += f" · ❔ 추정 **{guessed:,}**"
     if not moves:
         summary += f"\n{query}로 시작하는 단어가 없습니다."
     elif legal == 0:
         summary += f"\n보호막 {shield}에서 낼 수 있는 단어가 없습니다 — 이 글자를 받은 사람의 패배입니다."
-    elif command == "!한방" and not counts["KILL"]:
+    elif losses == legal:
+        summary += "\n이기는 수가 없습니다 — 상대가 끝까지 잘 두면 집니다. 다음 k가 작은 단어로 실수를 노려 보세요."
+    elif command == "!한방" and not kills:
         summary += "\n이 보호막에서 바로 이기는 💀 즉사 단어는 없습니다."
-    non_kill = legal - counts["KILL"]
-    listing = command != "!한방" or counts["KILL"]          # 단어 목록을 실제로 보여 줄 때만 정렬·k 안내
-    if listing and non_kill >= 5 and command != "!한방" and (counts["GOOD"] == non_kill or counts["BAD"] == non_kill):
-        summary += ("\nℹ️ 이 보호막에서는 사전 기준 승패가 차례 순서만으로 갈려 낼 수 있는 단어가 모두 같은 등급입니다. "
-                    "다음 사람이 낼 수 있는 단어(k)가 적은 순서로 보여 줍니다.")
+    listing = command != "!한방" or kills          # 단어 목록을 실제로 보여 줄 때만 추정·k 안내
+    if listing and guessed and command != "!한방":
+        summary += "\n❔ `?`는 끝까지 다 읽지 못해 아래 보호막 결과로 계산한 추정입니다."
+        if not dictionary.has_exact:
+            summary += " 틀릴 때가 많으니 참고만 하세요."
+        elif guessed == legal - kills and max(guesses.values()) == guessed >= 5:
+            summary += (f" 보호막 {shield}에서는 어떤 단어를 내도 "
+                        f"{'낸 사람이 유리한' if guesses['GOOD'] else '다음 사람이 유리한'} 것으로 나오니, "
+                        "다음 k가 작은 단어부터 보세요.")
     if listing:
         summary += ("\n`다음 k/m`: 이 단어를 내면 다음 사람이 이을 수 있는 m개 중 보호막 "
                     f"{nxt}에서 실제로 낼 수 있는 k개.")
-    summary += "\n사전 기준이며 경기 중 사용한 단어는 반영하지 않습니다."
+    summary += "\n이 단어를 첫 수로 냈을 때의 결과이며, 경기 중 앞서 쓴 단어는 반영하지 않습니다."
     icon = "💀" if command == "!한방" else "🛡"
     return SearchResult(mode, f"{icon} {query}- 보호막 {shield} · {mode}", summary, groups=fields)
 
