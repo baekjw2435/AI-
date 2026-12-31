@@ -116,7 +116,7 @@ def rank(x,i):      # 긴 물음은 글자마다 하나씩 돌아가며 한다(�
     if i<4: return tp[x]
     k=(oy[x],orr[x],i); RK[k]=RK.get(k,0)+1; return RK[k]
 Q=[]      # (층, 차례, 자리) 아래가 다 풀린 자리
-X0=float(E.get('X0','2.4')); X1=float(E.get('X1','0.06')); I0=next(i for i,t in enumerate(TI) if t>=0.4); busyx=set(); pn={}; PQ=[]; MS={}; YS={}; RT=set(); UA=set(old['ua'].tolist()) if old is not None and 'ua' in old else set(); PNW=int(E.get('PNW','4')); nx_=[0,0,1.0]      # 증명수 탐색: 뿌리(어려운 바탕 자리)마다 나무를 펼친다
+X0=float(E.get('X0','2.4')); X1=float(E.get('X1','0.06')); I0=next(i for i,t in enumerate(TI) if t>=0.4); busyx=set(); pn={}; PQ=[]; MS={}; YS={}; RT=set(); UA=set(old['ua'].tolist()) if old is not None and 'ua' in old else set(); PNW=int(E.get('PNW','2')); nx_=[0,0,1.0]      # 증명수 탐색: 뿌리(어려운 바탕 자리)마다 나무를 펼친다
 for g_,y_,r_ in zip(o.kg[o.ptr[:-1][np.diff(o.ptr)>0]].tolist(),o.y[np.diff(o.ptr)>0].tolist(),o.r[np.diff(o.ptr)>0].tolist()):
     if r_==1: a=MS.setdefault(g_,[0,0]); a[0]+=1; a=YS.setdefault(y_,[0,0]); a[0]+=1
 _yt={y:a[0] for y,a in YS.items()}; YS={}      # 바탕 증명에서 그 글자에 그 수를 쓴 비율을 첫 짐작으로
@@ -375,6 +375,7 @@ def domsz():
     for x in NRT: RT.discard(x)
     PQ[:]=[(pn[x]-LSZ.get(x,0.),x) for x in RT if val[x]<0 and x in pn]; heapq.heapify(PQ)
     log('  함께 사라지는 수: 많은 자리',len(NRT),'새로 펼친 것',k_,'뿌리',len(RT),f'{time.time()-ldm[0]:.1f}초')
+DLG=E.get('DLG','0')=='1'
 def openup():
     """버티는 자리를 정면으로만 풀지 않는다: 그 위에서 이겨야 하는 쪽 차례의 바탕 자리를 모든 수로 나눠, 다른 수로 이기는 길을 함께 찾는다"""
     b=np.nonzero((LV[:n0]==1)&(VAL[:n0]<0))[0]
@@ -406,6 +407,7 @@ def openup():
         for x in b.tolist():
             if not spl[x]: continue
             q=[p for p in parents(x) if lv[p] and val[p]<0]; a=bool(q) and all(spl[p] for p in q)
+            a=a and DLG      # 위에 맡기면, 거의 다 나뉜 뒤에는 모두 맨 위로 떠넘겨지고 맨 위(NRT)는 목록에서 빠져 고를 것이 없어진다. 그래서 버티는 자리를 모두 뿌리로 두고 싼 것부터 고른다
             if a and x in RT: RT.discard(x); d_+=1; [upd(p) for p in q]
             elif not a and x not in RT and x not in NRT: RT.add(x); upd(x); r_+=1
         if NRst:
@@ -576,7 +578,8 @@ def feed(k):
         if Q2 and not c and not (RT and k is kids[0] and len(kids)>1 and not nopick[0]) and (not Q and not k.H or k.n%4==2 and (not k.H or k.H[0][0]>=0)): q=heapq.heappop(Q2)      # 뿌리(나눠 푸는 자리)가 있으면 첫 일꾼은 그쪽만 본다
         if q is not None: pass
         elif k.H and (not Q or k.H[0][0]<=Q[0][0]): q=heapq.heappop(k.H)
-        elif Q and not (fp and not c and Q[0][0]>0):
+        elif Q and not (fp and not c and Q[0][0]>0.9):      # 나누기를 맡은 일꾼도 짧은 물음(0.5 훑기, 0.61~ 길잡이)은 먼저 한다
+           
             if Q[0][0]<=0:      # 처음 훑기: 이어진 자리를 한 덩어리로 맡아야 아래위가 한 일꾼 안에서 이어진다
                 for _ in range(400):
                     if not Q or Q[0][0]>0: break
@@ -796,6 +799,7 @@ def nearby(x,dm):
     f=VF.get((oy[x],orr[x]))
     if f is None: return []
     u=uv(x); d=f[2]+len(u)-2*f[1][:,u].sum(1); return [f[0][i] for i in np.nonzero(d<=dm)[0].tolist() if f[0][i]!=x]
+NRW=int(E.get('NRW','2'))      # 한꺼번에 묻는 긴 물음의 수
 def nrfeed():
     nw=time.time()
     if not VF or nw-tvf[0]>120: vfam()
@@ -803,7 +807,7 @@ def nrfeed():
     for y in [y for y in NRo if val[y]>=0 or not lv[y] or need[y]<=0]: del NRo[y]
     if nw-tnr[0]>30 or NRM[0] is None: nrfit(); tnr[0]=nw
     if nw-tnr[1]>5 or not NRV: nrrank(); tnr[1]=nw
-    while NRV and len(NRo)<6:
+    while NRV and len(NRo)<NRW:
         s_,y,i=NRV.pop()
         if val[y]>=0 or not lv[y] or need[y]<=0 or y in NRo or NRs.get(y,0)>i: continue
         c_=set(NRo)
