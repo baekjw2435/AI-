@@ -1,0 +1,2 @@
+# zipold2.sh : zipold.sh 와 같다. 지금 쓰는 파일(열려 있거나 메모리에 걸린 것)은 건너뛴다
+for f in a_he_4.ck k2.ck k0.ck gr2.kpnbox1831827 gr2.kpnbox886865 gr2.kpnbox851086 gr2.kpnbox3765434 gr2.kpnbox1416718 gr2.kpnbox891149 gr2.kpnbox2392599 gr2.kpnbox3754522 gr2.kpnbox1512295 sf2.ck wa15.ck wa6.ck sa8.ck sa13.ck sa12.ck sa3.ck gygG10.ck gygG16.ck; do [ -e lp/$f ] || continue; ls -l /proc/[0-9]*/fd /proc/[0-9]*/map_files 2>/dev/null | grep -q "/lp/$f$" && { echo "쓰는 중 $f"; continue; }; nice -n 19 xz -T1 -2 -M 300MiB lp/$f && echo "$(date +%T) $f $(stat -c %s lp/$f.xz)"; done; echo 끝
