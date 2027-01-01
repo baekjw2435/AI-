@@ -1,0 +1,11 @@
+# hourly.sh 부터시각(HH:MM) : 한 시간 확인을 한 번에 본다
+cd /tmp/claude-0/s/277957607726/scratchpad/indep/me; TZ=Asia/Seoul date '+%F %T'; pgrep -af "^python3 lp/[h]ub6|^bash lp/[n]ightk|^bash lp/[w]atch|^python3 lp/[k]pn|^bash lp/[n]yl|^bash lp/[a]utochk|^bash lp/[n]extw" | cut -c1-60; grep "남은" lp/gr2.hlog | tail -n 1 | cut -c1-70; echo "길목 $(wc -l < lp/gr2.crits) 뉘 $(awk '$2=="뉘"' lp/gr2.crits | wc -l)"
+python3 - "$1" <<'P'
+import re,collections,sys,time
+D=time.strftime('%m-%d',time.gmtime(time.time()+32400)); p=set(re.findall(r'^(\d+) 통과.*fail 0',open('lp/chk3.log',errors='replace').read(),re.M)); s=open('lp/night9.log',errors='replace').read(); z=[(m.group(2),m.group(1),m.group(3)) for m in re.finditer(D+r' (\d\d:\d\d):\d\d (\d+) (\S).*넘김',s)]
+w={a[0]:a for a in z if a[1]>=sys.argv[1]}; print('그 뒤 새로 푼 길목',len(w),'뉘',sum(a[2]=='뉘' for a in w.values()),'검사 안 된 것',[a for a in z if a[0] not in p]); print('뉘 모두',len(set(re.findall(r'(\d+) 뉘 1 .*넘김',s))),'그중 검사 통과',len(set(re.findall(r'(\d+) 뉘 1 .*넘김',s))&p))
+a=collections.defaultdict(lambda:[0,0,0,0.0])
+for l in open('lp/nyleaf.ch'): k,v,t=l.split(); a[k][0]+=v=='1'; a[k][1]+=v=='-1'; a[k][2]+=v=='0'; a[k][3]+=float(t)
+print([(k,v[:3],round(v[3])) for k,v in sorted(a.items(),key=lambda q:-q[1][3])[:6]])
+P
+free -m | sed -n 2p; df -m /tmp | tail -n 1; grep '!!' lp/watch.log | tail -n 3 | cut -c1-100
