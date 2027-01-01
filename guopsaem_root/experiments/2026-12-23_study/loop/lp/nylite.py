@@ -65,6 +65,9 @@ def pick():
     PN={l.split()[0]:l.split() for l in open('lp/nyleaf.pn')}; CW=collections.Counter(); CF=collections.Counter(); PR={}; bs=set().union(*[open(f).read().split() for f in glob.glob('lp/nyleaf.busy*') if not f.endswith('busy'+ID_)])
     for l in open('lp/nyleaf.ch'): q=l.split(); CW[q[0]]+=q[1]=='1'; CF[q[0]]+=float(q[2]) if q[1]!='1' else 0
     for l in open(f'lp/{A}.nypr'): q=l.split(); PR[int(q[0])]=(int(q[1]),dict((z.split(':')[0],float(z.split(':')[1])) for z in q[2:]))
+    FS={}
+    if os.path.exists(f'lp/{A}.nyfs'):
+        FS={l.split()[0]:float(l.split()[1]) for l in open(f'lp/{A}.nyfs')}; md=sorted(FS.values())[len(FS)//2] if FS else 0
     cn=collections.Counter((q[0],q[2]) for d in LF for q in d[5] if str(d[0]) not in no); Z=[]
     for d in LF:
         x=str(d[0]); o_=[q for q in d[5] if str(q[0]) in cr and str(q[0]) not in ok_]
@@ -73,11 +76,12 @@ def pick():
         for q in o_: m,v=PR.get(q[0],(30,{})); p+=(v.get(q[2],0.004)+0.004)/cn[q[0],q[2]]*2**(-(m-8)/5)
         k=PN.get(x)
         if k: nr,fr=int(k[1])+1,int(k[2])+1; p*=max(0.03,min(8,fr/nr))*max(0.3,min(3,(2500/nr)**0.5))
+        if x in FS: p*=max(0.15,min(7,2.718**(0.8*(FS[x]-md))))
         cw=max((CW[q[3]],q[3]) for q in o_); p*=(1+10*cw[0])/(1+CF[cw[1]]/300/(1+cw[0])); n=tr[x]; t=SEC*(1,4,8,16)[min(3,n)]; Z.append((t*(1 if n<4 else 3**(n-3))/p,rd_.random(),min(CAP,t),d,o_))
     return min(Z,key=lambda q:q[:2])[2:] if Z else None
 def fresh():
     if ID_!='1' or time.time()-os.path.getmtime(f'lp/{A}.one')<1500: return
-    for s in ('nyone','nyknn'): subprocess.run(f'timeout 300 bash lp/lim.sh python3 lp/{s}.py {A} {BN} > lp/{s}.out 2>&1',shell=True)
+    for s in ('nyone','nyknn','nylog'): subprocess.run(f'timeout 300 bash lp/lim.sh python3 lp/{s}.py {A} {BN} > lp/{s}.out 2>&1',shell=True)
     os.utime(f'lp/{A}.one'); out('잎 목록 새로 뽑음')
 n=ok=0; c_=collections.Counter(); os.makedirs(f'lp/{A}.nybox',exist_ok=True)
 while time.time()<END and not os.path.exists('lp/nyleaf.stop'):
