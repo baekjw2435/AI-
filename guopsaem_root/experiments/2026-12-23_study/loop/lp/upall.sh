@@ -6,5 +6,5 @@ pgrep -f "^bash lp/[n]extw6.sh gr2" >/dev/null || run lp/nextw6.sh gr2 gp3c "늠
 pgrep -f "^bash lp/[a]utochk.sh" >/dev/null || run lp/autochk.sh $END
 for i in $(seq 180); do S=$(stat -c %Y /proc/$(pgrep -f "^python3 lp/[h]ub6.py gr2" | head -n 1)); [ $(stat -c %Y lp/gr2.hlog) -gt $((S+20)) ] && tail -n 1 lp/gr2.hlog | grep -q "남은" && break; sleep 5; done
 pgrep -f "^bash lp/[n]ightk11.sh" >/dev/null || run lp/nightk11.sh $END 420 1200
-for i in 1 2; do pgrep -f "^bash lp/[n]yleaf.sh 5 $END $i" >/dev/null || run lp/nyleaf.sh 5 $END $i; sleep 30; done
+for i in 1 2; do pgrep -f "^bash lp/[n]ylite.sh 5 $END $i" >/dev/null || run lp/nylite.sh 5 $END $i; sleep 30; done
 echo "$(TZ=Asia/Seoul date '+%m-%d %T') 모두 켬" >> lp/watch.log
