@@ -26,10 +26,10 @@ def opn():
             if os.path.exists(D+c): os.unlink(D+c)
             os.mkfifo(D+c)
         try:
-            signal.alarm(1200); t_=f'lp/{A}.dbg.{os.getpid()}'; open(t_,'w').write(f'{D}i {D}o\n'); os.replace(t_,f'lp/{A}.dbg'); w=open(D+'i','w'); r=open(D+'o'); k=r.readline().split(); signal.alarm(0)
+            signal.alarm(300); t_=f'lp/{A}.dbg.{os.getpid()}'; open(t_,'w').write(f'{D}i {D}o\n'); os.replace(t_,f'lp/{A}.dbg'); w=open(D+'i','w'); r=open(D+'o'); k=r.readline().split(); signal.alarm(0)
             if len(k)<3: raise Cut('빈 갈래')
-            pid=int(k[1]); base=int(k[2]); gen=int(open(f'/proc/{pid}/stat').read().rsplit(')',1)[1].split()[1]); out('갈래',pid,'본',gen,'상자',base); return True
-        except (Cut,OSError,ValueError) as e: signal.alarm(0); out('갈래 못 받음',repr(e)[:60]); shut(); time.sleep(5)
+            pid=int(k[1]); base=int(k[2]); open(f'/proc/{pid}/oom_score_adj','w').write('600'); gen=int(open(f'/proc/{pid}/stat').read().rsplit(')',1)[1].split()[1]); out('갈래',pid,'본',gen,'상자',base); return True
+        except (Cut,OSError,ValueError) as e: signal.alarm(0); out('갈래 못 받음',repr(e)[:60]); shut(); q_=f'lp/{A}.dbg'; (os.path.exists(q_) and D in open(q_).read() and os.unlink(q_)); time.sleep(5)
         finally:
             for c in 'io':
                 if os.path.exists(D+c): os.unlink(D+c)
@@ -79,8 +79,17 @@ def pick():
         if x in FS: p*=max(0.15,min(7,2.718**(0.8*(FS[x]-md))))
         cw=max((CW[q[3]],q[3]) for q in o_); p*=(1+10*cw[0])/(1+CF[cw[1]]/300/(1+cw[0])); n=tr[x]; t=SEC*(1,4,8,16)[min(3,n)]; Z.append((t*(1 if n<4 else 3**(n-3))/p,rd_.random(),min(CAP,t),d,o_))
     return min(Z,key=lambda q:q[:2])[2:] if Z else None
+def crit():
+    """번호 2 의 일꾼: 뉘 말고 다른 길목을 먼저 짧게 묻는다(30, 60, 120초. 적게 물은 것부터). lp/이름.cpt 는 nylog.py 가 적는다"""
+    if ID_!='2' or not os.path.exists(f'lp/{A}.cpt'): return None
+    tr=collections.Counter(open('lp/plain.try').read().split()); ok_=set(open('lp/n2.ok').read().split()); cr=[l.split()[0] for l in open(f'lp/{A}.crits')]; P={str(d[0]):d for d in map(json.loads,open(f'lp/{A}.cpt'))}; bz=subprocess.run(['pgrep','-af','^python3 lp/[k]pn'],capture_output=True,text=True).stdout.split()
+    Z=[(tr[x],i,x) for i,x in enumerate(cr) if x in P and x not in ok_ and x not in bz and tr[x]<3]; return P[min(Z)[2]]+[30.*2**min(Z)[0]] if Z else None
 def fresh():
     if ID_!='1' or time.time()-os.path.getmtime(f'lp/{A}.one')<1500: return
+    for _ in range(40):
+        if avail()>5000: break
+        time.sleep(3)
+    else: return
     for s in ('nyone','nyknn','nylog'): subprocess.run(f'timeout 300 bash lp/lim.sh python3 lp/{s}.py {A} {BN} > lp/{s}.out 2>&1',shell=True)
     os.utime(f'lp/{A}.one'); out('잎 목록 새로 뽑음')
 n=ok=0; c_=collections.Counter(); os.makedirs(f'lp/{A}.nybox',exist_ok=True)
@@ -89,7 +98,16 @@ while time.time()<END and not os.path.exists('lp/nyleaf.stop'):
         if w is None and not opn(): break
         if not os.path.exists(f'/proc/{gen}') or not os.path.exists(f'/proc/{pid}'): out('본 계산기가 바뀜'); shut(); continue
         if dirty()>1500 or avail()<3000: flush(True); shut(); fresh(); continue
-        flush(); z=pick()
+        flush(); z=crit()
+        if z:
+            x,y,want,pt,t_=z; open('lp/plain.try','a').write(f'{x}\n'); t=time.time(); q=ask(y,want,pre+pt,t_); v=q[1]; n+=1; s=''
+            if v==('W' if want else 'L'):
+                u=time.time()-t; s=give(x,q[2]); ok+=1
+                if s.startswith('넘김'): open('lp/n2.ok','a').write(f'{x}\n'); open('lp/n2.imp','a').write(f'{x} {int(time.time())}\n')
+                open('lp/night9.log','a').write(time.strftime('%m-%d %H:%M:%S',time.gmtime(time.time()+32400))+f' {x} {Sy[y]} {want} {len(pt)} | 훑기 {t_:.0f}초 한도 | 길목 {sum(1 for _ in open(f"lp/{A}.crits"))} | 답 {v} {u:.0f}초  | {s}\n')
+            elif v in 'WL': s='반대!!'; BF.append((x,q[2],-1)); open('lp/night9.log','a').write(f'훑기 {x} 반대 답 {v}: 따로 확인할 것\n')
+            out('길목',x,Sy[y],want,len(pt),v,f'{time.time()-t:.1f}초 한도 {t_:.0f}',s,'메모리',dirty(),f'| {ok}/{n}'); continue
+        z=pick()
         if z is None: out('할 것 없음'); time.sleep(60); continue
         t_,d,o_=z; x,y,_,want,pt=d[:5]; open('lp/nyleaf.busy'+ID_,'w').write(str(x)); open('lp/nyleaf.try','a').write(f'{x}\n'); t=time.time(); q=ask(y,want,pre+pt,t_); n+=1; v=q[1]; s=''; g=0
         if v=='?': i=q.index('P'); a,b=int(q[i+1+(not want)]),int(q[i+1+bool(want)]); open('lp/nyleaf.pn','a').write(f'{x} {a} {b} {t_:.0f}\n'); s=f'가까움 {a}:{b}'
