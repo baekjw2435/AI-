@@ -8,7 +8,7 @@ for l in open('lp/nyleaf.log',errors='replace'):
     if m: st.setdefault(m.group(2),[]).append(m.group(7))
 print('물은 잎',len(st),collections.Counter(v[-1] for v in st.values())); rel=collections.defaultdict(list)
 for d in LF:
-    for c,p,k in d[5]:
+    for c,p,k,*_ in d[5]:
         if d[4][:len(p)]==p: rel[tuple(d[4][len(p):]),d[3]].append((str(d[0]),c,k))
 import os
 win=[('4022553',1595200),('4228953',1653576)]; wr=set()
