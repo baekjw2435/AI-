@@ -1,0 +1,2 @@
+# nyleaf.sh 초 끝시각 : nyleaf.py 가 끝나면 다시 켠다
+cd /tmp/claude-0/s/277957607726/scratchpad/indep/me; . lp/envh.sh; export BLK=늠급 REV=뉘우춤; while [ $(date +%s) -lt $2 ] && [ ! -e lp/nyleaf.stop ]; do if pgrep -f "^python3 lp/[h]ub6.py gr2" >/dev/null; then [ -n "$(find lp/gr2.one -mmin -20)" ] || timeout 300 bash lp/lim.sh python3 lp/nyone.py gr2 gp2c > lp/nyone.out 2>&1 && timeout 300 bash lp/lim.sh python3 lp/nyknn.py gr2 gp2c > lp/nyknn.out 2>&1; timeout 3600 python3 lp/nyleaf.py gr2 gp2c $1 $2 2>&1 | grep --line-buffered -v Highs >> lp/nyleaf.log; fi; sleep 20; done

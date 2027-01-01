@@ -1,6 +1,6 @@
 """plain.py 이름 바탕 초 끝시각 : 길목을 하나씩 평범한 풀이(-83, 겹 0)로 짧게 훑는다. 한 갈래를 이어 써서 배운 상자가 쌓인다. 풀리면 상자를 내보내 본 계산기에 넘긴다(impk.sh). 길목 목록은 lp/이름.crits 를 그때그때 읽는다.
 뉘 는 뒤로 미룬다. 본 계산기가 바뀌거나 이 갈래의 제 메모리가 2.5GB 를 넘거나 길목의 길을 모르면(새로 생긴 자리) 스스로 끝나고, plain.sh 가 다시 켠다"""
-import sys,os,collections,time,subprocess; RP_=subprocess.Popen; a_=sys.argv; sys.argv=['amp3.py',a_[1],a_[2],'1','1']; s_=open('lp/climb.py').read(); s_=s_[:s_.index("Z=[x for x in range(n0)")].replace("A,BN,NM,LM=sys.argv[1:5]; sys.argv=['amp3.py',A,BN,NM,LM]; ","").replace('r.readline(); rng=','KL_=r.readline().split(); rng='); assert 'KL_' in s_; exec(s_); subprocess.Popen=RP_
+import sys,os,collections,time,subprocess; RP_=subprocess.Popen; a_=sys.argv; sys.argv=['amp3.py',a_[1],a_[2],'1','1']; s_=open('lp/climb.py').read(); s_=s_[:s_.index("Z=[x for x in range(n0)")].replace("A,BN,NM,LM=sys.argv[1:5]; sys.argv=['amp3.py',A,BN,NM,LM]; ","").replace('r.readline(); rng=','KL_=r.readline().split(); rng='); assert 'KL_' in s_; import signal; signal.alarm(420); exec(s_); signal.alarm(0); subprocess.Popen=RP_
 A=a_[1]; SEC=float(a_[3]); END=float(a_[4]); gen=int(open(f'/proc/{KL_[1]}/stat').read().rsplit(')',1)[1].split()[1]); base=int(KL_[2]); TR_='lp/plain.try'; open(TR_,'a').close(); out=lambda *q:print(time.strftime('%H:%M:%S',time.gmtime(time.time()+32400)),*q,flush=True)
 def say(m): w.write(m+'\n'); w.flush(); return r.readline().split()
 dirty=lambda: next(int(l.split()[1])//1024 for l in open(f'/proc/{KL_[1]}/smaps_rollup') if l.startswith('Private_Dirty')); out('시작 갈래',KL_[1],'본',gen,'상자',base); n=ok=0
