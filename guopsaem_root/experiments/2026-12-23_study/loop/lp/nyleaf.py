@@ -5,7 +5,7 @@ A=a_[1]; SEC=float(a_[3]); END=float(a_[4]); gen=int(open(f'/proc/{KL_[1]}/stat'
 def say(m): w.write(m+'\n'); w.flush(); return r.readline().split()
 dirty=lambda: next(int(l.split()[1])//1024 for l in open(f'/proc/{KL_[1]}/smaps_rollup') if l.startswith('Private_Dirty')); out('시작 갈래',KL_[1],'본',gen,'상자',base); n=ok=0
 
-import json,random; rd_=random.Random(int(time.time())); wi=collections.Counter(); al=collections.Counter(); op=collections.Counter(); [open(f,'a').close() for f in ('lp/nyleaf.no','lp/nyleaf.st','lp/nyleaf.pn')]
+import json,random; ID_=a_[5] if len(a_)>5 else '1'; open('lp/nyleaf.ch','a').close(); rd_=random.Random(int(time.time())); wi=collections.Counter(); al=collections.Counter(); op=collections.Counter(); [open(f,'a').close() for f in ('lp/nyleaf.no','lp/nyleaf.st','lp/nyleaf.pn')]
 for l in open('lp/nyleaf.st'):
     q=l.split(); al[q[0]]+=1; wi[q[0]]+=q[1]=='1'; op[q[0]]+=q[1]=='-1'
 def give(x,key,tag,t0):
@@ -38,13 +38,17 @@ while time.time()<END and not os.path.exists('lp/nyleaf.stop'):
         for c,*_ in d[5]: oc[c]+=tr[str(d[0])]
     PR={}; cn=collections.Counter((q[0],q[2]) for d in LF for q in d[5] if str(d[0]) not in done)      # 예상: 이웃 표(nyknn.py)가 준 '락에서 이길 말'의 몫 / 그 말 밑의 잎 수, 가까운 이웃이 있는 뉘일수록 크게
     for l in open(f'lp/{A}.nypr'): q=l.split(); PR[int(q[0])]=(int(q[1]),dict((z.split(':')[0],float(z.split(':')[1])) for z in q[2:]))
+    CW=collections.Counter(); CF=collections.Counter()      # 길(뉘부터 잎까지 지나는 글자)마다 바라던 답이 나온 수, 안 나온 데 든 초
+    for l in open('lp/nyleaf.ch'):
+        q=l.split(); CW[q[0]]+=q[1]=='1'; CF[q[0]]+=float(q[2]) if q[1]!='1' else 0
+    bs=set().union(*[open(f).read().split() for f in __import__('glob').glob('lp/nyleaf.busy*') if not f.endswith('busy'+ID_)])
     for d in LF:
         x=str(d[0]); o_=[q for q in d[5] if str(q[0]) in cr and str(q[0]) not in done]
-        if x in done or not o_: continue
-        pr=sum((PR.get(q[0],(30,{}))[1].get(q[2],0.004)+0.004)/cn[q[0],q[2]]*2**(-(PR.get(q[0],(30,{}))[0]-8)/5) for q in o_); pn_=PN.get(x); pr*=1 if not pn_ else max(0.2,min(4,(600/(int(pn_[1])+1))**0.5)); sp=SEC*(2**min(5,tr[x])-1)
-        Z.append(((sp+SEC)/pr,rd_.random(),0,0,d,o_))
+        if x in done or x in bs or not o_: continue
+        pr=sum((PR.get(q[0],(30,{}))[1].get(q[2],0.004)+0.004)/cn[q[0],q[2]]*2**(-(PR.get(q[0],(30,{}))[0]-8)/5) for q in o_); pn_=PN.get(x); pr*=1 if not pn_ else max(0.2,min(4,(600/(int(pn_[1])+1))**0.5)); cw=max((CW[q[3]],q[3]) for q in o_); pr*=(1+10*cw[0])/(1+CF[cw[1]]/120); k_=tr[x]+(2 if cw[0] and tr[x]<2 else 0); sp=SEC*2**min(5,k_)
+        Z.append((sp/pr,rd_.random(),sp,0,d,o_))
     if not Z: out('할 것 없음'); break
-    d,o_=min(Z,key=lambda q:q[:4])[4:]; x,y,R_,want,pt=d[:5]; t_=SEC*2**min(4,tr[str(x)]); open(TR_,'a').write(f'{x}\n'); t=time.time(); q=ask(y,want,pre+pt,t_)
+    zz=min(Z,key=lambda q:q[:4]); d,o_=zz[4:]; open('lp/nyleaf.busy'+ID_,'w').write(str(d[0])); x,y,R_,want,pt=d[:5]; t_=zz[2]; open(TR_,'a').write(f'{x}\n'); t=time.time(); q=ask(y,want,pre+pt,t_)
     if len(q)<3: out('끊김'); break
     n+=1; v=q[1]; s=''; i_=q.index('P') if 'P' in q else -1; near=(int(q[i_+1+(not want)]),int(q[i_+1+bool(want)])) if i_>0 and v=='?' else None
     if near: open('lp/nyleaf.pn','a').write(f'{x} {near[0]} {near[1]} {t_:.0f}\n'); s=f'가까움 {near[0]}:{near[1]}'
@@ -59,5 +63,6 @@ while time.time()<END and not os.path.exists('lp/nyleaf.stop'):
                 open('lp/night9.log','a').write(time.strftime('%m-%d %H:%M:%S',time.gmtime(time.time()+32400))+f' {c} 뉘 1 {len(pc)} | 잎 훑기 {x} {Sy[y]} | 길목 {len(cr)} | 답 W {time.time()-t:.0f}초  | {z}\n')
             elif q[1]=='L': open('lp/night9.log','a').write(f'잎 훑기: 뉘 {c} 반대 답 L: 따로 확인할 것\n')
     elif v in 'WL': r_=-1; op[k]+=1; BF.append((x,q[2])); open('lp/nyleaf.no','a').write(f'{x}\n'); s='반대'
-    open('lp/nyleaf.st','a').write(f'{k} {r_}\n'); out(x,Sy[y],want,len(pt),'/'.join(f'{q[0]}:{q[2]}' for q in o_),v,f'{time.time()-t:.1f}초 한도 {t_:.0f}',s,'메모리',dirty(),f'| 뉘 {ok} 바란 답 {sum(wi.values())} 반대 {sum(op.values())} / {sum(al.values())}')
+    open('lp/nyleaf.ch','a').write(f'{o_[0][3]} {r_} {time.time()-t:.1f}\n')
+    open('lp/nyleaf.st','a').write(f'{k} {r_}\n'); out(x,Sy[y],want,len(pt),'/'.join(f'{q[0]}:{q[3]}' for q in o_),v,f'{time.time()-t:.1f}초 한도 {t_:.0f}',s,'메모리',dirty(),f'| 뉘 {ok} 바란 답 {sum(wi.values())} 반대 {sum(op.values())} / {sum(al.values())}')
 flush(True); w.close()
