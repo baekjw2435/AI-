@@ -106,6 +106,13 @@ def pick():
         x=str(d[0]); k=PN.get(x); y=f'{Sy[d[1]]}{d[3]}'
         if x in no: N[y]+=1
         elif k: N[y]+=1; G[y]+=rt(k)>=5
+    if os.path.exists('lp/nyleaf.pri'):      # 먼저 물을 잎(번호 한도 적은시각): 적은 뒤로 아직 안 물은 것을 앞에서부터
+        D_={str(d[0]):d for d in LF}
+        for l in open('lp/nyleaf.pri'):
+            x,t,e_=l.split(); d=D_.get(x); k=PN.get(x)
+            if not d or x in no or x in bs or (k and len(k)>4 and float(k[4])>float(e_)): continue
+            o_=[q for q in d[5] if str(q[0]) in cr and str(q[0]) not in ok_]
+            if o_ and not all(q[0] in bo for q in o_): return (int(t),d,o_)
     g0=sum(G.values())/max(1,sum(N.values())); Z=[]
     for d in LF:
         x=str(d[0]); o_=[q for q in d[5] if str(q[0]) in cr and str(q[0]) not in ok_]
