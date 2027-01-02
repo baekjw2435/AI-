@@ -5,7 +5,7 @@ while pgrep -f "^bash lp/nightk([456789]|10).sh|^python3 lp/kpn" >/dev/null; do 
 while [ $(( $(date +%s)+T2 )) -lt $END ] && [ ! -e lp/night9.stop ]; do
   if ! pgrep -f "^python3 lp/[h]ub6.py gr2" >/dev/null; then [ -e lp/gr2.hdone ] && { lg "gr2 끝남"; break; }; lg "본 계산기 다시 켬"; echo 1 > lp/gr2.hw; NRG=0 NRW=0 GLW=0 PNW=2 bash lp/gogr2.sh; sleep 100; fi
   [ $(df --output=avail -m /tmp | tail -n 1) -lt 2000 ] && { lg 디스크모자람; break; }
-  timeout 100 bash lp/lim.sh python3 lp/critls.py gr2 gp2c > lp/n2.o 2>&1; timeout 100 bash lp/lim.sh python3 lp/ndist.py gr2 gp2c > lp/n3.o 2>&1
+  timeout 100 bash lp/lim.sh python3 lp/critls.py gr2 gp2c > lp/n2.o 2>&1; [ "$KPN" = waitk ] || timeout 100 bash lp/lim.sh python3 lp/ndist.py gr2 gp2c > lp/n3.o 2>&1      # 길게 풀기를 쉴 때는 거리 표를 다시 만들지 않는다(메모리 2GB, 7분마다)
   x=$(python3 -c "
 import collections,pickle,os
 o=pickle.load(open('lp/ndist.pkl','rb')); nb=pickle.load(open('lp/ndnb.pkl','rb')); D=lambda x:min([len(v[2])+1.25*len(v[3]) for v in o.get(x,[]) if v[0]] or [99])-min(6,.25*nb.get(x,[0,0,0])[2])
