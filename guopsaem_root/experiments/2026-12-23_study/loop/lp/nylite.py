@@ -2,7 +2,7 @@
 갈래의 제 메모리가 차거나 끊기면 프로그램은 그대로 두고 갈래만 새로 받는다. 한 번 묻는 시간은 많아야 80초. 뉘 밑의 '마지막 한 곳' 잎(nyone.py 의 lp/이름.one)을 예상 몫·거리 비·길 성적 순서로 묻는다.
 바라던 답이면 주인 뉘를 곧바로 묻고 상자를 본 계산기에 넘긴다(impk.sh). 반대 답은 작은 상자만 모아 넘긴다. 번호 1 이 25분마다 잎 목록을 새로 뽑는다"""
 import sys,os,time,json,random,signal,subprocess,collections,glob
-A,BN=sys.argv[1:3]; SEC=float(sys.argv[3]); END=float(sys.argv[4]); ID_=sys.argv[5]; J=json.load(open('lp/nylite.json')); Sy,pre=J['Sy'],J['pre']; rd_=random.Random(int(time.time())); CAP=80.; M_='/tmp/claude-0/s/277957607726/scratchpad/indep/me/lp/'
+A,BN=sys.argv[1:3]; SEC=float(sys.argv[3]); END=float(sys.argv[4]); ID_=sys.argv[5]; J=json.load(open('lp/nylite.json')); Sy,pre=J['Sy'],J['pre']; rd_=random.Random(int(time.time())); CAP=float(os.environ.get('CAP','80')); M_='/tmp/claude-0/s/277957607726/scratchpad/indep/me/lp/'
 for f in 'try no st pn ch'.split(): open('lp/nyleaf.'+f,'a').close()
 now=lambda: time.strftime('%H:%M:%S',time.gmtime(time.time()+32400)); out=lambda *q:print(now(),*q,flush=True); w=r=None; pid=gen=base=0; BF=[]; bt=time.time()
 class Cut(Exception): pass
@@ -68,16 +68,26 @@ def pick():
     FS={}
     if os.path.exists(f'lp/{A}.nyfs'):
         FS={l.split()[0]:float(l.split()[1]) for l in open(f'lp/{A}.nyfs')}; md=sorted(FS.values())[len(FS)//2] if FS else 0
+    NL=collections.Counter(q[0] for d in LF for q in d[5] if str(d[0]) not in no); ny=Sy.index('뉘'); CW_=sum(CW.values())
     cn=collections.Counter((q[0],q[2]) for d in LF for q in d[5] if str(d[0]) not in no); Z=[]
+    LR_=collections.defaultdict(list)      # 글자·바라는 답마다 지금까지 물은 잎의 가까움 비(가운데값): 아직 안 물은 잎의 첫 점수로 쓴다
+    for d in LF:
+        k=PN.get(str(d[0]))
+        if k and str(d[0]) not in no: LR_[d[1],d[3]].append((int(k[2])+1)/(int(k[1])+1))
+        elif str(d[0]) in no: LR_[d[1],d[3]].append(0.02)
+    LR_={k:(sorted(v)[len(v)//2],len(v)) for k,v in LR_.items()}
     for d in LF:
         x=str(d[0]); o_=[q for q in d[5] if str(q[0]) in cr and str(q[0]) not in ok_]
         if x in no or x in bs or not o_: continue
         p=0
-        for q in o_: m,v=PR.get(q[0],(30,{})); p+=(v.get(q[2],0.004)+0.004)/cn[q[0],q[2]]*2**(-(m-8)/5)
+        for q in o_:
+            if len(q)>4 and q[4]!=ny: p+=0.2/NL[q[0]]; continue      # 뉘가 아닌 길목: 이웃 표가 없으니 잎 수로만 나눈다
+            m,v=PR.get(q[0],(30,{})); p+=(v.get(q[2],0.004)+0.004)/cn[q[0],q[2]]*2**(-(m-8)/5)
         k=PN.get(x)
+        if not k and (d[1],d[3]) in LR_: m_,c0=LR_[d[1],d[3]]; p*=max(0.03,min(8,m_))**(c0/(c0+2))
         if k: nr,fr=int(k[1])+1,int(k[2])+1; p*=max(0.03,min(8,fr/nr))*max(0.3,min(3,(2500/nr)**0.5))
         if x in FS: p*=max(0.15,min(7,2.718**(0.8*(FS[x]-md))))
-        cw=max((CW[q[3]],q[3]) for q in o_); p*=(1+10*cw[0])/(1+CF[cw[1]]/300/(1+cw[0])); n=tr[x]; t=SEC*(1,4,8,16)[min(3,n)]; Z.append((t*(1 if n<4 else 3**(n-3))/p,rd_.random(),min(CAP,t),d,o_))
+        cw=max((CW[q[3]],q[3]) for q in o_); p*=(1+10*cw[0])/(1+CF[cw[1]]/300/(1+cw[0])); n=tr[x]; t=SEC*(1,4,8,16,32)[min(4 if CAP>100 else 3,n)]; Z.append((t*(1 if n<4 else 3**(n-3))/p,rd_.random(),min(CAP,t),d,o_))
     return min(Z,key=lambda q:q[:2])[2:] if Z else None
 def crit():
     """번호 2 의 일꾼: 뉘 말고 다른 길목을 먼저 짧게 묻는다(30, 60, 120초. 적게 물은 것부터). lp/이름.cpt 는 nylog.py 가 적는다"""
@@ -109,17 +119,19 @@ while time.time()<END and not os.path.exists('lp/nyleaf.stop'):
             out('길목',x,Sy[y],want,len(pt),v,f'{time.time()-t:.1f}초 한도 {t_:.0f}',s,'메모리',dirty(),f'| {ok}/{n}'); continue
         z=pick()
         if z is None: out('할 것 없음'); time.sleep(60); continue
-        t_,d,o_=z; x,y,_,want,pt=d[:5]; open('lp/nyleaf.busy'+ID_,'w').write(str(x)); open('lp/nyleaf.try','a').write(f'{x}\n'); t=time.time(); q=ask(y,want,pre+pt,t_); n+=1; v=q[1]; s=''; g=0
+        t_,d,o_=z; x,y,_,want,pt=d[:5]
+        if t_>=80 and dirty()>700: flush(True); shut(); continue      # 오래 물을 것은 빈 갈래에서
+        open('lp/nyleaf.busy'+ID_,'w').write(str(x)); open('lp/nyleaf.try','a').write(f'{x}\n'); t=time.time(); q=ask(y,want,pre+pt,t_); n+=1; v=q[1]; s=''; g=0
         if v=='?': i=q.index('P'); a,b=int(q[i+1+(not want)]),int(q[i+1+bool(want)]); open('lp/nyleaf.pn','a').write(f'{x} {a} {b} {t_:.0f}\n'); s=f'가까움 {a}:{b}'
         elif v==('W' if want else 'L'):
             g=1; BF.append((x,q[2],1)); c_['바란 답']+=1
-            for c,pc,*_ in o_:
-                u=time.time(); q=ask(Sy.index('뉘'),1,pre+pc,30.); s+=f' 주인 {c} {q[1]} {time.time()-u:.1f}초'
-                if q[1]=='W':
-                    z=give(c,q[2]); s+=' '+z; ok+=1
+            for c,pc,*o4 in o_:
+                yc,wc=o4[2:4] if len(o4)>3 else (Sy.index('뉘'),1); u=time.time(); q=ask(yc,wc,pre+pc,30.); s+=f' 주인 {c} {Sy[yc]} {q[1]} {time.time()-u:.1f}초'
+                if q[1]==('W' if wc else 'L'):
+                    q0=q[1]; z=give(c,q[2]); s+=' '+z; ok+=1
                     if z.startswith('넘김'): open('lp/n2.ok','a').write(f'{c}\n'); open('lp/n2.imp','a').write(f'{c} {int(time.time())}\n')
-                    open('lp/night9.log','a').write(time.strftime('%m-%d %H:%M:%S',time.gmtime(time.time()+32400))+f' {c} 뉘 1 {len(pc)} | 잎 훑기 {x} {Sy[y]} | 길목 {sum(1 for _ in open(f"lp/{A}.crits"))} | 답 W {time.time()-t:.0f}초  | {z}\n')
-                elif q[1]=='L': open('lp/night9.log','a').write(f'잎 훑기: 뉘 {c} 반대 답 L: 따로 확인할 것\n')
+                    open('lp/night9.log','a').write(time.strftime('%m-%d %H:%M:%S',time.gmtime(time.time()+32400))+f' {c} {Sy[yc]} {wc} {len(pc)} | 잎 훑기 {x} {Sy[y]} | 길목 {sum(1 for _ in open(f"lp/{A}.crits"))} | 답 {q0} {time.time()-t:.0f}초  | {z}\n')
+                elif q[1] in 'WL': open('lp/night9.log','a').write(f'잎 훑기: {Sy[yc]} {c} 반대 답 {q[1]}: 따로 확인할 것\n')
         else: g=-1; BF.append((x,q[2],-1)); open('lp/nyleaf.no','a').write(f'{x}\n'); c_['반대']+=1; s='반대'
         open('lp/nyleaf.ch','a').write(f'{o_[0][3]} {g} {time.time()-t:.1f}\n'); open('lp/nyleaf.st','a').write(f'{Sy[y]}{want} {g}\n'); out(x,Sy[y],want,len(pt),'/'.join(f'{q[0]}:{q[3]}' for q in o_),v,f'{time.time()-t:.1f}초 한도 {t_:.0f}',s,'메모리',dirty(),f'| 뉘 {ok}',dict(c_),n)
     except Cut as e: out('끊김',e); shut()

@@ -3,10 +3,10 @@ import sys,os,json,collections,re; sys.path[:0]=['.','lp','cross']; import hl
 import numpy as np
 A,BN=sys.argv[1:3]; e,o,n0,Y,R,KS,KL,KN,TR,V,L,rd,path=hl.load(A,BN); N=len(e.g); S=e.S
 def vec(p): v=np.zeros(N); np.add.at(v,np.array([int(t) for t in p]),1); return v
-W=sorted({int(m[1]) for m in re.finditer(r'잎 훑기 (\d+) (\S)',open('lp/night9.log',errors='replace').read())}); U=[json.loads(l) for l in open(f'lp/{A}.one')]; no=set(open('lp/nyleaf.no').read().split()); tr=collections.Counter(open('lp/nyleaf.try').read().split())
+W=sorted({int(m[1]) for m in re.finditer(r' 뉘 1 \d+ \| 잎 훑기 (\d+) (\S)',open('lp/night9.log',errors='replace').read())}); U=[json.loads(l) for l in open(f'lp/{A}.one')]; no=set(open('lp/nyleaf.no').read().split()); tr=collections.Counter(open('lp/nyleaf.try').read().split())
 PN={}
 for l in open('lp/nyleaf.pn'): q=l.split(); PN.setdefault(q[0],q)           # 첫 물음의 값(풀린 것도 첫 물음에서 안 풀렸으면 있다)
-CH='면뻑긍쟁'; u=[d for d in U if S[d[1]] in CH and str(d[0]) not in no and d[0] not in W]; asked=[d for d in u if tr[str(d[0])]>0]
+CH='면뻑긍쟁'; U=[d for d in U if any(q[3][0]=='뉘' for q in d[5])]; u=[d for d in U if S[d[1]] in CH and str(d[0]) not in no and d[0] not in W]; asked=[d for d in u if tr[str(d[0])]>0]
 ids=W+[d[0] for d in asked]; y=np.array([1]*len(W)+[0]*len(asked)); X=np.array([vec(path(x)) for x in ids]); let=np.array([[S[int(Y[x])]==c for c in CH] for x in ids],float)
 sd=X.std(0); k=np.nonzero(sd>0.2)[0]; F=np.hstack([(X[:,k]>0).astype(float),let]); mu=F.mean(0); F-=mu; r=np.array([np.log((int(PN[str(x)][2])+1)/(int(PN[str(x)][1])+1)) if str(x) in PN else np.nan for x in ids]); med=np.nanmedian(r); r0=np.where(np.isnan(r),med,r)
 CR=[l.split() for l in open(f'lp/{A}.crits')]; open(f'lp/{A}.cpt.t','w').write(''.join(json.dumps([int(c[0]),int(Y[int(c[0])]),int(R[int(c[0])]),[int(t) for t in path(int(c[0]))]])+'\n' for c in CR if c[1]!='뉘' and int(c[0])<len(Y))); os.replace(f'lp/{A}.cpt.t',f'lp/{A}.cpt')      # 뉘 말고 다른 길목의 자리(nylite.py 가 짧게 묻는다)
