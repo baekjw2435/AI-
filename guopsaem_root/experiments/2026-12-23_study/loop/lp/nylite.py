@@ -60,7 +60,7 @@ def flush(force=False):
 def give(x,key):
     f=f'{M_}{A}.kpnbox{x}'; z=say(f'-71 {f} {base} 1 {key}'); open(f'lp/wkx.{x}','w').write(f'상자 내보내기 {f} {base} {gen} {z} {os.path.getsize(f)//1024} KB\n'); wadd()
     return subprocess.run(['bash','lp/impk.sh',str(x),f'lp/wkx.{x}'],capture_output=True,text=True).stdout.strip()[:12]
-def pick():
+def pick0():
     tr=collections.Counter(open('lp/nyleaf.try').read().split()); no=set(open('lp/nyleaf.no').read().split()); ok_=set(open('lp/n2.ok').read().split()); cr={l.split()[0] for l in open(f'lp/{A}.crits')}; LF=[json.loads(l) for l in open(f'lp/{A}.one')]
     PN={l.split()[0]:l.split() for l in open('lp/nyleaf.pn')}; CW=collections.Counter(); CF=collections.Counter(); PR={}; bs=set().union(*[open(f).read().split() for f in glob.glob('lp/nyleaf.busy*') if not f.endswith('busy'+ID_)])
     for l in open('lp/nyleaf.ch'): q=l.split(); CW[q[0]]+=q[1]=='1'; CF[q[0]]+=float(q[2]) if q[1]!='1' else 0
@@ -69,6 +69,7 @@ def pick():
     if os.path.exists(f'lp/{A}.nyfs'):
         FS={l.split()[0]:float(l.split()[1]) for l in open(f'lp/{A}.nyfs')}; md=sorted(FS.values())[len(FS)//2] if FS else 0
     NL=collections.Counter(q[0] for d in LF for q in d[5] if str(d[0]) not in no); ny=Sy.index('뉘'); CW_=sum(CW.values())
+    bo={q[0] for d in LF if str(d[0]) in bs for q in d[5]}; FR=[]      # 다른 일꾼이 잡은 길목
     cn=collections.Counter((q[0],q[2]) for d in LF for q in d[5] if str(d[0]) not in no); Z=[]
     LR_=collections.defaultdict(list)      # 글자·바라는 답마다 지금까지 물은 잎의 가까움 비(가운데값): 아직 안 물은 잎의 첫 점수로 쓴다
     for d in LF:
@@ -78,16 +79,47 @@ def pick():
     LR_={k:(sorted(v)[len(v)//2],len(v)) for k,v in LR_.items()}
     for d in LF:
         x=str(d[0]); o_=[q for q in d[5] if str(q[0]) in cr and str(q[0]) not in ok_]
-        if x in no or x in bs or not o_: continue
+        if x in no or x in bs or not o_ or all(q[0] in bo for q in o_): continue
         p=0
         for q in o_:
             if len(q)>4 and q[4]!=ny: p+=0.2/NL[q[0]]; continue      # 뉘가 아닌 길목: 이웃 표가 없으니 잎 수로만 나눈다
             m,v=PR.get(q[0],(30,{})); p+=(v.get(q[2],0.004)+0.004)/cn[q[0],q[2]]*2**(-(m-8)/5)
         k=PN.get(x)
         if not k and (d[1],d[3]) in LR_: m_,c0=LR_[d[1],d[3]]; p*=max(0.03,min(8,m_))**(c0/(c0+2))
+        if k and CAP>100 and 79<float(k[3])<120 and int(k[2])+1>=8*(int(k[1])+1): FR.append(((int(k[1])+1)/(int(k[2])+1),x,d,o_))
         if k: nr,fr=int(k[1])+1,int(k[2])+1; p*=max(0.03,min(8,fr/nr))*max(0.3,min(3,(2500/nr)**0.5))
         if x in FS: p*=max(0.15,min(7,2.718**(0.8*(FS[x]-md))))
         cw=max((CW[q[3]],q[3]) for q in o_); p*=(1+10*cw[0])/(1+CF[cw[1]]/300/(1+cw[0])); n=tr[x]; t=SEC*(1,4,8,16,32)[min(4 if CAP>100 else 3,n)]; Z.append((t*(1 if n<4 else 3**(n-3))/p,rd_.random(),min(CAP,t),d,o_))
+    if FR: f=min(FR,key=lambda q:q[:2]); return (CAP,f[2],f[3])      # 가까운데 80초까지만 물은 잎을 먼저 오래 묻는다
+    return min(Z,key=lambda q:q[:2])[2:] if Z else None
+def pick():
+    """1월 2일 14:10 부터. nyadv.py 로 센 표(앞서 물은 한도와 가까움 비마다 한 번 푸는 데 든 초)대로, 초마다 풀릴 기대가 가장 큰 잎을 고른다. 비 = 반대 답까지/바라던 답까지"""
+    no=set(open('lp/nyleaf.no').read().split()); ok_=set(open('lp/n2.ok').read().split()); cr={l.split()[0] for l in open(f'lp/{A}.crits')}; LF=[json.loads(l) for l in open(f'lp/{A}.one')]; now=time.time()
+    PN={l.split()[0]:l.split() for l in open('lp/nyleaf.pn')}; T0=dict(l.split() for l in open('lp/nyleaf.t0')) if os.path.exists('lp/nyleaf.t0') else {}
+    bs=set().union(*[open(f).read().split() for f in glob.glob('lp/nyleaf.busy*') if not f.endswith('busy'+ID_)]); bo={q[0] for d in LF if str(d[0]) in bs for q in d[5]}
+    FS={l.split()[0]:float(l.split()[1]) for l in open(f'lp/{A}.nyfs')} if os.path.exists(f'lp/{A}.nyfs') else {}; md=sorted(FS.values())[len(FS)//2] if FS else 0
+    rt=lambda k:(int(k[2])+1)/(int(k[1])+1); G=collections.Counter(); N=collections.Counter()      # 글자마다 물은 수와, 비가 5 이상이거나 풀린 수
+    for l in open('lp/nyleaf.st'):
+        q=l.split()
+        if len(q)==2 and q[1]=='1': G[q[0]]+=1; N[q[0]]+=1
+    for d in LF:
+        x=str(d[0]); k=PN.get(x); y=f'{Sy[d[1]]}{d[3]}'
+        if x in no: N[y]+=1
+        elif k: N[y]+=1; G[y]+=rt(k)>=5
+    g0=sum(G.values())/max(1,sum(N.values())); Z=[]
+    for d in LF:
+        x=str(d[0]); o_=[q for q in d[5] if str(q[0]) in cr and str(q[0]) not in ok_]
+        if x in no or x in bs or not o_ or all(q[0] in bo for q in o_): continue
+        k=PN.get(x); wt=sum(q[0] not in bo for q in o_)
+        if not k:
+            y=f'{Sy[d[1]]}{d[3]}'; pi=(G[y]+5*g0)/(N[y]+5); t=SEC; v=0.2*pi/(5+100*pi)*(max(0.3,min(3,2.718**(0.5*(FS[x]-md)))) if x in FS else 1)
+        else:
+            r=rt(k); L_=float(k[3]); age=(now-float(k[4] if len(k)>4 else T0.get(x,now-10800)))/3600
+            if L_<15: t,v=(20,1/525) if r>=5 else (20,1/4000) if r>=1 else (20,1/20000) if r>=.3 else (20,1/1e5)
+            elif L_<79: t,v=(CAP,1/340) if r>=8 else (80,1/900) if r>=5 else (80,1/1700) if r>=3 else (80 if L_>30 else 40,1/3500) if r>=1 else (40,1/30000)
+            elif r>=8: t,v=CAP,1/750*max(.01,min(1,age/1.5))**2
+            else: t,v=(20,1/3000*max(.01,min(1,age/4))**2) if r>=3 else (20,1/1e4*max(.01,min(1,age/12))**2)      # 오래되면 20초로 비를 다시 잰다
+        Z.append((-v*wt,rd_.random(),min(CAP,t),d,o_))
     return min(Z,key=lambda q:q[:2])[2:] if Z else None
 def crit():
     """번호 2 의 일꾼: 뉘 말고 다른 길목을 먼저 짧게 묻는다(30, 60, 120초. 적게 물은 것부터). lp/이름.cpt 는 nylog.py 가 적는다"""
@@ -122,7 +154,7 @@ while time.time()<END and not os.path.exists('lp/nyleaf.stop'):
         t_,d,o_=z; x,y,_,want,pt=d[:5]
         if t_>=80 and dirty()>700: flush(True); shut(); continue      # 오래 물을 것은 빈 갈래에서
         open('lp/nyleaf.busy'+ID_,'w').write(str(x)); open('lp/nyleaf.try','a').write(f'{x}\n'); t=time.time(); q=ask(y,want,pre+pt,t_); n+=1; v=q[1]; s=''; g=0
-        if v=='?': i=q.index('P'); a,b=int(q[i+1+(not want)]),int(q[i+1+bool(want)]); open('lp/nyleaf.pn','a').write(f'{x} {a} {b} {t_:.0f}\n'); s=f'가까움 {a}:{b}'
+        if v=='?': i=q.index('P'); a,b=int(q[i+1+(not want)]),int(q[i+1+bool(want)]); open('lp/nyleaf.pn','a').write(f'{x} {a} {b} {t_:.0f} {int(time.time())}\n'); s=f'가까움 {a}:{b}'
         elif v==('W' if want else 'L'):
             g=1; BF.append((x,q[2],1)); c_['바란 답']+=1
             for c,pc,*o4 in o_:
