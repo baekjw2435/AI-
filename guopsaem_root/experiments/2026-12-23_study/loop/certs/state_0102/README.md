@@ -25,6 +25,8 @@
 3. `bash lp/upall.sh 끝시각` (끝시각은 `date -d '내일 08:00' +%s` 처럼 초로). 본 계산기(`gogr2.sh`), 지켜보기, 잎 훑기(`nylite.sh`), 막힌 잎 길게 풀기(`leafp.sh`), 검사(`autochk.sh`)를 차례로 켠다
 4. 한 번에 보기: `bash lp/hourly.sh 시:분`. 저장하고 멈추기: `touch lp/gr2.hstop` (그 앞에 다음 멈춤 파일을 먼저 만든다: `lp/night9.stop` `lp/nyleaf.stop` `lp/autochk.stop` `lp/watch.stop` `lp/leafp.stop`)
 
+확인한 것(1월 2일 19:40): 줄인 78개를 모두 풀어 지문이 처음과 같았다. `small.tar.xz`에서 꺼낸 도구만으로 계산기를 새로 만들고 다시 켜니 남은 전체 133,670, 바탕 10,229로 멈춘 때와 같았다(큰 상자 파일은 디스크를 아끼려고 원래 파일을 이어 썼다). `restore.sh`를 처음부터 끝까지 돌려 보지는 않았다.
+
 먼저 읽을 것: `../../../README_KO.md`의 25-25AA(멈춘 상태), 25-25AB(다음에 시도할 생각).
 
 도구들은 놓인 자리 이름을 코드에 적어 두었으므로 `restore.sh`가 놓는 곳을 그대로 쓰는 것이 쉽다.
